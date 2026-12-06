@@ -7,5 +7,7 @@ The records of every run from S5 (September 2026) on: the plan approved before e
 | [`STANDING-RULES.md`](STANDING-RULES.md) | Anyone making a change: rules that outlive the run that introduced them, each with its reasoning |
 | [`cc-plans/`](cc-plans/README.md) | The plan approved for each run |
 | [`cc-completion-reports/`](cc-completion-reports/README.md) | The completion report for each run |
+| [`plans/`](plans/README.md) | Release plans from v1.5.0 onward |
+| [`completion-reports/`](completion-reports/README.md) | Release completion reports from v1.5.0 onward |
 
 The S0–S4D runs (pull requests #18–#21) kept no plan or report in this repository; this folder continues the `v1`/`v2`/`v3` pattern from S5.

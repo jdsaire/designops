@@ -30,6 +30,8 @@ Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resu
 | [`index.html`](index.html), [`i18n/`](i18n/) | Main and its own dictionaries. Main stays at the root, where every path on the site is resolved from |
 | [`about/`](about/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `report/` is a retired address that forwards to `feedback/` |
 | [`.well-known/`](.well-known/README.md) | Files other software looks for at a fixed address: `security.txt` |
+| [`.github/`](.github/README.md) | Pull-request and user-story issue templates, and repository workflows |
+| [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), [`favicon.ico`](favicon.ico) | Crawler rules, the XML map of the ten canonical pages, and the root fallback icon |
 | [`work/`](work/README.md) | The four briefs, one folder each, plus the retired addresses that still answer |
 | [`assets/`](assets/README.md) | Everything shared: styles, scripts, the site-wide dictionaries, images, fonts, the CVs |
 | [`logos/`](logos/) | The site mark, in its states |
@@ -43,7 +45,8 @@ Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resu
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
-| [#54](https://github.com/jdsaire/designops/pull/54) | v1.4.1 | pending merge | The Résumé carries the CV v11 pair: the Microsoft Full-Stack Developer certificate now leads Professional Certifications, in English and Spanish | [plan](docs/v4/cc-plans/Plan-v141-ResumeV11.md) · [report](docs/v4/cc-completion-reports/v141-resume-v11-completion-report.md) |
+| [#55](https://github.com/jdsaire/designops/pull/55) | v1.5.0 | pending merge | Updated work-card titles and labels, cookieless Cloudflare Web Analytics disclosed in the privacy policy and allowed in the content policy, an XML sitemap and robots.txt, structured data on Main and the four briefs, aligned language metadata, a root favicon, and a user-story issue template | [plan](docs/v4/plans/Plan-v150-SiteGrowth.md) · [report](docs/v4/completion-reports/v150-site-growth-completion-report.md) |
+| [#54](https://github.com/jdsaire/designops/pull/54) | v1.4.1 | 30 Nov 2026 | The Résumé carries the CV v11 pair: the Microsoft Full-Stack Developer certificate now leads Professional Certifications, in English and Spanish | [plan](docs/v4/cc-plans/Plan-v141-ResumeV11.md) · [report](docs/v4/cc-completion-reports/v141-resume-v11-completion-report.md) |
 | [#53](https://github.com/jdsaire/designops/pull/53) | v1.4.0 | 16 Nov 2026 | The navigation reads Briefs · Résumé · History · Design System on every page, with no Lab menu; the portrait section on Main links to the Résumé; the Feedback page lists every page and opens on FEEDBACK | [plan](docs/v4/cc-plans/Plan-v140-NavNoLab.md) · [report](docs/v4/cc-completion-reports/v140-nav-no-lab-completion-report.md) |
 | [#52](https://github.com/jdsaire/designops/pull/52) | v1.2.0 | 16 Nov 2026 | A Design System page in the Lab menu: typography, color, icons, atomic design and accessibility, shown with the site's own parts in both themes and languages; Brief 03's stakeholder network becomes a shared component | [plan](docs/v4/cc-plans/Plan-v120-DesignSystem.md) · [report](docs/v4/cc-completion-reports/v120-design-system-completion-report.md) |
 | [#51](https://github.com/jdsaire/designops/pull/51) | v1.3.1 | 15 Nov 2026 | A link to any page shared on LinkedIn shows that page's own card | [plan](docs/v4/cc-plans/Plan-v131-OgImage.md) · [report](docs/v4/cc-completion-reports/v131-og-image-completion-report.md) |

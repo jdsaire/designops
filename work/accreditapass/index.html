@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' 'sha256-8ptk01H94Mcx0USO4yOV4a+baBJThJRUKDDiAcokHTo=' 'sha256-FmlK6SUnebzUzISBy6TO3f+LhhdC3WzbjuMKJYfazao='; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-tXhwN1fg9MA6ACBwQZj7/ynzXSKMbdQgeDlxDqQd3Ag='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' 'sha256-8ptk01H94Mcx0USO4yOV4a+baBJThJRUKDDiAcokHTo=' 'sha256-FmlK6SUnebzUzISBy6TO3f+LhhdC3WzbjuMKJYfazao=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-tXhwN1fg9MA6ACBwQZj7/ynzXSKMbdQgeDlxDqQd3Ag='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title>Never miss a match · Juan Diego Saire</title>
 <meta name="description" content="AccreditaPass tells reporters covering the 2026 World Cup what their press pass allows, before security turns them away.">
 <link rel="canonical" href="https://jdsaire.com/work/accreditapass/">
@@ -16,6 +16,33 @@
 <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-04-accreditapass.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jdsaire.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Work",
+      "item": "https://jdsaire.com/#work"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AccreditaPass",
+      "item": "https://jdsaire.com/work/accreditapass/"
+    }
+  ]
+}
+</script>
 <!-- ============================================================
      Brief 01 · AccreditaPass · media-accreditation record · EN
      Chassis and density follow Brief 04 (work/portfolio-evolution/):
@@ -354,7 +381,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <a href="../../#top" data-nav-link="#top" class="nav__logo" aria-label="Juan Diego Saire — Product Lab. Home.">
         JD·SAIRE <small data-i18n="chrome_wordmark_sub">Product Lab</small>
       </a>
-        <span class="nav__version">v1.4.1</span>
+        <span class="nav__version">v1.5.0</span>
       </div>
 
       <!-- CENTER nav links -->
@@ -934,7 +961,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
           <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
             <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/yape-trust-verify.svg" alt="" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANKING</p><h3 class="dl__title" data-i18n="work_card2_heading">Yape photo says paid. This app validates it safely.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: a React and TypeScript app that lets a merchant check a Yape payment is genuine. Built in under a week.</p><a class="dl__cta" href="../trust-verify-brief/"><span class="dl__cta-l" data-i18n="work_card_cta">Access Brief</span><span class="dl__cta-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></a></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANKING</p><h3 class="dl__title" data-i18n="work_card2_heading">Yape photo says paid. This app checks it's genuine.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: a React and TypeScript app that lets a merchant check a Yape payment is genuine. Built in under a week.</p><a class="dl__cta" href="../trust-verify-brief/"><span class="dl__cta-l" data-i18n="work_card_cta">Access Brief</span><span class="dl__cta-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
             <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/front-end-evolution.svg" alt="" width="640" height="512" loading="lazy" decoding="async"></div>
@@ -1040,11 +1067,11 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   <div class="legal-dialog__window">
     <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalPrivacyT" data-i18n="privacy_h1">Privacy policy</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
     <div class="legal-dialog__body">
-      <p class="legal-dialog__meta" data-i18n="privacy_updated">Last updated: 29 October 2026</p>
+      <p class="legal-dialog__meta" data-i18n="privacy_updated">Last updated: December 2026</p>
       <h3 data-i18n="privacy_s1_h">Who is responsible</h3>
       <p data-i18n="privacy_s1_x">This site is run by Juan Diego Saire, an individual based in Lima, Peru. I am responsible for the personal data described here.</p>
       <h3 data-i18n="privacy_s2_h">What its forms collect</h3>
-      <p data-i18n="privacy_s2_x">Only what you send through its two forms: the contact form (What brings you here?, Full name, Corporate email and Details) and the issue report form (Report category, Affected page, Browser, Device, Details of what happened, Full name and Email). Nothing else is collected while you browse.</p>
+      <p data-i18n="privacy_s2_x">Only what you send through its two forms: the contact form (What brings you here?, Full name, Corporate email and Details) and the issue report form (Report category, Affected page, Browser, Device, Details of what happened, Full name and Email). No personal data is collected while you browse.</p>
       <h3 data-i18n="privacy_s3_h">Why</h3>
       <p data-i18n="privacy_s3_x">To read what you send, reply to it, and fix what you report. Your data is not used for marketing, newsletters or profiling, and it is never sold.</p>
       <h3 data-i18n="privacy_s4_h">Who processes it</h3>
@@ -1056,7 +1083,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <h3 data-i18n="privacy_s7_h">Your rights</h3>
       <p data-i18n-link="privacy_s7_x|privacy_s7_link" data-href="../../feedback/?reason=privacy">You can ask to access, correct or delete your data, or object to its use, under Peru's Personal Data Protection Law (Law 29733), by sending a privacy request from <a href="../../feedback/?reason=privacy">the report page</a>. If you are not satisfied with my answer, you can complain to Peru's National Authority for Personal Data Protection.</p>
       <h3 data-i18n="privacy_s8_h">Cookies and tracking</h3>
-      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">This site sets no cookies, runs no analytics and loads no trackers. It keeps only your theme, language, page text and menu state in your own browser, and you can clear them from “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Your privacy choices</button>” at the foot of any page.</p>
+      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">This site sets no cookies, loads no cross-site trackers and measures aggregated page views and referrers through Cloudflare Web Analytics without browser storage or personal identifiers. Your own browser keeps only your theme, language, page text and menu state, and you can clear them from “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Your privacy choices</button>” at the foot of any page.</p>
       <h3 data-i18n="privacy_s9_h">Changes</h3>
       <p data-i18n="privacy_s9_x">If this policy changes, the date at the top changes with it.</p>
     </div>
@@ -1065,7 +1092,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 <div class="legal-dialog" id="legalChoices" role="dialog" aria-modal="true" aria-labelledby="legalChoicesT" aria-hidden="true">
   <div class="legal-dialog__window">
     <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalChoicesT" data-i18n="choices_title">Your privacy choices</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
-    <div class="legal-dialog__body"><p data-i18n="choices_body">No cookies, no trackers. This device keeps only your theme, language, page text and menu state.</p></div>
+    <div class="legal-dialog__body"><p data-i18n="choices_body">No cookies, no cross-site trackers. Traffic counts are aggregated without cookies or personal identifiers, and this device keeps only your theme, language, page text and menu state.</p></div>
     <div class="legal-dialog__actions">
       <button type="button" class="cta" data-legal-clear><span class="cta__label" data-i18n="choices_button">Clear my saved preferences</span><span class="cta__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></button>
       <button type="button" class="cta" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span class="cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="cta__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></button>
