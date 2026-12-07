@@ -9,5 +9,6 @@ The checks anyone can run on a fresh clone, from the repository root, with Pytho
 | [`orphans.py`](orphans.py) | Anyone who removed markup or script. `python3 tools/orphans.py`: every dictionary key is still used somewhere |
 | [`order.py`](order.py) | Anyone who added keys to a page. `python3 tools/order.py` reports how many keys sit out of page order; `--write <page>` reorders that page's pair, values untouched. A report, so it fails only with `--strict` |
 | [`imagery.py`](imagery.py) | Anyone who added, moved or replaced a raster image. `python3 tools/imagery.py`: every raster under `assets/img/work` and `assets/img/services` is in [`../assets/img/imagery-manifest.json`](../assets/img/imagery-manifest.json), within its budget and width, and every page that shows one carries its label |
+| [`regress.mjs`](regress.mjs) | Automated PR check and local smoke verifier. `node tools/regress.mjs`: serves the repository over local HTTP and runs the 40-cell Chromium matrix, favicon checks and modal polarity assertions |
 
-The dictionaries these tools read are listed in [`../DICTIONARIES.md`](../DICTIONARIES.md). Visual checks (screenshots across widths, themes, languages and browsers) need a headless browser and live with each run's records, outside the repository.
+The dictionaries these tools read are listed in [`../DICTIONARIES.md`](../DICTIONARIES.md). Pull requests targeting `main` run the five Python checks and `regress.mjs` automatically via [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), storing visual check artifacts ephemerally for 7 days.
