@@ -18,17 +18,88 @@
   align-items:center; gap:clamp(1rem,2.5vw,2.5rem);
 }
 
-/* LEFT — wordmark logo (shared, replaces Home's four-state SVG set) */
+/* LEFT — wordmark lockup: faceted prism beaker + JD·SAIRE AI LAB (single-line) */
 .nav__logo {
-  display:inline-flex; align-items:baseline; gap:0.5rem; flex-shrink:0;
+  display:inline-flex; align-items:center; gap:0.55rem; flex-shrink:0; white-space:nowrap;
   font-weight:var(--fw-black); letter-spacing:-0.01em; font-size:1.05rem;
   color:var(--color-brand-white);
 }
+.nav__wordmark {
+  display:inline-flex; align-items:baseline; gap:0.45rem; white-space:nowrap; line-height:1;
+}
 .nav__logo small {
   font-weight:var(--fw-medium); color:var(--color-text-muted);
-  letter-spacing:0.14em; font-size:0.62rem; text-transform:uppercase;
+  letter-spacing:0.14em; font-size:0.62rem; text-transform:uppercase; white-space:nowrap;
 }
-.nav__logo:hover small { color:var(--color-brand-purple); }
+.nav__logo:hover small,
+.nav__logo:focus-visible small { color:var(--color-brand-purple); }
+
+.nav__mark {
+  width:24px; height:24px; flex:0 0 24px; display:block; overflow:visible;
+}
+.nav__mark .mark__rim { fill:#E6A6FF; }
+html[data-theme="light"] .nav__mark .mark__rim { fill:#C44DFF; }
+.nav__mark .mark__core {
+  transform-box:fill-box; transform-origin:center;
+  transition:transform var(--duration-ui) var(--ease-standard);
+}
+.nav__mark .mark__spark {
+  opacity:0; transform:translateY(4px) scale(0.45);
+  transform-box:fill-box; transform-origin:center;
+}
+.nav__mark .mark__spark--1,
+.nav__mark .mark__spark--3 { fill:#FFFFFF; }
+.nav__mark .mark__spark--2 { fill:#D580FF; }
+html[data-theme="light"] .nav__mark .mark__spark--1 { fill:#A100FF; }
+html[data-theme="light"] .nav__mark .mark__spark--2 { fill:#0A0A0A; }
+html[data-theme="light"] .nav__mark .mark__spark--3 { fill:#C44DFF; }
+
+.nav__logo:hover .nav__mark .mark__core,
+.nav__logo:focus-visible .nav__mark .mark__core,
+.nav__logo:active .nav__mark .mark__core,
+.nav__overlay-logo:hover .nav__mark .mark__core,
+.nav__overlay-logo:focus-visible .nav__mark .mark__core,
+.nav__overlay-logo:active .nav__mark .mark__core { transform:scale(1.12); }
+
+.nav__logo:hover .nav__mark .mark__spark--1,
+.nav__logo:focus-visible .nav__mark .mark__spark--1,
+.nav__logo:active .nav__mark .mark__spark--1,
+.nav__overlay-logo:hover .nav__mark .mark__spark--1,
+.nav__overlay-logo:focus-visible .nav__mark .mark__spark--1,
+.nav__overlay-logo:active .nav__mark .mark__spark--1 { animation:jdDiamondRiseA 1150ms cubic-bezier(0.22,1,0.36,1) infinite; }
+
+.nav__logo:hover .nav__mark .mark__spark--2,
+.nav__logo:focus-visible .nav__mark .mark__spark--2,
+.nav__logo:active .nav__mark .mark__spark--2,
+.nav__overlay-logo:hover .nav__mark .mark__spark--2,
+.nav__overlay-logo:focus-visible .nav__mark .mark__spark--2,
+.nav__overlay-logo:active .nav__mark .mark__spark--2 { animation:jdDiamondRiseB 1150ms cubic-bezier(0.22,1,0.36,1) 260ms infinite; }
+
+.nav__logo:hover .nav__mark .mark__spark--3,
+.nav__logo:focus-visible .nav__mark .mark__spark--3,
+.nav__logo:active .nav__mark .mark__spark--3,
+.nav__overlay-logo:hover .nav__mark .mark__spark--3,
+.nav__overlay-logo:focus-visible .nav__mark .mark__spark--3,
+.nav__overlay-logo:active .nav__mark .mark__spark--3 { animation:jdDiamondRiseC 1150ms cubic-bezier(0.22,1,0.36,1) 520ms infinite; }
+
+@keyframes jdDiamondRiseA {
+  0%   { opacity:0; transform:translate(0px,6px) scale(0.4); }
+  24%  { opacity:1; transform:translate(-2px,-4px) scale(1.05); }
+  72%  { opacity:0.9; transform:translate(-4px,-14px) scale(0.85); }
+  100% { opacity:0; transform:translate(-5px,-20px) scale(0.45); }
+}
+@keyframes jdDiamondRiseB {
+  0%   { opacity:0; transform:translate(0px,6px) scale(0.35); }
+  26%  { opacity:1; transform:translate(3px,-5px) scale(1.1); }
+  75%  { opacity:0.85; transform:translate(5px,-15px) scale(0.8); }
+  100% { opacity:0; transform:translate(6px,-21px) scale(0.4); }
+}
+@keyframes jdDiamondRiseC {
+  0%   { opacity:0; transform:translate(0px,5px) scale(0.35); }
+  30%  { opacity:0.95; transform:translate(-1px,-7px) scale(0.95); }
+  78%  { opacity:0.75; transform:translate(1px,-16px) scale(0.7); }
+  100% { opacity:0; transform:translate(1px,-22px) scale(0.35); }
+}
 
 /* CENTER — links + Work dropdown. Muted resting, solid white on hover/focus,
    NO underline sweep (global link grammar, task 6.2.1). */
@@ -65,10 +136,8 @@
 .nav__work-trigger[aria-expanded="true"] .nav__work-caret { transform:translateY(0.06rem) rotate(225deg); }
 .nav__work-trigger[aria-expanded="true"] { color:var(--color-brand-white); text-shadow:0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
 
-/* The wordmark and the release it's on. Plain text until the updates page exists (PR46-Q14). */
-.nav__brand { display:flex; align-items:baseline; gap:0.6rem; min-width:0; }
-.nav__version { font-size:0.68rem; font-weight:var(--fw-medium); letter-spacing:0.02em; color:var(--color-text-muted); white-space:nowrap; }
-@media (max-width:1023px) { .nav__version { display:none; } }
+/* The wordmark lockup sits directly in the grid left track without a version tag. */
+.nav__brand { display:flex; align-items:center; min-width:0; }
 
 .nav__utility { display:flex; align-items:center; justify-content:flex-end; gap:clamp(0.75rem,1.25vw,1.25rem); }
 
@@ -124,14 +193,16 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
    i18n engines; navchrome.js), so it is hidden rather than removed (PR #41, PR41-Q1). */
 .nav__overlay-close { display:none; }
 .nav__overlay-logo {
-  display:inline-flex; align-items:baseline; gap:0.5rem; flex-shrink:0;
+  display:inline-flex; align-items:center; gap:0.55rem; flex-shrink:0; white-space:nowrap;
   font-weight:var(--fw-black); letter-spacing:-0.01em; font-size:1.05rem;
   color:var(--color-brand-white);
 }
 .nav__overlay-logo small {
   font-weight:var(--fw-medium); color:var(--color-text-muted);
-  letter-spacing:0.14em; font-size:0.62rem; text-transform:uppercase;
+  letter-spacing:0.14em; font-size:0.62rem; text-transform:uppercase; white-space:nowrap;
 }
+.nav__overlay-logo:hover small,
+.nav__overlay-logo:focus-visible small { color:var(--color-brand-purple); }
 
 .nav__overlay-links { flex:1; display:flex; flex-direction:column; padding:1.5rem 0; }
 .nav__overlay-group { display:flex; flex-direction:column; }
@@ -226,7 +297,8 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 @media (prefers-reduced-motion: reduce) {
   /* The nav's hide/return slide, the menu's fade, the menu icon and the work caret rest still too: Main and the
      briefs already stopped them through their own rules; About and Contact did not. */
-  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret { transition: none; }
+  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__mark .mark__core { transition: none; }
+  .nav__mark .mark__spark, .nav__mark .mark__core { animation: none !important; transform: none !important; }
 }
 
 /* ============================================================

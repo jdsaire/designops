@@ -13,7 +13,7 @@ The site's shared images. Each subfolder holds one kind; the files are images on
 | [`og/`](og/) | The link-preview card each page names as its `og:image` (`og-NN-<page>.png`, PNG at 1200 × 627, LinkedIn's size; v1.3.1, og-10 for the Design System page since v1.2.0). Approved as rendered and shipped byte for byte; never re-encoded or edited without a new approval |
 | [`bridge1_onboarding.svg`](bridge1_onboarding.svg) | The bridge artwork that `resume-portrait.webp` is rendered from; no page shows it directly |
 | [`resume-portrait.webp`](resume-portrait.webp) | Résumé's bridge portrait: `bridge1_onboarding.svg` rendered at its own 1068 × 1600 with transparency, WebP q80 (v1.1.1) |
-| [`jd-monogram-dark.svg`](jd-monogram-dark.svg), [`jd-monogram-light.svg`](jd-monogram-light.svg) | Paired square JD monogram marks: ground-matched in adaptive `<link rel="icon">` browser tabs and Contact/Feedback success modals; root [`favicon.ico`](../../favicon.ico) renders from the dark mark |
+| [`ai-lab-favicon.svg`](ai-lab-favicon.svg), [`ai-lab-mark.svg`](ai-lab-mark.svg) | Sharp purple-gradient AI Lab tile favicon (used by `<link rel="icon">` on all 10 pages and source for root [`favicon.ico`](../../favicon.ico)) and standalone faceted purple prism beaker mark (inline across navbar lockups and Contact/Feedback confirmation modals); retired `jd-monogram-{dark,light}.svg` in v1.5.2 |
 
 A brief's own images live in its `work/<brief>/img/` folder.
 

@@ -4,11 +4,11 @@ The checks anyone can run on a fresh clone, from the repository root, with Pytho
 
 | File | Who it's for |
 |---|---|
-| [`parity.py`](parity.py) | Anyone who changed a dictionary or a keyed element. `python3 tools/parity.py`: same keys in the same order in EN and ES, every key the markup uses exists, no page key shadows a shared one, and every markup fallback equals its English value |
+| [`parity.py`](parity.py) | Anyone who changed a dictionary or a keyed element. `python3 tools/parity.py`: same keys in the same order in EN and ES, every key the markup uses exists, no page key shadows a shared one, and every markup fallback (including `data-i18n-content` on `<meta>`) equals its English value |
 | [`links.py`](links.py) | Anyone who added, moved or renamed a file. `python3 tools/links.py`: every relative link in the repository's Markdown resolves |
 | [`orphans.py`](orphans.py) | Anyone who removed markup or script. `python3 tools/orphans.py`: every dictionary key is still used somewhere |
-| [`order.py`](order.py) | Anyone who added keys to a page. `python3 tools/order.py` reports how many keys sit out of page order; `--write <page>` reorders that page's pair, values untouched. A report, so it fails only with `--strict` |
+| [`order.py`](order.py) | Anyone who added keys to a page. `python3 tools/order.py` reports how many keys sit out of page order (covering `data-i18n-content`); `--write <page>` reorders that page's pair, values untouched. A report, so it fails only with `--strict` |
 | [`imagery.py`](imagery.py) | Anyone who added, moved or replaced a raster image. `python3 tools/imagery.py`: every raster under `assets/img/work` and `assets/img/services` is in [`../assets/img/imagery-manifest.json`](../assets/img/imagery-manifest.json), within its budget and width, and every page that shows one carries its label |
-| [`regress.mjs`](regress.mjs) | Automated PR check and local smoke verifier. `node tools/regress.mjs`: serves the repository over local HTTP and runs the 40-cell Chromium matrix, favicon checks and modal polarity assertions |
+| [`regress.mjs`](regress.mjs) | Automated PR check and local smoke verifier. `node tools/regress.mjs`: serves the repository over local HTTP and runs the 40-cell Chromium matrix, single-line lockup and footer version assertions, bilingual head metadata checks, favicon checks and animated modal assertions |
 
 The dictionaries these tools read are listed in [`../DICTIONARIES.md`](../DICTIONARIES.md). Pull requests targeting `main` run the five Python checks and `regress.mjs` automatically via [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), storing visual check artifacts ephemerally for 7 days.

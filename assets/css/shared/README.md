@@ -4,10 +4,10 @@ Components that appear on more than one page. Each file says in its first commen
 
 | File | Who it's for |
 |---|---|
-| [`nav.css`](nav.css) | The navigation bar (the Briefs menu, Résumé, History and Design System, theme and language controls, the Contact call) and the phone menu. Every page |
+| [`nav.css`](nav.css) | The navigation bar (hover-animated prism beaker + single-line `JD·SAIRE AI LAB` wordmark, Briefs menu, Résumé, History and Design System, theme and language controls, the Contact call) and the phone menu. Every page |
 | [`dropdown.css`](dropdown.css) | The site's one dropdown: the navbar's Briefs menu (big icons, name, tag) and the compact panels (theme, language, the Feedback page's page picker). Every page |
 | [`footer.css`](footer.css) | The footer: the closing statement, the closing call and contacts, and the sitemap. Every page |
-| [`legal.css`](legal.css) | The footer's legal row and the site's one overlay (terms, license, privacy policy, privacy choices), and links inside a sentence. Every page |
+| [`legal.css`](legal.css) | The footer's legal row (`©` + release version colophon + legal items) and the site's one overlay (terms, license, privacy policy, privacy choices), and links inside a sentence. Every page |
 | [`cta.css`](cta.css) | The site's one call to action: a bold label beside a purple arrow square. Main, About, Résumé, Contact and Feedback; the four briefs still carry their own copy |
 | [`progress.css`](progress.css) | The scroll progress bar at the top. Every page |
 | [`decoration.css`](decoration.css) | The decoration patterns, governed by [`../../../docs/v3/organisms/decoration-system.spec.md`](../../../docs/v3/organisms/decoration-system.spec.md). Every page |

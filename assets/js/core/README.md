@@ -4,7 +4,7 @@ The modules every page runs. Two of them, `i18n.js` and `paths.js`, decide where
 
 | File | Who it's for |
 |---|---|
-| [`i18n.js`](i18n.js) | Anyone changing how a language loads or switches: it merges the shared chrome with the page's own dictionary |
+| [`i18n.js`](i18n.js) | Anyone changing how a language loads or switches: it merges the shared chrome with the page's own dictionary and swaps markup attributes including `data-i18n-content` on `<meta>` tags |
 | [`paths.js`](paths.js) | Anyone adding a page: the one place that knows how deep each page sits below the root |
 | [`theme.js`](theme.js) | Anyone changing the dark and light themes |
 | [`legal.js`](legal.js) | Anyone changing the site's overlays (terms, license, privacy policy, privacy choices), the "clear my saved preferences" action, or a sentence whose words link or open an overlay |
