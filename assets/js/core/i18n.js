@@ -77,6 +77,12 @@ function swapLang(lang) {
       if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
     });
 
+    /* content attribute swap for head meta tags */
+    document.querySelectorAll('[data-i18n-content]').forEach(el => {
+      const key = el.dataset.i18nContent;
+      if (dict[key] !== undefined) el.setAttribute('content', dict[key]);
+    });
+
     /* Cache the merged dictionary for this page: on the next visit the inline i18n early script applies it before
        the first layout, so the browser restores a reload's scroll position into the reader's language (Safari
        restored it into the English markup, then the swap moved the page under the reader: 25–264 px). */
