@@ -16,7 +16,7 @@ assets/
   js/    core/ pages/ main.js       i18n engine, paths, nav · per page · Main's entry point (ES module)
   i18n/  en.json es.json            GLOBAL dictionaries, every page
          briefs/                    REGIONAL dictionaries the four briefs share (interface labels, tags)
-  img/  fonts/  docs/               shared images (including JD monogram marks) · the Archivo face · the CVs
+  img/  fonts/  docs/               shared images (including AI Lab emblem marks) · the Archivo face · the CVs
 work/
   <brief-slug>/
     index.html                      the brief, self-contained (inline styles and scripts)
@@ -42,7 +42,7 @@ So **`index.html` stays at the repo root and `assets/i18n/{en,es}.json` stays wh
 
 ## Exception to the layout rule, kept on purpose
 
-- **`i18n/` at the root** holds Main's own dictionaries. The root is Main's page folder, so this is the rule applied, not broken. (The legacy `logos/` folder was retired in v1.5.1 in favor of paired monogram marks under `assets/img/`.)
+- **`i18n/` at the root** holds Main's own dictionaries. The root is Main's page folder, so this is the rule applied, not broken. (The legacy `logos/` folder was retired in v1.5.1 and replaced by unified AI Lab emblem marks under `assets/img/` in v1.5.2.)
 
 ## Slugs and retired addresses
 

@@ -7,7 +7,7 @@ Following PR #55 (`v1.5.0`, merged `6 Dec 2026` at `78e29ee`), legacy `JDigital`
 ## Decisions Locked at Plan Review
 
 - **Release version (`v1.5.1`):** Patch bump across all ten canonical pages, [`README.md`](../../../README.md), and [`CHANGELOG.md`](../../../CHANGELOG.md).
-- **Ground-matched square JD monograms (`#74`):** Paired `64×64` pure-vector SVGs ([`jd-monogram-dark.svg`](../../../assets/img/jd-monogram-dark.svg) and [`jd-monogram-light.svg`](../../../assets/img/jd-monogram-light.svg)) replace `logos/` and `jdigital-logo-mini2.svg`:
+- **Ground-matched square JD monograms (`#74`):** Paired `64×64` pure-vector SVGs (`assets/img/jd-monogram-dark.svg` and `assets/img/jd-monogram-light.svg`, superseded in `v1.5.2`) replace `logos/` and `jdigital-logo-mini2.svg`:
   - Adaptive `<link rel="icon">` matches `prefers-color-scheme` (`dark` → dark SVG, `light` → light SVG).
   - Contact and Feedback `#successModal` match the rendered modal surface (`Site dark mode` white modal → light SVG; `Site light mode` `#0A0A0A` modal → dark SVG).
   - Root [`favicon.ico`](../../../favicon.ico) regenerates at `16×16` and `32×32` from the dark SVG.
@@ -16,7 +16,7 @@ Following PR #55 (`v1.5.0`, merged `6 Dec 2026` at `78e29ee`), legacy `JDigital`
 
 ## Commits on `deploy/v151-hygiene`
 
-1. `feat(brand): add paired dark and light JD monogram SVGs` (`40b1ef2`): Add [`assets/img/jd-monogram-dark.svg`](../../../assets/img/jd-monogram-dark.svg) and [`assets/img/jd-monogram-light.svg`](../../../assets/img/jd-monogram-light.svg).
+1. `feat(brand): add paired dark and light JD monogram SVGs` (`40b1ef2`): Add `assets/img/jd-monogram-dark.svg` and `assets/img/jd-monogram-light.svg` (retired in `v1.5.2`).
 2. `feat(brand): wire adaptive JD favicons, modal logos, and root favicon.ico` (`8be986e`, fixes `#74`): Update `<link rel="icon">` across all ten canonical pages, wire paired ground-matched `#successModal` logos in [`contact/index.html`](../../../contact/index.html), [`feedback/index.html`](../../../feedback/index.html), [`contact.css`](../../../assets/css/pages/contact/contact.css), and [`contact.js`](../../../assets/js/pages/contact/contact.js), regenerate [`favicon.ico`](../../../favicon.ico) (`16×16` + `32×32`), and remove `logos/` and `assets/img/jdigital-logo-mini2.svg`.
 3. `refactor(hygiene): remove unused switch.css and fix stale nav and card attributes` (`4a09c43`, fixes `#73`): Delete `assets/css/shared/switch.css` and remove its `<link>` from nine canonical pages, remove inert `data-nav-state="new"` on all ten footers, fix [`resume/index.html`](../../../resume/index.html) mobile overlay `aria-current="page"`, and update [`index.html`](../../../index.html) Card 4 `aria-label`.
 4. `ci(regress): add zero-gate PR regression matrix workflow and script` (`8e05fb5`): Add [`tools/regress.mjs`](../../../tools/regress.mjs) and [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), and document them in [`tools/README.md`](../../../tools/README.md) and [`.github/INDEX.md`](../../../.github/INDEX.md).

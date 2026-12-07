@@ -4,7 +4,7 @@
 
 I build reliable websites and apps, translating business challenges into tested products using AI.
 
-This repository is the source of my portfolio site, in English and Spanish. The site is the front of **Product Lab**, an independent product lab: [the lab, on About](https://jdsaire.com/about/#lab).
+This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on About](https://jdsaire.com/about/#lab).
 
 **How I build.** I direct the AI on what to build and how, then I read the codebase it produced and change the exact lines that need changing. I don't write every line by hand, and I don't claim to build without touching code.
 
@@ -44,6 +44,7 @@ Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resu
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
+| [#85](https://github.com/jdsaire/designops/pull/85) | v1.5.2 | 7 Dec 2026 | Purple-gradient AI Lab tile favicon across browser tabs and regenerated root favicon; single-line hover-animated prism beaker navbar lockup (`JD·SAIRE AI LAB`) across all 10 pages with release version moved to the footer legal strip; animated prism beaker in Contact and Feedback success modals; bilingual English and Spanish Main tab title and meta description | [plan](docs/v4/plans/Plan-v152-BrandEmblem.md) · [report](docs/v4/completion-reports/v152-brand-emblem-completion-report.md) |
 | [#75](https://github.com/jdsaire/designops/pull/75) | v1.5.1 | 6 Dec 2026 | Paired dark and light square JD monogram marks across adaptive browser-tab favicons, Contact and Feedback success modals, and the regenerated root favicon; retired unused JDigital, JDi, and switch stylesheet assets; fixed stale navigation and card accessibility attributes; added automated pull-request regression CI | [plan](docs/v4/plans/Plan-v151-Hygiene.md) · [report](docs/v4/completion-reports/v151-hygiene-completion-report.md) |
 | [#55](https://github.com/jdsaire/designops/pull/55) | v1.5.0 | 6 Dec 2026 | Updated work-card titles and labels, cookieless Cloudflare Web Analytics disclosed in the privacy policy and allowed in the content policy, an XML sitemap and robots.txt, structured data on Main and the four briefs, aligned language metadata, a root favicon, and a user-story issue template | [plan](docs/v4/plans/Plan-v150-SiteGrowth.md) · [report](docs/v4/completion-reports/v150-site-growth-completion-report.md) |
 | [#54](https://github.com/jdsaire/designops/pull/54) | v1.4.1 | 30 Nov 2026 | The Résumé carries the CV v11 pair: the Microsoft Full-Stack Developer certificate now leads Professional Certifications, in English and Spanish | [plan](docs/v4/cc-plans/Plan-v141-ResumeV11.md) · [report](docs/v4/cc-completion-reports/v141-resume-v11-completion-report.md) |
