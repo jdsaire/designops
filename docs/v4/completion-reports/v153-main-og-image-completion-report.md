@@ -1,6 +1,6 @@
-# Completion report · v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, social meta tags and regression guard
+# Completion report · PR #87 · v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, social meta tags and regression guard
 
-**Branch:** `feat/v153-main-og-image` on `0ba0636` · **Author:** jdsaire · **Issue:** https://github.com/jdsaire/designops/issues/86 (Phase 1) · **Merge:** manual (pending review) · **Plan:** [`Plan-v153-MainOgImage.md`](../plans/Plan-v153-MainOgImage.md)
+**Branch:** `feat/v153-main-og-image` on `0ba0636` · **Author:** jdsaire · **Pull request:** https://github.com/jdsaire/designops/pull/87 · **Issue:** https://github.com/jdsaire/designops/issues/86 (Phase 1) · **Merge:** manual (pending review) · **Plan:** [`Plan-v153-MainOgImage.md`](../plans/Plan-v153-MainOgImage.md)
 
 ## What a reader now sees
 
