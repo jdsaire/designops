@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JD monogram">
-  <rect width="64" height="64" fill="#FFFFFF"/>
-  <path fill="#0A0A0A" d="M16.4 17h7v19.2c0 7.1-3.6 11.2-9.8 11.2-5.7 0-9-3.4-9-9.1V36h6.6v1.9c0 2.3.9 3.5 2.5 3.5 1.7 0 2.7-1.2 2.7-3.8V17Z"/>
-  <path fill="#0A0A0A" fill-rule="evenodd" d="M26.6 17h9.8c7.4 0 11.6 4.7 11.6 15s-4.2 15-11.6 15h-9.8V17Zm6.8 6.1v17.8h2.5c3.5 0 5.3-2.4 5.3-8.9s-1.8-8.9-5.3-8.9h-2.5Z"/>
-  <rect x="51.4" y="28" width="8" height="8" fill="#A100FF"/>
-</svg>
