@@ -14,7 +14,9 @@
   text-align: left;
   gap: 0;
 }
-.footer__meta.legal > span { display: flex; align-items: center; min-height: 32px; }
+.footer__meta.legal > span,
+.legal__copy { display:inline-flex; align-items:center; flex-wrap:wrap; min-height:32px; }
+.footer__version::before { content:"·"; margin:0 0.5rem; }
 .legal__links {
   display: flex;
   flex-wrap: wrap;
