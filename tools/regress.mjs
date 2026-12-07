@@ -174,6 +174,47 @@ async function main() {
     if (!iconCheck.ok) {
       failures.push(`favicon svg: ${JSON.stringify(iconCheck)}`);
     }
+
+    // 1b. Main Open Graph & Twitter card verification (WhatsApp <180 KB budget)
+    const ogMeta = await favPage.evaluate(() => {
+      const getProp = (p) => document.querySelector(`meta[property="${p}"]`)?.getAttribute('content') || '';
+      const getName = (n) => document.querySelector(`meta[name="${n}"]`)?.getAttribute('content') || '';
+      return {
+        siteName: getProp('og:site_name'),
+        image: getProp('og:image'),
+        imageType: getProp('og:image:type'),
+        imageWidth: getProp('og:image:width'),
+        imageHeight: getProp('og:image:height'),
+        imageAlt: getProp('og:image:alt'),
+        twitterCard: getName('twitter:card'),
+        twitterImage: getName('twitter:image'),
+        twitterAlt: getName('twitter:image:alt'),
+      };
+    });
+    const expectedOgUrl = 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2';
+    if (
+      ogMeta.siteName !== 'JD·SAIRE AI Lab' ||
+      ogMeta.image !== expectedOgUrl ||
+      ogMeta.imageType !== 'image/png' ||
+      ogMeta.imageWidth !== '1200' ||
+      ogMeta.imageHeight !== '630' ||
+      !ogMeta.imageAlt ||
+      ogMeta.twitterCard !== 'summary_large_image' ||
+      ogMeta.twitterImage !== expectedOgUrl ||
+      ogMeta.twitterAlt !== ogMeta.imageAlt
+    ) {
+      failures.push(`main og/twitter meta mismatch: ${JSON.stringify(ogMeta)}`);
+    }
+    const ogRes = await fetch(`${baseUrl}/assets/img/og/og-01-main.png`);
+    const ogBuf = Buffer.from(await ogRes.arrayBuffer());
+    const isPng = ogBuf.length >= 24 && ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+    const pngW = isPng ? ogBuf.readUInt32BE(16) : 0;
+    const pngH = isPng ? ogBuf.readUInt32BE(20) : 0;
+    if (ogRes.status !== 200 || !isPng || pngW !== 1200 || pngH !== 630 || ogBuf.length > 184320) {
+      failures.push(
+        `main og-01-main.png invalid: status=${ogRes.status}, png=${isPng}, dims=${pngW}x${pngH}, bytes=${ogBuf.length} (max 184320)`,
+      );
+    }
     await favCtx.close();
 
     // 2. Full 40-cell matrix
@@ -272,7 +313,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.5.2') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.5.3') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
