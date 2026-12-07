@@ -304,9 +304,21 @@ body.modal-open {
 }
 #successModal .modal-logo {
   display: block;
+  width: 48px;
+  height: 48px;
   margin: 0 auto 1.5rem;
-  max-width: 100%;
-  height: auto;
+}
+#successModal .modal-logo--for-light {
+  display: none;
+}
+html[data-theme="light"] #successModal .modal-logo--for-dark {
+  display: none;
+}
+html[data-theme="light"] #successModal .modal-logo--for-light {
+  display: block;
+}
+#successModal .modal-logo[hidden] {
+  display: none;
 }
 #successModal .modal-headline {
   font-size: 1.75rem;

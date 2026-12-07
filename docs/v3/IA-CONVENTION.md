@@ -9,7 +9,6 @@ Written for Wave 6 (`docs/v3/`), refreshed in PR #44 to match the repository as 
 ```
 index.html                          Main (must stay at the repo root)
 i18n/main.{en,es}.json              Main's own dictionaries: the root is Main's page folder
-logos/                              the site mark in its states (favicon and header logo)
 about/  resume/  contact/  feedback/  design-system/  one folder per page: index.html, i18n/, img/ where it has images
 report/                             a retired address: a stub that forwards to feedback/ (PR #46)
 assets/
@@ -17,7 +16,7 @@ assets/
   js/    core/ pages/ main.js       i18n engine, paths, nav · per page · Main's entry point (ES module)
   i18n/  en.json es.json            GLOBAL dictionaries, every page
          briefs/                    REGIONAL dictionaries the four briefs share (interface labels, tags)
-  img/  fonts/  docs/               shared images · the Archivo face · the CVs
+  img/  fonts/  docs/               shared images (including JD monogram marks) · the Archivo face · the CVs
 work/
   <brief-slug>/
     index.html                      the brief, self-contained (inline styles and scripts)
@@ -25,7 +24,7 @@ work/
     img/                            page-scoped images
     docs/                           that brief's copy and spec, where it has them (Brief 02)
   <retired-slug>/index.html         a stub that forwards a retired address (see work/README.md)
-tools/                              checks anyone can run: parity, links, orphans, order (Python 3)
+tools/                              checks anyone can run: parity, links, orphans, order, imagery, headless regression
 docs/
   v1/ v2/ v3/ v4/                   records by the iteration that wrote them; paths never move
   briefs-v0/  parking-lot.md        Gate 1 drafts · ideas set aside (frozen)
@@ -41,10 +40,9 @@ Both i18n loaders build their dictionary URLs from the page's depth:
 
 So **`index.html` stays at the repo root and `assets/i18n/{en,es}.json` stays where it is.** Moving either breaks the language switch on every page at once. A new page sits at `<slug>/` (depth 1, like About) or `work/<slug>/` (depth 2, like the briefs) and declares its depth.
 
-## Two exceptions to the layout rule, kept on purpose
+## Exception to the layout rule, kept on purpose
 
-- **`i18n/` at the root** holds Main's own dictionaries. The root is Main's page folder, so this is the rule applied, not broken.
-- **`logos/` at the root** holds the site mark. Main, About and Contact reference it 26 times between them (favicon and header). Moving it would touch every head for no reader gain.
+- **`i18n/` at the root** holds Main's own dictionaries. The root is Main's page folder, so this is the rule applied, not broken. (The legacy `logos/` folder was retired in v1.5.1 in favor of paired monogram marks under `assets/img/`.)
 
 ## Slugs and retired addresses
 

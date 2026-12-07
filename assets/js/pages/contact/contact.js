@@ -19,12 +19,12 @@ function init() {
      checked directly: an image that finished loading with no intrinsic
      width did not load. Without this the broken-image box survives inside
      the success modal. */
-  const modalLogo = modalOverlay && modalOverlay.querySelector('.modal-logo');
-  if (modalLogo) {
-    const hideLogo = () => { modalLogo.style.display = 'none'; };
-    modalLogo.addEventListener('error', hideLogo);
-    if (modalLogo.complete && modalLogo.naturalWidth === 0) hideLogo();
-  }
+  const modalLogos = modalOverlay ? modalOverlay.querySelectorAll('.modal-logo') : [];
+  modalLogos.forEach((logo) => {
+    const hideLogo = () => { logo.hidden = true; };
+    logo.addEventListener('error', hideLogo);
+    if (logo.complete && logo.naturalWidth === 0) hideLogo();
+  });
 
   const validateField = (el) => {
     const group = el.closest('.form-group');

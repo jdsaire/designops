@@ -13,9 +13,9 @@ The site's shared images. Each subfolder holds one kind; the files are images on
 | [`og/`](og/) | The link-preview card each page names as its `og:image` (`og-NN-<page>.png`, PNG at 1200 × 627, LinkedIn's size; v1.3.1, og-10 for the Design System page since v1.2.0). Approved as rendered and shipped byte for byte; never re-encoded or edited without a new approval |
 | [`bridge1_onboarding.svg`](bridge1_onboarding.svg) | The bridge artwork that `resume-portrait.webp` is rendered from; no page shows it directly |
 | [`resume-portrait.webp`](resume-portrait.webp) | Résumé's bridge portrait: `bridge1_onboarding.svg` rendered at its own 1068 × 1600 with transparency, WebP q80 (v1.1.1) |
-| [`jdigital-logo-mini2.svg`](jdigital-logo-mini2.svg) | The small mark on Contact |
+| [`jd-monogram-dark.svg`](jd-monogram-dark.svg), [`jd-monogram-light.svg`](jd-monogram-light.svg) | Paired square JD monogram marks: ground-matched in adaptive `<link rel="icon">` browser tabs and Contact/Feedback success modals; root [`favicon.ico`](../../favicon.ico) renders from the dark mark |
 
-The site mark in its states is in [`../../logos/`](../../logos/); a brief's own images are in its `work/<brief>/img/` folder.
+A brief's own images live in its `work/<brief>/img/` folder.
 
 ## Raster images
 

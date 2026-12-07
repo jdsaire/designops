@@ -56,7 +56,8 @@
 <script>try{if(localStorage.getItem('jds-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('deco-armed');</script>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="../../assets/fonts/archivo/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="../../logos/jdigital-logo-default.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/jd-monogram-dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/jd-monogram-light.svg" media="(prefers-color-scheme: light)">
   <link rel="modulepreload" href="../../assets/js/core/progress.js">
   <link rel="modulepreload" href="../../assets/js/core/decoration.js">
   <link rel="modulepreload" href="../../assets/js/core/navchrome.js">
@@ -71,7 +72,6 @@
 <link rel="stylesheet" href="../../assets/css/shared/dropdown.css">
 <link rel="stylesheet" href="../../assets/css/shared/progress.css">
 <link rel="stylesheet" href="../../assets/css/shared/footer.css">
-<link rel="stylesheet" href="../../assets/css/shared/switch.css">
 <link rel="stylesheet" href="../../assets/css/shared/legal.css">
 <link rel="stylesheet" href="../../assets/css/shared/decoration.css">
 <link rel="stylesheet" href="../../assets/css/shared/brief-index.css">
@@ -436,7 +436,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <a href="../../#top" data-nav-link="#top" class="nav__logo" aria-label="Juan Diego Saire — Product Lab. Home.">
         JD·SAIRE <small data-i18n="chrome_wordmark_sub">Product Lab</small>
       </a>
-        <span class="nav__version">v1.5.0</span>
+        <span class="nav__version">v1.5.1</span>
       </div>
 
       <!-- CENTER nav links -->
@@ -1073,7 +1073,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         </div>
         <div class="footer__col">
           <p class="footer__col-head" data-i18n="footer_col_lab">Lab</p>
-          <a class="footer__map-link" href="../../design-system/" data-nav-page="design-system/" data-nav-state="new"><span data-i18n="nav_design_system">Design System</span></a>
+          <a class="footer__map-link" href="../../design-system/" data-nav-page="design-system/"><span data-i18n="nav_design_system">Design System</span></a>
         </div>
       </nav>
 
