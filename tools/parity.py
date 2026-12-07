@@ -61,18 +61,18 @@ class Scan(HTMLParser):
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
         start = self.off(); end = self.src.index('>', start) + 1
-        for a in ('data-i18n-alt', 'data-i18n-aria'):
+        for a, target in (('data-i18n-alt', 'alt'), ('data-i18n-aria', 'aria-label'), ('data-i18n-content', 'content')):
             if d.get(a):
-                self.items.append((a, d[a], d.get('alt' if a == 'data-i18n-alt' else 'aria-label')))
+                self.items.append((a, d[a], d.get(target)))
         if tag in VOID:
             return
         self.stack.append((tag, d, end))
 
     def handle_startendtag(self, tag, attrs):
         d = dict(attrs)
-        for a in ('data-i18n-alt', 'data-i18n-aria'):
+        for a, target in (('data-i18n-alt', 'alt'), ('data-i18n-aria', 'aria-label'), ('data-i18n-content', 'content')):
             if d.get(a):
-                self.items.append((a, d[a], d.get('alt' if a == 'data-i18n-alt' else 'aria-label')))
+                self.items.append((a, d[a], d.get(target)))
 
     def handle_endtag(self, tag):
         if tag in VOID:

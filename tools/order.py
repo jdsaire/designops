@@ -19,7 +19,7 @@ PAGES = {
     'feedback': ('feedback/index.html', 'feedback/i18n/feedback'),
     'design-system': ('design-system/index.html', 'design-system/i18n/design-system'),
 }
-ATTR = re.compile(r'data-i18n(?:-html|-aria|-alt|-placeholder|-title)?="([^"]+)"')
+ATTR = re.compile(r'data-i18n(?:-html|-aria|-alt|-placeholder|-title|-content)?="([^"]+)"')
 
 def first_use(html):
     first = {}

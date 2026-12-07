@@ -121,7 +121,18 @@ const MATRIX_MODES = [
   { name: 'mobile-en-light', width: 390, height: 844, lang: 'EN', theme: 'light' },
 ];
 
-const RETIRED_RE = /(?:switch\.css|\/logos\/jdigital|jdigital-logo-mini2\.svg)/i;
+const RETIRED_RE = /(?:switch\.css|\/logos\/jdigital|jdigital-logo-mini2\.svg|jd-monogram-(?:dark|light)\.svg)/i;
+
+const EXPECTED_MAIN_HEAD = {
+  EN: {
+    title: 'Juan Diego Saire · AI Lab | From Brand to Code',
+    desc: 'AI Product & Experience Engineer in Lima. From brand to code: reliable web, app, and applied AI builds directed through specs, gates and tests.',
+  },
+  ES: {
+    title: 'Juan Diego Saire · AI Lab | De la Marca al Código',
+    desc: 'AI Product & Experience Engineer en Lima. De la marca al código: webs, apps y soluciones de IA aplicada confiables, dirigidas con specs y pruebas.',
+  },
+};
 
 async function main() {
   const { outDir, screenshots } = parseArgs(process.argv.slice(2));
@@ -140,31 +151,30 @@ async function main() {
   const results = [];
 
   try {
-    // 1. Direct root /favicon.ico + adaptive SVG check
+    // 1. Direct root /favicon.ico + universal vector favicon check
     const icoRes = await fetch(`${baseUrl}/favicon.ico`);
     const icoBuf = Buffer.from(await icoRes.arrayBuffer());
     if (icoRes.status !== 200 || icoBuf.length < 100) {
       failures.push(`favicon.ico: expected 200 >=100B, got ${icoRes.status} (${icoBuf.length}B)`);
     }
 
-    for (const scheme of ['dark', 'light']) {
-      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: scheme });
-      const page = await ctx.newPage();
-      await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
-      const iconCheck = await page.evaluate(async (sch) => {
-        const link = document.querySelector(`link[rel="icon"][media="(prefers-color-scheme: ${sch})"]`);
-        if (!link) return { ok: false, reason: 'missing link tag' };
-        const href = link.href;
-        const r = await fetch(href);
-        const img = new Image();
-        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = href; });
-        return { ok: r.status === 200 && img.naturalWidth === 64, status: r.status, w: img.naturalWidth, href };
-      }, scheme);
-      if (!iconCheck.ok) {
-        failures.push(`adaptive icon (${scheme}): ${JSON.stringify(iconCheck)}`);
-      }
-      await ctx.close();
+    const favCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const favPage = await favCtx.newPage();
+    await favPage.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    const iconCheck = await favPage.evaluate(async () => {
+      const links = [...document.querySelectorAll('link[rel="icon"]')];
+      if (links.length !== 1) return { ok: false, reason: `expected 1 link[rel="icon"], found ${links.length}` };
+      const href = links[0].href;
+      if (!href.includes('assets/img/ai-lab-favicon.svg')) return { ok: false, reason: `unexpected href ${href}` };
+      const r = await fetch(href);
+      const img = new Image();
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = href; });
+      return { ok: r.status === 200 && img.naturalWidth === 64, status: r.status, w: img.naturalWidth, href };
+    });
+    if (!iconCheck.ok) {
+      failures.push(`favicon svg: ${JSON.stringify(iconCheck)}`);
     }
+    await favCtx.close();
 
     // 2. Full 40-cell matrix
     for (const mode of MATRIX_MODES) {
@@ -230,18 +240,64 @@ async function main() {
         const metrics = await page.evaluate((m) => {
           const csp = window.__cspViolations || [];
           const overflow = document.documentElement.scrollWidth - window.innerWidth;
-          const ver = document.querySelector('.nav__version')?.textContent?.trim() || '';
+          const navVersionCount = document.querySelectorAll('.nav__version').length;
+          const footerVer = document.querySelector('.footer__meta .footer__version')?.textContent?.trim() || '';
+          const navMarkRect = document.querySelector('.nav__logo .nav__mark')?.getBoundingClientRect();
+          const wordmarkEl = document.querySelector('.nav__logo .nav__wordmark');
+          const wordmarkRect = wordmarkEl?.getBoundingClientRect();
+          const subText = wordmarkEl?.querySelector('small')?.textContent?.trim() || '';
+          const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
+          const dupIds = ids.length - new Set(ids).size;
           const themeAttr = document.documentElement.getAttribute('data-theme');
           const themeOk = m.theme === 'light' ? themeAttr === 'light' : themeAttr === null;
           const navStateCount = document.querySelectorAll('[data-nav-state]').length;
-          return { csp, overflow, ver, themeOk, navStateCount };
+          const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+          return {
+            csp,
+            overflow,
+            navVersionCount,
+            footerVer,
+            navMarkW: navMarkRect ? navMarkRect.width : 0,
+            navMarkH: navMarkRect ? navMarkRect.height : 0,
+            wordmarkH: wordmarkRect ? wordmarkRect.height : 999,
+            subText,
+            dupIds,
+            themeOk,
+            navStateCount,
+            title: document.title,
+            metaDesc,
+          };
         }, mode);
 
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
-        if (!metrics.ver) cellErrors.push('missing .nav__version text');
+        if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
+        if (metrics.footerVer !== 'v1.5.2') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
+        if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
+        if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
+        if (metrics.dupIds > 0) cellErrors.push(`duplicate DOM IDs: ${metrics.dupIds}`);
         if (!metrics.themeOk) cellErrors.push(`theme attribute mismatch for ${mode.theme}`);
         if (metrics.navStateCount > 0) cellErrors.push(`stale data-nav-state attributes: ${metrics.navStateCount}`);
+
+        if (route === '/') {
+          const expHead = EXPECTED_MAIN_HEAD[mode.lang];
+          if (metrics.title !== expHead.title) {
+            cellErrors.push(`title mismatch (${mode.lang}): "${metrics.title}"`);
+          }
+          if (metrics.metaDesc !== expHead.desc) {
+            cellErrors.push(`meta description mismatch (${mode.lang}): "${metrics.metaDesc}"`);
+          }
+          if (screenshots === 'modals' || screenshots === 'all') {
+            if (mode.name === 'desktop-es-dark') {
+              await page.screenshot({ path: path.join(outDir, 'home-nav-dark.png'), clip: { x: 0, y: 0, width: 1440, height: 120 } });
+            } else if (mode.name === 'desktop-en-light') {
+              await page.screenshot({ path: path.join(outDir, 'home-nav-light.png'), clip: { x: 0, y: 0, width: 1440, height: 120 } });
+            } else if (mode.name === 'mobile-es-dark') {
+              await page.screenshot({ path: path.join(outDir, 'home-nav-mobile-dark.png'), clip: { x: 0, y: 0, width: 390, height: 120 } });
+            }
+          }
+        }
 
         if (route === '/resume/') {
           const resumeCurrent = await page.evaluate(() => ({
@@ -278,11 +334,12 @@ async function main() {
       await ctx.close();
     }
 
-    // 3. Contact & Feedback #successModal visual + live theme-toggle verification
+    // 3. Contact & Feedback #successModal visual + animated SVG verification
     for (const modalRoute of ['/contact/', '/feedback/']) {
       const slug = modalRoute.replace(/\//g, '');
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await ctx.addInitScript(() => {
+        if (window !== window.top) return;
         localStorage.setItem('jds-lang', 'EN');
         localStorage.removeItem('jds-theme');
       });
@@ -290,64 +347,71 @@ async function main() {
       await page.goto(`${baseUrl}${modalRoute}`, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
 
-      // Open #successModal in Site dark mode (white modal -> jd-monogram-light.svg visible)
+      // Verify idle state before opening (0 running spark animations)
+      const idleSparkAnims = await page.evaluate(() =>
+        [...document.querySelectorAll('#successModal .modal-mark .mark__spark')]
+          .reduce((n, el) => n + el.getAnimations().length, 0),
+      );
+      if (idleSparkAnims !== 0) {
+        failures.push(`${modalRoute} modal animated while closed (${idleSparkAnims} anims)`);
+      }
+
+      // Open #successModal in Site dark mode (white modal card)
       await page.evaluate(() => {
         const m = document.getElementById('successModal');
         m.classList.add('is-active');
         m.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
       });
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(450);
 
       const darkState = await page.evaluate(() => {
-        const forDark = document.querySelector('#successModal .modal-logo--for-dark');
-        const forLight = document.querySelector('#successModal .modal-logo--for-light');
+        const mark = document.querySelector('#successModal svg.modal-mark');
+        const rect = mark ? mark.getBoundingClientRect() : { width: 0, height: 0 };
         const winBg = getComputedStyle(document.querySelector('#successModal .modal-window')).backgroundColor;
-        return {
-          winBg,
-          forDarkDisplay: getComputedStyle(forDark).display,
-          forDarkSrc: forDark.getAttribute('src'),
-          forDarkW: forDark.naturalWidth,
-          forLightDisplay: getComputedStyle(forLight).display,
-        };
+        const sparkAnims = [...document.querySelectorAll('#successModal .modal-mark .mark__spark')]
+          .reduce((n, el) => n + el.getAnimations().length, 0);
+        return { winBg, w: rect.width, h: rect.height, sparkAnims };
       });
-      if (
-        darkState.forDarkDisplay !== 'block' ||
-        darkState.forLightDisplay !== 'none' ||
-        darkState.forDarkW !== 64 ||
-        !darkState.forDarkSrc.includes('jd-monogram-light.svg')
-      ) {
-        failures.push(`${modalRoute} modal dark-mode polarity check failed: ${JSON.stringify(darkState)}`);
+      if (darkState.w < 48 || darkState.h < 48 || darkState.sparkAnims < 3) {
+        failures.push(`${modalRoute} modal dark-mode mark check failed: ${JSON.stringify(darkState)}`);
       }
       await page.screenshot({ path: path.join(outDir, `${slug}-modal-dark.png`) });
 
-      // Live toggle to Site light mode while modal is open (#0A0A0A modal -> jd-monogram-dark.svg visible)
+      // Live toggle to Site light mode while modal is open (#0A0A0A modal card)
       await page.evaluate(() => document.getElementById('themeLight').click());
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(350);
 
       const lightState = await page.evaluate(() => {
-        const forDark = document.querySelector('#successModal .modal-logo--for-dark');
-        const forLight = document.querySelector('#successModal .modal-logo--for-light');
+        const mark = document.querySelector('#successModal svg.modal-mark');
+        const rect = mark ? mark.getBoundingClientRect() : { width: 0, height: 0 };
         const winBg = getComputedStyle(document.querySelector('#successModal .modal-window')).backgroundColor;
+        const sparkAnims = [...document.querySelectorAll('#successModal .modal-mark .mark__spark')]
+          .reduce((n, el) => n + el.getAnimations().length, 0);
         return {
           themeAttr: document.documentElement.getAttribute('data-theme'),
           winBg,
-          forDarkDisplay: getComputedStyle(forDark).display,
-          forLightDisplay: getComputedStyle(forLight).display,
-          forLightSrc: forLight.getAttribute('src'),
-          forLightW: forLight.naturalWidth,
+          w: rect.width,
+          h: rect.height,
+          sparkAnims,
         };
       });
-      if (
-        lightState.themeAttr !== 'light' ||
-        lightState.forLightDisplay !== 'block' ||
-        lightState.forDarkDisplay !== 'none' ||
-        lightState.forLightW !== 64 ||
-        !lightState.forLightSrc.includes('jd-monogram-dark.svg')
-      ) {
-        failures.push(`${modalRoute} modal light-mode polarity check failed: ${JSON.stringify(lightState)}`);
+      if (lightState.themeAttr !== 'light' || lightState.w < 48 || lightState.sparkAnims < 3) {
+        failures.push(`${modalRoute} modal light-mode mark check failed: ${JSON.stringify(lightState)}`);
       }
       await page.screenshot({ path: path.join(outDir, `${slug}-modal-light.png`) });
+
+      // Verify animations stop when closed
+      await page.evaluate(() => document.getElementById('modalCloseBtn').click());
+      await page.waitForTimeout(350);
+      const closedState = await page.evaluate(() => ({
+        active: document.getElementById('successModal').classList.contains('is-active'),
+        sparkAnims: [...document.querySelectorAll('#successModal .modal-mark .mark__spark')]
+          .reduce((n, el) => n + el.getAnimations().length, 0),
+      }));
+      if (closedState.active || closedState.sparkAnims !== 0) {
+        failures.push(`${modalRoute} modal failed close check: ${JSON.stringify(closedState)}`);
+      }
       await ctx.close();
     }
   } finally {
