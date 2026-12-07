@@ -61,7 +61,7 @@ Card 1's updated English heading added 2 words to the cross-brief section on Bri
 
 - [`README.md`](../../../README.md): Added `.github/`, `robots.txt`, `sitemap.xml`, and `favicon.ico` to the folder map; dated `#54` (`30 Nov 2026`); added `#55` (`v1.5.0`) row.
 - [`CHANGELOG.md`](../../../CHANGELOG.md): Dated `#54` (`30 Nov 2026`); added `#55` (`v1.5.0`) row.
-- [`.github/README.md`](../../../.github/README.md): Added in commit `be60318` documenting `pull_request_template.md`, `ISSUE_TEMPLATE/user-story.md`, and `workflows/`.
+- [`.github/INDEX.md`](../../../.github/INDEX.md): Added in commit `be60318` (originally as `README.md`, renamed in `#83`) documenting `pull_request_template.md`, `ISSUE_TEMPLATE/user-story.md`, and `workflows/`.
 - [`docs/v4/README.md`](../README.md), [`docs/v4/plans/README.md`](../plans/README.md), [`docs/v4/completion-reports/README.md`](README.md), [`Plan-v150-SiteGrowth.md`](../plans/Plan-v150-SiteGrowth.md), and this completion report.
 - Checked, none needed: [`DICTIONARIES.md`](../../../DICTIONARIES.md) (total remains `1,236` keys per language; no keys added or removed).
 
