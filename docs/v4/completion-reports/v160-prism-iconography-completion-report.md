@@ -2,7 +2,7 @@
 
 - **Release:** `v1.6.0`
 - **Branch:** `feat/v160-prism-iconography-history-ds`
-- **Pull Request:** pending creation
+- **Pull Request:** [#90](https://github.com/jdsaire/designops/pull/90) (pending merge)
 - **Plan:** [`docs/v4/plans/Plan-v160-PrismIconography.md`](../plans/Plan-v160-PrismIconography.md)
 - **Issues:** Closes [#88](https://github.com/jdsaire/designops/issues/88) · Refs [#89](https://github.com/jdsaire/designops/issues/89)
 
