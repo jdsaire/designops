@@ -9,7 +9,7 @@ Every word the site shows comes from an English and a Spanish dictionary, one pa
 | Regional | The four briefs: tags | [`assets/i18n/briefs/tags.en.json`](assets/i18n/briefs/tags.en.json) | [`assets/i18n/briefs/tags.es.json`](assets/i18n/briefs/tags.es.json) | 17 | 17 |
 | Regional | The stakeholder network: Brief 03 (Act 02) and the Design System page | [`assets/i18n/briefs/net.en.json`](assets/i18n/briefs/net.en.json) | [`assets/i18n/briefs/net.es.json`](assets/i18n/briefs/net.es.json) | 64 | 64 |
 | Page | Main | [`i18n/main.en.json`](i18n/main.en.json) | [`i18n/main.es.json`](i18n/main.es.json) | 52 | 52 |
-| Page | About | [`about/i18n/about.en.json`](about/i18n/about.en.json) | [`about/i18n/about.es.json`](about/i18n/about.es.json) | 203 | 203 |
+| Page | History | [`history/i18n/history.en.json`](history/i18n/history.en.json) | [`history/i18n/history.es.json`](history/i18n/history.es.json) | 203 | 203 |
 | Page | Résumé | [`resume/i18n/resume.en.json`](resume/i18n/resume.en.json) | [`resume/i18n/resume.es.json`](resume/i18n/resume.es.json) | 9 | 9 |
 | Page | Contact | [`contact/i18n/contact.en.json`](contact/i18n/contact.en.json) | [`contact/i18n/contact.es.json`](contact/i18n/contact.es.json) | 29 | 29 |
 | Page | Feedback | [`feedback/i18n/feedback.en.json`](feedback/i18n/feedback.en.json) | [`feedback/i18n/feedback.es.json`](feedback/i18n/feedback.es.json) | 37 | 37 |

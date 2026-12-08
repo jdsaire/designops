@@ -4,7 +4,7 @@
 
 I build reliable websites and apps, translating business challenges into tested products using AI.
 
-This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on About](https://jdsaire.com/about/#lab).
+This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on History](https://jdsaire.com/history/#lab).
 
 **How I build.** I direct the AI on what to build and how, then I read the codebase it produced and change the exact lines that need changing. I don't write every line by hand, and I don't claim to build without touching code.
 
@@ -21,14 +21,14 @@ Each brief is one case study, in English and Spanish. The line beside it is the 
 | Brief 03 · TUUA Transfer · airport | [`work/airport/`](work/airport/README.md) | Paying what was never paid — I designed the web prototype of new fee charged by Lima Airport. |
 | Brief 04 · Portfolio · software | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | This web. My web. — How I built and deployed this site with AI, end to end. |
 
-Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resume/README.md) and [Contact](contact/README.md) complete the site, with a page for sending feedback about it ([`feedback/`](feedback/README.md)) and the [Design System](design-system/README.md) behind it, in the navigation bar. Every page switches between English and Spanish, and between a dark and a light theme, and ends on the same footer: the closing call and contacts, a sitemap, and the legal row with the privacy policy and your privacy choices.
+Main ([`index.html`](index.html)), [History](history/README.md), the [Résumé](resume/README.md) and [Contact](contact/README.md) complete the site, with a page for sending feedback about it ([`feedback/`](feedback/README.md)) and the [Design System](design-system/README.md) behind it, in the navigation bar. Every page switches between English and Spanish, and between a dark and a light theme, and ends on the same footer: the closing call and contacts, a sitemap, and the legal row with the privacy policy and your privacy choices.
 
 ## Where everything lives
 
 | Path | What it is |
 |---|---|
 | [`index.html`](index.html), [`i18n/`](i18n/) | Main and its own dictionaries. Main stays at the root, where every path on the site is resolved from |
-| [`about/`](about/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `report/` is a retired address that forwards to `feedback/` |
+| [`history/`](history/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `about/` and `report/` are retired addresses that forward to `history/` and `feedback/` |
 | [`.well-known/`](.well-known/README.md) | Files other software looks for at a fixed address: `security.txt` |
 | [`.github/`](.github/INDEX.md) | Pull-request and user-story issue templates, and repository workflows |
 | [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), [`favicon.ico`](favicon.ico) | Crawler rules, the XML map of the ten canonical pages, and the root fallback icon |

@@ -1,6 +1,6 @@
-# about/img
+# history/img
 
-The six illustrations of About's two manifesto carousels (PR #43, G4), one per slide:
+The six illustrations of History's two manifesto carousels (PR #43, G4), one per slide:
 
 | File | Slide |
 |---|---|

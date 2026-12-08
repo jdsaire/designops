@@ -16,7 +16,7 @@ G = ['assets/i18n/{lc}.json']
 R = ['assets/i18n/briefs/briefs-ui.{lc}.json', 'assets/i18n/briefs/tags.{lc}.json']
 PAGES = {
     'main': ('index.html', G, ['i18n/main.{lc}.json']),
-    'about': ('about/index.html', G, ['about/i18n/about.{lc}.json']),
+    'history': ('history/index.html', G, ['history/i18n/history.{lc}.json']),
     'resume': ('resume/index.html', G, ['resume/i18n/resume.{lc}.json']),
     'contact': ('contact/index.html', G, ['contact/i18n/contact.{lc}.json']),
     'b01': ('work/accreditapass/index.html', G + R, ['work/accreditapass/i18n/accreditapass.{lc}.json']),
