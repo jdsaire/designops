@@ -103,7 +103,7 @@ function startServer() {
 
 const PAGES = [
   '/',
-  '/about/',
+  '/history/',
   '/resume/',
   '/contact/',
   '/feedback/',
@@ -313,7 +313,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.5.3') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.6.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
@@ -342,11 +342,161 @@ async function main() {
 
         if (route === '/resume/') {
           const resumeCurrent = await page.evaluate(() => ({
-            about: document.querySelector('.nav__overlay-link[data-nav-page="about/"]')?.getAttribute('aria-current'),
+            history: document.querySelector('.nav__overlay-link[data-nav-page="history/"]')?.getAttribute('aria-current'),
             resume: document.querySelector('.nav__overlay-link[data-nav-page="resume/"]')?.getAttribute('aria-current'),
           }));
-          if (resumeCurrent.about !== null || resumeCurrent.resume !== 'page') {
+          if (resumeCurrent.history !== null || resumeCurrent.resume !== 'page') {
             cellErrors.push(`resume overlay aria-current mismatch: ${JSON.stringify(resumeCurrent)}`);
+          }
+        }
+        {
+          if (screenshots !== 'none') fs.mkdirSync(outDir, { recursive: true });
+
+          if (route === '/history/' && !globalThis.__v160AboutChecked) {
+            globalThis.__v160AboutChecked = true;
+            const aboutRes = await page.context().request.get(`${baseUrl}/about/`);
+            if (aboutRes.status() !== 200) {
+              cellErrors.push(`/about/ redirect stub HTTP status ${aboutRes.status()} !== 200`);
+            } else {
+              const stubHtml = await aboutRes.text();
+              if (!/http-equiv=["']refresh["']\s+content=["']0;\s*url=\.\.\/history\/["']/i.test(stubHtml)) {
+                cellErrors.push('/about/ redirect stub missing meta refresh to ../history/');
+              }
+              if (!/rel=["']canonical["']\s+href=["']https:\/\/jdsaire\.com\/history\/["']/i.test(stubHtml)) {
+                cellErrors.push('/about/ redirect stub canonical mismatch');
+              }
+              if (!/name=["']robots["']\s+content=["']noindex,\s*follow["']/i.test(stubHtml)) {
+                cellErrors.push('/about/ redirect stub missing noindex, follow');
+              }
+            }
+            const stubTab = await page.context().newPage();
+            const stubCsp = [];
+            stubTab.on('console', (m) => { if (m.type() === 'error') stubCsp.push(m.text()); });
+            stubTab.on('pageerror', (e) => stubCsp.push(e.message));
+            await stubTab.goto(`${baseUrl}/about/`, { waitUntil: 'load' });
+            await stubTab.waitForURL('**/history/**', { timeout: 5000 }).catch(() => {});
+            const landed = new URL(stubTab.url()).pathname;
+            await stubTab.close();
+            if (!landed.endsWith('/history/')) cellErrors.push(`/about/ did not redirect to /history/: landed=${landed}`);
+            if (stubCsp.length) cellErrors.push(`/about/ redirect stub CSP/console errors: ${stubCsp.join('; ')}`);
+          }
+
+          if (route === '/' && mode.width >= 1024) {
+            await page.click('#workTrigger');
+            await page.locator('#workMenu').waitFor({ state: 'visible' });
+            await page.waitForTimeout(100);
+            const rest = await page.evaluate(() => {
+              const menu = document.getElementById('workMenu');
+              const card = menu?.querySelectorAll('.nav__card')[2];
+              const nameEl = card?.querySelector('.nav__card-name');
+              const tagEl = card?.querySelector('.nav__card-tag');
+              const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && menu && menu.contains(a.effect?.target) && a.playState === 'running').length;
+              return {
+                prismCount: menu ? menu.querySelectorAll('.nav__card-icon.prism-ico').length : 0,
+                plCount: document.querySelectorAll('#jds-pl').length,
+                prCount: document.querySelectorAll('#jds-pr').length,
+                anims,
+                nameColor: nameEl ? getComputedStyle(nameEl).color : '',
+                tagColor: tagEl ? getComputedStyle(tagEl).color : '',
+              };
+            });
+            if (rest.prismCount !== 4) cellErrors.push(`desktop Briefs prism icon count ${rest.prismCount} !== 4`);
+            if (rest.plCount !== 1 || rest.prCount !== 1) cellErrors.push(`shared prism defs not unique: pl=${rest.plCount} pr=${rest.prCount}`);
+            if (rest.anims !== 0) cellErrors.push(`desktop Briefs resting anims ${rest.anims} !== 0`);
+
+            await page.locator('#workMenu .nav__card').nth(2).hover();
+            await page.waitForTimeout(180);
+            const hov = await page.evaluate(() => {
+              const menu = document.getElementById('workMenu');
+              const card = menu?.querySelectorAll('.nav__card')[2];
+              const nameEl = card?.querySelector('.nav__card-name');
+              const tagEl = card?.querySelector('.nav__card-tag');
+              const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && menu && menu.contains(a.effect?.target) && a.playState === 'running').length;
+              return {
+                anims,
+                nameColor: nameEl ? getComputedStyle(nameEl).color : '',
+                tagColor: tagEl ? getComputedStyle(tagEl).color : '',
+              };
+            });
+            if (hov.anims < 1) cellErrors.push(`desktop Briefs hover did not start animation (anims=${hov.anims})`);
+            if (hov.nameColor === rest.nameColor) cellErrors.push(`desktop Briefs card-name color unchanged on hover: ${hov.nameColor}`);
+            if (hov.tagColor === rest.tagColor) cellErrors.push(`desktop Briefs card-tag color unchanged on hover: ${hov.tagColor}`);
+            if (screenshots !== 'none') {
+              await page.screenshot({ path: path.join(outDir, `v160-briefs-${mode.width}-${mode.theme}.png`), clip: { x: 0, y: 0, width: Math.min(mode.width, 1440), height: 420 } });
+            }
+            await page.keyboard.press('Escape');
+            await page.mouse.move(0, 0);
+            await page.locator('#workMenu').waitFor({ state: 'hidden' }).catch(() => {});
+          }
+
+          if (route === '/history/' && mode.width < 768) {
+            const closedCheck = await page.evaluate(() => {
+              const ov = document.getElementById('navOverlay');
+              const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && ov && ov.contains(a.effect?.target) && a.playState === 'running').length;
+              return {
+                prismCount: ov ? ov.querySelectorAll('.nav__ov-icon.prism-ico').length : 0,
+                anims,
+              };
+            });
+            if (closedCheck.prismCount !== 9) cellErrors.push(`mobile overlay prism icon count ${closedCheck.prismCount} !== 9`);
+            if (closedCheck.anims !== 0) cellErrors.push(`mobile overlay closed running anims ${closedCheck.anims} !== 0`);
+
+            await page.click('#hamburger');
+            await page.waitForSelector('#navOverlay.nav__overlay--open');
+            await page.mouse.move(0, 0);
+            await page.waitForTimeout(180);
+            const openCheck = await page.evaluate(() => {
+              const ov = document.getElementById('navOverlay');
+              const cur = ov?.querySelector('.nav__overlay-link.is-current');
+              const running = document.getAnimations().filter((a) => a instanceof CSSAnimation && ov && ov.contains(a.effect?.target) && a.playState === 'running');
+              const curAnims = running.filter((a) => cur && cur.contains(a.effect?.target)).length;
+              const otherAnims = running.filter((a) => !cur || !cur.contains(a.effect?.target)).length;
+              return {
+                curHref: cur?.getAttribute('data-nav-page') || '',
+                curAria: cur?.getAttribute('aria-current') || '',
+                curAnims,
+                otherAnims,
+              };
+            });
+            if (openCheck.curHref !== 'history/' || openCheck.curAria !== 'page') {
+              cellErrors.push(`mobile /history/ active overlay row invalid: ${JSON.stringify(openCheck)}`);
+            }
+            if (openCheck.curAnims < 1) cellErrors.push('mobile /history/ active row not animating when overlay open');
+            if (openCheck.otherAnims !== 0) cellErrors.push(`mobile overlay inactive rows running anims=${openCheck.otherAnims}`);
+            if (screenshots !== 'none') {
+              await page.screenshot({ path: path.join(outDir, `v160-mobile-history-${mode.width}-${mode.theme}.png`) });
+            }
+            await page.click('#hamburger');
+            await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
+          }
+
+          if (route === '/design-system/') {
+            const dsCheck = await page.evaluate(() => {
+              const darkEl = document.querySelector('.ds-icons--ui .nav__util-icon--dark');
+              const lightEl = document.querySelector('.ds-icons--ui .nav__util-icon--light');
+              return {
+                hasBrand: Boolean(document.getElementById('ds-brand')),
+                idxCount: document.querySelectorAll('#idxList a').length,
+                darkW: darkEl ? darkEl.getBoundingClientRect().width : 0,
+                lightW: lightEl ? lightEl.getBoundingClientRect().width : 0,
+                darkDisp: darkEl ? getComputedStyle(darkEl).display : 'none',
+                lightDisp: lightEl ? getComputedStyle(lightEl).display : 'none',
+                prismCount: document.querySelectorAll('#ds-icons .prism-ico').length,
+                chevA: document.querySelectorAll('.ds-atom .cta__icon .chev__a').length,
+                chevB: document.querySelectorAll('.ds-atom .cta__icon .chev__b').length,
+              };
+            });
+            if (!dsCheck.hasBrand) cellErrors.push('design-system missing #ds-brand');
+            if (dsCheck.idxCount !== 6) cellErrors.push(`design-system #idxList count ${dsCheck.idxCount} !== 6`);
+            if (dsCheck.darkW <= 20 || dsCheck.darkDisp === 'none') cellErrors.push(`design-system dark UI glyph hidden: ${JSON.stringify(dsCheck)}`);
+            if (dsCheck.lightW <= 20 || dsCheck.lightDisp === 'none') cellErrors.push(`design-system light UI glyph hidden: ${JSON.stringify(dsCheck)}`);
+            if (dsCheck.prismCount !== 9) cellErrors.push(`design-system #ds-icons prism count ${dsCheck.prismCount} !== 9`);
+            if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system C1 chevrons missing: ${JSON.stringify(dsCheck)}`);
+            if (screenshots !== 'none' && mode.width >= 1024) {
+              await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v160-ds-brand-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v160-ds-icons-${mode.width}-${mode.theme}.png`) });
+              await page.locator('.ds-states').screenshot({ path: path.join(outDir, `v160-ds-mols-${mode.width}-${mode.theme}.png`) });
+            }
           }
         }
         if (route === '/') {
