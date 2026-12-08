@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.6.0 · Prism iconography family, `/history/` route migration and Design System Brand & Logo section | [`Plan-v160-PrismIconography.md`](Plan-v160-PrismIconography.md) |
 | v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, Twitter/OG meta tags and regression guard | [`Plan-v153-MainOgImage.md`](Plan-v153-MainOgImage.md) |
 | v1.5.2 · AI Lab emblem system, single-line navbar lockup, footer version and bilingual Main metadata | [`Plan-v152-BrandEmblem.md`](Plan-v152-BrandEmblem.md) |
 | v1.5.1 · Paired JD monograms, favicon refresh, markup hygiene and PR CI | [`Plan-v151-Hygiene.md`](Plan-v151-Hygiene.md) |
