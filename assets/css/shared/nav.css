@@ -18,6 +18,8 @@
   align-items:center; gap:clamp(1rem,2.5vw,2.5rem);
 }
 
+.nav__defs { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+
 /* LEFT — wordmark lockup: faceted prism beaker + JD·SAIRE AI LAB (single-line) */
 .nav__logo {
   display:inline-flex; align-items:center; gap:0.55rem; flex-shrink:0; white-space:nowrap;
@@ -149,20 +151,28 @@ html[data-theme="light"] .nav__mark .mark__spark--3 { fill:#C44DFF; }
   background:none; border:0; color:var(--color-brand-white); font-family:var(--font-primary); cursor:pointer;
 }
 .nav__util-btn:focus-visible { outline:2px solid var(--color-brand-purple); outline-offset:2px; }
-.nav__util-icon { width:1.05rem; height:1.05rem; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.nav__util-icon { width:1.05rem; height:1.05rem; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:square; stroke-linejoin:miter; transition:transform 320ms var(--ease-standard); }
 .nav__util-icon--light { display:none; }
 html[data-theme="light"] .nav__util-icon--light { display:block; }
 html[data-theme="light"] .nav__util-icon--dark { display:none; }
+.nav__util-btn:hover .nav__util-icon--dark, .nav__util-btn:focus-visible .nav__util-icon--dark { transform:rotate(-10deg); }
+.nav__util-btn:hover .nav__util-icon--light, .nav__util-btn:focus-visible .nav__util-icon--light { transform:rotate(22.5deg); }
 .nav__util-code { font-size:0.72rem; font-weight:var(--fw-semibold); letter-spacing:0.08em; }
 .nav__util-tri { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4px solid var(--color-text-muted); }
 
 /* The main call, last in the bar: the site's CTA at the bar's size, in the navbar's label type. The briefs don't link
    shared/cta.css yet (it moves to them with the Design System), so these are the bar's own classes. */
 .nav__contact { display:inline-flex; align-items:center; gap:0.75rem; margin-left:0.5rem; font-size:0.8rem; font-weight:var(--fw-semibold); letter-spacing:0.14em; text-transform:uppercase; color:var(--color-brand-white); white-space:nowrap; }
-.nav__contact-icon { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; background:var(--color-brand-purple); transition:background var(--duration-ui) var(--ease-standard); }
-.nav__contact-icon svg { width:0.85rem; height:0.85rem; fill:none; stroke:var(--color-on-brand); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; flex-shrink:0; background:var(--color-brand-purple); transition:background var(--duration-ui) var(--ease-standard); }
+.nav__contact-icon::before { content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform:translateX(-110%); transition:transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events:none; }
 .nav__contact:hover, .nav__contact:focus-visible { text-shadow:0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
 .nav__contact:hover .nav__contact-icon, .nav__contact:focus-visible .nav__contact-icon { background:var(--color-purple-hover); }
+.nav__contact:hover .nav__contact-icon::before, .nav__contact:focus-visible .nav__contact-icon::before { transform:translateX(110%); }
+.nav__contact-icon svg { position:absolute; width:0.88rem; height:0.88rem; fill:none; stroke:var(--color-on-brand); stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+.nav__contact-icon .chev__a { transform:translateX(0); opacity:1; }
+.nav__contact-icon .chev__b { transform:translateX(-18px); opacity:0; }
+.nav__contact:hover .nav__contact-icon .chev__a, .nav__contact:focus-visible .nav__contact-icon .chev__a { transform:translateX(18px); opacity:0; }
+.nav__contact:hover .nav__contact-icon .chev__b, .nav__contact:focus-visible .nav__contact-icon .chev__b { transform:translateX(0); opacity:1; }
 
 /* Hamburger — hidden at desktop/tablet, real display at ≤767px.
    PR #37 (N1, PR37-Q4): a 44×44 target. PR #42 (G6b): the purple box is the button in both states, at the open X's
@@ -294,13 +304,6 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
   text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* The nav's hide/return slide, the menu's fade, the menu icon and the work caret rest still too: Main and the
-     briefs already stopped them through their own rules; About and Contact did not. */
-  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__mark .mark__core { transition: none; }
-  .nav__mark .mark__spark, .nav__mark .mark__core { animation: none !important; transform: none !important; }
-}
-
 /* ============================================================
    OPEN MENU (PR #46, PR46-Q24, Q31; first drawn in PR #37). Phones only: the overlay never paints at 768+.
    The pages, one group open at a time, then a bar pinned to the screen's foot with Feedback, theme and language.
@@ -324,14 +327,167 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__overlay-links .nav__overlay-subitem { min-height:44px; display:flex; align-items:center; box-sizing:border-box;
   border-bottom:0; padding:0.62rem 0.5rem 0.62rem 1rem; }
 
-/* ---- Phone-menu icons (PR #43, PR43A-Q1…Q8). One 24-unit line icon per row, drawn like the theme switch's
-   glyphs; it takes the row's colour, so a muted row has a muted icon and the current row's icon is white.
-   Decorative: aria-hidden, no tab stop; the label stays the accessible name. The overlay never paints at 768+. ---- */
+/* ---- Phone-menu icons (PR #43; v1.6.0 unified prism family).
+   Line strokes stay scoped to monochrome :not(.prism-ico) glyphs (Feedback Home row); prism icons use shared
+   <svg class="nav__defs"> gradients. Inactive drawer rows stay static; .is-current loops while open; tap/focus animates. ---- */
 .nav__ov-row { display:inline-flex; align-items:center; gap:0.85rem; }
-.nav__ov-icon {
-  flex:0 0 auto; width:24px; height:24px; display:block;
+.nav__ov-icon { flex:0 0 auto; width:24px; height:24px; display:block; }
+.nav__ov-icon:not(.prism-ico) {
   fill:none; stroke:currentColor; stroke-width:1.9;
   stroke-linecap:round; stroke-linejoin:round;
 }
 .nav__overlay-subitem { gap:0.7rem; }
 .nav__overlay-subitem .nav__ov-icon { width:20px; height:20px; }
+
+/* ---- Faceted Electric-Purple Prism Icon Family (v1.6.0) ---- */
+.prism-ico { overflow:visible; }
+.prism-ico .p-rim { fill:#E6A6FF; transition:fill var(--duration-ui) var(--ease-standard); }
+html[data-theme="light"] .prism-ico .p-rim { fill:#C44DFF; }
+.prism-ico .p-rim-stroke { stroke:#E6A6FF; transition:stroke var(--duration-ui) var(--ease-standard); }
+html[data-theme="light"] .prism-ico .p-rim-stroke { stroke:#C44DFF; }
+.prism-ico .p-spark-a { fill:#FFFFFF; opacity:0; transform-box:fill-box; transform-origin:center; }
+.prism-ico .p-spark-b { fill:#D580FF; opacity:0; transform-box:fill-box; transform-origin:center; }
+html[data-theme="light"] .prism-ico .p-spark-a { fill:#A100FF; }
+html[data-theme="light"] .prism-ico .p-spark-b { fill:#0A0A0A; }
+.prism-ico .p-part { transform-box:fill-box; transform-origin:center; transition:transform var(--duration-ui) var(--ease-standard), opacity var(--duration-ui) var(--ease-standard); }
+.prism-ico .ico-clk__hand, .prism-ico .ico-clk__arc { transform-origin:34px 34px; }
+
+/* Signature keyframes shared across desktop dropdown, mobile drawer, and Design System specimens */
+@keyframes jdCorePulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.18); } }
+@keyframes jdBadgeScan { 0% { opacity:0; transform:translateY(-10px); } 20% { opacity:0.95; } 75% { opacity:0.85; transform:translateY(16px); } 100% { opacity:0; transform:translateY(20px); } }
+@keyframes jdCheckPop { 0%, 100% { transform:scale(1); } 30% { transform:scale(1.18); } 60% { transform:scale(1.04); } }
+@keyframes jdPlaneGlide { 0%, 100% { transform:translateY(0px); } 50% { transform:translateY(-4px); } }
+@keyframes jdTrailDrop { 0% { opacity:0; transform:translateY(-4px) scale(0.5); } 25% { opacity:1; transform:translateY(2px) scale(1); } 80% { opacity:0.7; transform:translateY(10px) scale(0.75); } 100% { opacity:0; transform:translateY(14px) scale(0.3); } }
+@keyframes jdBracketL { 0%, 100% { transform:translateX(0); } 50% { transform:translateX(-2.6px); } }
+@keyframes jdBracketR { 0%, 100% { transform:translateX(0); } 50% { transform:translateX(2.6px); } }
+@keyframes jdTileWave { 0%, 100% { transform:scale(1); } 35% { transform:scale(1.09); } }
+@keyframes jdDocLine { 0%, 100% { opacity:0.9; transform:scaleX(1); } 40% { opacity:1; transform:scaleX(1.1); } }
+@keyframes jdClockSweep { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+@keyframes jdRewindNudge { 0%, 100% { transform:rotate(0deg); } 45% { transform:rotate(-14deg); } 75% { transform:rotate(0deg); } }
+
+/* Active triggers: desktop Briefs hover/focus + mobile open .is-current / tap / focus */
+a.nav__card:hover .ico-badge__scan,
+a.nav__card:focus-visible .ico-badge__scan,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-badge__scan,
+.nav__overlay--open .nav__overlay-subitem:active .ico-badge__scan,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-badge__scan { animation:jdBadgeScan 1250ms cubic-bezier(0.22,1,0.36,1) infinite; }
+
+a.nav__card:hover .ico-badge__core,
+a.nav__card:focus-visible .ico-badge__core,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-badge__core,
+.nav__overlay--open .nav__overlay-subitem:active .ico-badge__core,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-badge__core { animation:jdCorePulse 1250ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-shield__check,
+a.nav__card:focus-visible .ico-shield__check,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-shield__check,
+.nav__overlay--open .nav__overlay-subitem:active .ico-shield__check,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-shield__check { animation:jdCheckPop 1150ms cubic-bezier(0.22,1,0.36,1) infinite; }
+
+a.nav__card:hover .ico-shield__spark1,
+a.nav__card:focus-visible .ico-shield__spark1,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-shield__spark1,
+.nav__overlay--open .nav__overlay-subitem:active .ico-shield__spark1,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-shield__spark1 { animation:jdDiamondRiseA 1150ms cubic-bezier(0.22,1,0.36,1) infinite; }
+
+a.nav__card:hover .ico-shield__spark2,
+a.nav__card:focus-visible .ico-shield__spark2,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-shield__spark2,
+.nav__overlay--open .nav__overlay-subitem:active .ico-shield__spark2,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-shield__spark2 { animation:jdDiamondRiseB 1150ms cubic-bezier(0.22,1,0.36,1) 280ms infinite; }
+
+a.nav__card:hover .ico-plane__body,
+a.nav__card:focus-visible .ico-plane__body,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-plane__body,
+.nav__overlay--open .nav__overlay-subitem:active .ico-plane__body,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-plane__body { animation:jdPlaneGlide 1250ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-plane__trail1,
+a.nav__card:focus-visible .ico-plane__trail1,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-plane__trail1,
+.nav__overlay--open .nav__overlay-subitem:active .ico-plane__trail1,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-plane__trail1 { animation:jdTrailDrop 1100ms cubic-bezier(0.22,1,0.36,1) infinite; }
+
+a.nav__card:hover .ico-plane__trail2,
+a.nav__card:focus-visible .ico-plane__trail2,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-plane__trail2,
+.nav__overlay--open .nav__overlay-subitem:active .ico-plane__trail2,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-plane__trail2 { animation:jdTrailDrop 1100ms cubic-bezier(0.22,1,0.36,1) 280ms infinite; }
+
+a.nav__card:hover .ico-code__l,
+a.nav__card:focus-visible .ico-code__l,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-code__l,
+.nav__overlay--open .nav__overlay-subitem:active .ico-code__l,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-code__l { animation:jdBracketL 1150ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-code__r,
+a.nav__card:focus-visible .ico-code__r,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-code__r,
+.nav__overlay--open .nav__overlay-subitem:active .ico-code__r,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-code__r { animation:jdBracketR 1150ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-code__spark,
+a.nav__card:focus-visible .ico-code__spark,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-code__spark,
+.nav__overlay--open .nav__overlay-subitem:active .ico-code__spark,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-code__spark { animation:jdCorePulse 1150ms ease-in-out infinite; }
+
+.nav__overlay--open .nav__overlay-link.is-current .ico-grid__t1,
+.nav__overlay--open .nav__overlay-link:active .ico-grid__t1,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t1 { animation:jdTileWave 1300ms ease-in-out 0ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-grid__t2,
+.nav__overlay--open .nav__overlay-link:active .ico-grid__t2,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t2 { animation:jdTileWave 1300ms ease-in-out 150ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-grid__t3,
+.nav__overlay--open .nav__overlay-link:active .ico-grid__t3,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t3 { animation:jdTileWave 1300ms ease-in-out 300ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-grid__t4,
+.nav__overlay--open .nav__overlay-link:active .ico-grid__t4,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t4 { animation:jdTileWave 1300ms ease-in-out 450ms infinite; }
+
+.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l1,
+.nav__overlay--open .nav__overlay-link:active .ico-doc__l1,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l1 { animation:jdDocLine 1200ms ease-in-out 0ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l2,
+.nav__overlay--open .nav__overlay-link:active .ico-doc__l2,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l2 { animation:jdDocLine 1200ms ease-in-out 180ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l3,
+.nav__overlay--open .nav__overlay-link:active .ico-doc__l3,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l3 { animation:jdDocLine 1200ms ease-in-out 360ms infinite; }
+
+.nav__overlay--open .nav__overlay-link.is-current .ico-clk__hand,
+.nav__overlay--open .nav__overlay-link:active .ico-clk__hand,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-clk__hand { animation:jdClockSweep 1800ms cubic-bezier(0.4,0,0.2,1) infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-clk__arc,
+.nav__overlay--open .nav__overlay-link:active .ico-clk__arc,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-clk__arc { animation:jdRewindNudge 1400ms ease-in-out infinite; }
+
+.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d1,
+.nav__overlay--open .nav__overlay-link:active .ico-pal__d1,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d1 { animation:jdCorePulse 1250ms ease-in-out 0ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d2,
+.nav__overlay--open .nav__overlay-link:active .ico-pal__d2,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d2 { animation:jdCorePulse 1250ms ease-in-out 160ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d3,
+.nav__overlay--open .nav__overlay-link:active .ico-pal__d3,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d3 { animation:jdCorePulse 1250ms ease-in-out 320ms infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d4,
+.nav__overlay--open .nav__overlay-link:active .ico-pal__d4,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d4 { animation:jdCorePulse 1250ms ease-in-out 480ms infinite; }
+
+.nav__overlay--open .nav__overlay-link.is-current .ico-mail__spark,
+.nav__overlay--open .nav__overlay-link:active .ico-mail__spark,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-mail__spark { animation:jdDiamondRiseA 1150ms cubic-bezier(0.22,1,0.36,1) infinite; }
+.nav__overlay--open .nav__overlay-link.is-current .ico-mail__core,
+.nav__overlay--open .nav__overlay-link:active .ico-mail__core,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-mail__core { animation:jdCorePulse 1150ms ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__mark .mark__core,
+  .nav__util-icon, .nav__contact-icon, .nav__contact-icon::before, .nav__contact-icon svg,
+  .prism-ico .p-rim, .prism-ico .p-rim-stroke, .prism-ico .p-part { transition: none; }
+  .nav__mark .mark__spark, .nav__mark .mark__core, .prism-ico * { animation: none !important; transform: none !important; }
+  .nav__contact-icon::before { display: none; }
+  .nav__contact-icon .chev__a { transform: none !important; opacity: 1 !important; }
+  .nav__contact-icon .chev__b { opacity: 0 !important; }
+}

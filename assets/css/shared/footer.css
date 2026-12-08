@@ -89,11 +89,23 @@
 /* The site's one closing action (PR #46): the Contact organism's call, now in the footer. Same drawing as shared/cta.css;
    the briefs don't link that file yet. Not on Contact or Feedback, where it would compete with the form. */
 .footer__cta { display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content; min-height: 44px; font-size: 1rem; font-weight: var(--fw-bold); letter-spacing: 0.005em; color: var(--color-brand-white); text-decoration: none; }
-.footer__cta-icon { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; background: var(--color-brand-purple); transition: background var(--duration-ui) var(--ease-standard); }
-.footer__cta-icon svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: var(--color-on-brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.footer__cta-icon { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; background: var(--color-brand-purple); transition: background var(--duration-ui) var(--ease-standard); }
+.footer__cta-icon::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform: translateX(-110%); transition: transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
 .footer__cta:hover .footer__cta-icon, .footer__cta:focus-visible .footer__cta-icon { background: var(--color-purple-hover); }
+.footer__cta:hover .footer__cta-icon::before, .footer__cta:focus-visible .footer__cta-icon::before { transform: translateX(110%); }
+.footer__cta-icon svg { position: absolute; width: 0.92rem; height: 0.92rem; fill: none; stroke: var(--color-on-brand); stroke-width: 2.3; stroke-linecap: square; stroke-linejoin: miter; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+.footer__cta-icon .chev__a { transform: translateX(0); opacity: 1; }
+.footer__cta-icon .chev__b { transform: translateX(-18px); opacity: 0; }
+.footer__cta:hover .footer__cta-icon .chev__a, .footer__cta:focus-visible .footer__cta-icon .chev__a { transform: translateX(18px); opacity: 0; }
+.footer__cta:hover .footer__cta-icon .chev__b, .footer__cta:focus-visible .footer__cta-icon .chev__b { transform: translateX(0); opacity: 1; }
 .footer__cta:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
 @media (max-width: 767px) { .footer__cta-icon { width: 1.75rem; height: 1.75rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .footer__cta-icon, .footer__cta-icon::before, .footer__cta-icon svg { transition: none; }
+  .footer__cta-icon::before { display: none; }
+  .footer__cta-icon .chev__a { transform: none !important; opacity: 1 !important; }
+  .footer__cta-icon .chev__b { opacity: 0 !important; }
+}
 
 /* Tier 2: the sitemap (PR46-Q21). Text only: the navbar's icons stay in the navbar. Four clusters; two by two on phones,
    rows of 32 px; centred as a block from 768. */
