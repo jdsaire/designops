@@ -205,26 +205,51 @@ body.modal-open {
   color: var(--color-brand-white);
 }
 #contact .submit-icon {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  flex-shrink: 0;
   background: var(--color-brand-purple);
   transition: background var(--duration-ui) var(--ease-standard);
 }
-#contact .submit-btn:hover .submit-icon {
+#contact .submit-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 420ms cubic-bezier(0.22,1,0.36,1);
+  pointer-events: none;
+}
+#contact .submit-btn:hover .submit-icon,
+#contact .submit-btn:focus-visible .submit-icon {
   background: var(--color-purple-hover);
 }
+#contact .submit-btn:hover .submit-icon::before,
+#contact .submit-btn:focus-visible .submit-icon::before {
+  transform: translateX(110%);
+}
 #contact .submit-icon svg {
+  position: absolute;
   width: 1rem;
   height: 1rem;
   fill: none;
   stroke: var(--color-on-brand);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 2.3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard);
 }
+#contact .submit-icon .chev__a { transform: translateX(0); opacity: 1; }
+#contact .submit-icon .chev__b { transform: translateX(-18px); opacity: 0; }
+#contact .submit-btn:hover .submit-icon .chev__a,
+#contact .submit-btn:focus-visible .submit-icon .chev__a { transform: translateX(18px); opacity: 0; }
+#contact .submit-btn:hover .submit-icon .chev__b,
+#contact .submit-btn:focus-visible .submit-icon .chev__b { transform: translateX(0); opacity: 1; }
 
 /* ── Success Pop-Up Interaction (Modal Overlay) ─────────────── */
 /* Modal lives at document root — scoped by its ID. */
@@ -478,6 +503,8 @@ html[data-theme="light"] #successModal .modal-mark .mark__spark--2 {
   #contact .form-textarea,
   #contact .submit-btn,
   #contact .submit-icon,
+  #contact .submit-icon::before,
+  #contact .submit-icon svg,
   #successModal,
   #successModal .modal-window,
   #successModal .modal-close-btn,
@@ -487,6 +514,9 @@ html[data-theme="light"] #successModal .modal-mark .mark__spark--2 {
     animation: none !important;
     transform: none !important;
   }
+  #contact .submit-icon::before { display: none; }
+  #contact .submit-icon .chev__a { opacity: 1 !important; }
+  #contact .submit-icon .chev__b { opacity: 0 !important; }
 }
 /* ===== END CONTACT ===== */
 

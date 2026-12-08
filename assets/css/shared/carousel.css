@@ -27,10 +27,16 @@
 .dl__body{font-size:clamp(.98rem,1.1vw,1.06rem); line-height:1.65; color:var(--color-text-muted); font-weight:var(--fw-light); margin-top:1rem;}
 .dl__cta{display:inline-flex; align-items:center; gap:.75rem; min-height:44px; margin-top:1.25rem;}
 .dl__cta-l{font-size:1rem; font-weight:var(--fw-bold); color:var(--color-brand-white);}
-.dl__cta-i{display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; background:var(--color-brand-purple); transition:background var(--duration-ui) var(--ease-standard);}
+.dl__cta-i{position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; flex-shrink:0; background:var(--color-brand-purple); transition:background var(--duration-ui) var(--ease-standard);}
+.dl__cta-i::before{content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform:translateX(-110%); transition:transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events:none;}
 .dl__cta:hover .dl__cta-i, .dl__cta:focus-visible .dl__cta-i{background:var(--color-purple-hover);}
-.dl__cta-i svg, .dl__nav svg{width:.95rem; height:.95rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
-.dl__cta-i svg{stroke:var(--color-on-brand);}
+.dl__cta:hover .dl__cta-i::before, .dl__cta:focus-visible .dl__cta-i::before{transform:translateX(110%);}
+.dl__cta-i svg{position:absolute; width:.92rem; height:.92rem; fill:none; stroke:var(--color-on-brand); stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard);}
+.dl__cta-i .chev__a{transform:translateX(0); opacity:1;}
+.dl__cta-i .chev__b{transform:translateX(-18px); opacity:0;}
+.dl__cta:hover .dl__cta-i .chev__a, .dl__cta:focus-visible .dl__cta-i .chev__a{transform:translateX(18px); opacity:0;}
+.dl__cta:hover .dl__cta-i .chev__b, .dl__cta:focus-visible .dl__cta-i .chev__b{transform:translateX(0); opacity:1;}
+.dl__nav svg{width:.95rem; height:.95rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
 .dl + .ctaset{margin-top:clamp(1.6rem,3vw,2.4rem);}   /* below 768: the single CTA sits below the carousel (PR #42) */
 @media (min-width:768px){ .dl + .ctaset{display:none;} }   /* from 768: each slide carries it under its body instead (PR42-Q31) */
 .dl__ctrl{display:flex; align-items:center; justify-content:flex-end; gap:.75rem; margin-top:clamp(1.25rem,2vw,1.75rem); padding-right:var(--peek-width);}
@@ -41,4 +47,9 @@
 .dl__count{min-width:3.6rem; text-align:center; font-size:.875rem; font-weight:var(--fw-bold); letter-spacing:.04em; font-variant-numeric:tabular-nums; color:var(--color-brand-white);}
 @media (min-width:768px) and (max-width:1023px){ .dl__slide{grid-template-columns:45fr 55fr; gap:clamp(1.5rem,3vw,2.5rem);} }
 /* Below 768: shared/carousel-phone.css, Main's capabilities phone carousel style (PR #42) */
-@media (prefers-reduced-motion:reduce){ .dl__track, .dl__slide{transition:none;} }
+@media (prefers-reduced-motion:reduce){
+  .dl__track, .dl__slide, .dl__cta-i, .dl__cta-i::before, .dl__cta-i svg{transition:none;}
+  .dl__cta-i::before{display:none;}
+  .dl__cta-i .chev__a{transform:none !important; opacity:1 !important;}
+  .dl__cta-i .chev__b{opacity:0 !important;}
+}
