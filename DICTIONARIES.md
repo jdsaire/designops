@@ -13,14 +13,14 @@ Every word the site shows comes from an English and a Spanish dictionary, one pa
 | Page | Résumé | [`resume/i18n/resume.en.json`](resume/i18n/resume.en.json) | [`resume/i18n/resume.es.json`](resume/i18n/resume.es.json) | 9 | 9 |
 | Page | Contact | [`contact/i18n/contact.en.json`](contact/i18n/contact.en.json) | [`contact/i18n/contact.es.json`](contact/i18n/contact.es.json) | 29 | 29 |
 | Page | Feedback | [`feedback/i18n/feedback.en.json`](feedback/i18n/feedback.en.json) | [`feedback/i18n/feedback.es.json`](feedback/i18n/feedback.es.json) | 37 | 37 |
-| Page | Design System | [`design-system/i18n/design-system.en.json`](design-system/i18n/design-system.en.json) | [`design-system/i18n/design-system.es.json`](design-system/i18n/design-system.es.json) | 55 | 55 |
+| Page | Design System | [`design-system/i18n/design-system.en.json`](design-system/i18n/design-system.en.json) | [`design-system/i18n/design-system.es.json`](design-system/i18n/design-system.es.json) | 76 | 76 |
 | Local | Brief 01 · AccreditaPass | [`work/accreditapass/i18n/accreditapass.en.json`](work/accreditapass/i18n/accreditapass.en.json) | [`work/accreditapass/i18n/accreditapass.es.json`](work/accreditapass/i18n/accreditapass.es.json) | 146 | 146 |
 | Local | Brief 02 · Trust & Verify | [`work/trust-verify-brief/i18n/yape-trust-verify.en.json`](work/trust-verify-brief/i18n/yape-trust-verify.en.json) | [`work/trust-verify-brief/i18n/yape-trust-verify.es.json`](work/trust-verify-brief/i18n/yape-trust-verify.es.json) | 151 | 151 |
 | Local | Brief 03 · TUUA Transfer | [`work/airport/i18n/airport.en.json`](work/airport/i18n/airport.en.json) | [`work/airport/i18n/airport.es.json`](work/airport/i18n/airport.es.json) | 186 | 186 |
 | Local | Brief 04 · Portfolio | [`work/portfolio-evolution/i18n/designops.en.json`](work/portfolio-evolution/i18n/designops.en.json) | [`work/portfolio-evolution/i18n/designops.es.json`](work/portfolio-evolution/i18n/designops.es.json) | 160 | 160 |
-| | **Total** | | | **1,238** | **1,238** |
+| | **Total** | | | **1,259** | **1,259** |
 
-Main, About, Résumé, Contact and the Feedback page load the global pair and their own; the Design System page loads the global pair, the network pair and its own; each brief loads the global pair, the two regional pairs (Brief 03 also the network pair) and its own. Within a pair the keys follow the order in which the page uses them, so a dictionary reads top to bottom like its page; `python3 tools/order.py --strict` reads 0 on every page: the seven from PR #42, Feedback (the report page) since PR #45, Résumé since PR #46, the Design System page since v1.2.0.
+Main, History, Résumé, Contact and the Feedback page load the global pair and their own; the Design System page loads the global pair, the network pair and its own; each brief loads the global pair, the two regional pairs (Brief 03 also the network pair) and its own. Within a pair the keys follow the order in which the page uses them, so a dictionary reads top to bottom like its page; `python3 tools/order.py --strict` reads 0 on every page: the seven from PR #42, Feedback (the report page) since PR #45, Résumé since PR #46, the Design System page since v1.2.0.
 
 ## Check them
 

@@ -89,9 +89,15 @@
 .ds-w__s { font-weight: var(--w); }
 .ds-w__n { font-size: 0.68rem; font-weight: var(--fw-medium); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
 
-/* ---- 02 Molecules: one menu card, resting and on hover ---- */
+/* ---- 05 Molecules: one menu card, resting and on hover ---- */
 .ds-card1 { position: static; transform: none; display: inline-grid; width: auto; }
-.ds-hover .nav__card { opacity: 1; }
+.ds-hover .nav__card { background: rgba(161, 0, 255, 0.08); border-color: rgba(161, 0, 255, 0.35); }
+.ds-hover .nav__card-name { color: var(--color-brand-white); text-shadow: 0 0 0.01px currentColor; }
+.ds-hover .nav__card-tag { color: var(--color-brand-purple); }
+.ds-hover .nav__card .p-rim { opacity: 1; }
+.ds-hover .ico-plane__body { transform-box: fill-box; transform-origin: center; animation: jdPlaneGlide 2.2s ease-in-out infinite; }
+.ds-hover .ico-plane__trail1 { transform-box: fill-box; transform-origin: center; animation: jdTrailDrop 2.2s ease-in-out infinite; }
+.ds-hover .ico-plane__trail2 { transform-box: fill-box; transform-origin: center; animation: jdTrailDrop 2.2s ease-in-out 0.35s infinite; }
 
 /* ---- 03 Organisms: the navbar menu in the flow, full column ---- */
 .ds-menu-static { position: static; transform: none; width: auto; max-width: 100%; }
@@ -129,14 +135,82 @@
 .ds-ia h3 { margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: var(--fw-bold); }
 .ds-ia p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--color-text-muted); }
 
-/* ---- 03 Icons: the live line set at 32 px with its names, then the UI glyphs and the drawing rules ---- */
+/* ---- 01 Brand & Logo: lockup, modal open state, favicon browser tabs ---- */
+.ds-brand-card { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; padding: 1.25rem; background: rgba(var(--ink), 0.025); border: 1px solid var(--color-border-faint); transition: background 0.2s ease, border-color 0.2s ease; }
+.ds-brand-card:hover { background: rgba(161, 0, 255, 0.04); border-color: rgba(161, 0, 255, 0.35); }
+.ds-brand-card .ds-label { margin: 0; }
+.ds-brand-stage { display: flex; align-items: center; justify-content: center; min-height: 5.5rem; padding: 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); }
+.ds-brand-card:hover .nav__mark .mark__rim { opacity: 1; }
+.ds-brand-card:hover .nav__mark .mark__spark--1 { animation: jdDiamondRiseA 2.2s ease-in-out infinite; }
+.ds-brand-card:hover .nav__mark .mark__spark--2 { animation: jdDiamondRiseB 2.2s ease-in-out 0.6s infinite; }
+.ds-brand-card:hover .nav__mark .mark__spark--3 { animation: jdDiamondRiseC 2.2s ease-in-out 1.2s infinite; }
+.ds-brand-card:hover .nav__mark .mark__core { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2.4s ease-in-out infinite; }
+.ds-brand-modal { width: 56px; height: 56px; flex-shrink: 0; }
+.ds-brand-modal .mark__rim { opacity: 1; }
+.ds-brand-modal .mark__spark--1 { animation: jdDiamondRiseA 2.2s ease-in-out infinite; }
+.ds-brand-modal .mark__spark--2 { animation: jdDiamondRiseB 2.2s ease-in-out 0.6s infinite; }
+.ds-brand-modal .mark__spark--3 { animation: jdDiamondRiseC 2.2s ease-in-out 1.2s infinite; }
+.ds-brand-modal .mark__core { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2.4s ease-in-out infinite; }
+.ds-fav-stage { display: flex; align-items: center; gap: 0.9rem; min-height: 5.5rem; padding: 0.85rem 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); min-width: 0; }
+.ds-fav-tile { width: 48px; height: 48px; flex-shrink: 0; display: block; }
+.ds-fav-tabs { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 0; }
+.ds-tab-mock { display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.55rem; font-size: 0.6875rem; font-weight: var(--fw-medium); line-height: 1.2; border: 1px solid rgba(var(--ink), 0.12); min-width: 0; }
+.ds-tab-mock img { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+.ds-tab-mock span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tab-mock--dark { background: #1A1A1A; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.14); }
+.ds-tab-mock--light { background: #F2F2F2; color: #111111; border-color: rgba(0, 0, 0, 0.12); }
+#ds-brand code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; color: var(--color-text-dim); word-break: break-word; }
+#ds-brand .ds-kv code { color: var(--color-text-muted); }
+
+/* ---- 04 Icons: the prism nav set at 40 px with its names, then the UI glyphs and the drawing rules ---- */
 .ds-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 2px; }
 .ds-ico { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; min-height: 7.5rem; padding: 1rem 0.5rem;
-  background: rgba(var(--ink), 0.025); font-size: 0.75rem; font-weight: var(--fw-medium); color: var(--color-text-muted); text-align: center; }
+  background: rgba(var(--ink), 0.025); border: 1px solid transparent; font-size: 0.75rem; font-weight: var(--fw-medium); color: var(--color-text-muted); text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.ds-ico:hover { background: rgba(161, 0, 255, 0.08); border-color: rgba(161, 0, 255, 0.35); color: var(--color-brand-white); }
 .ds-ico .nav__ov-icon { width: 32px; height: 32px; color: var(--color-brand-white); }
+.ds-ico .prism-ico { width: 40px; height: 40px; }
+.ds-ico:hover .prism-ico .p-rim,
+.ds-ico:hover .prism-ico .p-rim-stroke { opacity: 1; }
+.ds-ico:hover .ico-badge__core,
+.ds-ico:hover .ico-code__spark,
+.ds-ico:hover .ico-mail__core { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2.2s ease-in-out infinite; }
+.ds-ico:hover .ico-badge__scan { animation: jdBadgeScan 1.9s ease-in-out infinite; }
+.ds-ico:hover .ico-shield__spark1 { animation: jdDiamondRiseA 2s ease-in-out infinite; }
+.ds-ico:hover .ico-shield__spark2 { animation: jdDiamondRiseB 2s ease-in-out 0.35s infinite; }
+.ds-ico:hover .ico-shield__check { transform-box: fill-box; transform-origin: center; animation: jdCheckPop 1.8s ease-in-out infinite; }
+.ds-ico:hover .ico-plane__body { transform-box: fill-box; transform-origin: center; animation: jdPlaneGlide 2.2s ease-in-out infinite; }
+.ds-ico:hover .ico-plane__trail1 { transform-box: fill-box; transform-origin: center; animation: jdTrailDrop 2.2s ease-in-out infinite; }
+.ds-ico:hover .ico-plane__trail2 { transform-box: fill-box; transform-origin: center; animation: jdTrailDrop 2.2s ease-in-out 0.35s infinite; }
+.ds-ico:hover .ico-code__l { transform-box: fill-box; transform-origin: center; animation: jdBracketL 1.8s ease-in-out infinite; }
+.ds-ico:hover .ico-code__r { transform-box: fill-box; transform-origin: center; animation: jdBracketR 1.8s ease-in-out infinite; }
+.ds-ico:hover .ico-grid__t1 { transform-box: fill-box; transform-origin: center; animation: jdTileWave 1.8s ease-in-out infinite; }
+.ds-ico:hover .ico-grid__t2 { transform-box: fill-box; transform-origin: center; animation: jdTileWave 1.8s ease-in-out 0.14s infinite; }
+.ds-ico:hover .ico-grid__t3 { transform-box: fill-box; transform-origin: center; animation: jdTileWave 1.8s ease-in-out 0.28s infinite; }
+.ds-ico:hover .ico-grid__t4 { transform-box: fill-box; transform-origin: center; animation: jdTileWave 1.8s ease-in-out 0.42s infinite; }
+.ds-ico:hover .ico-doc__l1 { transform-box: fill-box; transform-origin: left center; animation: jdDocLine 1.8s ease-in-out infinite; }
+.ds-ico:hover .ico-doc__l2 { transform-box: fill-box; transform-origin: left center; animation: jdDocLine 1.8s ease-in-out 0.2s infinite; }
+.ds-ico:hover .ico-doc__l3 { transform-box: fill-box; transform-origin: left center; animation: jdDocLine 1.8s ease-in-out 0.4s infinite; }
+.ds-ico:hover .ico-clk__hand { transform-origin: 34px 34px; animation: jdClockSweep 2.4s linear infinite; }
+.ds-ico:hover .ico-clk__arc { transform-origin: 34px 34px; animation: jdRewindNudge 2.4s ease-in-out infinite; }
+.ds-ico:hover .ico-pal__d1 { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2s ease-in-out infinite; }
+.ds-ico:hover .ico-pal__d2 { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2s ease-in-out 0.2s infinite; }
+.ds-ico:hover .ico-pal__d3 { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2s ease-in-out 0.4s infinite; }
+.ds-ico:hover .ico-pal__d4 { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2s ease-in-out 0.6s infinite; }
+.ds-ico:hover .ico-mail__spark { animation: jdDiamondRiseA 2s ease-in-out infinite; }
 /* The UI glyphs: on the line set's own grid from 768 (same cell width, left-aligned); one row of three below */
 @media (max-width: 767px) { .ds-icons--ui { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html .ds-icons--ui .nav__util-icon--dark,
+html .ds-icons--ui .nav__util-icon--light,
+html[data-theme="light"] .ds-icons--ui .nav__util-icon--dark,
+html[data-theme="light"] .ds-icons--ui .nav__util-icon--light { display: block; width: 32px; height: 32px; color: var(--color-brand-white); }
+.ds-icons--ui .nav__util-icon { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.ds-icons--ui .ds-ico:hover .nav__util-icon--dark { transform: rotate(-10deg); }
+.ds-icons--ui .ds-ico:hover .nav__util-icon--light { transform: rotate(22.5deg); }
 .ds-icons--ui .ds-ico .cta__icon { width: 2rem; height: 2rem; }
+.ds-icons--ui .ds-ico:hover .cta__icon { background-position: 100% 0; }
+.ds-icons--ui .ds-ico:hover .cta__icon .chev__a { transform: translateX(135%); opacity: 0; }
+.ds-icons--ui .ds-ico:hover .cta__icon .chev__b { transform: translateX(0); opacity: 1; }
 
 /* Swatch strokes read in both themes: white on dark, black on light (V120-Q26) */
 .ds-sw i, .ds-pairs i { border-color: var(--color-brand-white); }
@@ -151,3 +225,9 @@
 @media (max-width: 359px) { .ds-kv b { white-space: normal; } }
 /* Below 768 the icon cells read left-aligned: glyph over its name, both on the cell's left edge (V120-Q30) */
 @media (max-width: 767px) { .ds-ico { align-items: flex-start; text-align: left; padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-brand-modal *,
+  .ds-brand-card:hover .nav__mark *,
+  .ds-hover *,
+  .ds-ico * { animation: none !important; transition: none !important; transform: none !important; }
+}
