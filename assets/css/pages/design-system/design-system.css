@@ -122,9 +122,9 @@
 }
 
 /* ---- 06 Accessibility ---- */
-.ds-kv li { display: grid; grid-template-columns: minmax(8.5rem, max-content) auto; justify-content: start; align-items: baseline; gap: 0 2rem; padding: 0.7rem 0; border-bottom: 1px solid var(--color-border-faint); font-size: 0.9rem; }
+.ds-kv li { display: grid; grid-template-columns: minmax(11.5rem, max-content) auto; justify-content: start; align-items: baseline; gap: 0 2rem; padding: 0.7rem 0; border-bottom: 1px solid var(--color-border-faint); font-size: 0.9rem; }
 .ds-kv b { font-weight: var(--fw-semibold); text-align: left; }
-@media (max-width: 767px) { .ds-kv li { grid-template-columns: minmax(7.5rem, max-content) auto; gap: 0 1rem; } }
+@media (max-width: 767px) { .ds-kv li { grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr); gap: 0 1rem; } .ds-kv b, .ds-kv code { white-space: normal; overflow-wrap: anywhere; } }
 
 /* ---- 07 Writing per language ---- */
 .ds-lang { padding-top: 1rem; border-top: 3px solid var(--color-brand-purple); }
@@ -139,7 +139,7 @@
 .ds-brand-card { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; padding: 1.25rem; background: rgba(var(--ink), 0.025); border: 1px solid var(--color-border-faint); transition: background 0.2s ease, border-color 0.2s ease; }
 .ds-brand-card:hover { background: rgba(161, 0, 255, 0.04); border-color: rgba(161, 0, 255, 0.35); }
 .ds-brand-card .ds-label { margin: 0; }
-.ds-brand-stage { display: flex; align-items: center; justify-content: center; min-height: 5.5rem; padding: 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); }
+.ds-brand-stage { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 5.5rem; padding: 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); }
 .ds-brand-card:hover .nav__mark .mark__rim { opacity: 1; }
 .ds-brand-card:hover .nav__mark .mark__spark--1 { animation: jdDiamondRiseA 2.2s ease-in-out infinite; }
 .ds-brand-card:hover .nav__mark .mark__spark--2 { animation: jdDiamondRiseB 2.2s ease-in-out 0.6s infinite; }
@@ -151,7 +151,7 @@
 .ds-brand-modal .mark__spark--2 { animation: jdDiamondRiseB 2.2s ease-in-out 0.6s infinite; }
 .ds-brand-modal .mark__spark--3 { animation: jdDiamondRiseC 2.2s ease-in-out 1.2s infinite; }
 .ds-brand-modal .mark__core { transform-box: fill-box; transform-origin: center; animation: jdCorePulse 2.4s ease-in-out infinite; }
-.ds-fav-stage { display: flex; align-items: center; gap: 0.9rem; min-height: 5.5rem; padding: 0.85rem 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); min-width: 0; }
+.ds-fav-stage { margin-top: auto; display: flex; align-items: center; gap: 0.9rem; min-height: 5.5rem; padding: 0.85rem 1rem; background: var(--surface-sunken); border: 1px solid var(--color-border-faint); min-width: 0; }
 .ds-fav-tile { width: 48px; height: 48px; flex-shrink: 0; display: block; }
 .ds-fav-tabs { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 0; }
 .ds-tab-mock { display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.55rem; font-size: 0.6875rem; font-weight: var(--fw-medium); line-height: 1.2; border: 1px solid rgba(var(--ink), 0.12); min-width: 0; }
@@ -208,8 +208,9 @@ html[data-theme="light"] .ds-icons--ui .nav__util-icon--light { display: block; 
 .ds-icons--ui .ds-ico:hover .nav__util-icon--dark { transform: rotate(-10deg); }
 .ds-icons--ui .ds-ico:hover .nav__util-icon--light { transform: rotate(22.5deg); }
 .ds-icons--ui .ds-ico .cta__icon { width: 2rem; height: 2rem; }
-.ds-icons--ui .ds-ico:hover .cta__icon { background-position: 100% 0; }
-.ds-icons--ui .ds-ico:hover .cta__icon .chev__a { transform: translateX(135%); opacity: 0; }
+.ds-icons--ui .ds-ico:hover .cta__icon { background: var(--color-purple-hover); }
+.ds-icons--ui .ds-ico:hover .cta__icon::before { transform: translateX(110%); }
+.ds-icons--ui .ds-ico:hover .cta__icon .chev__a { transform: translateX(18px); opacity: 0; }
 .ds-icons--ui .ds-ico:hover .cta__icon .chev__b { transform: translateX(0); opacity: 1; }
 
 /* Swatch strokes read in both themes: white on dark, black on light (V120-Q26) */
