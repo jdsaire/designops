@@ -1,5 +1,7 @@
-/* shared/dropdown.css — the site's one dropdown (PR #46, PR45-Q28, PR46-Q22, Q23, Q40). Two sizes share one surface:
-   - The navbar's menus (.nav__menu): big icons, a name and a tag, dim at rest and bright on hover. Each opens centred
+/* shared/dropdown.css — the site's one dropdown (PR #46; v1.6.0 SR-7 seamless 1px hairline grid + chip hover).
+   Two sizes share one surface:
+   - The navbar's menus (.nav__menu): 0 outer padding, 0px corners, 1px hairline cell dividers, compact cell
+     padding, neutral --surface-raised + 2px top purple rule and solid purple tag chip on hover. Each opens centred
      under its own label; the open label keeps its hover state (shared/nav.css).
    - The compact panels (.nav__util-menu, the report page's picker): hairline rows, each one a line, with the purple
      tint and rule on the hovered row; the chosen row shows them until another row is hovered.
@@ -9,25 +11,29 @@
 .nav__menu,
 .nav__util-menu {
   position: absolute; z-index: 101;
-  background: var(--surface-panel); border: 1px solid var(--color-border-soft); border-radius: 2px;
+  background: var(--surface-panel); border: 1px solid var(--border-hairline); border-radius: 0;
   box-shadow: 0 12px 32px var(--shadow-3);
 }
 .nav__menu[hidden], .nav__util-menu[hidden] { display: none; }
 
-/* ---- Navbar menus ---- */
+/* ---- Navbar menus (SR-7: seamless 1px hairline grid + chip hover) ---- */
 .nav__menu {
-  top: calc(100% + 0.9rem); left: 50%; transform: translateX(-50%);
-  width: max-content; display: grid; gap: 0.5rem; padding: 1.25rem;
+  top: calc(100% + 0.5rem); left: 50%; transform: translateX(-50%);
+  width: max-content; display: grid; gap: 1px; padding: 0;
+  background: var(--border-hairline);
 }
-.nav__menu--briefs { grid-template-columns: repeat(4, minmax(9.5rem, 1fr)); }
+.nav__menu--briefs { grid-template-columns: repeat(4, minmax(9.25rem, 1fr)); }
 .nav__card {
-  display: flex; flex-direction: column; align-items: center; gap: 0.45rem; min-width: 9.5rem; padding: 1.1rem 0.75rem;
-  text-align: center; color: var(--color-brand-white); border: 1px solid transparent;
-  transition: background var(--duration-ui) var(--ease-standard), border-color var(--duration-ui) var(--ease-standard);
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  min-width: 9.25rem; padding: 0.95rem 0.9rem;
+  background: var(--surface-panel); text-align: center; color: var(--color-brand-white); border: 0;
+  transition: background var(--duration-ui) var(--ease-standard), box-shadow var(--duration-ui) var(--ease-standard);
 }
 a.nav__card:hover, a.nav__card:focus-visible {
-  background: rgba(161, 0, 255, 0.08); border-color: rgba(161, 0, 255, 0.35);
+  background: var(--surface-raised);
+  box-shadow: inset 0 2px 0 var(--color-brand-purple);
 }
+a.nav__card:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: -2px; }
 .nav__card-icon { width: 72px; height: 72px; }
 .nav__card-name {
   font-size: 0.95rem; font-weight: var(--fw-bold); color: var(--color-text-muted);
@@ -37,15 +43,19 @@ a.nav__card:hover .nav__card-name, a.nav__card:focus-visible .nav__card-name {
   color: var(--color-brand-white); text-shadow: 0.3px 0 0 currentColor, -0.3px 0 0 currentColor;
 }
 .nav__card-tag {
-  font-size: 0.68rem; font-weight: var(--fw-semibold); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-dim);
-  transition: color var(--duration-ui) var(--ease-standard);
+  display: inline-block; padding: 0.2rem 0.55rem;
+  font-size: 0.65rem; font-weight: var(--fw-semibold); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-dim); background: transparent;
+  transition: color var(--duration-ui) var(--ease-standard), background var(--duration-ui) var(--ease-standard);
 }
-a.nav__card:hover .nav__card-tag, a.nav__card:focus-visible .nav__card-tag { color: var(--color-brand-purple); }
+a.nav__card:hover .nav__card-tag, a.nav__card:focus-visible .nav__card-tag {
+  background: var(--color-brand-purple); color: var(--color-on-brand);
+}
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .nav__menu { padding: 0.5rem; }
+  .nav__menu { padding: 0; gap: 1px; }
   .nav__menu--briefs { grid-template-columns: repeat(4, 6.75rem); }
-  .nav__card { min-width: 0; padding: 0.75rem 0.25rem; }
+  .nav__card { min-width: 0; padding: 0.75rem 0.45rem; }
   .nav__card-icon { width: 48px; height: 48px; }
   .nav__card-name { font-size: 0.8rem; }
 }
