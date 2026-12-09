@@ -103,3 +103,27 @@ A raster image under `assets/img/` is listed in `imagery-manifest.json` with its
 **Why.** PR #46 brought the first AI-generated images to Main. A manifest that names each file, its budget and its label is what keeps a later change from swapping an image without a round, or showing it without saying what it is.
 
 **How to apply.** Run `python3 tools/imagery.py` after any change under `assets/img/work/` or `assets/img/services/`; it ends `failures: 0`.
+
+---
+
+## SR-6 · Design System section headings are a single highlighted word
+
+**In force from:** v1.6.0 (PR #90, visual polish pass), 8 Dec 2026.
+
+Every `.ds-sec .ds-hero` display heading on [`design-system/index.html`](../../design-system/index.html) must be a **single word** in both English and Spanish, wrapped completely in `<em>...</em>` (including its trailing period) so the full heading carries the solid `--color-brand-purple` block matching `MEMORABILITY.`. Any section added in the future must follow this one-word purple-block rule (`Identity.` / `Legibility.` / `Contrast.` / `Memorability.` / `Scalability.` / `Universality.`): descriptive specifics removed from the heading (such as the `Archivo (Sans Serif)` typeface family) belong in an explicit `.ds-kv` specification subsection inside that section (e.g., `Typeface -> Weights -> Scale` in `02 · Typography`).
+
+**Why.** Mixed two-word phrases where only one word receives the purple highlight box create inconsistent visual weight across sections, especially when translated between English and Spanish word orders. Locking every section display title to a single purple-blocked word keeps every section head symmetric across languages and breakpoints.
+
+**How to apply.** Verify in `tools/regress.mjs` that every `.ds-sec .ds-hero` text in both ES and EN contains no whitespace and equals its inner `em` text.
+
+---
+
+## SR-7 · Desktop (>768) navbar dropdown overlays use seamless 1px hairline grids and chip hover states
+
+**In force from:** v1.6.0 (PR #90, visual polish pass), 8 Dec 2026.
+
+Every desktop/tablet (`>768`) navbar overlay panel (`.nav__menu` in [`assets/css/shared/dropdown.css`](../../assets/css/shared/dropdown.css)) must use a **seamless `1px` hairline grid**: `0` outer padding, `0px` crisp corners (`border-radius: 0`), `1px` `--border-hairline` cell dividers (`gap: 1px; background: var(--border-hairline)`), and compact symmetrical internal cell padding. Hover and keyboard focus highlights inside the overlay must lift the cell cleanly to `--surface-raised` with a `2px` top `--color-brand-purple` rule (`box-shadow: inset 0 2px 0 var(--color-brand-purple)`) and fill its metadata tag as a sharp brand-purple chip (`--color-brand-purple` background, `--color-on-brand` ink) — never translucent purple background washes or blurred square borders.
+
+**Why.** Double container-plus-card padding produced dead outer margins around the icon grid, and translucent purple card washes read as unfocused rectangular blurs on both dark and light panels. Crisp hairline cells paired with an elevated surface step and high-contrast category chip preserve sharp architectural geometry across themes and govern all future `>768` navbar overlays.
+
+**How to apply.** Keep `.nav__menu` outer padding at `0` and `border-radius` at `0` in `shared/dropdown.css`, keep `.ds-hover` in `design-system.css` aligned with `.nav__card:hover`, and verify computed geometry and tag-chip colors in `tools/regress.mjs`.

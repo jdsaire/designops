@@ -13,7 +13,7 @@ import { init as initDecoration } from '../../core/decoration.js';
 import { init as initSlides, sessionStore } from '../../core/carousel.js';
 import { init as initSlogan } from './slogan.js';
 
-setPage('about/i18n/about');
+setPage('history/i18n/history');
 
 document.addEventListener('DOMContentLoaded', () => {
   initI18n();

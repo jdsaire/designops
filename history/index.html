@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="EN" data-nav-context="page" data-nav-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
+       allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
+       positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+  <title>History · Juan Diego Saire — AI Product &amp; Experience Engineer</title>
+  <meta name="description" content="Lab open, builds go live: how my independent R&amp;D lab works, and the years of rigor and measured impact before it.">
+  <link rel="canonical" href="https://jdsaire.com/history/">
+  <meta property="og:url" content="https://jdsaire.com/history/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/ai-lab-favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="History · Juan Diego Saire — AI Product &amp; Experience Engineer">
+  <meta property="og:description" content="Lab open, builds go live: how my independent R&amp;D lab works, and the years of rigor and measured impact before it.">
+  <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-02-about.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:locale" content="en_US">
+
+  <script>try{if(localStorage.getItem('jds-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('deco-armed');</script>
+  <link rel="preload" href="../assets/fonts/archivo/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/core/i18n.js">
+  <link rel="modulepreload" href="../assets/js/core/paths.js">
+  <link rel="modulepreload" href="../assets/js/core/theme.js">
+  <link rel="modulepreload" href="../assets/js/core/progress.js">
+  <link rel="modulepreload" href="../assets/js/core/navchrome.js">
+  <link rel="modulepreload" href="../assets/js/core/legal.js">
+  <link rel="modulepreload" href="../assets/js/pages/about/evolution.js">
+  <link rel="modulepreload" href="../assets/js/core/decoration.js">
+  <link rel="modulepreload" href="../assets/js/core/carousel.js">
+  <link rel="modulepreload" href="../assets/js/pages/about/slogan.js">
+  <script data-p="../assets/i18n/es.json i18n/history.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/base/fonts.css">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base/reset.css">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css">
+  <link rel="stylesheet" href="../assets/css/shared/page-hero.css">
+  <link rel="stylesheet" href="../assets/css/shared/section-extras.css">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css">
+  <link rel="stylesheet" href="../assets/css/shared/display.css">
+  <link rel="stylesheet" href="../assets/css/shared/bridge.css">
+  <link rel="stylesheet" href="../assets/css/shared/channels.css">
+  <link rel="stylesheet" href="../assets/css/shared/carousel.css">
+  <link rel="stylesheet" href="../assets/css/shared/carousel-phone.css">
+  <link rel="stylesheet" href="../assets/css/shared/brief-charts.css">
+  <link rel="stylesheet" href="../assets/css/shared/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/pages/about/evolution.css">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css">
+  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css">
+</head>
+<body>
+
+  <!-- Scroll progress (P-5) — shared chrome, grows L→R, reverses on upscroll -->
+  <div class="progress" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
+
+  <header class="nav" id="navbar">
+    <svg class="nav__defs" aria-hidden="true" focusable="false"><defs><linearGradient id="jds-pl" x1="8" y1="6" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="jds-pr" x1="32" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs></svg>
+    <nav class="nav__inner" role="navigation" aria-label="Primary">
+
+      <button class="nav__hamburger" id="hamburger" type="button"
+              aria-label="Open menu" data-i18n-aria="nav_menu_open" aria-expanded="false" aria-controls="navOverlay">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__brand">
+        <a href="../#top" data-nav-link="#top" class="nav__logo" aria-label="Juan Diego Saire — AI Lab. Home.">
+          <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="nm-l" x1="12" y1="8" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="nm-r" x1="32" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs><path class="mark__spark mark__spark--1" d="M28 4 Q28.8 9.2 34 10 Q28.8 10.8 28 16 Q27.2 10.8 22 10 Q27.2 9.2 28 4 Z"/><path class="mark__spark mark__spark--2" d="M36 2 Q36.9 7.8 43 8.8 Q36.9 9.8 36 15.6 Q35.1 9.8 29 8.8 Q35.1 7.8 36 2 Z"/><path class="mark__spark mark__spark--3" d="M31 6 Q31.6 10 35.6 10.6 Q31.6 11.2 31 15.2 Q30.4 11.2 26.4 10.6 Q30.4 10 31 6 Z"/><rect class="mark__rim" x="20" y="6" width="24" height="6"/><polygon points="24,12 32,12 32,58 8,58 8,51 24,24" fill="url(#nm-l)"/><polygon points="32,12 40,12 40,24 56,51 56,58 32,58" fill="url(#nm-r)"/><polygon points="24,24 32,12 32,28 14,53" fill="#FFFFFF" fill-opacity="0.18"/><path class="mark__core" d="M32 28 Q33.2 39 44 40.5 Q33.2 42 32 53 Q30.8 42 20 40.5 Q30.8 39 32 28 Z" fill="#FFFFFF"/></svg>
+          <span class="nav__wordmark">JD·SAIRE <small data-i18n="chrome_wordmark_sub">AI Lab</small></span>
+        </a>
+      </div>
+
+      <!-- CENTER nav links -->
+      <div class="nav__center">
+        <div class="nav__dropdown">
+          <button class="nav__link nav__work-trigger" id="workTrigger" type="button"
+                  aria-expanded="false" aria-controls="workMenu">
+            <span data-i18n="nav_briefs">Briefs</span>
+            <span class="nav__work-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav__menu nav__menu--briefs" id="workMenu" role="menu" aria-label="Briefs" data-i18n-aria="nav_briefs" hidden>
+            <a class="nav__card" role="menuitem" href="../work/accreditapass/" data-nav-work="accreditapass/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span class="nav__card-name">AccreditaPass</span><span class="nav__card-tag" data-i18n="nav_tag_1">Sports</span></a>
+            <a class="nav__card" role="menuitem" href="../work/trust-verify-brief/" data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span class="nav__card-name">Trust &amp; Verify</span><span class="nav__card-tag" data-i18n="nav_tag_2">Banking</span></a>
+            <a class="nav__card" role="menuitem" href="../work/airport/" data-nav-work="airport/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span class="nav__card-name">TUUA Transfer</span><span class="nav__card-tag" data-i18n="nav_tag_3">Airport</span></a>
+            <a class="nav__card" role="menuitem" href="../work/portfolio-evolution/" data-nav-work="portfolio-evolution/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span class="nav__card-name">Portfolio</span><span class="nav__card-tag" data-i18n="nav_tag_4">Software</span></a>
+          </div>
+        </div>
+        <a href="../resume/" data-nav-page="resume/" class="nav__link" data-i18n="nav_resume">Résumé</a>
+        <a href="../history/" data-nav-page="history/" class="nav__link" data-i18n="nav_evolution" aria-current="page">History</a>
+        <a href="../design-system/" data-nav-page="design-system/" class="nav__link" data-i18n="nav_design_system">Design System</a>
+      </div>
+
+      <!-- RIGHT utility -->
+      <div class="nav__utility">
+        <div class="nav__util">
+          <button class="nav__util-btn" id="themeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="themeMenu" aria-label="Theme" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="themeMenu" role="group" aria-label="Theme" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="themeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Dark theme" data-i18n-aria="theme_dark_name" title="Dark" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Dark</span></button>
+            <button class="nav__theme-opt nav__util-row" id="themeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Light theme" data-i18n-aria="theme_light_name" title="Light" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Light</span></button>
+          </div>
+        </div>
+        <div class="nav__util">
+          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="langPanel" role="listbox" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
+            <button class="nav__lang-option nav__util-row nav__lang-option--active" type="button" role="option" aria-selected="true" data-lang="ES">ES</button>
+            <button class="nav__lang-option nav__util-row" type="button" role="option" aria-selected="false" data-lang="EN">EN</button>
+          </div>
+        </div>
+        <a class="nav__contact" href="../contact/" data-nav-page="contact/"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="nav__overlay" id="navOverlay" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+
+    <div class="nav__overlay-header">
+      <a href="../#top" data-nav-link="#top" class="nav__overlay-logo" aria-label="Juan Diego Saire — AI Lab. Home.">
+        <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="om-l" x1="12" y1="8" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="om-r" x1="32" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs><path class="mark__spark mark__spark--1" d="M28 4 Q28.8 9.2 34 10 Q28.8 10.8 28 16 Q27.2 10.8 22 10 Q27.2 9.2 28 4 Z"/><path class="mark__spark mark__spark--2" d="M36 2 Q36.9 7.8 43 8.8 Q36.9 9.8 36 15.6 Q35.1 9.8 29 8.8 Q35.1 7.8 36 2 Z"/><path class="mark__spark mark__spark--3" d="M31 6 Q31.6 10 35.6 10.6 Q31.6 11.2 31 15.2 Q30.4 11.2 26.4 10.6 Q30.4 10 31 6 Z"/><rect class="mark__rim" x="20" y="6" width="24" height="6"/><polygon points="24,12 32,12 32,58 8,58 8,51 24,24" fill="url(#om-l)"/><polygon points="32,12 40,12 40,24 56,51 56,58 32,58" fill="url(#om-r)"/><polygon points="24,24 32,12 32,28 14,53" fill="#FFFFFF" fill-opacity="0.18"/><path class="mark__core" d="M32 28 Q33.2 39 44 40.5 Q33.2 42 32 53 Q30.8 42 20 40.5 Q30.8 39 32 28 Z" fill="#FFFFFF"/></svg>
+        <span class="nav__wordmark">JD·SAIRE <small data-i18n="chrome_wordmark_sub">AI Lab</small></span>
+      </a>
+      <button class="nav__overlay-close" id="overlayClose" aria-label="Close menu" data-i18n-aria="nav_menu_close">&#215;</button>
+    </div>
+
+    <nav class="nav__overlay-links" aria-label="Mobile navigation">
+      <div class="nav__drawer-pages">
+        <div class="nav__overlay-group">
+          <button class="nav__overlay-link nav__overlay-work-trigger" id="overlayWorkTrigger" type="button"
+                  aria-expanded="false" aria-controls="overlayWorkMenu">
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-grid__t1"><polygon points="8,8 29,8 29,29 8,29" fill="url(#jds-pl)"/><polygon points="8,8 29,8 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path d="M18.5 12 Q19.1 17.5 24.5 18.5 Q19.1 19.5 18.5 25 Q17.9 19.5 12.5 18.5 Q17.9 17.5 18.5 12 Z" fill="#FFFFFF"/></g><g class="p-part ico-grid__t2"><polygon points="35,8 56,8 56,29 35,29" fill="url(#jds-pr)"/><rect class="p-rim" x="35" y="8" width="21" height="4"/></g><g class="p-part ico-grid__t3"><polygon points="8,35 29,35 29,56 8,56" fill="url(#jds-pr)"/><polygon points="8,35 29,35 8,56" fill="#FFFFFF" fill-opacity="0.12"/></g><g class="p-part ico-grid__t4"><polygon points="35,35 56,35 56,56 35,56" fill="url(#jds-pl)"/></g></svg><span data-i18n="nav_briefs">Briefs</span></span>
+          </button>
+          <div class="nav__overlay-submenu" id="overlayWorkMenu" role="menu" aria-label="Briefs">
+            <a class="nav__overlay-subitem" role="menuitem" href="../work/accreditapass/"      data-nav-work="accreditapass/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span data-i18n="nav_card1_label">ACCREDITAPASS · SPORTS</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../work/trust-verify-brief/"          data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span data-i18n="nav_card2_label">TRUST &amp; VERIFY · BANKING</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../work/airport/"             data-nav-work="airport/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span data-i18n="nav_card3_label">TUUA TRANSFER · AIRPORT</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../work/portfolio-evolution/" data-nav-work="portfolio-evolution/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_card4_label">PORTFOLIO · SOFTWARE</span></a>
+          </div>
+        </div>
+        <a href="../resume/" data-nav-page="resume/" class="nav__overlay-link">
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span data-i18n="nav_resume">Résumé</span></span>
+        </a>
+        <a href="../history/" data-nav-page="history/" class="nav__overlay-link" aria-current="page">
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_evolution">History</span></span>
+        </a>
+        <a href="../design-system/" data-nav-page="design-system/" class="nav__overlay-link">
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 C16 7 6 18.8 6 33 C6 47.2 16.5 57 32 57 Z" fill="url(#jds-pl)"/><path d="M32 7 C48.5 7 58 17.2 58 29.8 C58 36.8 53.2 40.5 47.2 40.5 L43.2 40.5 C39.4 40.5 37.8 43 37.8 46.2 C37.8 48.2 38.8 49.8 39.8 51.2 C41 52.8 40.8 55 38.8 56.2 C37 57 34.6 57 32 57 Z" fill="url(#jds-pr)"/><path d="M32 7 C16 7 6 18.8 6 33 L32 28 Z" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-rim-stroke" d="M15.5 14 C20.5 10 26.2 8.4 32 8.4 C38 8.4 43.8 10.2 48.5 14" fill="none" stroke-width="3" stroke-linecap="square"/><circle class="p-part ico-pal__d1" cx="16.8" cy="35" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d2" cx="21.8" cy="21.5" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d3" cx="35.5" cy="18" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d4" cx="47.2" cy="26.5" r="4.5" fill="#FFFFFF"/><path d="M25.5 43.5 Q26.1 47.5 30 48 Q26.1 48.5 25.5 52.5 Q24.9 48.5 21 48 Q24.9 47.5 25.5 43.5 Z" fill="#FFFFFF" fill-opacity="0.92"/></svg><span data-i18n="nav_design_system">Design System</span></span>
+        </a>
+        <a href="../contact/" data-nav-page="contact/" class="nav__overlay-link">
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-mail__spark" d="M32 4 Q32.8 8.8 37.5 9.5 Q32.8 10.2 32 15 Q31.2 10.2 26.5 9.5 Q31.2 8.8 32 4 Z"/><polygon points="6,16 32,16 32,52 6,52" fill="url(#jds-pl)"/><polygon points="32,16 58,16 58,52 32,52" fill="url(#jds-pr)"/><polygon class="p-rim" points="6,16 58,16 32,37"/><polyline points="8,18 32,37 56,18" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/><path class="p-part ico-mail__core" d="M32 29 Q33 36 40 37 Q33 38 32 45 Q31 38 24 37 Q31 36 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_cta">Contact</span></span>
+        </a>
+      </div>
+      <div class="nav__drawer-foot">
+        <a class="nav__drawer-feedback" href="../feedback/" data-nav-page="feedback/" data-i18n="nav_send_feedback">Send Feedback</a>
+        <div class="nav__drawer-utils">
+        <div class="nav__util nav__util--up">
+          <button class="nav__util-btn" id="overlayThemeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayThemeMenu" aria-label="Theme" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayThemeMenu" role="group" aria-label="Theme" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Dark theme" data-i18n-aria="theme_dark_name" title="Dark" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Dark</span></button>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Light theme" data-i18n-aria="theme_light_name" title="Light" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Light</span></button>
+          </div>
+        </div>
+        <div class="nav__util nav__util--up">
+          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayLang" role="listbox" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
+            <button class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" type="button" role="option" aria-selected="true" data-lang="ES">ES</button>
+            <button class="nav__overlay-lang-option nav__util-row" type="button" role="option" aria-selected="false" data-lang="EN">EN</button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+
+  <!-- ============================================================
+       BRIDGE 1 — Onboarding · bilingual portrait + Canva-highlight heading
+       Relocated from Main (S10C); opens the About page.
+       Anchor: #bridge1-onboarding
+       ============================================================ -->
+
+  <!-- ============================================================
+       ARC 01 · LAB — anchor #lab (PR43B-Q2): manifesto carousel, milestones, figures (chassis B v2, PR43B-Q15).
+       Copy: ABOUT-COPY-LOCK-v1_0, injected (PR42-Q41).
+       ============================================================ -->
+  <section class="section arc arc--lab" id="lab" aria-labelledby="lab-h">
+    <div class="section__inner">
+      <p class="ah-label" data-i18n="about_lab_h_date">Since Oct 2025</p>
+      <h1 class="ah" id="lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n1">LAB</span> <em class="ah__hook" data-i18n="about_lab_h_k1">OPEN.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n2">BUILDS</span> <em class="ah__hook" data-i18n="about_lab_h_k2">GO LIVE.</em></span></h1>
+      <p class="ah-sub"><span class="bridge__heading" data-i18n="about_arc_lab_h">Welcome to my R&amp;D Lab.</span></p>
+      <div class="org" id="lab-manifesto">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_lab_m_eb">THE MANIFESTO</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_lab_m_verdict" id="lab-m-v">Real software – zero noise.</h3>
+          <p class="section__lede" data-i18n="about_lab_m_lede">How the lab works and where it goes.</p>
+        </div>
+          <div class="dl" data-dl="lab">
+            <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="lab-m-v" tabindex="0">
+              <ol class="dl__track">
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s1-desk.svg" alt="Workspace desk with a notebook, coffee, and an open laptop in Lima." data-i18n-alt="about_lab_s1_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s1_l">My operation</p><h3 class="dl__title" data-i18n="about_lab_s1_t">An independent product lab</h3><p class="dl__body" data-i18n="about_lab_s1_x">I work on my own, designing, coding, and publishing complete web solutions with a rigorous standard of execution.</p><a class="dl__cta" href="#lab-timeline"><span class="dl__cta-l" data-i18n="about_lab_s1_cta">Explore builds</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s2-review.svg" alt="A written prompt guides an AI that drafts code changes; a review lens approves them." data-i18n-alt="about_lab_s2_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s2_l">My method</p><h3 class="dl__title" data-i18n="about_lab_s2_t">AI direction and code review</h3><p class="dl__body" data-i18n="about_lab_s2_x">I direct each build's architecture, audit generated code, and fine-tune the exact lines needed for delivery.</p><a class="dl__cta" href="https://github.com/jdsaire" target="_blank" rel="noopener noreferrer"><span class="dl__cta-l" data-i18n="about_lab_s2_cta">View code on GitHub</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s3-room.svg" alt="A rising path of blocks leads from a laptop to corporate towers." data-i18n-alt="about_lab_s3_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s3_l">My next chapter</p><h3 class="dl__title" data-i18n="about_lab_s3_t">Back to the corporate league</h3><p class="dl__body" data-i18n="about_lab_s3_x">I bring built and tested methods to Product, AI, or New Business leadership teams tackling ambitious targets.</p><a class="dl__cta" href="../contact/"><span class="dl__cta-l" data-i18n="about_lab_s3_cta">Start a conversation</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              </ol>
+            </div>
+            <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+          </div>
+      </div>
+      <div class="org" id="lab-timeline">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_lab_t_eb">THE MILESTONES</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_lab_t_verdict" id="lab-t-v">New testament.</h3>
+          <p class="section__lede" data-i18n="about_lab_t_lede">My digital footprint.</p>
+        </div>
+          <div class="tl" data-tl>
+            <div class="jr-controls" hidden>
+              <div class="jr-select">
+                <label class="jr-select__label" for="lab-filter" data-i18n="about_jr_filter_group_label">Filter by category</label>
+                <div class="jr-select__wrap">
+                  <select class="jr-select__control tl__filter" id="lab-filter">
+                  <option value="all" data-i18n="about_jr_filter_all">All</option>
+                  <option value="build" data-i18n="about_jr_filter_build">Build</option>
+                  <option value="credential" data-i18n="about_jr_filter_credential">Credential</option>
+                  </select>
+                </div>
+              </div>
+              <div class="jr-countrow">
+                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">12 of 12</p>
+              </div>
+            </div>
+            <div class="jr-track">
+              <span class="jr-fill" aria-hidden="true"></span>
+              <ol class="timeline jr-sequence" role="list">
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20251210" data-ord="1">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_mck_period">10 Dec 2025</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/forward.webp"
+                alt="McKinsey.org Forward Program" data-i18n-alt="about_jr_cred_mck_alt"
+                width="320" height="320" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-1">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_mck_title">McKinsey.org Forward Program</h4>
+                <p class="jr-sub" data-i18n="about_jr_mck_meta">McKinsey.org</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-1">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/2ac22836-7de6-483c-8787-bd416905a68e/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_mck_title" aria-label="McKinsey.org Forward Program">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260317" data-ord="2">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_gai_period">17 Mar 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/google-ai.webp"
+                alt="Google AI Professional Certificate" data-i18n-alt="about_jr_cred_gai_alt"
+                width="320" height="287" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-2">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_gai_title">Google AI Professional Cert.</h4>
+                <p class="jr-sub" data-i18n="about_jr_gai_meta">Coursera</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-2">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/d6a88f66-ff89-43fc-8ee7-62067874ac01/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_gai_title" aria-label="Google AI Professional Cert.">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260430" data-ord="3">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_gux_period">30 Apr 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/google-ux.webp"
+                alt="Google UX Design Professional Certificate (v3)" data-i18n-alt="about_jr_cred_gux_alt"
+                width="320" height="268" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-3">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_gux_title">Google UX Design Professional Cert. (v.3)</h4>
+                <p class="jr-sub" data-i18n="about_jr_gux_meta">Coursera</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-3">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/76456ab7-c694-48c0-ab03-0be6036b085a/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_gux_title" aria-label="Google UX Design Professional Cert. (v.3)">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20260706" data-ord="4">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_single_period">24 Apr 2026 – 04 Jul 2026</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-4">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_single_title">Single-page portfolio (v1)</h4>
+                <p class="jr-sub" data-i18n="about_jr_single_meta">Live · two repositories</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-4">
+              <p class="timeline__body" data-i18n="about_jr_single_body">Vanilla HTML/CSS/JS, token-based visual system, bilingual i18n, WCAG AA. 32 active build-days across a 71-day window and 52 pull requests.</p>
+              <p class="jr-links">
+              <a class="jr-link" href="https://github.com/jdsaire/jdigital" target="_blank" rel="noopener noreferrer">jdsaire/jdigital</a>
+              <a class="jr-link" href="https://github.com/jdsaire/legacy-desops" target="_blank" rel="noopener noreferrer">jdsaire/legacy-desops</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20260731" data-ord="5">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_tv_period">Jul 2026</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-5">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_tv_title">Trust &amp; Verify App — Payments</h4>
+                <p class="jr-sub" data-i18n="about_jr_tv_meta">Live · repository</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-5">
+              <p class="timeline__body" data-i18n="about_jr_tv_body">React and TypeScript build with simulated data to verify payments. Secure keypad, double-click prevention, 45/45 tests in 6 fraud cases, 5 CI checks.</p>
+              <p class="jr-links">
+              <a class="jr-link" href="https://github.com/jdsaire/trust-verify" target="_blank" rel="noopener noreferrer">jdsaire/trust-verify</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260804" data-ord="6">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_msfe_period">4 Aug 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/microsoft-front.webp"
+                alt="Microsoft Front-End Developer Professional Certificate" data-i18n-alt="about_jr_cred_msfe_alt"
+                width="320" height="318" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-6">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_msfe_title">Microsoft Front-End Dev. Professional Cert.</h4>
+                <p class="jr-sub" data-i18n="about_jr_msfe_meta">Coursera</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-6">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/0555708f-acca-44d2-ad7a-d11b1a62b750/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_msfe_title" aria-label="Microsoft Front-End Dev. Professional Cert.">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260805" data-ord="7">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_gpy_period">5 Aug 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/google-python.webp"
+                alt="Google Data Analysis with Python" data-i18n-alt="about_jr_cred_gpy_alt"
+                width="320" height="268" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-7">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_gpy_title">Google Data Analysis with Python</h4>
+                <p class="jr-sub" data-i18n="about_jr_gpy_meta">Coursera</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-7">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/99989940-aa29-4b62-8e50-1b76c50a8ba8/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_gpy_title" aria-label="Google Data Analysis with Python">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260824" data-ord="8">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_c101_period">24 Aug 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/academy-101.webp"
+                alt="Claude 101" data-i18n-alt="about_jr_cred_c101_alt"
+                width="304" height="320" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-8">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_c101_title">Claude 101</h4>
+                <p class="jr-sub" data-i18n="about_jr_c101_meta">Claude Academy</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-8">
+              <p class="jr-links">
+              <a class="jr-link" href="https://academy.claude.com/verify/21f9308f4917a741aec5ca4d4ac4417e" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_c101_title" aria-label="Claude 101">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260824" data-ord="9">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_ccow_period">24 Aug 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/academy-cowork.webp"
+                alt="Introduction to Claude Cowork" data-i18n-alt="about_jr_cred_ccow_alt"
+                width="304" height="320" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-9">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_ccow_title">Introduction to Claude Cowork</h4>
+                <p class="jr-sub" data-i18n="about_jr_ccow_meta">Claude Academy</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-9">
+              <p class="jr-links">
+              <a class="jr-link" href="https://academy.claude.com/verify/6ba66ec6525a2fdbe7a36c5e3b6f3cf1" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_ccow_title" aria-label="Introduction to Claude Cowork">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20260824" data-ord="10">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_ccod_period">24 Aug 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/academy-code-101.webp"
+                alt="Claude Code 101" data-i18n-alt="about_jr_cred_ccod_alt"
+                width="304" height="320" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-10">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_ccod_title">Claude Code 101</h4>
+                <p class="jr-sub" data-i18n="about_jr_ccod_meta">Claude Academy</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-10">
+              <p class="jr-links">
+              <a class="jr-link" href="https://academy.claude.com/verify/e68a4264bac9b5a2fa7a31a52ccf0891" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_ccod_title" aria-label="Claude Code 101">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20260830" data-ord="11">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_accredita_period">Jul 2026 – 30 Aug 2026</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-11">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_accredita_title">AccreditaPass App — 2026 World Cup</h4>
+                <p class="jr-sub" data-i18n="about_jr_accredita_meta">Live · repository</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-11">
+              <p class="timeline__body" data-i18n="about_jr_accredita_body">Press-accreditation companion (2026 World Cup, simulated data). Blazor on .NET 10, optional Web API, 512 front-end and 33 back-end automated tests.</p>
+              <p class="jr-links">
+              <a class="jr-link" href="https://github.com/jdsaire/accreditapass" target="_blank" rel="noopener noreferrer">jdsaire/accreditapass</a>
+              <a class="jr-link" href="https://jdsaire.github.io/accreditapass/" target="_blank" rel="noopener noreferrer">jdsaire.github.io/accreditapass</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="99999999" data-ord="12">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_apex_period">Present</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-12">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_apex_title">Multi-page portfolio (v2)</h4>
+                <p class="jr-sub" data-i18n="about_jr_apex_meta">Live · repository</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-12">
+              <p class="timeline__body" data-i18n="about_jr_apex_body">This site – developed and governed end-to-end.</p>
+              <p class="jr-links">
+              <a class="jr-link" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">jdsaire/designops</a>
+              </p>
+            </div>
+          </div>
+        </li>
+              </ol>
+            </div>
+            <p class="jr-empty tl__empty" hidden data-i18n="about_jr_empty">No items in this category.</p>
+          </div>
+      </div>
+      <div class="org" id="lab-figures">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_lab_f_eb">THE DASHBOARD</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_lab_f_verdict" id="lab-f-v">The lab in numbers.</h3>
+          <p class="section__lede" data-i18n="about_lab_f_lede">Proof against frauds.</p>
+        </div>
+          <div class="hlr hlr--3">
+            <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">The figures</span><ul class="hl__list">
+              <li class="hl__item"><span class="hl__n">3</span><span class="viz"><span class="viz__big">3</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f1_l">Live builds</span><span class="hl__x" data-i18n="about_lab_f1_x">Each build is ready for live interaction.</span></span></li>
+              <li class="hl__item"><span class="hl__n">3</span><span class="viz"><span class="viz__big">3</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f2_l">Tech stacks</span><span class="hl__x" data-i18n="about_lab_f2_x">A distinct tech stack for each build.</span></span></li>
+              <li class="hl__item"><span class="hl__n">1</span><span class="viz"><span class="viz__big">1</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f3_l">Year of applied AI</span><span class="hl__x" data-i18n="about_lab_f3_x">Building with AI since October 2025.</span></span></li>
+            </ul></div>
+            <div class="hlr__baton"><span data-i18n="ui_dash_means">What it means</span></div>
+            <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="about_lab_ins1"><strong>Technical range without boilerplate.</strong> Each build adopted a tailored architecture to solve specific issues.</p><p class="ins" data-i18n-html="about_lab_ins2"><strong>Technical transparency.</strong> Source repositories and deployments are public so audits are possible.</p></div>
+          </div>
+      </div>
+      <!-- the rule between the arcs (a divider only: the index stays) (PR43-Q18; the briefs' closing rule, shared/brief-index.css) -->
+      <div class="arc-th" role="separator" aria-labelledby="arc-th-t"><span class="arc-th__t" id="arc-th-t" data-i18n="about_threshold">The threshold</span><span class="arc-th__end" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ARC 02 · PRE-LAB — anchor #pre-lab (PR43B-Q23)
+       ============================================================ -->
+  <section class="section arc arc--pre-lab" id="pre-lab" aria-labelledby="pre-lab-h">
+    <div class="section__inner">
+      <p class="ah-label" data-i18n="about_pre_h_date">Up to 2025</p>
+      <h2 class="ah" id="pre-lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n1">RIGOR</span> <em class="ah__hook" data-i18n="about_pre_h_k1">EARNED.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n2">IMPACT</span> <em class="ah__hook" data-i18n="about_pre_h_k2">MEASURED.</em></span></h2>
+      <p class="ah-sub"><span class="bridge__heading" data-i18n="about_arc_pre_h">The Pre-Lab era.</span></p>
+      <div class="org" id="pre-lab-manifesto">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_pre_m_eb">THE LEGACY</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_pre_m_verdict" id="pre-lab-m-v">Closed cycles.</h3>
+          <p class="section__lede" data-i18n="about_pre_m_lede">The pre-lab chapters.</p>
+        </div>
+          <div class="dl" data-dl="pre">
+            <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="pre-lab-m-v" tabindex="0">
+              <ol class="dl__track">
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s1-tarmac.svg" alt="Technical closeout meeting by windows overlooking the airport tarmac." data-i18n-alt="about_pre_s1_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s1_l">The peak</p><h3 class="dl__title" data-i18n="about_pre_s1_t">Payment mockup for the new terminal</h3><p class="dl__body" data-i18n="about_pre_s1_x">I designed and evaluated the passenger fee experience, concluding my technical role upon handoff to airport IT.</p><a class="dl__cta" href="../work/airport/"><span class="dl__cta-l" data-i18n="about_pre_s1_cta">Explore project</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s2-office.svg" alt="A natural-gas plant and an airport control tower, joined by one line." data-i18n-alt="about_pre_s2_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s2_l">The industries</p><h3 class="dl__title" data-i18n="about_pre_s2_t">Operations in critical assets</h3><p class="dl__body" data-i18n="about_pre_s2_x">Experience in projects at natural-gas plant, and the design of an airport payment channel sized for 4 million+ passengers a year.</p><a class="dl__cta" href="#pre-lab-figures"><span class="dl__cta-l" data-i18n="about_pre_s2_cta">See the dashboard</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
+                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s3-classroom.svg" alt="A lecturer among students; a screen projects a web page, an app and code." data-i18n-alt="about_pre_s3_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s3_l">The classroom</p><h3 class="dl__title" data-i18n="about_pre_s3_t">Six years in university classrooms</h3><p class="dl__body" data-i18n="about_pre_s3_x">After my MBA, I lectured at two Peruvian universities, in person and remotely.</p><a class="dl__cta" href="../contact/"><span class="dl__cta-l" data-i18n="about_pre_s3_cta">Invite me to teach</span><span class="dl__cta-i" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+              </li>
+              </ol>
+            </div>
+            <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+          </div>
+      </div>
+      <div class="org" id="pre-lab-timeline">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_pre_t_eb">THE MILESTONES</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_pre_t_verdict" id="pre-lab-t-v">Grounding and scale.</h3>
+          <p class="section__lede" data-i18n="about_pre_t_lede">The old testament.</p>
+        </div>
+          <div class="tl" data-tl>
+            <div class="jr-controls">
+              <div class="jr-select">
+                <label class="jr-select__label" for="pre-filter" data-i18n="about_jr_filter_group_label">Filter by category</label>
+                <div class="jr-select__wrap">
+                  <select class="jr-select__control tl__filter" id="pre-filter">
+                  <option value="all" data-i18n="about_jr_filter_all">All</option>
+                  <option value="formation" data-i18n="about_jr_filter_formation">Formation</option>
+                  <option value="work" data-i18n="about_jr_filter_work">Work</option>
+                  <option value="build" data-i18n="about_jr_filter_build">Build</option>
+                  <option value="credential" data-i18n="about_jr_filter_credential">Credential</option>
+                  </select>
+                </div>
+              </div>
+              <div class="jr-countrow">
+                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">13 of 13</p>
+              </div>
+            </div>
+            <div class="jr-track">
+              <span class="jr-fill" aria-hidden="true"></span>
+              <ol class="timeline jr-sequence" role="list">
+        <li class="timeline__item jr-item" data-class="formation" data-sort="20100000" data-ord="1">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_formation">Formation</span>
+              <span class="jr-period" data-i18n="about_jr_esan_deg_period">2010 – 2014</span>
+              <span class="jr-mark" data-mark="esan"><img class="jr-mark__img" src="../assets/img/logos/1__esan-bw.png"
+                alt="ESAN University" data-i18n-alt="about_jr_mark_esan_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-1">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_esan_deg_title">Industrial Engineering</h4>
+                <p class="jr-sub" data-i18n="about_jr_esan_deg_meta">Degree · ESAN University</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-1">
+              <p class="timeline__body" data-i18n="about_jr_esan_deg_body">Systems and process grounding at Universidad ESAN in Lima, Peru.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="work" data-sort="20150500" data-ord="2">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_work">Work</span>
+              <span class="jr-period" data-i18n="about_jr_hunt_period">May 2015 – Apr 2016</span>
+              <span class="jr-mark" data-mark="hunt"><img class="jr-mark__img" src="../assets/img/logos/6__hunt-bw.png"
+                alt="Hunt LNG" data-i18n-alt="about_jr_mark_hunt_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-2">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_hunt_title">Projects and Contracts Intern</h4>
+                <p class="jr-sub" data-i18n="about_jr_hunt_meta">Internship · Hunt LNG</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-2">
+              <p class="timeline__body" data-i18n="about_jr_hunt_body">Quality control across 35 projects at South America's first natural-gas liquefaction plant.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="formation" data-sort="20160000" data-ord="3">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_formation">Formation</span>
+              <span class="jr-period" data-i18n="about_jr_centrum_period">2016 – 2017</span>
+              <span class="jr-mark" data-mark="centrum"><img class="jr-mark__img" src="../assets/img/logos/2__centrum-bw.png"
+                alt="CENTRUM PUCP" data-i18n-alt="about_jr_mark_centrum_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-3">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_centrum_title">Tricontinental MBA</h4>
+                <p class="jr-sub" data-i18n="about_jr_centrum_meta">Full-time · CENTRUM PUCP</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-3">
+              <p class="timeline__body" data-i18n="about_jr_centrum_body">MBA taught in English to a cohort of 12 students. Order of Merit: 1.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="formation" data-sort="20170100" data-ord="4">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_formation">Formation</span>
+              <span class="jr-period" data-i18n="about_jr_uvic_period">Jan 2017 – Mar 2017</span>
+              <span class="jr-mark" data-mark="uvic"><img class="jr-mark__img" src="../assets/img/logos/3__uvic-bw.png"
+                alt="University of Victoria" data-i18n-alt="about_jr_mark_uvic_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-4">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_uvic_title">MBA exchange term 1</h4>
+                <p class="jr-sub" data-i18n="about_jr_uvic_meta">Canada · University of Victoria</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-4">
+              <p class="timeline__body" data-i18n="about_jr_uvic_body">Coursework: 'Global Leadership and Cultural Intelligence', 'Language, Communication &amp; Global Business', and others.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="formation" data-sort="20170400" data-ord="5">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_formation">Formation</span>
+              <span class="jr-period" data-i18n="about_jr_maas_period">Apr 2017 – May 2017</span>
+              <span class="jr-mark" data-mark="um"><img class="jr-mark__img" src="../assets/img/logos/4__um-bw.png"
+                alt="Maastricht University" data-i18n-alt="about_jr_mark_um_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-5">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_maas_title">MBA exchange term 2</h4>
+                <p class="jr-sub" data-i18n="about_jr_maas_meta">Netherlands · Maastricht University</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-5">
+              <p class="timeline__body" data-i18n="about_jr_maas_body">Coursework: 'European Business Context', 'Europe's Entrepreneurial Environment', and 'Mandarin Chinese II'.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="work" data-sort="20180300" data-ord="6">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_work">Work</span>
+              <span class="jr-period" data-i18n="about_jr_esan_lec_period">Mar 2018 – Feb 2024</span>
+              <span class="jr-mark" data-mark="esan"><img class="jr-mark__img" src="../assets/img/logos/1__esan-bw.png"
+                alt="ESAN University" data-i18n-alt="about_jr_mark_esan_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-6">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_esan_lec_title">Part-Time Lecturer</h4>
+                <p class="jr-sub" data-i18n="about_jr_esan_lec_meta">Contract · ESAN University</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-6">
+              <p class="timeline__body" data-i18n="about_jr_esan_lec_body">Calculus I, Creative Processes and other courses to 1,200+ undergraduate students and military cadets.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20181114" data-ord="7">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_bgs_period">14 Nov 2018</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/bgs-member.webp"
+                alt="Beta Gamma Sigma" data-i18n-alt="about_jr_cred_bgs_alt"
+                width="320" height="202" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-7">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_bgs_title">Lifetime Membership</h4>
+                <p class="jr-sub" data-i18n="about_jr_bgs_meta">Beta Gamma Sigma</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-7">
+              <p class="timeline__body" data-i18n="about_jr_bgs_body">Inducted on academic merit through CENTRUM PUCP Business School. Membership record: CH-5231…385.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="work" data-sort="20190100" data-ord="8">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_work">Work</span>
+              <span class="jr-period" data-i18n="about_jr_utec_period">Jan 2019 – Dec 2022</span>
+              <span class="jr-mark" data-mark="utec"><img class="jr-mark__img" src="../assets/img/logos/9__utec-bw.png"
+                alt="UTEC" data-i18n-alt="about_jr_mark_utec_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-8">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_utec_title">Part-Time Lecturer</h4>
+                <p class="jr-sub" data-i18n="about_jr_utec_meta">Contract · UTEC</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-8">
+              <p class="timeline__body" data-i18n="about_jr_utec_body">Guided 29 teams across 11 sections and 3 levels of UX projects, fostering Community of Practice environments.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="formation" data-sort="20210000" data-ord="9">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_formation">Formation</span>
+              <span class="jr-period" data-i18n="about_jr_hec_period">2021 – 2023</span>
+              <span class="jr-mark" data-mark="hec"><img class="jr-mark__img" src="../assets/img/logos/hec-montreal-square.svg"
+                alt="HEC Montréal" data-i18n-alt="about_jr_mark_hec_alt"
+                width="1127" height="1127" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-9">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_hec_title">MicroMasters in UX Design and Evaluation</h4>
+                <p class="jr-sub" data-i18n="about_jr_hec_meta">Online · HEC Montréal</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-9">
+              <p class="timeline__body" data-i18n="about_jr_hec_body">Prototyping, data analysis and UX management, advancing strategy into Design Research.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-skip hidden data-class="credential" data-sort="20220203" data-ord="10">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_ibm_period">3 Feb 2022</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/ibm-design.webp"
+                alt="Basic Principles of Design" data-i18n-alt="about_jr_cred_ibm_alt"
+                width="320" height="301" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-10">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_ibm_title">Basic Principles of Design</h4>
+                <p class="jr-sub" data-i18n="about_jr_ibm_meta">IBM-SkillsBuild</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-10">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/76fc4e6a-5aa1-4aa3-98de-c80ab3e2e0c5/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_ibm_title" aria-label="Basic Principles of Design">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20241031" data-ord="11">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_limafly_period">Feb 2024 – Oct 2024</span>
+              <span class="jr-mark jr-mark--platform" data-mark="figma"><img class="jr-mark__img" src="../assets/img/logos/figma-mark.svg"
+                alt="Figma" data-i18n-alt="about_jr_mark_figma_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-11">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_limafly_title">LimaFly App</h4>
+                <p class="jr-sub" data-i18n="about_jr_limafly_meta">Prototype · Figma</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-11">
+              <p class="timeline__body" data-i18n="about_jr_limafly_body">High-fidelity passenger journey prototype built on a design system with visual tokens and variants.</p>
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.figma.com/proto/eKUnb9I5927kDrdXbYrFCJ/LimaFly-Mockup?node-id=3210-4511&amp;starting-point-node-id=3358%3A1824&amp;page-id=2949%3A3524" target="_blank" rel="noopener noreferrer">Figma prototype</a>
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="work" data-sort="20250500" data-ord="12">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_work">Work</span>
+              <span class="jr-period" data-i18n="about_jr_lap_period">May 2025 – Oct 2025</span>
+              <span class="jr-mark" data-mark="lap"><img class="jr-mark__img" src="../assets/img/logos/7__lap-bw.png"
+                alt="Lima Airport Partners" data-i18n-alt="about_jr_mark_lap_alt"
+                width="1024" height="768" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-12">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_lap_title">Processes and Innovation Specialist</h4>
+                <p class="jr-sub" data-i18n="about_jr_lap_meta">Contract · Lima Airport Partners</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-12">
+              <p class="timeline__body" data-i18n="about_jr_lap_body">EVM tracking across 12 innovation projects, 3 agile workshops, and the TUUA mockup I designed for airport IT.</p>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20250830" data-ord="13">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_gpm_period">30 Aug 2025</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/google-pm.webp"
+                alt="Google Project Management Professional Certificate (v2)" data-i18n-alt="about_jr_cred_gpm_alt"
+                width="320" height="269" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="pre-tl-13">
+              <span class="jr-head">
+                <h4 class="timeline__title" data-i18n="about_jr_gpm_title">Google Project Management Professional Cert. (v2)</h4>
+                <p class="jr-sub" data-i18n="about_jr_gpm_meta">Coursera</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="pre-tl-13">
+              <p class="jr-links">
+              <a class="jr-link" href="https://www.credly.com/badges/bfb4e52c-6e32-4ae4-94fa-f2bd42d17fbc/public_url" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_gpm_title" aria-label="Google Project Management Professional Cert. (v2)">View the credential</a>
+              </p>
+            </div>
+          </div>
+        </li>
+              </ol>
+            </div>
+            <p class="jr-empty tl__empty" hidden data-i18n="about_jr_empty">No items in this category.</p>
+          </div>
+      </div>
+      <div class="org" id="pre-lab-figures">
+        <div class="org__head">
+          <div class="section__eyebrow">
+            <span class="section__eyebrow-bar" aria-hidden="true"></span>
+            <p class="section__eyebrow-text" data-i18n="about_pre_f_eb">THE DASHBOARD</p>
+          </div>
+          <h3 class="org__verdict" data-i18n="about_pre_f_verdict" id="pre-lab-f-v">Rigor and reach.</h3>
+          <p class="section__lede" data-i18n="about_pre_f_lede">Proof from industry.</p>
+        </div>
+          <div class="hlr hlr--4">
+            <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">The figures</span><ul class="hl__list">
+              <li class="hl__item"><span class="hl__n">130,000+</span><span class="viz"><span class="viz__big">130,000+</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f1_l">Passengers a month</span><span class="hl__x" data-i18n="about_pre_f1_x">International transfer passengers pay it on airport IT's platform.</span></span></li>
+              <li class="hl__item"><span class="hl__n">3.88/4</span><span class="viz"><span class="viz__big">3.88<span class="viz__of"> / 4</span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f2_l">70 colleagues</span><span class="hl__x" data-i18n="about_pre_f2_x">Rating across 3 agile workshops facilitated at Lima Airport.</span></span></li>
+              <li class="hl__item"><span class="hl__n">1,200+</span><span class="viz"><span class="viz__big">1,200+</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f3_l">Students taught</span><span class="hl__x" data-i18n="about_pre_f3_x">In person and remote, at ESAN.</span></span></li>
+              <li class="hl__item"><span class="hl__n">29</span><span class="viz"><span class="viz__big">29</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f4_l">UX teams guided</span><span class="hl__x" data-i18n="about_pre_f4_x">Design and evaluation projects guided at UTEC.</span></span></li>
+            </ul></div>
+            <div class="hlr__baton"><span data-i18n="ui_dash_means">What it means</span></div>
+            <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="about_pre_ins1"><strong>Hands-on experience before code.</strong> Early career years instilled operational rigor in heavy industry and airport operations.</p><p class="ins" data-i18n-html="about_pre_ins2"><strong>Teaching structured the method.</strong> Lecturing design and processes formed the conceptual clarity to guide technical teams.</p></div>
+          </div>
+      </div>
+      <!-- the closing rule: past it the index folds away before Contact (PR43-Q18; the briefs' closing rule, shared/brief-index.css) -->
+      <hr class="arc-end">
+    </div>
+  </section>
+
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+
+      <div class="footer__grid">
+        <div class="footer__content">
+
+          <div class="footer__close">
+            <span class="section__eyebrow-bar footer__bar" aria-hidden="true"></span>
+            <p class="footer__tagline"><span class="footer__line"><span data-i18n="footer_l1_pre">Tested </span><span class="footer__em" data-i18n="footer_l1_em">concepts</span><span data-i18n="footer_l1_post">.</span></span><span class="footer__line purple"><span data-i18n="footer_l2_pre">Protected </span><span class="footer__em" data-i18n="footer_l2_em">budgets</span><span data-i18n="footer_l2_post">.</span></span></p>
+          </div>
+          <a class="footer__cta" href="../contact/" data-nav-page="contact/">
+            <span data-i18n="chrome_nav_cta">Start a conversation</span>
+            <span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+          </a>
+          <div class="footer__links">
+            <a href="mailto:jd@jdsaire.com" class="cta footer__link">
+              <svg class="footer__icon footer__icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 12 13l8.5-6.5"/><path d="M3 5.5h18v13H3z"/></svg>
+              <span class="cta__label">jd@jdsaire.com</span>
+            </a>
+            <a href="https://linkedin.com/in/jdsaire/" target="_blank" rel="noopener noreferrer" class="cta footer__link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="footer__linkedin-icon" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.852 0-2.136 1.445-2.136 2.939v5.667H9.354V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" fill="currentColor"/></svg>
+              <span class="cta__label" data-i18n="footer_linkedin_short">LinkedIn</span>
+            </a>
+            <a href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer" class="cta footer__link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="footer__icon" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.575.106.785-.25.785-.556 0-.274-.01-1-.015-1.965-3.195.695-3.87-1.54-3.87-1.54-.523-1.33-1.276-1.684-1.276-1.684-1.043-.713.08-.699.08-.699 1.153.081 1.76 1.184 1.76 1.184 1.025 1.757 2.69 1.25 3.345.955.104-.742.4-1.25.728-1.538-2.55-.29-5.234-1.275-5.234-5.673 0-1.253.448-2.278 1.183-3.081-.119-.29-.513-1.458.112-3.04 0 0 .965-.309 3.16 1.177a10.98 10.98 0 0 1 2.877-.387c.976.004 1.96.132 2.877.387 2.194-1.486 3.157-1.177 3.157-1.177.627 1.582.233 2.75.114 3.04.737.803 1.182 1.828 1.182 3.081 0 4.409-2.688 5.38-5.246 5.665.412.355.78 1.056.78 2.128 0 1.537-.014 2.776-.014 3.154 0 .309.207.668.79.555C20.713 21.386 24 17.077 24 12 24 5.73 18.77.5 12 .5Z" fill="currentColor"/></svg>
+              <span class="cta__label" data-i18n="footer_github_short">GitHub</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <nav class="footer__map" aria-label="Site map" data-i18n-aria="footer_map_name">
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_briefs">Briefs</p>
+          <a class="footer__map-link" href="../work/accreditapass/" data-nav-work="accreditapass/">AccreditaPass</a>
+          <a class="footer__map-link" href="../work/trust-verify-brief/" data-nav-work="trust-verify-brief/">Trust &amp; Verify</a>
+          <a class="footer__map-link" href="../work/airport/" data-nav-work="airport/">TUUA Transfer</a>
+          <a class="footer__map-link" href="../work/portfolio-evolution/" data-nav-work="portfolio-evolution/">Portfolio</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_profile">Profile</p>
+          <a class="footer__map-link" href="../history/" data-nav-page="history/" data-i18n="nav_evolution">History</a>
+          <a class="footer__map-link" href="../resume/" data-nav-page="resume/" data-i18n="nav_resume">Résumé</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_forms">Forms</p>
+          <a class="footer__map-link" href="../contact/" data-nav-page="contact/" data-i18n="nav_cta">Contact</a>
+          <a class="footer__map-link" href="../feedback/" data-nav-page="feedback/" data-i18n="nav_feedback">Feedback</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_lab">Lab</p>
+          <a class="footer__map-link" href="../design-system/" data-nav-page="design-system/"><span data-i18n="nav_design_system">Design System</span></a>
+        </div>
+      </nav>
+
+      <div class="footer__strip">
+        <div class="footer__meta legal">
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.6.0</span></span>
+          <ul class="legal__links">
+            <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span data-i18n="legal_privacy">Privacy policy</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalChoices" aria-haspopup="dialog"><span data-i18n="legal_choices">Your privacy choices</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+<!-- Legal overlays (PR #45, AIE-Q26; PR45-Q18, Q23): the site's one overlay (shared/legal.css), opened from the footer row and
+     from links inside sentences; core/legal.js -->
+<div class="legal-dialog" id="legalTerms" role="dialog" aria-modal="true" aria-labelledby="legalTermsT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalTermsT" data-i18n="terms_title">Terms of use</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body" data-i18n-list="terms_body"><p>Personal portfolio with no commercial services. Content does not guarantee:</p><ul><li>Continuous uptime or zero technical flaws,</li><li>Binding professional advice,</li><li>Results from applying its ideas, methods or code.</li></ul><p>External links are reference only, and I'm not responsible for their content. Governed by the laws of Peru.</p></div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalLicense" role="dialog" aria-modal="true" aria-labelledby="legalLicenseT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalLicenseT" data-i18n="license_title">License</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="license_body">© 2026 Juan Diego Saire. All rights reserved. The text, images, design and code of this site and its repository may not be copied or reused without written permission. Third-party names and logos in the case studies belong to their owners and appear only to identify them.</p></div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalPrivacy" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalPrivacyT" data-i18n="privacy_h1">Privacy policy</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body">
+      <p class="legal-dialog__meta" data-i18n="privacy_updated">Last updated: December 2026</p>
+      <h3 data-i18n="privacy_s1_h">Who is responsible</h3>
+      <p data-i18n="privacy_s1_x">This site is run by Juan Diego Saire, an individual based in Lima, Peru. I am responsible for the personal data described here.</p>
+      <h3 data-i18n="privacy_s2_h">What its forms collect</h3>
+      <p data-i18n="privacy_s2_x">Only what you send through its two forms: the contact form (What brings you here?, Full name, Corporate email and Details) and the issue report form (Report category, Affected page, Browser, Device, Details of what happened, Full name and Email). No personal data is collected while you browse.</p>
+      <h3 data-i18n="privacy_s3_h">Why</h3>
+      <p data-i18n="privacy_s3_x">To read what you send, reply to it, and fix what you report. Your data is not used for marketing, newsletters or profiling, and it is never sold.</p>
+      <h3 data-i18n="privacy_s4_h">Who processes it</h3>
+      <p data-i18n="privacy_s4_x">Both forms are delivered by Web3Forms, operated by Web3Creative from India. Under its Data Processing Agreement, Web3Forms stores submissions on Amazon Web Services for up to three years, and its spam filters (CleanTalk and Akismet) receive your IP address and email address. Your message then reaches my inbox, hosted by Google.</p>
+      <h3 data-i18n="privacy_s5_h">Transfers outside Peru</h3>
+      <p data-i18n="privacy_s5_x">Because of these providers, your data is processed outside Peru, including in India, the United States and other regions where they operate. By ticking the consent box on either form, you agree to this transfer.</p>
+      <h3 data-i18n="privacy_s6_h">How long it is kept</h3>
+      <p data-i18n="privacy_s6_x">I keep what you send for as long as our conversation needs it, and delete it from my inbox twelve months after the last reply. The copy held by Web3Forms follows its own three-year limit.</p>
+      <h3 data-i18n="privacy_s7_h">Your rights</h3>
+      <p data-i18n-link="privacy_s7_x|privacy_s7_link" data-href="../feedback/?reason=privacy">You can ask to access, correct or delete your data, or object to its use, under Peru's Personal Data Protection Law (Law 29733), by sending a privacy request from <a href="../feedback/?reason=privacy">the report page</a>. If you are not satisfied with my answer, you can complain to Peru's National Authority for Personal Data Protection.</p>
+      <h3 data-i18n="privacy_s8_h">Cookies and tracking</h3>
+      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">This site sets no cookies, loads no cross-site trackers and measures aggregated page views and referrers through Cloudflare Web Analytics without browser storage or personal identifiers. Your own browser keeps only your theme, language, page text and menu state, and you can clear them from “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Your privacy choices</button>” at the foot of any page.</p>
+      <h3 data-i18n="privacy_s9_h">Changes</h3>
+      <p data-i18n="privacy_s9_x">If this policy changes, the date at the top changes with it.</p>
+    </div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalChoices" role="dialog" aria-modal="true" aria-labelledby="legalChoicesT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalChoicesT" data-i18n="choices_title">Your privacy choices</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="choices_body">No cookies, no cross-site trackers. Traffic counts are aggregated without cookies or personal identifiers, and this device keeps only your theme, language, page text and menu state.</p></div>
+    <div class="legal-dialog__actions">
+      <button type="button" class="cta" data-legal-clear><span class="cta__label" data-i18n="choices_button">Clear my saved preferences</span><span class="cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+      <button type="button" class="cta" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span class="cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+    </div>
+    <p class="legal-dialog__done" role="status" data-legal-done hidden data-i18n="choices_done">Cleared. The site is back to its defaults.</p>
+  </div>
+</div>
+
+  <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
+  <script type="module" src="../assets/js/pages/about/main.js"></script>
+</body>
+</html>

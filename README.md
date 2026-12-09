@@ -4,7 +4,7 @@
 
 I build reliable websites and apps, translating business challenges into tested products using AI.
 
-This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on About](https://jdsaire.com/about/#lab).
+This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on History](https://jdsaire.com/history/#lab).
 
 **How I build.** I direct the AI on what to build and how, then I read the codebase it produced and change the exact lines that need changing. I don't write every line by hand, and I don't claim to build without touching code.
 
@@ -21,14 +21,14 @@ Each brief is one case study, in English and Spanish. The line beside it is the 
 | Brief 03 · TUUA Transfer · airport | [`work/airport/`](work/airport/README.md) | Paying what was never paid — I designed the web prototype of new fee charged by Lima Airport. |
 | Brief 04 · Portfolio · software | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | This web. My web. — How I built and deployed this site with AI, end to end. |
 
-Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resume/README.md) and [Contact](contact/README.md) complete the site, with a page for sending feedback about it ([`feedback/`](feedback/README.md)) and the [Design System](design-system/README.md) behind it, in the navigation bar. Every page switches between English and Spanish, and between a dark and a light theme, and ends on the same footer: the closing call and contacts, a sitemap, and the legal row with the privacy policy and your privacy choices.
+Main ([`index.html`](index.html)), [History](history/README.md), the [Résumé](resume/README.md) and [Contact](contact/README.md) complete the site, with a page for sending feedback about it ([`feedback/`](feedback/README.md)) and the [Design System](design-system/README.md) behind it, in the navigation bar. Every page switches between English and Spanish, and between a dark and a light theme, and ends on the same footer: the closing call and contacts, a sitemap, and the legal row with the privacy policy and your privacy choices.
 
 ## Where everything lives
 
 | Path | What it is |
 |---|---|
 | [`index.html`](index.html), [`i18n/`](i18n/) | Main and its own dictionaries. Main stays at the root, where every path on the site is resolved from |
-| [`about/`](about/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `report/` is a retired address that forwards to `feedback/` |
+| [`history/`](history/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `about/` and `report/` are retired addresses that forward to `history/` and `feedback/` |
 | [`.well-known/`](.well-known/README.md) | Files other software looks for at a fixed address: `security.txt` |
 | [`.github/`](.github/INDEX.md) | Pull-request and user-story issue templates, and repository workflows |
 | [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), [`favicon.ico`](favicon.ico) | Crawler rules, the XML map of the ten canonical pages, and the root fallback icon |
@@ -44,6 +44,7 @@ Main ([`index.html`](index.html)), [About](about/README.md), the [Résumé](resu
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
+| [#90](https://github.com/jdsaire/designops/pull/90) | v1.6.0 | pending merge | Unified faceted electric-purple prism iconography across `>768` Briefs dropdown (4 items in an `SR-7` seamless `1px` hairline grid with `--surface-raised` + `#A100FF` tag chip hover) and `<768` mobile drawer (9 items including History Rewind Clock `H1` and Design System Painter's Palette `D1` with active-only loop gating); sharp `T1` theme glyphs; `C1` kinetic slide-through chevrons across all CTAs; canonical `/about/` -> `/history/` migration with static redirect stub and `sitemap.xml` update; `/design-system/` `01 · Brand & Logo`, `SR-6` single-word headings, `Typeface -> Weights -> Scale` reorder, plus updated `04 · Icons` and `05 · Molecules` | [plan](docs/v4/plans/Plan-v160-PrismIconography.md) · [report](docs/v4/completion-reports/v160-prism-iconography-completion-report.md) |
 | [#87](https://github.com/jdsaire/designops/pull/87) | v1.5.3 | pending merge | WhatsApp-optimized electric-purple AI Lab `og:image` (`1200×630`, `121.2 KB`, `?v=2` cache-busted) on Main with full Open Graph and `summary_large_image` Twitter card metadata, automated `< 180 KB` regression checks, and `v1.5.3` footer colophon | [plan](docs/v4/plans/Plan-v153-MainOgImage.md) · [report](docs/v4/completion-reports/v153-main-og-image-completion-report.md) |
 | [#85](https://github.com/jdsaire/designops/pull/85) | v1.5.2 | 7 Dec 2026 | Purple-gradient AI Lab tile favicon across browser tabs and regenerated root favicon; single-line hover-animated prism beaker navbar lockup (`JD·SAIRE AI LAB`) across all 10 pages with release version moved to the footer legal strip; animated prism beaker in Contact and Feedback success modals; bilingual English and Spanish Main tab title and meta description | [plan](docs/v4/plans/Plan-v152-BrandEmblem.md) · [report](docs/v4/completion-reports/v152-brand-emblem-completion-report.md) |
 | [#75](https://github.com/jdsaire/designops/pull/75) | v1.5.1 | 6 Dec 2026 | Paired dark and light square JD monogram marks across adaptive browser-tab favicons, Contact and Feedback success modals, and the regenerated root favicon; retired unused JDigital, JDi, and switch stylesheet assets; fixed stale navigation and card accessibility attributes; added automated pull-request regression CI | [plan](docs/v4/plans/Plan-v151-Hygiene.md) · [report](docs/v4/completion-reports/v151-hygiene-completion-report.md) |

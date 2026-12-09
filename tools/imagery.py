@@ -10,7 +10,7 @@ import json, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 MAN = 'assets/img/imagery-manifest.json'
-PAGES = ['index.html', 'about/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
+PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
          'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
          'work/portfolio-evolution/index.html', 'design-system/index.html']
 fail = []

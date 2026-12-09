@@ -158,11 +158,33 @@ body.modal-open { overflow: hidden; }
 .legal-dialog .cta { display: inline-flex; align-items: center; gap: 0.75rem; cursor: pointer; width: fit-content; min-height: 44px;
   margin: 0; padding: 0.125rem 0; background: none; border: none; font-family: var(--font-primary); }
 .legal-dialog .cta__label { font-size: 1rem; font-weight: var(--fw-bold); color: var(--color-brand-white); letter-spacing: 0.005em; text-align: left; }
-.legal-dialog .cta__icon { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0;
+.legal-dialog .cta__icon,
+html .ctaset .cta__icon { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0;
   background: var(--color-brand-purple); transition: background var(--duration-ui) var(--ease-standard); }
-.legal-dialog .cta:hover .cta__icon, .legal-dialog .cta:focus-visible .cta__icon { background: var(--color-purple-hover); }
+.legal-dialog .cta__icon::before,
+html .ctaset .cta__icon::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform: translateX(-110%); transition: transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
+.legal-dialog .cta:hover .cta__icon, .legal-dialog .cta:focus-visible .cta__icon,
+html .ctaset .cta:hover .cta__icon, html .ctaset .cta:focus-visible .cta__icon { background: var(--color-purple-hover); }
+.legal-dialog .cta:hover .cta__icon::before, .legal-dialog .cta:focus-visible .cta__icon::before,
+html .ctaset .cta:hover .cta__icon::before, html .ctaset .cta:focus-visible .cta__icon::before { transform: translateX(110%); }
 .legal-dialog .cta:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
-.legal-dialog .cta__icon svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: var(--color-on-brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.legal-dialog .cta__icon svg,
+html .ctaset .cta__icon svg { position: absolute; width: 0.92rem; height: 0.92rem; fill: none; stroke: var(--color-on-brand); stroke-width: 2.3; stroke-linecap: square; stroke-linejoin: miter; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+.legal-dialog .cta__icon .chev__a,
+html .ctaset .cta__icon .chev__a { transform: translateX(0); opacity: 1; }
+.legal-dialog .cta__icon .chev__b,
+html .ctaset .cta__icon .chev__b { transform: translateX(-18px); opacity: 0; }
+.legal-dialog .cta:hover .cta__icon .chev__a, .legal-dialog .cta:focus-visible .cta__icon .chev__a,
+html .ctaset .cta:hover .cta__icon .chev__a, html .ctaset .cta:focus-visible .cta__icon .chev__a { transform: translateX(18px); opacity: 0; }
+.legal-dialog .cta:hover .cta__icon .chev__b, .legal-dialog .cta:focus-visible .cta__icon .chev__b,
+html .ctaset .cta:hover .cta__icon .chev__b, html .ctaset .cta:focus-visible .cta__icon .chev__b { transform: translateX(0); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .legal-dialog .cta__icon, .legal-dialog .cta__icon::before, .legal-dialog .cta__icon svg,
+  html .ctaset .cta__icon, html .ctaset .cta__icon::before, html .ctaset .cta__icon svg { transition: none; }
+  .legal-dialog .cta__icon::before, html .ctaset .cta__icon::before { display: none; }
+  .legal-dialog .cta__icon .chev__a, html .ctaset .cta__icon .chev__a { transform: none !important; opacity: 1 !important; }
+  .legal-dialog .cta__icon .chev__b, html .ctaset .cta__icon .chev__b { opacity: 0 !important; }
+}
 .legal-dialog__done { margin: 1.25rem 0 0; font-size: 0.95rem; color: var(--color-brand-white); }
 .legal-dialog__done[hidden] { display: none; }
 

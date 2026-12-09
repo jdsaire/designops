@@ -9,7 +9,7 @@ import bisect, collections, json, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PAGES = {
     'main': ('index.html', 'i18n/main'),
-    'about': ('about/index.html', 'about/i18n/about'),
+    'history': ('history/index.html', 'history/i18n/history'),
     'resume': ('resume/index.html', 'resume/i18n/resume'),
     'contact': ('contact/index.html', 'contact/i18n/contact'),
     'b01': ('work/accreditapass/index.html', 'work/accreditapass/i18n/accreditapass'),
