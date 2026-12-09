@@ -293,6 +293,13 @@ async function main() {
           const themeOk = m.theme === 'light' ? themeAttr === 'light' : themeAttr === null;
           const navStateCount = document.querySelectorAll('[data-nav-state]').length;
           const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+          const verTag = footerVer ? `?v=${footerVer.replace(/^v/, '')}` : '';
+          const unbustedCss = [...document.querySelectorAll('link[rel="stylesheet"][href]')]
+            .map((el) => el.getAttribute('href') || '')
+            .filter((h) => h.includes('assets/css/') && (!verTag || !h.endsWith(verTag)));
+          const unbustedJs = [...document.querySelectorAll('script[src]')]
+            .map((el) => el.getAttribute('src') || '')
+            .filter((s) => s.includes('assets/js/') && (!verTag || !s.endsWith(verTag)));
           return {
             csp,
             overflow,
@@ -305,6 +312,7 @@ async function main() {
             dupIds,
             themeOk,
             navStateCount,
+            unbustedAssets: [...unbustedCss, ...unbustedJs],
             title: document.title,
             metaDesc,
           };
@@ -320,6 +328,7 @@ async function main() {
         if (metrics.dupIds > 0) cellErrors.push(`duplicate DOM IDs: ${metrics.dupIds}`);
         if (!metrics.themeOk) cellErrors.push(`theme attribute mismatch for ${mode.theme}`);
         if (metrics.navStateCount > 0) cellErrors.push(`stale data-nav-state attributes: ${metrics.navStateCount}`);
+        if (metrics.unbustedAssets.length) cellErrors.push(`missing ${metrics.footerVer} cache-bust query on: ${metrics.unbustedAssets.join(', ')}`);
 
         if (route === '/') {
           const expHead = EXPECTED_MAIN_HEAD[mode.lang];
