@@ -390,22 +390,27 @@ async function main() {
               const card = menu?.querySelectorAll('.nav__card')[2];
               const nameEl = card?.querySelector('.nav__card-name');
               const tagEl = card?.querySelector('.nav__card-tag');
+              const menuStyle = menu ? getComputedStyle(menu) : null;
               const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && menu && menu.contains(a.effect?.target) && a.playState === 'running').length;
               return {
                 prismCount: menu ? menu.querySelectorAll('.nav__card-icon.prism-ico').length : 0,
                 plCount: document.querySelectorAll('#jds-pl').length,
                 prCount: document.querySelectorAll('#jds-pr').length,
                 anims,
+                menuPad: menuStyle ? menuStyle.paddingTop : '',
+                menuRadius: menuStyle ? menuStyle.borderRadius : '',
                 nameColor: nameEl ? getComputedStyle(nameEl).color : '',
                 tagColor: tagEl ? getComputedStyle(tagEl).color : '',
+                tagBg: tagEl ? getComputedStyle(tagEl).backgroundColor : '',
               };
             });
             if (rest.prismCount !== 4) cellErrors.push(`desktop Briefs prism icon count ${rest.prismCount} !== 4`);
             if (rest.plCount !== 1 || rest.prCount !== 1) cellErrors.push(`shared prism defs not unique: pl=${rest.plCount} pr=${rest.prCount}`);
             if (rest.anims !== 0) cellErrors.push(`desktop Briefs resting anims ${rest.anims} !== 0`);
+            if (rest.menuPad !== '0px' || rest.menuRadius !== '0px') cellErrors.push(`desktop Briefs overlay SR-7 mismatch: pad=${rest.menuPad} radius=${rest.menuRadius}`);
 
             await page.locator('#workMenu .nav__card').nth(2).hover();
-            await page.waitForTimeout(180);
+            await page.waitForTimeout(300);
             const hov = await page.evaluate(() => {
               const menu = document.getElementById('workMenu');
               const card = menu?.querySelectorAll('.nav__card')[2];
@@ -414,13 +419,16 @@ async function main() {
               const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && menu && menu.contains(a.effect?.target) && a.playState === 'running').length;
               return {
                 anims,
+                cardBg: card ? getComputedStyle(card).backgroundColor : '',
                 nameColor: nameEl ? getComputedStyle(nameEl).color : '',
                 tagColor: tagEl ? getComputedStyle(tagEl).color : '',
+                tagBg: tagEl ? getComputedStyle(tagEl).backgroundColor : '',
               };
             });
             if (hov.anims < 1) cellErrors.push(`desktop Briefs hover did not start animation (anims=${hov.anims})`);
             if (hov.nameColor === rest.nameColor) cellErrors.push(`desktop Briefs card-name color unchanged on hover: ${hov.nameColor}`);
             if (hov.tagColor === rest.tagColor) cellErrors.push(`desktop Briefs card-tag color unchanged on hover: ${hov.tagColor}`);
+            if (hov.tagBg !== 'rgb(161, 0, 255)') cellErrors.push(`desktop Briefs card-tag chip background mismatch: ${hov.tagBg}`);
             if (screenshots !== 'none') {
               await page.screenshot({ path: path.join(outDir, `v160-briefs-${mode.width}-${mode.theme}.png`), clip: { x: 0, y: 0, width: Math.min(mode.width, 1440), height: 420 } });
             }
@@ -474,9 +482,17 @@ async function main() {
             const dsCheck = await page.evaluate(() => {
               const darkEl = document.querySelector('.ds-icons--ui .nav__util-icon--dark');
               const lightEl = document.querySelector('.ds-icons--ui .nav__util-icon--light');
+              const heroes = [...document.querySelectorAll('.ds-sec .ds-hero')].map((h) => {
+                const txt = h.textContent.trim();
+                const emTxt = h.querySelector('em')?.textContent?.trim() || '';
+                return { id: h.id, txt, singleWord: !/\s/.test(txt), fullEm: txt === emTxt };
+              });
+              const typeSubs = [...document.querySelectorAll('#ds-type .ds-sub')].map((el) => el.getAttribute('data-i18n'));
               return {
                 hasBrand: Boolean(document.getElementById('ds-brand')),
                 idxCount: document.querySelectorAll('#idxList a').length,
+                heroes,
+                typeSubs,
                 darkW: darkEl ? darkEl.getBoundingClientRect().width : 0,
                 lightW: lightEl ? lightEl.getBoundingClientRect().width : 0,
                 darkDisp: darkEl ? getComputedStyle(darkEl).display : 'none',
@@ -488,12 +504,21 @@ async function main() {
             });
             if (!dsCheck.hasBrand) cellErrors.push('design-system missing #ds-brand');
             if (dsCheck.idxCount !== 6) cellErrors.push(`design-system #idxList count ${dsCheck.idxCount} !== 6`);
+            if (dsCheck.heroes.length !== 6) cellErrors.push(`design-system hero count ${dsCheck.heroes.length} !== 6`);
+            for (const h of dsCheck.heroes) {
+              if (!h.singleWord || !h.fullEm) cellErrors.push(`design-system SR-6 hero invalid (${h.id}): ${JSON.stringify(h)}`);
+            }
+            if (dsCheck.typeSubs.join(',') !== 'ds_typeface_sub,ds_weights_sub,ds_type_scale_sub') {
+              cellErrors.push(`design-system Typography order mismatch: ${dsCheck.typeSubs.join(',')}`);
+            }
             if (dsCheck.darkW <= 20 || dsCheck.darkDisp === 'none') cellErrors.push(`design-system dark UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.lightW <= 20 || dsCheck.lightDisp === 'none') cellErrors.push(`design-system light UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.prismCount !== 9) cellErrors.push(`design-system #ds-icons prism count ${dsCheck.prismCount} !== 9`);
             if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system C1 chevrons missing: ${JSON.stringify(dsCheck)}`);
             if (screenshots !== 'none' && mode.width >= 1024) {
               await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v160-ds-brand-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v160-ds-type-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v160-ds-color-head-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v160-ds-icons-${mode.width}-${mode.theme}.png`) });
               await page.locator('.ds-states').screenshot({ path: path.join(outDir, `v160-ds-mols-${mode.width}-${mode.theme}.png`) });
             }
