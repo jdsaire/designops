@@ -4,6 +4,8 @@
 
 ## Brief and plan
 
+- Issue: Closes #
+- Target SemVer: `v`
 - Brief:
 - Plan (archived):
 
