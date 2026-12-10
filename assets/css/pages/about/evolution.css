@@ -167,6 +167,14 @@ html[data-theme="light"] .tl .jr-mark--platform[data-mark="github"] .jr-mark__im
   outline: 2px solid var(--color-brand-purple);
   outline-offset: 3px;
 }
+.tl .jr-link--archived,
+.tl .jr-link--archived:hover {
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-soft);
+  padding: 0.1rem 0.45rem;
+  text-decoration: none;
+  cursor: default;
+}
 
 /* ---- JOURNEY · category filter (S10-B; a select since PR #40) ----
    Square by the universal reset, tokens in both themes, and no colour is

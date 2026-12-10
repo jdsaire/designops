@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.6.1 · Archived v1 repository labels on `/history/`, fenced Gherkin issue template and release ledger sync | [`Plan-v161-HistoryRepoHygiene.md`](Plan-v161-HistoryRepoHygiene.md) |
 | v1.6.0 · Prism iconography family, `/history/` route migration and Design System Brand & Logo section | [`Plan-v160-PrismIconography.md`](Plan-v160-PrismIconography.md) |
 | v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, Twitter/OG meta tags and regression guard | [`Plan-v153-MainOgImage.md`](Plan-v153-MainOgImage.md) |
 | v1.5.2 · AI Lab emblem system, single-line navbar lockup, footer version and bilingual Main metadata | [`Plan-v152-BrandEmblem.md`](Plan-v152-BrandEmblem.md) |

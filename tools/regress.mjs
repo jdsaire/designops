@@ -321,7 +321,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.6.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.6.1') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);

@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.6.1 · Archived v1 repository labels on `/history/`, fenced Gherkin issue template and release ledger sync | [`v161-history-repo-hygiene-completion-report.md`](v161-history-repo-hygiene-completion-report.md) |
 | v1.6.0 · Prism iconography family, `/history/` route migration and Design System Brand & Logo section | [`v160-prism-iconography-completion-report.md`](v160-prism-iconography-completion-report.md) |
 | v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, Twitter/OG meta tags and regression guard | [`v153-main-og-image-completion-report.md`](v153-main-og-image-completion-report.md) |
 | v1.5.2 · AI Lab emblem system, single-line navbar lockup, footer version and bilingual Main metadata | [`v152-brand-emblem-completion-report.md`](v152-brand-emblem-completion-report.md) |
