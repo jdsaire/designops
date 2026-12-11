@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.6.2 · C06/C12 portfolio hub README, WebP previews and Issue #69 closure | [`Plan-v162-ReadmePortfolioHub.md`](Plan-v162-ReadmePortfolioHub.md) |
 | v1.6.1 · Archived v1 repository labels on `/history/`, fenced Gherkin issue template and release ledger sync | [`Plan-v161-HistoryRepoHygiene.md`](Plan-v161-HistoryRepoHygiene.md) |
 | v1.6.0 · Prism iconography family, `/history/` route migration and Design System Brand & Logo section | [`Plan-v160-PrismIconography.md`](Plan-v160-PrismIconography.md) |
 | v1.5.3 · WhatsApp-optimized AI Lab Main `og:image`, Twitter/OG meta tags and regression guard | [`Plan-v153-MainOgImage.md`](Plan-v153-MainOgImage.md) |

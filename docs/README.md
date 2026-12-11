@@ -34,6 +34,7 @@ Each change starts as a written brief and becomes a plan, approved before any fi
 | [`v3/`](v3/README.md) | The third roadmap, the multi-page site and the information architecture |
 | [`v4/`](v4/README.md) | Every run from S5 to the latest, and the standing rules |
 | [`briefs-v0/`](briefs-v0/README.md) | The Gate 1 drafts of the first three briefs |
+| [`media/`](media/preview-desktop.webp) | Desktop (`1440px`) and [mobile (`390px`)](media/preview-mobile.webp) WebP previews of the live site |
 | [`parking-lot.md`](parking-lot.md) | Ideas set aside, one line each. Frozen since S1; kept where 24 records cite it |
 
 Looking for the site's own files instead? Start at the root [`README.md`](../README.md).
