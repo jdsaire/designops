@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -22,6 +24,11 @@ jobs:
 
       - name: Run repository integrity scripts
         run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/authorship.py --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            python3 tools/authorship.py --range "HEAD~1..HEAD" --allow-github-merge-committer
+          fi
           python3 tools/parity.py
           python3 tools/links.py
           python3 tools/orphans.py
