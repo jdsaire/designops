@@ -1,71 +1,201 @@
-# designops
+# designops: JD·SAIRE AI LAB Portfolio Hub & Design System
 
-**Juan Diego Saire — AI Product & Experience Engineer.** Lima, Peru.
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-333333.svg)](LICENSE)
+[![Release: v1.6.2](https://img.shields.io/badge/Release-v1.6.2-742c8a.svg)](CHANGELOG.md)
+[![CI](https://github.com/jdsaire/designops/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![i18n: 1,266 keys EN/ES](https://img.shields.io/badge/i18n-1%2C266%20keys%20EN%2FES-1D76DB.svg)](DICTIONARIES.md)
 
-I build reliable websites and apps, translating business challenges into tested products using AI.
+**Live Site:** [jdsaire.com](https://jdsaire.com/) · **Design System:** [jdsaire.com/design-system/](https://jdsaire.com/design-system/) · **GitHub Profile:** [github.com/jdsaire](https://github.com/jdsaire) · **LinkedIn:** [linkedin.com/in/jdsaire](https://linkedin.com/in/jdsaire/)  
+**Author:** Juan Diego Saire, AI Product & Experience Engineer ([JD·SAIRE AI LAB](https://jdsaire.com/history/#lab), an independent product lab, Lima, Peru)
 
-This repository is the source of my portfolio site, in English and Spanish. The site is the front of **AI Lab**, an independent product lab: [the lab, on History](https://jdsaire.com/history/#lab).
+| Desktop (`1440px`) | Mobile (`390px`) |
+| :---: | :---: |
+| ![JD·SAIRE AI LAB desktop landing view at 1440px showing navigation, hero typography, and bilingual positioning](docs/media/preview-desktop.webp) | ![JD·SAIRE AI LAB mobile landing view at 390px showing responsive header, hero typography, and menu toggle](docs/media/preview-mobile.webp) |
 
-**How I build.** I direct the AI on what to build and how, then I read the codebase it produced and change the exact lines that need changing. I don't write every line by hand, and I don't claim to build without touching code.
+---
 
-**Live:** https://jdsaire.com/ · [LinkedIn](https://linkedin.com/in/jdsaire/)
+## 1. Overview, Domain Problem & Portfolio Showcase
 
-## The four briefs
+**designops** is the bilingual (English and Spanish), zero-build source repository behind [jdsaire.com](https://jdsaire.com/). It serves ten canonical pages across an interactive portfolio hub, four engineering case-study briefs, a live Design System showcase, a bilingual Résumé PDF viewer, a two-arc History timeline, and strict Content Security Policy (CSP) protected Contact and Feedback forms.
 
-Each brief is one case study, in English and Spanish. The line beside it is the brief's own opening.
+* **What the system does:** Presents end-to-end product architecture briefs and live design-token specimens across dark and light themes in both English (`EN`) and Spanish (`ES`), while linking directly to six standalone public software repositories.
+* **Why this architecture:** Vanilla ES modules, explicit CSS cascade layers, and a three-tier JavaScript Object Notation (JSON) localization engine run straight from disk without a bundler, framework runtime, or server rewrite rules, while automated Python and headless Chromium gates prevent copy drift, broken links, and layout regressions.
+* **What trade-offs were made:** Avoiding a build step requires explicit `?v=X.Y.Z` cache-bust query strings on all ten HyperText Markup Language (HTML) pages, lightweight static meta-refresh stubs for retired Uniform Resource Locators (URLs), and a small synchronous head script to hydrate cached Spanish dictionaries before the first paint (detailed in [Section 3](#3-architectural-decisions--trade-offs)).
+* **How we know it works:** Every pull request to `main` passes five standard-library Python checks (`parity.py`, `links.py`, `orphans.py`, `order.py --strict`, `imagery.py`) plus a `40`-cell headless Chromium regression matrix (`tools/regress.mjs`) covering all ten pages across `1440x900` and `390x844` viewports, dark/light themes, `EN`/`ES` switching, and interactive modals.
 
-| Brief | Open it | Its opening |
-|---|---|---|
-| Brief 01 · AccreditaPass · sports | [`work/accreditapass/`](work/accreditapass/README.md) | The World Cup like never before — My app guides press teams in their journey across the tournament. |
-| Brief 02 · Trust & Verify · banking | [`work/trust-verify-brief/`](work/trust-verify-brief/README.md) | Fighting fraudulent payments — My app verifies that a Yape payment on a customer's screen is real. |
-| Brief 03 · TUUA Transfer · airport | [`work/airport/`](work/airport/README.md) | Paying what was never paid — I designed the web prototype of new fee charged by Lima Airport. |
-| Brief 04 · Portfolio · software | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | This web. My web. — How I built and deployed this site with AI, end to end. |
+**Single biggest technical challenge:** Guaranteeing instant, flicker-free bilingual rendering, theme persistence, and `1,266`-key dictionary parity across ten pages located at three directory depths (`0`, `1`, and `2`) without a static site generator or server-side routing, while keeping every inline `<script>` SHA-256 hash intact (`SR-2`). The site solves this through explicit `data-nav-depth` prefix resolution ([`assets/js/core/paths.js`](assets/js/core/paths.js)), a three-layer dictionary merge ([`assets/js/core/i18n.js`](assets/js/core/i18n.js)), localStorage-backed pre-paint head hydration, and deterministic Continuous Integration (CI) checks.
 
-Main ([`index.html`](index.html)), [History](history/README.md), the [Résumé](resume/README.md) and [Contact](contact/README.md) complete the site, with a page for sending feedback about it ([`feedback/`](feedback/README.md)) and the [Design System](design-system/README.md) behind it, in the navigation bar. Every page switches between English and Spanish, and between a dark and a light theme, and ends on the same footer: the closing call and contacts, a sitemap, and the legal row with the privacy policy and your privacy choices.
+### The Four Briefs & Companion Live Properties
 
-## Where everything lives
+Each brief on [jdsaire.com](https://jdsaire.com/) documents one case study in English and Spanish and links reciprocally to its standalone repository and live demo where applicable:
 
-| Path | What it is |
-|---|---|
-| [`index.html`](index.html), [`i18n/`](i18n/) | Main and its own dictionaries. Main stays at the root, where every path on the site is resolved from |
-| [`history/`](history/README.md), [`resume/`](resume/README.md), [`contact/`](contact/README.md), [`feedback/`](feedback/README.md), [`design-system/`](design-system/README.md) | One folder per page: the page and its own dictionaries. `about/` and `report/` are retired addresses that forward to `history/` and `feedback/` |
-| [`.well-known/`](.well-known/README.md) | Files other software looks for at a fixed address: `security.txt` |
-| [`.github/`](.github/INDEX.md) | Pull-request and user-story issue templates, and repository workflows |
-| [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), [`favicon.ico`](favicon.ico) | Crawler rules, the XML map of the ten canonical pages, and the root fallback icon |
-| [`work/`](work/README.md) | The four briefs, one folder each, plus the retired addresses that still answer |
-| [`assets/`](assets/README.md) | Everything shared: styles, scripts, the site-wide dictionaries, images, fonts, the CVs |
-| [`DICTIONARIES.md`](DICTIONARIES.md) | Every English/Spanish dictionary pair, with its key counts |
-| [`tools/`](tools/README.md) | Checks anyone can run on a fresh clone: dictionary parity, links, unused keys, key order, raster images against their manifest, and the headless Chromium regression runner |
-| [`docs/`](docs/README.md) | The project's records, not the site: every run's plan and report, the specs, the standing rules, how a change ships |
-| [`CHANGELOG.md`](CHANGELOG.md) | Every merged pull request, oldest first |
-| [`LICENSE`](LICENSE) | All rights reserved: the terms for copying or reusing anything here, in the [License](#license) section below |
+| Brief | Live Brief URL | Repo Source | Summary & Companion Links |
+|---|---|---|---|
+| **Brief 01 · AccreditaPass · Sports** | [jdsaire.com/work/accreditapass/](https://jdsaire.com/work/accreditapass/) | [`work/accreditapass/`](work/accreditapass/README.md) | Press-accreditation tracker across multi-venue tournament operations. Standalone repo: [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) (`v1.0.0`) · Demo: [jdsaire.github.io/accreditapass/](https://jdsaire.github.io/accreditapass/) |
+| **Brief 02 · Trust & Verify · Banking** | [jdsaire.com/work/trust-verify-brief/](https://jdsaire.com/work/trust-verify-brief/) | [`work/trust-verify-brief/`](work/trust-verify-brief/README.md) | Payment-confirmation verification flow against simulated ledger records. Standalone repo: [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) (`v1.0.0`) · Demo: [jdsaire.github.io/trust-verify/](https://jdsaire.github.io/trust-verify/) |
+| **Brief 03 · TUUA Transfer · Airport** | [jdsaire.com/work/airport/](https://jdsaire.com/work/airport/) | [`work/airport/`](work/airport/README.md) | Web payment flow prototype and stakeholder alignment study for an international transfer passenger fee. Design brief only (no standalone code repository). |
+| **Brief 04 · Portfolio · Software** | [jdsaire.com/work/portfolio-evolution/](https://jdsaire.com/work/portfolio-evolution/) | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | Multi-page architecture, `1,266`-key i18n split, and automated quality gates behind this site. Source repo: [`jdsaire/designops`](https://github.com/jdsaire/designops) (`v1.6.2`) · Live: [jdsaire.com/](https://jdsaire.com/) |
 
-## Latest changes
+### Public Portfolio Repositories (`6` Public Showcase Repositories)
+
+| # | Repository | Release / Build Status | License | Live / Brief Link | Engineering Scope |
+|:-:|:---|:---|:---|:---|:---|
+| **1** | [`jdsaire/designops`](https://github.com/jdsaire/designops) | `v1.6.2` · Active | `All Rights Reserved` | [jdsaire.com/](https://jdsaire.com/) | Bilingual `EN`/`ES` portfolio hub, Design System, and `4` briefs (`1,266` keys, `40`-cell Chromium CI) |
+| **2** | [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) | `v1.0.0` · Public Baseline | `Apache-2.0` | [Demo](https://jdsaire.github.io/accreditapass/) · [Brief 01](https://jdsaire.com/work/accreditapass/) | Blazor WebAssembly + ASP.NET Core 10 Web API & SignalR (`545` xUnit/bUnit tests, `EN`/`ES`/`PT`) |
+| **3** | [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) | `v1.0.0` · Public Baseline | `Apache-2.0` | [Demo](https://jdsaire.github.io/trust-verify/) · [Brief 02](https://jdsaire.com/work/trust-verify-brief/) | React 19 + TypeScript + Vite verification state machine (`52` Vitest assertions, `EN`/`ES`) |
+| **4** | [`jdsaire/fullstack_c8_safevault`](https://github.com/jdsaire/fullstack_c8_safevault) | `v1.0.0` · Public Baseline | `Apache-2.0` | [Demo](https://jdsaire.github.io/fullstack_c8_safevault/) | ASP.NET Core 8.0 + SQLite RBAC, BCrypt, and input-allowlist lab (`28` NUnit assertions) |
+| **5** | [`jdsaire/ibm_rag_c10_connoisseur`](https://github.com/jdsaire/ibm_rag_c10_connoisseur) | `In Progress · v0.1.0-dev S0` | `Apache-2.0` | [Open Issues `#1`-`#6`](https://github.com/jdsaire/ibm_rag_c10_connoisseur/issues) | Python `S0` starter baseline for multimodal RAG, bounded orchestration, and Model Context Protocol (MCP) (`1` smoke test; `M1`-`M4` queued) |
+| **6** | [`jdsaire/ibm_fsjs_c11_giftlink`](https://github.com/jdsaire/ibm_fsjs_c11_giftlink) | `S1 Backend Complete (v0.1.0) · S2 Frontend In Progress` | `Apache-2.0` | [Open S2 Issues `#6`-`#21`](https://github.com/jdsaire/ibm_fsjs_c11_giftlink/issues) | Node.js 26 / Express 5 REST API, MongoDB 8.2.12 seed pipeline, JWT auth, and AFINN sentiment (`34` `node --test` checks) |
+
+### Canonical Site Pages (`10` Pages in `sitemap.xml`)
+
+Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [Résumé](resume/README.md) (`/resume/`), [Contact](contact/README.md) (`/contact/`), [Feedback](feedback/README.md) (`/feedback/`), [Design System](design-system/README.md) (`/design-system/`), and the four briefs under [`work/`](work/README.md) share unified navigation, theme switching, legal overlays, and bilingual footer controls. Retired URLs (`about/`, `report/`, and the three legacy redirect stubs indexed in [`work/README.md`](work/README.md#retired-addresses)) remain as static meta-refresh stubs.
+
+---
+
+## 2. System Architecture (5 Functional Layers)
+
+```text
++-----------------------------------------------------------------------------------+
+| 1. UI, Semantic Markup & Design System Layer                                      |
+|    - 10 canonical pages (depth 0, 1, 2) + 5 static meta-refresh redirect stubs    |
+|    - 38 CSS modules (base tokens, shared chrome/prism icons, page layouts)        |
++-----------------------------------------+-----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| 2. Client Runtime, i18n & Navigation Layer (assets/js/)                           |
+|    - 26 vanilla ES modules: paths.js (data-nav-depth), i18n.js (3-tier merge),    |
+|      theme.js, navchrome.js, legal.js, progress.js, decoration.js, page modules   |
++-----------------------------------------+-----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| 3. External Services, Security & Discovery Layer                                  |
+|    - Web3Forms static submissions (contact/, feedback/) under SR-1 textContent    |
+|    - Per-page CSP SHA-256 meta policies (SR-2), JSON-LD, Open Graph, sitemap.xml  |
+|    - Cookieless Cloudflare Web Analytics + PDF.js mobile resume sheet viewer      |
++-----------------------------------------+-----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| 4. Bilingual Dictionaries, Governed Media & Governance Ledger                     |
+|    - 14 EN/ES dictionary pairs (1,266 keys per language mapped in DICTIONARIES.md)|
+|    - 14 manifest-governed WebP rasters (imagery-manifest.json) + 10 OG PNG cards  |
+|    - docs/ v1-v4 plans, completion reports, specs, and standing rules (SR-1..SR-7)|
++-----------------------------------------+-----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| 5. Automated CI Gates & Static Hosting (.github/workflows/ & tools/)              |
+|    - 5 Python validators (parity, links, orphans, strict order, imagery)          |
+|    - 40-cell headless Chromium matrix (tools/regress.mjs -> verify PR check)      |
+|    - static.yml GitHub Pages deployment to https://jdsaire.com/ (CNAME)           |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 3. Architectural Decisions & Trade-Offs
+
+| Decision | Alternative Considered | Rationale | Trade-Off |
+|---|---|---|---|
+| **Zero-build vanilla ES modules + per-page CSS cascade (`IA-CONVENTION.md`)** | Bundling with Vite, Astro, or Next.js | Keeps all `10` canonical pages directly inspectable from disk with zero runtime dependencies and predictable cascade order | Requires explicit `?v=X.Y.Z` cache-bust query strings on CSS/JS links across pages when site code changes, enforced by `tools/regress.mjs` |
+| **Three-tier JSON dictionary merge (`global` -> `regional` -> `page`) with pre-paint cache** | Generating separate static `/en/` and `/es/` HTML trees | Eliminates duplicated markup across `1,266` EN/ES keys and lets automated scripts enforce `0` parity, orphan, or ordering defects | First-visit Spanish loads run a compact synchronous head script to preload dictionaries and prevent layout shift |
+| **Explicit `data-nav-depth` prefix resolution (`paths.js`) + static redirect stubs** | Root-absolute `/assets/` paths or client-side router | Ensures identical behavior whether hosted at custom domain apex `jdsaire.com/` or GitHub Pages subpath `/designops/` | Retired routes must preserve lightweight static meta-refresh HTML stubs (`about/`, `report/`, `work/*`) so external links never `404` |
+| **Zero-dependency Python validators + `40`-cell Chromium CI matrix (`ci.yml`)** | Manual visual spot checks before merge | Verifies dictionary parity, relative links, manifest budgets, CSP violations, `SR-6`/`SR-7` design system rules, and horizontal overflow on every PR | Adding or changing site strings or visual chrome requires updating `DICTIONARIES.md` and `tools/regress.mjs` assertions in lockstep (`SR-4`) |
+
+---
+
+## 4. Quantified Scope & Repository Structure
+
+All counts below are verified directly against disk and automated validator runs:
+
+* **Canonical Pages & HTML Surfaces:** `10` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `4` depth-2 briefs), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`18` total HTML files).
+* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,266` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
+* **Frontend Assets ([`assets/`](assets/README.md)):** `38` CSS files (`base/`, `shared/`, `pages/`), `26` ES modules (`core/`, `pages/`, `main.js`), `14` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
+* **Automated Verification ([`tools/`](tools/README.md)):** `5` standard-library Python validators + `1` Node.js Chromium matrix runner (`974` total lines), executing a `40`-cell verification matrix (`10` pages x `4` viewport/language/theme combinations) plus modal animation and favicon/OG assertions.
+* **Markdown & Documentation Ledger:** `170+` Markdown files with `700+` verified relative links (`python3 tools/links.py`, `0` broken).
+
+```text
+designops/
+├── .github/                  # Governance INDEX.md, fenced user-story/PR templates, ci.yml & static.yml
+├── .well-known/              # security.txt disclosure pointer
+├── assets/                   # Shared CSS (38), ES modules (26), global/regional i18n, images, fonts & CVs
+├── contact/ & feedback/      # CSP-derived Web3Forms pages + EN/ES dictionaries
+├── design-system/            # Interactive Design System specimen page (6 sections, SR-6/SR-7)
+├── docs/                     # Project ledger (v1-v4), specs, SR-1..SR-7 rules, media/ WebP previews
+├── history/ & resume/        # Two-arc Lab/Pre-Lab timeline & bilingual PDF CV viewer
+├── i18n/                     # Main landing page EN/ES dictionaries (52 keys)
+├── tools/                    # 5 Python integrity scripts + 40-cell headless Chromium regress.mjs
+├── work/                     # 4 self-contained case-study briefs + 3 retired redirect stubs
+├── CHANGELOG.md              # Full PR-by-PR ledger oldest first (#1 through latest)
+├── DICTIONARIES.md           # Authoritative 14-pair / 1,266-key i18n map
+├── LICENSE                   # All Rights Reserved legal notice
+├── README.md                 # Portfolio hub architecture, showcase & verification guide
+├── index.html                # Main landing page (jdsaire.com/)
+├── robots.txt & sitemap.xml  # Crawler rules and canonical 10-page sitemap
+├── about/ & report/          # Retired depth-1 redirect stubs -> history/ & feedback/
+└── CNAME & .nojekyll         # Custom domain apex (jdsaire.com) and GitHub Pages static marker
+```
+
+---
+
+## 5. Environment Disclosure & Known Limits
+
+* **Static Hosting Only:** `jdsaire.com` is served as static files via GitHub Pages (`CNAME`) behind Cloudflare DNS/proxy. There is no custom backend server, database, or user session store; user theme/language state resides strictly in browser `localStorage` and `sessionStorage` and can be cleared via the footer Privacy Choices dialog.
+* **Third-Party Static Forms & Analytics:** `contact/` and `feedback/` submit payloads to Web3Forms under strict per-page CSP meta tags (`SR-2`) and `SR-1` text-only DOM rules. Site analytics use cookieless Cloudflare Web Analytics (`0` cookies).
+* **Portfolio Brief & Capstone Boundaries:** `AccreditaPass` and `Trust & Verify` link to live standalone demonstrations built on simulated fixtures (`SIMULATED DATA`). `TUUA Transfer` (`work/airport/`) documents a designed web payment flow prototype rather than a live airport deployment. `ibm_rag_c10_connoisseur` (`v0.1.0-dev S0`) and `ibm_fsjs_c11_giftlink` (`v0.1.0 S1`) remain in active development and are linked transparently at their current milestones.
+* **CSP Meta Limits:** Because GitHub Pages does not emit custom HTTP response headers, `frame-ancestors`, `sandbox`, and `report-to` remain outside meta-tag CSP enforcement (`docs/v4/STANDING-RULES.md#sr-2`).
+
+---
+
+## 6. Run & Verify Locally (`<=5` Steps)
+
+Requires **Python 3.12+** (standard library only for all five Python validators) and **Node.js 22+** with Chromium or Google Chrome for the `40`-cell browser matrix:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/jdsaire/designops.git && cd designops
+
+# 2. Run all 5 Python static-integrity gates (1,266 EN/ES keys, links, orphans, strict order, imagery)
+python3 tools/parity.py && python3 tools/links.py && python3 tools/orphans.py && python3 tools/order.py --strict && python3 tools/imagery.py
+
+# 3. Install Playwright outside the repository tree
+mkdir -p /tmp/pw-local && npm --prefix /tmp/pw-local install --no-save playwright-core
+
+# 4. Run the 40-cell headless Chromium regression matrix
+NODE_PATH=/tmp/pw-local/node_modules node tools/regress.mjs --out /tmp/regress-out --screenshots modals
+
+# 5. (Optional) Preview the static site locally
+python3 -m http.server 8080
+```
+
+---
+
+## 7. Latest Changes (Latest `5` Releases)
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
-| [#93](https://github.com/jdsaire/designops/pull/93) | v1.6.1 | pending merge | Non-clickable archived labels for retired v1 predecessor repositories on `/history/`, fenced Gherkin issue template and PR release metadata fields, release ledger sync (`#87`, `#90`, `#91`), and `v1.6.1` footer and cache-bust parity | [plan](docs/v4/plans/Plan-v161-HistoryRepoHygiene.md) · [report](docs/v4/completion-reports/v161-history-repo-hygiene-completion-report.md) |
-| [#91](https://github.com/jdsaire/designops/pull/91) | v1.6.0 | 8 Dec 2026 | Appended `?v=1.6.0` cache-bust query strings to local CSS and JS assets across all ten canonical pages and enforced cache-bust parity in `tools/regress.mjs` | — |
-| [#90](https://github.com/jdsaire/designops/pull/90) | v1.6.0 | 8 Dec 2026 | Unified faceted electric-purple prism iconography across `>768` Briefs dropdown (4 items in an `SR-7` seamless `1px` hairline grid with `--surface-raised` + `#A100FF` tag chip hover) and `<768` mobile drawer (9 items including History Rewind Clock `H1` and Design System Painter's Palette `D1` with active-only loop gating); sharp `T1` theme glyphs; `C1` kinetic slide-through chevrons across all CTAs; canonical `/about/` -> `/history/` migration with static redirect stub and `sitemap.xml` update; `/design-system/` `01 · Brand & Logo`, `SR-6` single-word headings, `Typeface -> Weights -> Scale` reorder, plus updated `04 · Icons` and `05 · Molecules` | [plan](docs/v4/plans/Plan-v160-PrismIconography.md) · [report](docs/v4/completion-reports/v160-prism-iconography-completion-report.md) |
-| [#87](https://github.com/jdsaire/designops/pull/87) | v1.5.3 | 7 Dec 2026 | WhatsApp-optimized electric-purple AI Lab `og:image` (`1200×630`, `121.2 KB`, `?v=2` cache-busted) on Main with full Open Graph and `summary_large_image` Twitter card metadata, automated `< 180 KB` regression checks, and `v1.5.3` footer colophon | [plan](docs/v4/plans/Plan-v153-MainOgImage.md) · [report](docs/v4/completion-reports/v153-main-og-image-completion-report.md) |
+| [#93](https://github.com/jdsaire/designops/pull/93) | v1.6.1 | 10 Dec 2026 | Non-clickable archived labels for retired v1 predecessor repositories on `/history/`, fenced Gherkin issue template and PR release metadata fields, release ledger sync (`#87`, `#90`, `#91`), and `v1.6.1` footer and cache-bust parity | [plan](docs/v4/plans/Plan-v161-HistoryRepoHygiene.md) · [report](docs/v4/completion-reports/v161-history-repo-hygiene-completion-report.md) |
+| [#91](https://github.com/jdsaire/designops/pull/91) | v1.6.0 | 8 Dec 2026 | Appended `?v=1.6.0` cache-bust query strings to local CSS and JS assets across all ten canonical pages and enforced cache-bust parity in `tools/regress.mjs` | - |
+| [#90](https://github.com/jdsaire/designops/pull/90) | v1.6.0 | 8 Dec 2026 | Unified faceted electric-purple prism iconography across `>768` Briefs dropdown (`SR-7` `1px` hairline grid with `#A100FF` tag chip hover) and `<768` mobile drawer (active-only loop gating); sharp `T1` theme glyphs; `C1` kinetic chevrons; canonical `/about/` -> `/history/` migration with redirect stub and `sitemap.xml` update; `/design-system/` `01 · Brand & Logo`, `SR-6` single-word headings, and `Typeface -> Weights -> Scale` reorder | [plan](docs/v4/plans/Plan-v160-PrismIconography.md) · [report](docs/v4/completion-reports/v160-prism-iconography-completion-report.md) |
+| [#87](https://github.com/jdsaire/designops/pull/87) | v1.5.3 | 7 Dec 2026 | WhatsApp-friendly electric-purple AI Lab `og:image` (`1200x630`, `121.2 KB`, `?v=2`) on Main with full Open Graph and `summary_large_image` Twitter card metadata, automated `< 180 KB` regression checks, and `v1.5.3` footer colophon | [plan](docs/v4/plans/Plan-v153-MainOgImage.md) · [report](docs/v4/completion-reports/v153-main-og-image-completion-report.md) |
 | [#85](https://github.com/jdsaire/designops/pull/85) | v1.5.2 | 7 Dec 2026 | Purple-gradient AI Lab tile favicon across browser tabs and regenerated root favicon; single-line hover-animated prism beaker navbar lockup (`JD·SAIRE AI LAB`) across all 10 pages with release version moved to the footer legal strip; animated prism beaker in Contact and Feedback success modals; bilingual English and Spanish Main tab title and meta description | [plan](docs/v4/plans/Plan-v152-BrandEmblem.md) · [report](docs/v4/completion-reports/v152-brand-emblem-completion-report.md) |
-| [#75](https://github.com/jdsaire/designops/pull/75) | v1.5.1 | 6 Dec 2026 | Paired dark and light square JD monogram marks across adaptive browser-tab favicons, Contact and Feedback success modals, and the regenerated root favicon; retired unused JDigital, JDi, and switch stylesheet assets; fixed stale navigation and card accessibility attributes; added automated pull-request regression CI | [plan](docs/v4/plans/Plan-v151-Hygiene.md) · [report](docs/v4/completion-reports/v151-hygiene-completion-report.md) |
-| [#55](https://github.com/jdsaire/designops/pull/55) | v1.5.0 | 6 Dec 2026 | Updated work-card titles and labels, cookieless Cloudflare Web Analytics disclosed in the privacy policy and allowed in the content policy, an XML sitemap and robots.txt, structured data on Main and the four briefs, aligned language metadata, a root favicon, and a user-story issue template | [plan](docs/v4/plans/Plan-v150-SiteGrowth.md) · [report](docs/v4/completion-reports/v150-site-growth-completion-report.md) |
-| [#54](https://github.com/jdsaire/designops/pull/54) | v1.4.1 | 30 Nov 2026 | The Résumé carries the CV v11 pair: the Microsoft Full-Stack Developer certificate now leads Professional Certifications, in English and Spanish | [plan](docs/v4/cc-plans/Plan-v141-ResumeV11.md) · [report](docs/v4/cc-completion-reports/v141-resume-v11-completion-report.md) |
-| [#53](https://github.com/jdsaire/designops/pull/53) | v1.4.0 | 16 Nov 2026 | The navigation reads Briefs · Résumé · History · Design System on every page, with no Lab menu; the portrait section on Main links to the Résumé; the Feedback page lists every page and opens on FEEDBACK | [plan](docs/v4/cc-plans/Plan-v140-NavNoLab.md) · [report](docs/v4/cc-completion-reports/v140-nav-no-lab-completion-report.md) |
-| [#52](https://github.com/jdsaire/designops/pull/52) | v1.2.0 | 16 Nov 2026 | A Design System page in the Lab menu: typography, color, icons, atomic design and accessibility, shown with the site's own parts in both themes and languages; Brief 03's stakeholder network becomes a shared component | [plan](docs/v4/cc-plans/Plan-v120-DesignSystem.md) · [report](docs/v4/cc-completion-reports/v120-design-system-completion-report.md) |
-| [#51](https://github.com/jdsaire/designops/pull/51) | v1.3.1 | 15 Nov 2026 | A link to any page shared on LinkedIn shows that page's own card | [plan](docs/v4/cc-plans/Plan-v131-OgImage.md) · [report](docs/v4/cc-completion-reports/v131-og-image-completion-report.md) |
-| [#50](https://github.com/jdsaire/designops/pull/50) | v1.3.0 | 15 Nov 2026 | The Résumé shows the CV on the page, in English or Spanish: in the browser's own viewer on computers, and as a sheet fitted to the screen with a Download button on phones and tablets; the Markdown copies are gone | [plan](docs/v4/cc-plans/Plan-v130-ResumeViewer.md) · [report](docs/v4/cc-completion-reports/v130-resume-viewer-completion-report.md) |
-| [#49](https://github.com/jdsaire/designops/pull/49) | v1.1.3 | 9 Nov 2026 | This repository carries an all-rights-reserved license, and the offer ends on AI without "advanced", in English and Spanish | [plan](docs/v4/cc-plans/Plan-v113-LicenseD5.md) · [report](docs/v4/cc-completion-reports/v113-license-d5-completion-report.md) |
-| [#48](https://github.com/jdsaire/designops/pull/48) | v1.1.2 | 4 Nov 2026 | The offer reads reliable websites and apps, in English and Spanish | [plan](docs/v4/cc-plans/Plan-v112-Reliable.md) · [report](docs/v4/cc-completion-reports/v112-reliable-completion-report.md) |
-| [#47](https://github.com/jdsaire/designops/pull/47) | v1.1.1 | 4 Nov 2026 | Pages arrive lighter and steady: smaller fonts and images, the reader's language before the first paint, nothing moving as a page loads | [plan](docs/v4/cc-plans/Plan-PR47-Performance.md) · [report](docs/v4/cc-completion-reports/pr47-performance-completion-report.md) |
-| [#46](https://github.com/jdsaire/designops/pull/46) | v1.1.0 | 3 Nov 2026 | One navigation bar and footer for a growing site: Briefs and Lab menus, a Résumé page and a Feedback page, single theme and language controls, studio images on Main, a lighter first screen on phones | [plan](docs/v4/cc-plans/Plan-PR46-IA.md) · [report](docs/v4/cc-completion-reports/pr46-ia-completion-report.md) |
-| [#45](https://github.com/jdsaire/designops/pull/45) | v1.0.0 | 29 Oct 2026 | A legal row on every page (terms, license, privacy policy, privacy choices) in one dark overlay; a page to report an issue; consent on both forms; the site's links, canonicals and a content policy on jdsaire.com | [plan](docs/v4/cc-plans/Plan-PR45-GoLive.md) · [report](docs/v4/cc-completion-reports/pr45-go-live-completion-report.md) |
-| [#44](https://github.com/jdsaire/designops/pull/44) | — | 27 Oct 2026 | This repository opens on who built it, with this changelog; Brief 02 moves to `work/trust-verify-brief/` and gains three act ledes | [plan](docs/v4/cc-plans/Plan-PR44-RepoHygiene.md) · [report](docs/v4/cc-completion-reports/pr44-repo-hygiene-completion-report.md) |
-| [#42](https://github.com/jdsaire/designops/pull/42) | — | 19 Oct 2026 | Each brief explains its solution in three illustrated reasons; Brief 01 gains its context | [plan](docs/v4/cc-plans/Plan-PR42-SolutionAct.md) · [report](docs/v4/cc-completion-reports/pr42-solution-act-completion-report.md) |
 
-The full list, from the first pull request: [`CHANGELOG.md`](CHANGELOG.md).
+The complete history from pull request `#1` onward lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-## License
+---
 
-© 2026 Juan Diego Saire. All rights reserved. The text, images, design and code of this site and its repository may not be copied or reused without written permission. See [LICENSE](LICENSE).
+## 8. Governance, Docs & Companion Links
+
+* **Repository Governance:** [`.github/INDEX.md`](.github/INDEX.md) · [`.github/ISSUE_TEMPLATE/user-story.md`](.github/ISSUE_TEMPLATE/user-story.md) · [`.github/pull_request_template.md`](.github/pull_request_template.md)
+* **Architecture & Standing Rules:** [`docs/README.md`](docs/README.md) · [`docs/v3/IA-CONVENTION.md`](docs/v3/IA-CONVENTION.md) · [`docs/v4/STANDING-RULES.md`](docs/v4/STANDING-RULES.md) · [`DICTIONARIES.md`](DICTIONARIES.md) · [`tools/README.md`](tools/README.md)
+* **Public Portfolio Hub & Sibling Repositories:** [jdsaire.com](https://jdsaire.com/) · [github.com/jdsaire](https://github.com/jdsaire) · [`accreditapass`](https://github.com/jdsaire/accreditapass) · [`trust-verify`](https://github.com/jdsaire/trust-verify) · [`fullstack_c8_safevault`](https://github.com/jdsaire/fullstack_c8_safevault) · [`ibm_rag_c10_connoisseur`](https://github.com/jdsaire/ibm_rag_c10_connoisseur) · [`ibm_fsjs_c11_giftlink`](https://github.com/jdsaire/ibm_fsjs_c11_giftlink)
+
+---
+
+## 9. Scope Notice & License
+
+* **Scope Notice:** This repository contains the production source, bilingual copy dictionaries, design system specimens, verification tooling, and historical project ledger (`v1/`-`v4/`) for [jdsaire.com](https://jdsaire.com/), built and maintained by Juan Diego Saire inside JD·SAIRE AI LAB (an independent product lab).
+* **License:** © 2026 Juan Diego Saire. All rights reserved. The text, images, design and code of this site and its repository may not be copied or reused without written permission. Third-party names and logos in the case studies belong to their owners and appear only to identify them. See [`LICENSE`](LICENSE).
