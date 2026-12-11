@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.6.2 · Issue #95 · Sole-author git identity & attribution CI/hook guard | [`ci-authorship-guard-completion-report.md`](ci-authorship-guard-completion-report.md) |
 | v1.6.2 · C06/C12 portfolio hub README, WebP previews and Issue #69 closure | [`v162-readme-portfolio-hub-completion-report.md`](v162-readme-portfolio-hub-completion-report.md) |
 | v1.6.1 · Archived v1 repository labels on `/history/`, fenced Gherkin issue template and release ledger sync | [`v161-history-repo-hygiene-completion-report.md`](v161-history-repo-hygiene-completion-report.md) |
 | v1.6.0 · Prism iconography family, `/history/` route migration and Design System Brand & Logo section | [`v160-prism-iconography-completion-report.md`](v160-prism-iconography-completion-report.md) |
