@@ -51,6 +51,9 @@
 .legal__link:hover,
 .legal__link:focus-visible { color: var(--color-brand-white); text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
 .legal__link:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .legal__link { min-height: 44px; min-width: 44px; justify-content: center; padding: 0 0.35rem; }
+}
 /* From 768, on the footer's centred axis: the links, then © beneath them (PR46-Q36). */
 @media (min-width: 768px) {
   .footer__meta.legal { flex-direction: column-reverse; align-items: center; text-align: center; }

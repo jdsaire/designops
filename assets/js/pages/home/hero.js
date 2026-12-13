@@ -14,8 +14,9 @@
    are retired (PR35-Q48), and line 2 now fills the width like line 1 (PR35-Q51).
 
    No entrance: the hero shows at once when it is fitted, in every mode (PR35-Q49 revoked X-4). */
-const SLACK = 0.985;          /* fitted lines stop just short of the stage edge */
-const MIN_PHONE_SIZE = 36;    /* px: the phone cap never sets a line smaller */
+const SLACK_DESKTOP = 0.985;  /* fitted desktop lines stop just short of the stage edge */
+const SLACK_PHONE   = 0.96;   /* mobile slack prevents letter-box clipping */
+const MIN_PHONE_SIZE = 34;    /* px: phone lower clamp */
 
 function init() {
   const hero = document.querySelector('.hero');
@@ -37,9 +38,7 @@ function init() {
     return R > L ? R - L : 0;
   }
 
-  /* Natural widths at 100 px, measured on an unseen clone of the heading. The clone is sized
-     before it joins the page: a size changed on a live element would ease under reduced motion
-     (hero.css gives every property a 0.01 ms transition there) and read back stale. */
+  /* Natural widths at 100 px, measured on an unseen clone of the heading. */
   function measure(phone) {
     const host = document.createElement('div');
     host.className = 'hero__measure'; host.setAttribute('aria-hidden', 'true');
@@ -49,9 +48,6 @@ function init() {
     const c1 = c.querySelector('.hero__l1'), c2 = c.querySelector('.hero__l2');
     [c1, c2].forEach(l => { l.style.fontSize = '100px'; l.style.whiteSpace = 'nowrap'; l.style.paddingInlineEnd = '0'; });
     host.appendChild(c); stage.appendChild(host);
-    /* PR #37: a line is any run of words (.hero__seg / .hero__hook / .hero__w); on phones it breaks before its
-       break word (.hero__seg--post, .hero__w--brk) and the wider half sets the size. Empty or undisplayed words
-       give no boxes and so take no width. */
     const w = l => {
       const words = Array.from(l.querySelectorAll('.hero__seg, .hero__hook, .hero__w')).filter(e => !e.querySelector('.hero__seg, .hero__hook, .hero__w'));
       const k = words.findIndex(e => e.classList.contains('hero__seg--post') || e.classList.contains('hero__w--brk'));
@@ -74,30 +70,33 @@ function init() {
   }
 
   function fit() {
-    hero.classList.add('hero--sizing');   /* new sizes apply at once, so they read back true */
+    hero.classList.add('hero--sizing');
     const cs = getComputedStyle(inner);
     const box = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const phone = phoneMQ.matches;
+    const slack = phone ? SLACK_PHONE : SLACK_DESKTOP;
     const m = measure(phone);
-    if (!m.w1 || !m.w2) { hero.classList.remove('hero--sizing'); return; }
-    let s1 = SLACK * box * 100 / m.w1;
-    let s2 = SLACK * box * 100 / m.w2;
+    if (!m.w1 || !m.w2 || box <= 0) { hero.classList.remove('hero--sizing'); return; }
+    let s1 = slack * box * 100 / m.w1;
+    let s2 = slack * box * 100 / m.w2;
     const apply = () => {
       hero.style.setProperty('--l1-size', s1.toFixed(2) + 'px');
       hero.style.setProperty('--l2-size', s2.toFixed(2) + 'px');
     };
     apply();
     hero.classList.add('hero--fit');
-    if (phone) {
-      for (let i = 0; i < 3; i++) {
-        const limit = window.innerHeight - 12, over = stageBottom() - limit;
-        if (over <= 0.5) break;
-        const hh = h1.offsetHeight;
-        const f = Math.max((hh - over) / hh, MIN_PHONE_SIZE / Math.max(s1, s2));
-        if (f >= 0.999) break;
-        s1 *= f; s2 *= f; apply();
-      }
+
+    const minFont = phone ? MIN_PHONE_SIZE : 48;
+    const heightLimit = window.innerHeight - (phone ? 64 : 84);
+    for (let i = 0; i < 4; i++) {
+      const over = stageBottom() - heightLimit;
+      if (over <= 0.5) break;
+      const hh = h1.offsetHeight || 1;
+      const f = Math.max((hh - over) / hh, minFont / Math.max(s1, s2));
+      if (f >= 0.999) break;
+      s1 *= f; s2 *= f; apply();
     }
+
     void hero.offsetWidth;
     hero.classList.remove('hero--sizing');
     fitted = true;
@@ -110,7 +109,7 @@ function init() {
     fit();
   }
   document.addEventListener('i18n:changed', () => { i18nOK = true; ready(); });
-  setTimeout(() => { if (!i18nOK) { i18nOK = true; ready(); } }, 2500);
+  setTimeout(() => { if (!i18nOK) { i18nOK = true; ready(); } }, 1200);
   const faces = document.fonts ? Promise.all([document.fonts.load('900 100px Archivo'), document.fonts.load('italic 900 100px Archivo')]) : Promise.resolve();
   faces.catch(() => {}).then(() => { fontsOK = true; ready(); });
 

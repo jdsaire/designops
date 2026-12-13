@@ -12,7 +12,7 @@
 /* ---- Section frame (work.css:3–13) ---- */
 .section {
   position: relative;
-  width: 100vw;
+  width: 100%;
   background: var(--color-brand-black);
   padding: clamp(4rem, 7vw, 7.5rem) 0;
 }
