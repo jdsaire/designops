@@ -1,9 +1,9 @@
 # designops: JD·SAIRE AI LAB Portfolio Hub & Design System
 
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-333333.svg)](LICENSE)
-[![Release: v1.6.2](https://img.shields.io/badge/Release-v1.6.2-742c8a.svg)](CHANGELOG.md)
+[![Release: v1.7.0](https://img.shields.io/badge/Release-v1.7.0-742c8a.svg)](CHANGELOG.md)
 [![CI](https://github.com/jdsaire/designops/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-[![i18n: 1,266 keys EN/ES](https://img.shields.io/badge/i18n-1%2C266%20keys%20EN%2FES-1D76DB.svg)](DICTIONARIES.md)
+[![i18n: 1,315 keys EN/ES](https://img.shields.io/badge/i18n-1%2C315%20keys%20EN%2FES-1D76DB.svg)](DICTIONARIES.md)
 
 **Live Site:** [jdsaire.com](https://jdsaire.com/) · **Design System:** [jdsaire.com/design-system/](https://jdsaire.com/design-system/) · **GitHub Profile:** [github.com/jdsaire](https://github.com/jdsaire) · **LinkedIn:** [linkedin.com/in/jdsaire](https://linkedin.com/in/jdsaire/)  
 **Author:** Juan Diego Saire, AI Product & Experience Engineer ([JD·SAIRE AI LAB](https://jdsaire.com/history/#lab), an independent product lab, Lima, Peru)
@@ -23,7 +23,7 @@
 * **What trade-offs were made:** Avoiding a build step requires explicit `?v=X.Y.Z` cache-bust query strings on all ten HyperText Markup Language (HTML) pages, lightweight static meta-refresh stubs for retired Uniform Resource Locators (URLs), and a small synchronous head script to hydrate cached Spanish dictionaries before the first paint (detailed in [Section 3](#3-architectural-decisions--trade-offs)).
 * **How we know it works:** Every pull request to `main` passes six standard-library Python checks (`authorship.py`, `parity.py`, `links.py`, `orphans.py`, `order.py --strict`, `imagery.py`) plus a `40`-cell headless Chromium regression matrix (`tools/regress.mjs`) covering all ten pages across `1440x900` and `390x844` viewports, dark/light themes, `EN`/`ES` switching, and interactive modals.
 
-**Single biggest technical challenge:** Guaranteeing instant, flicker-free bilingual rendering, theme persistence, and `1,266`-key dictionary parity across ten pages located at three directory depths (`0`, `1`, and `2`) without a static site generator or server-side routing, while keeping every inline `<script>` SHA-256 hash intact (`SR-2`). The site solves this through explicit `data-nav-depth` prefix resolution ([`assets/js/core/paths.js`](assets/js/core/paths.js)), a three-layer dictionary merge ([`assets/js/core/i18n.js`](assets/js/core/i18n.js)), localStorage-backed pre-paint head hydration, and deterministic Continuous Integration (CI) checks.
+**Single biggest technical challenge:** Guaranteeing instant, flicker-free bilingual rendering, theme persistence, and `1,315`-key dictionary parity across ten pages located at three directory depths (`0`, `1`, and `2`) without a static site generator or server-side routing, while keeping every inline `<script>` SHA-256 hash intact (`SR-2`). The site solves this through explicit `data-nav-depth` prefix resolution ([`assets/js/core/paths.js`](assets/js/core/paths.js)), a three-layer dictionary merge ([`assets/js/core/i18n.js`](assets/js/core/i18n.js)), localStorage-backed pre-paint head hydration, and deterministic Continuous Integration (CI) checks.
 
 ### The Four Briefs & Companion Live Properties
 
@@ -34,13 +34,13 @@ Each brief on [jdsaire.com](https://jdsaire.com/) documents one case study in En
 | **Brief 01 · AccreditaPass · Sports** | [jdsaire.com/work/accreditapass/](https://jdsaire.com/work/accreditapass/) | [`work/accreditapass/`](work/accreditapass/README.md) | Press-accreditation tracker across multi-venue tournament operations. Standalone repo: [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) (`v1.0.1`) · Demo: [jdsaire.github.io/accreditapass/](https://jdsaire.github.io/accreditapass/) |
 | **Brief 02 · Trust & Verify · Banking** | [jdsaire.com/work/trust-verify-brief/](https://jdsaire.com/work/trust-verify-brief/) | [`work/trust-verify-brief/`](work/trust-verify-brief/README.md) | Payment-confirmation verification flow against simulated ledger records. Standalone repo: [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) (`v1.0.1`) · Demo: [jdsaire.github.io/trust-verify/](https://jdsaire.github.io/trust-verify/) |
 | **Brief 03 · TUUA Transfer · Airport** | [jdsaire.com/work/airport/](https://jdsaire.com/work/airport/) | [`work/airport/`](work/airport/README.md) | Web payment flow prototype and stakeholder alignment study for an international transfer passenger fee. Design brief only (no standalone code repository). |
-| **Brief 04 · Portfolio · Software** | [jdsaire.com/work/portfolio-evolution/](https://jdsaire.com/work/portfolio-evolution/) | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | Multi-page architecture, `1,266`-key i18n split, and automated quality gates behind this site. Source repo: [`jdsaire/designops`](https://github.com/jdsaire/designops) (`v1.6.2`) · Live: [jdsaire.com/](https://jdsaire.com/) |
+| **Brief 04 · Portfolio · Software** | [jdsaire.com/work/portfolio-evolution/](https://jdsaire.com/work/portfolio-evolution/) | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | Multi-page architecture, `1,315`-key i18n split, and automated quality gates behind this site. Source repo: [`jdsaire/designops`](https://github.com/jdsaire/designops) (`v1.7.0`) · Live: [jdsaire.com/](https://jdsaire.com/) |
 
 ### Public Portfolio Repositories (`6` Public Showcase Repositories)
 
 | # | Repository | Release / Build Status | License | Live / Brief Link | Engineering Scope |
 |:-:|:---|:---|:---|:---|:---|
-| **1** | [`jdsaire/designops`](https://github.com/jdsaire/designops) | `v1.6.2` · Active | `All Rights Reserved` | [jdsaire.com/](https://jdsaire.com/) | Bilingual `EN`/`ES` portfolio hub, Design System, and `4` briefs (`1,266` keys, `40`-cell Chromium CI) |
+| **1** | [`jdsaire/designops`](https://github.com/jdsaire/designops) | `v1.7.0` · Active | `All Rights Reserved` | [jdsaire.com/](https://jdsaire.com/) | Bilingual `EN`/`ES` portfolio hub, Design System, and `4` briefs (`1,315` keys, `40`-cell Chromium CI) |
 | **2** | [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) | `v1.0.1` · Public Baseline | `All Rights Reserved` | [Demo](https://jdsaire.github.io/accreditapass/) · [Brief 01](https://jdsaire.com/work/accreditapass/) | Blazor WebAssembly + ASP.NET Core 10 Web API & SignalR (`545` xUnit/bUnit tests, `EN`/`ES`/`PT`) |
 | **3** | [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) | `v1.0.1` · Public Baseline | `All Rights Reserved` | [Demo](https://jdsaire.github.io/trust-verify/) · [Brief 02](https://jdsaire.com/work/trust-verify-brief/) | React 19 + TypeScript + Vite verification state machine (`52` Vitest assertions, `EN`/`ES`) |
 | **4** | [`jdsaire/fullstack_c8_safevault`](https://github.com/jdsaire/fullstack_c8_safevault) | `v1.0.0` · Public Baseline | `Apache-2.0` | [Demo](https://jdsaire.github.io/fullstack_c8_safevault/) | ASP.NET Core 8.0 + SQLite RBAC, BCrypt, and input-allowlist lab (`28` NUnit assertions) |
@@ -80,8 +80,8 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
                                           v
 +-----------------------------------------------------------------------------------+
 | 4. Bilingual Dictionaries, Governed Media & Governance Ledger                     |
-|    - 14 EN/ES dictionary pairs (1,266 keys per language mapped in DICTIONARIES.md)|
-|    - 14 manifest-governed WebP rasters (imagery-manifest.json) + 10 OG PNG cards  |
+|    - 14 EN/ES dictionary pairs (1,315 keys per language mapped in DICTIONARIES.md)|
+|    - 18 manifest-governed WebP rasters (imagery-manifest.json) + 10 OG PNG cards  |
 |    - docs/ v1-v4 plans, completion reports, specs, and standing rules (SR-1..SR-7)|
 +-----------------------------------------+-----------------------------------------+
                                           |
@@ -101,7 +101,7 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 | Decision | Alternative Considered | Rationale | Trade-Off |
 |---|---|---|---|
 | **Zero-build vanilla ES modules + per-page CSS cascade (`IA-CONVENTION.md`)** | Bundling with Vite, Astro, or Next.js | Keeps all `10` canonical pages directly inspectable from disk with zero runtime dependencies and predictable cascade order | Requires explicit `?v=X.Y.Z` cache-bust query strings on CSS/JS links across pages when site code changes, enforced by `tools/regress.mjs` |
-| **Three-tier JSON dictionary merge (`global` -> `regional` -> `page`) with pre-paint cache** | Generating separate static `/en/` and `/es/` HTML trees | Eliminates duplicated markup across `1,266` EN/ES keys and lets automated scripts enforce `0` parity, orphan, or ordering defects | First-visit Spanish loads run a compact synchronous head script to preload dictionaries and prevent layout shift |
+| **Three-tier JSON dictionary merge (`global` -> `regional` -> `page`) with pre-paint cache** | Generating separate static `/en/` and `/es/` HTML trees | Eliminates duplicated markup across `1,315` EN/ES keys and lets automated scripts enforce `0` parity, orphan, or ordering defects | First-visit Spanish loads run a compact synchronous head script to preload dictionaries and prevent layout shift |
 | **Explicit `data-nav-depth` prefix resolution (`paths.js`) + static redirect stubs** | Root-absolute `/assets/` paths or client-side router | Ensures identical behavior whether hosted at custom domain apex `jdsaire.com/` or GitHub Pages subpath `/designops/` | Retired routes must preserve lightweight static meta-refresh HTML stubs (`about/`, `report/`, `work/*`) so external links never `404` |
 | **Zero-dependency Python validators + `40`-cell Chromium CI matrix (`ci.yml`)** | Manual visual spot checks before merge | Verifies dictionary parity, relative links, manifest budgets, CSP violations, `SR-6`/`SR-7` design system rules, and horizontal overflow on every PR | Adding or changing site strings or visual chrome requires updating `DICTIONARIES.md` and `tools/regress.mjs` assertions in lockstep (`SR-4`) |
 
@@ -112,10 +112,10 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 All counts below are verified directly against disk and automated validator runs:
 
 * **Canonical Pages & HTML Surfaces:** `10` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `4` depth-2 briefs), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`18` total HTML files).
-* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,266` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
-* **Frontend Assets ([`assets/`](assets/README.md)):** `38` CSS files (`base/`, `shared/`, `pages/`), `26` ES modules (`core/`, `pages/`, `main.js`), `14` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
+* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,315` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
+* **Frontend Assets ([`assets/`](assets/README.md)):** `38` CSS files (`base/`, `shared/`, `pages/`), `26` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `6` self-hosted WOFF2 fonts (`2` Archivo + `4` Google Sans), and `2` EN/ES PDF CVs.
 * **Automated Verification ([`tools/`](tools/README.md)):** `6` standard-library Python validators + `1` Node.js Chromium matrix runner, executing a `40`-cell verification matrix (`10` pages x `4` viewport/language/theme combinations) plus modal animation, favicon/OG, and sole-author checks.
-* **Markdown & Documentation Ledger:** `174` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
+* **Markdown & Documentation Ledger:** `176` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
 
 ```text
 designops/
@@ -126,11 +126,11 @@ designops/
 ├── design-system/            # Interactive Design System specimen page (6 sections, SR-6/SR-7)
 ├── docs/                     # Project ledger (v1-v4), specs, SR-1..SR-7 rules, media/ WebP previews
 ├── history/ & resume/        # Two-arc Lab/Pre-Lab timeline & bilingual PDF CV viewer
-├── i18n/                     # Main landing page EN/ES dictionaries (52 keys)
+├── i18n/                     # Main landing page EN/ES dictionaries (88 keys)
 ├── tools/                    # 6 Python integrity scripts + 40-cell headless Chromium regress.mjs
 ├── work/                     # 4 self-contained case-study briefs + 3 retired redirect stubs
 ├── CHANGELOG.md              # Full PR-by-PR ledger oldest first (#1 through latest)
-├── DICTIONARIES.md           # Authoritative 14-pair / 1,266-key i18n map
+├── DICTIONARIES.md           # Authoritative 14-pair / 1,315-key i18n map
 ├── LICENSE                   # All Rights Reserved legal notice
 ├── README.md                 # Portfolio hub architecture, showcase & verification guide
 ├── index.html                # Main landing page (jdsaire.com/)
@@ -158,7 +158,7 @@ Requires **Python 3.12+** (standard library only for all six Python validators) 
 # 1. Clone the repository and activate local authorship hooks
 git clone https://github.com/jdsaire/designops.git && cd designops && git config core.hooksPath .github/hooks
 
-# 2. Run all 6 Python static-integrity gates (authorship, 1,266 EN/ES keys, links, orphans, strict order, imagery)
+# 2. Run all 6 Python static-integrity gates (authorship, 1,315 EN/ES keys, links, orphans, strict order, imagery)
 python3 tools/authorship.py --range HEAD~1..HEAD --allow-github-merge-committer && python3 tools/parity.py && python3 tools/links.py && python3 tools/orphans.py && python3 tools/order.py --strict && python3 tools/imagery.py
 
 # 3. Install Playwright outside the repository tree
