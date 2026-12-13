@@ -40,14 +40,17 @@ function init(opts) {
 
   /* ── Current page, in the mobile overlay (visibility of system status). ──
      Runs after the href rewrite above, so every link carries its final path.
-     One row matches: Home on Main, About, Contact, or the brief you are in. */
+     Distinguishes exact query params when authored so contact/ does not falsely
+     highlight contact/?service=* subitems. */
   (function markCurrent() {
     const here = location.pathname.replace(/index\.html$/, '');
     document.querySelectorAll('.nav__overlay-link[href], .nav__overlay-subitem[href]').forEach(a => {
-      let target;
-      try { target = new URL(a.getAttribute('href'), location.href).pathname.replace(/index\.html$/, ''); }
+      let url;
+      try { url = new URL(a.getAttribute('href'), location.href); }
       catch (e) { return; }
+      const target = url.pathname.replace(/index\.html$/, '');
       if (target !== here) return;
+      if (url.search && url.search !== location.search) return;
       a.classList.add('is-current');
       a.setAttribute('aria-current', 'page');
     });
@@ -56,23 +59,8 @@ function init(opts) {
   /* ── Hide-on-scroll bar (P-6c focus-within return). Needs #navbar. ── */
   const nav = document.getElementById('navbar');
   if (nav) {
-    /* W1 fix: the rAF throttle drops the trailing events of a scroll run, so
-       lastScroll could keep an old, smaller value. Comparing the next sample
-       against it read an upward scroll as downward and left the bar hidden
-       until another upward event beat the stale value — reported in the field
-       as the bar vanishing on a brief and staying gone until you navigated
-       away. Smooth scrolling made it worse: the settle at the end of a wheel
-       gesture overshoots and eases back DOWN — measured at 37px on about/ —
-       which any small downward threshold reads as a new downward scroll.
-       So direction is accumulated travel, reset whenever it reverses: see the
-       two constants below. An easing tail can no longer hide anything, and any
-       real upward movement brings the bar straight back. */
-    const HIDE_AFTER = 120;  /* accumulated downward travel before hiding; clears
-                                the largest measured smooth-scroll settle (57px) */
-    const SHOW_AFTER = 8;    /* any real upward travel brings it straight back */
-    /* PR #39: while the phone menu is open the bar stays. A language swap reflows the page under the overlay and
-       moves scrollY (scroll anchoring); read as a downward scroll, it slid the bar away and uncovered the overlay's
-       own × beneath the purple menu button. The open menu now ignores scrolling and starts the count afresh. */
+    const HIDE_AFTER = 120;
+    const SHOW_AFTER = 8;
     const menuOverlay = document.getElementById('navOverlay');
     let lastScroll = Math.max(0, window.scrollY), travel = 0, ticking = false;
     function onScroll() {
@@ -83,7 +71,6 @@ function init(opts) {
         travel = 0; nav.classList.remove('nav--hidden'); ticking = false; return;
       }
       if (delta === 0) { ticking = false; return; }
-      /* Direction changed: start measuring the new direction from zero. */
       if ((delta > 0) !== (travel > 0)) travel = 0;
       travel += delta;
       const keepVisible = nav.contains(document.activeElement);
@@ -139,10 +126,6 @@ function init(opts) {
   let curLang = 'ES';
   try { curLang = localStorage.getItem('jds-lang') || 'ES'; } catch (e) {}
 
-  /* The disclosure survives for any page still shipping the old dropdown
-     (langBtn + panel + wrapper). The navbar's language control is now a
-     segmented switch with no trigger button, so this simply does not run
-     there — every lookup stays guarded, as the rest of this module is. */
   let langDisc = null;
   if (langBtn && langPanel && langSel) {
     langDisc = {
@@ -164,9 +147,6 @@ function init(opts) {
     });
   }
 
-  /* Option binding is independent of the disclosure: the switch has options
-     but no trigger, and previously these handlers only bound when a trigger
-     existed, which would have left the new control inert. */
   if (langPanel) {
     if (langLabel) langLabel.textContent = curLang;
     setLangActive(langPanel, curLang);
@@ -191,21 +171,25 @@ function init(opts) {
     if (swapLang) swapLang(lang);
   }
 
-  /* ── Work dropdown (desktop). Button disclosure over the four briefs. ── */
-  const workTrigger = document.getElementById('workTrigger');
-  const workMenu = document.getElementById('workMenu');
-  const workDisc = wireDisclosure(workTrigger, workMenu, () => closeAllExcept(workDiscRef));
-  var workDiscRef = workDisc;
-  if (workDisc) {
-    disclosures.push(workDisc);
-    workTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' || e.key === 'Esc') { workDisc.setOpen(false); workTrigger.focus(); }
+  /* ── Desktop 3-group dropdowns (Briefs · Services · About). ── */
+  [
+    ['workTrigger', 'workMenu'],
+    ['servicesTrigger', 'servicesMenu'],
+    ['aboutTrigger', 'aboutMenu'],
+  ].forEach(([triggerId, menuId]) => {
+    const trigger = document.getElementById(triggerId);
+    const menu = document.getElementById(menuId);
+    let disc = null;
+    disc = wireDisclosure(trigger, menu, () => closeAllExcept(disc));
+    if (!disc) return;
+    disclosures.push(disc);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Esc') { disc.setOpen(false); trigger.focus(); }
     });
-    workMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => workDisc.setOpen(false)));
-  }
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => disc.setOpen(false)));
+  });
 
-  /* ── Theme and language: the same disclosure, in the bar and in the phone menu (PR #46). One menu is open at a
-     time, a choice closes its panel, and Escape returns to the trigger. ── */
+  /* ── Theme and language: the same disclosure, in the bar and in the phone menu (PR #46). ── */
   document.querySelectorAll('[data-nav-menu]').forEach(trigger => {
     let disc = null;
     disc = wireDisclosure(trigger, document.getElementById(trigger.getAttribute('aria-controls')), () => closeAllExcept(disc));
@@ -227,9 +211,23 @@ function init(opts) {
   const overlay      = document.getElementById('navOverlay');
   const overlayClose = document.getElementById('overlayClose');
 
-  /* PR #39 (PR39-Q2): the open menu button is the visible close, so it is named as one. While open it takes its
-     name from #overlayClose ("Close menu" / "Cerrar menú"), whose label every i18n engine keeps in the reader's
-     language; closed, its own "Open menu" label applies again. A language swap therefore never leaves a stale name. */
+  const overlayAccordions = [
+    ['overlayWorkTrigger', 'overlayWorkMenu'],
+    ['overlayServicesTrigger', 'overlayServicesMenu'],
+    ['overlayAboutTrigger', 'overlayAboutMenu'],
+  ].map(([triggerId, menuId]) => ({
+    trigger: document.getElementById(triggerId),
+    menu: document.getElementById(menuId),
+  })).filter(pair => pair.trigger && pair.menu);
+
+  function syncOverlayAccordions() {
+    overlayAccordions.forEach(({ trigger, menu }) => {
+      const hasCurrent = Boolean(menu.querySelector('.is-current'));
+      trigger.setAttribute('aria-expanded', String(hasCurrent));
+      menu.hidden = !hasCurrent;
+    });
+  }
+
   function nameAsClose(on) {
     if (!hamburger || !overlayClose) return;
     if (on) hamburger.setAttribute('aria-labelledby', 'overlayClose');
@@ -246,6 +244,7 @@ function init(opts) {
   }
   function openOverlay() {
     if (!overlay) return;
+    syncOverlayAccordions();
     overlay.classList.add('nav__overlay--open');
     if (nav) nav.classList.remove('nav--hidden');
     if (hamburger) { hamburger.setAttribute('aria-expanded', 'true'); hamburger.classList.add('nav__hamburger--open'); }
@@ -260,26 +259,30 @@ function init(opts) {
     });
   }
   if (overlayClose) overlayClose.addEventListener('click', closeOverlay);
-  /* WC-Q47: the overlay belongs to the mobile layout. A menu left open while the
-     window grows past it would sit under the desktop bar with its close button
-     covered, and keep the page from scrolling; leaving the mobile range closes it. */
   const mqMobile = window.matchMedia('(max-width:767px)');
   mqMobile.addEventListener('change', (e) => { if (!e.matches) closeOverlay(); });
   if (overlay) {
-    /* Nested Work disclosure inside the overlay. */
-    const overlayWorkTrigger = document.getElementById('overlayWorkTrigger');
-    const overlayWorkMenu = document.getElementById('overlayWorkMenu');
-    /* The overlay's Work group opens collapsed (PR #42 G6b, reversing W1): a tap on
-       Work shows the briefs a reader can open. Since PR #53 it is the overlay's only group: Design System is a flat
-       link beside Résumé and History (PR53-Q3). */
-    wireDisclosure(overlayWorkTrigger, overlayWorkMenu, null, false);
-    /* Flat links close the overlay on navigation; Work items too. */
+    syncOverlayAccordions();
+    overlayAccordions.forEach(({ trigger, menu }) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+        overlayAccordions.forEach((other) => {
+          if (other.menu === menu) return;
+          other.trigger.setAttribute('aria-expanded', 'false');
+          other.menu.hidden = true;
+        });
+        trigger.setAttribute('aria-expanded', String(willOpen));
+        menu.hidden = !willOpen;
+      });
+    });
+
+    /* Flat links and submenu items close the overlay on navigation. */
     overlay.querySelectorAll('.nav__overlay-link, .nav__overlay-subitem, .nav__drawer-feedback').forEach(el => {
       el.addEventListener('click', () => { if (el.tagName === 'A') closeOverlay(); });
     });
-    if (overlayWorkTrigger) {
-      overlayWorkTrigger.addEventListener('click', (e) => e.stopPropagation());
-    }
+
     /* In-overlay language control. */
     const overlayLang = document.getElementById('overlayLang');
     if (overlayLang) {

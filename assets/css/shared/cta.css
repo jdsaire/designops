@@ -2,7 +2,7 @@
    purple square holding sharp mitered chevrons; hover sweeps a diagonal sheen and slides a fresh chevron through. The
    phone size of the square stays with the pages that set it (hero.css, section-extras.css). Linked by every page before
    its page styles. */
-.cta { display:inline-flex; align-items:center; gap:0.75rem; cursor:pointer; width:fit-content; padding:0.125rem 0; margin-bottom:2rem; }
+.cta { display:inline-flex; align-items:center; gap:0.75rem; cursor:pointer; width:fit-content; min-height:44px; padding:0.125rem 0; margin-bottom:2rem; }
 .cta__label { font-size:1rem; font-weight:var(--fw-bold); color:var(--color-brand-white); letter-spacing:0.005em; }
 .cta__icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; background:var(--color-brand-purple); flex-shrink:0; transition:background var(--duration-ui) var(--ease-standard); }
 .cta__icon::before { content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform:translateX(-110%); transition:transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events:none; }
@@ -14,9 +14,154 @@
 .cta:hover .cta__icon .chev__a, .cta:focus-visible .cta__icon .chev__a { transform:translateX(18px); opacity:0; }
 .cta:hover .cta__icon .chev__b, .cta:focus-visible .cta__icon .chev__b { transform:translateX(0); opacity:1; }
 button.cta { background:none; border:none; font-family:var(--font-primary); }
-@media (prefers-reduced-motion:reduce) {
-  .cta__icon, .cta__icon::before, .cta__icon svg { transition:none; }
-  .cta__icon::before { display:none; }
-  .cta__icon .chev__a { transform:none !important; opacity:1 !important; }
-  .cta__icon .chev__b { opacity:0 !important; }
+
+/* Unified 9999px capsule CTA architecture (#101, v1.7.0) */
+.capsule-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition:
+    background-color 220ms var(--ease-standard),
+    color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard);
 }
+.capsule-cta:hover,
+.capsule-cta:focus-visible {
+  background: #FFFFFF;
+  color: #0A0A0A;
+  border-color: #FFFFFF;
+}
+.capsule-cta:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 3px;
+}
+html[data-theme="light"] .capsule-cta {
+  background: rgba(10, 10, 18, 0.05);
+  color: #0A0A0A;
+  border-color: rgba(10, 10, 18, 0.24);
+}
+html[data-theme="light"] .capsule-cta:hover,
+html[data-theme="light"] .capsule-cta:focus-visible {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border-color: #0A0A0A;
+}
+
+/* Over dark photography — stays dark-invariant in both themes */
+html .capsule-cta.capsule-cta--media {
+  background: rgba(12, 12, 18, 0.72);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html .capsule-cta.capsule-cta--media:hover,
+html .capsule-cta.capsule-cta--media:focus-visible {
+  background: #FFFFFF;
+  color: #0A0A0A;
+  border-color: #FFFFFF;
+}
+
+/* High-emphasis inverted capsule */
+.capsule-cta--primary {
+  background: var(--color-brand-white);
+  color: var(--color-brand-black);
+  border: 1px solid var(--color-brand-white);
+}
+.capsule-cta--primary:hover,
+.capsule-cta--primary:focus-visible {
+  background: var(--color-brand-purple);
+  color: #FFFFFF;
+  border-color: var(--color-brand-purple);
+}
+
+.capsule-cta__label {
+  display: inline-block;
+  line-height: 1.1;
+}
+.capsule-cta__icon {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.capsule-cta__icon svg {
+  position: absolute;
+  width: 0.92rem;
+  height: 0.92rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: transform 260ms cubic-bezier(0.22,1,0.36,1), opacity 200ms var(--ease-standard);
+}
+.capsule-cta__icon .chev__a { transform: translateX(0); opacity: 1; }
+.capsule-cta__icon .chev__b { transform: translateX(-16px); opacity: 0; }
+.capsule-cta:hover .capsule-cta__icon .chev__a,
+.capsule-cta:focus-visible .capsule-cta__icon .chev__a { transform: translateX(16px); opacity: 0; }
+.capsule-cta:hover .capsule-cta__icon .chev__b,
+.capsule-cta:focus-visible .capsule-cta__icon .chev__b { transform: translateX(0); opacity: 1; }
+
+/* Non-interactive status badge for active in-progress builds */
+.cta-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 9999px;
+  background: rgba(12, 11, 18, 0.78);
+  border: 1px solid rgba(223, 127, 255, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E8CCFF;
+  cursor: default;
+  user-select: none;
+}
+.cta-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DF7FFF;
+  flex-shrink: 0;
+  animation: jdStatusPulse 2.2s ease-in-out infinite;
+}
+@keyframes jdStatusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.32; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .cta__icon, .cta__icon::before, .cta__icon svg,
+  .capsule-cta, .capsule-cta__icon svg { transition:none; }
+  .cta__icon::before { display:none; }
+  .cta__icon .chev__a, .capsule-cta__icon .chev__a { transform:none !important; opacity:1 !important; }
+  .cta__icon .chev__b, .capsule-cta__icon .chev__b { opacity:0 !important; }
+  .cta-status__dot { animation:none !important; }
+}
+
