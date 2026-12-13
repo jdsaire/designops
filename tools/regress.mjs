@@ -126,11 +126,11 @@ const RETIRED_RE = /(?:switch\.css|\/logos\/jdigital|jdigital-logo-mini2\.svg|jd
 const EXPECTED_MAIN_HEAD = {
   EN: {
     title: 'Juan Diego Saire · AI Lab | From Brand to Code',
-    desc: 'AI Product & Experience Engineer in Lima. From brand to code: reliable web, app, and applied AI builds directed through specs, gates and tests.',
+    desc: 'AI Product & Experience Engineer in Lima. Forward Deployed AI builds, university AI instruction, and GEO-ready web platforms, from spec to tested code.',
   },
   ES: {
     title: 'Juan Diego Saire · AI Lab | De la Marca al Código',
-    desc: 'AI Product & Experience Engineer en Lima. De la marca al código: webs, apps y soluciones de IA aplicada confiables, dirigidas con specs y pruebas.',
+    desc: 'AI Product & Experience Engineer en Lima. Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del spec al código probado.',
   },
 };
 
@@ -300,6 +300,15 @@ async function main() {
           const unbustedJs = [...document.querySelectorAll('script[src]')]
             .map((el) => el.getAttribute('src') || '')
             .filter((s) => s.includes('assets/js/') && (!verTag || !s.endsWith(verTag)));
+          const footerCols = [...document.querySelectorAll('.footer__map .footer__col')].map((col) => ({
+            head: col.querySelector('.footer__col-head')?.textContent?.trim() || '',
+            count: col.querySelectorAll('.footer__map-link').length,
+          }));
+          const navCta = document.querySelector('.nav__contact');
+          const navCtaCs = navCta ? getComputedStyle(navCta) : null;
+          const footerCta = document.querySelector('.footer__cta');
+          const footerCtaCs = footerCta ? getComputedStyle(footerCta) : null;
+          const navTriggerTexts = [...document.querySelectorAll('.nav__center .nav__link')].map((el) => el.textContent.trim());
           return {
             csp,
             overflow,
@@ -315,13 +324,22 @@ async function main() {
             unbustedAssets: [...unbustedCss, ...unbustedJs],
             title: document.title,
             metaDesc,
+            footerCols,
+            navCtaText: navCta?.textContent?.trim() || '',
+            navCtaFont: navCtaCs?.fontFamily || '',
+            navCtaWeight: navCtaCs?.fontWeight || '',
+            navCtaH: navCta ? navCta.getBoundingClientRect().height : 0,
+            footerCtaText: footerCta?.textContent?.trim() || '',
+            footerCtaFont: footerCtaCs?.fontFamily || '',
+            footerCtaWeight: footerCtaCs?.fontWeight || '',
+            navTriggerTexts,
           };
         }, mode);
 
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.6.1') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.7.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
@@ -329,6 +347,42 @@ async function main() {
         if (!metrics.themeOk) cellErrors.push(`theme attribute mismatch for ${mode.theme}`);
         if (metrics.navStateCount > 0) cellErrors.push(`stale data-nav-state attributes: ${metrics.navStateCount}`);
         if (metrics.unbustedAssets.length) cellErrors.push(`missing ${metrics.footerVer} cache-bust query on: ${metrics.unbustedAssets.join(', ')}`);
+
+        const expCols = mode.lang === 'ES'
+          ? [['Casos', 4], ['Perfil', 3], ['Formularios', 2]]
+          : [['Work', 4], ['Profile', 3], ['Forms', 2]];
+        if (
+          metrics.footerCols.length !== 3 ||
+          metrics.footerCols.some((c, idx) => c.head.toLowerCase() !== expCols[idx][0].toLowerCase() || c.count !== expCols[idx][1])
+        ) {
+          cellErrors.push(`footer 3-col mismatch (${mode.lang}): ${JSON.stringify(metrics.footerCols)}`);
+        }
+        if (mode.width >= 768) {
+          const expNav = mode.lang === 'ES' ? ['Casos', 'Servicios', 'Perfil'] : ['Work', 'Services', 'Profile'];
+          const gotNav = metrics.navTriggerTexts.map((t) => t.toLowerCase());
+          if (gotNav.length !== 3 || expNav.some((w, idx) => gotNav[idx] !== w.toLowerCase())) {
+            cellErrors.push(`desktop nav category mismatch (${mode.lang}): ${JSON.stringify(metrics.navTriggerTexts)}`);
+          }
+          const expCta = mode.lang === 'ES' ? 'Contacto' : 'Contact';
+          if (
+            metrics.navCtaText !== expCta ||
+            !metrics.navCtaFont.includes('Google Sans') ||
+            Number(metrics.navCtaWeight) < 700 ||
+            metrics.navCtaH > 44
+          ) {
+            cellErrors.push(`desktop nav__contact check failed: ${JSON.stringify({ t: metrics.navCtaText, f: metrics.navCtaFont, w: metrics.navCtaWeight, h: metrics.navCtaH })}`);
+          }
+        }
+        if (metrics.footerCtaText) {
+          const expFootCta = mode.lang === 'ES' ? 'Iniciar conversación' : 'Start a conversation';
+          if (
+            metrics.footerCtaText !== expFootCta ||
+            !metrics.footerCtaFont.includes('Google Sans') ||
+            Number(metrics.footerCtaWeight) !== 500
+          ) {
+            cellErrors.push(`footer__cta check failed: ${JSON.stringify({ t: metrics.footerCtaText, f: metrics.footerCtaFont, w: metrics.footerCtaWeight })}`);
+          }
+        }
 
         if (route === '/') {
           const expHead = EXPECTED_MAIN_HEAD[mode.lang];
@@ -351,8 +405,8 @@ async function main() {
 
         if (route === '/resume/') {
           const resumeCurrent = await page.evaluate(() => ({
-            history: document.querySelector('.nav__overlay-link[data-nav-page="history/"]')?.getAttribute('aria-current'),
-            resume: document.querySelector('.nav__overlay-link[data-nav-page="resume/"]')?.getAttribute('aria-current'),
+            history: document.querySelector('.nav__overlay-subitem[data-nav-page="history/"]')?.getAttribute('aria-current'),
+            resume: document.querySelector('.nav__overlay-subitem[data-nav-page="resume/"]')?.getAttribute('aria-current'),
           }));
           if (resumeCurrent.history !== null || resumeCurrent.resume !== 'page') {
             cellErrors.push(`resume overlay aria-current mismatch: ${JSON.stringify(resumeCurrent)}`);
@@ -439,11 +493,44 @@ async function main() {
             if (hov.tagColor === rest.tagColor) cellErrors.push(`desktop Briefs card-tag color unchanged on hover: ${hov.tagColor}`);
             if (hov.tagBg !== 'rgb(161, 0, 255)') cellErrors.push(`desktop Briefs card-tag chip background mismatch: ${hov.tagBg}`);
             if (screenshots !== 'none') {
-              await page.screenshot({ path: path.join(outDir, `v160-briefs-${mode.width}-${mode.theme}.png`), clip: { x: 0, y: 0, width: Math.min(mode.width, 1440), height: 420 } });
+              await page.screenshot({ path: path.join(outDir, `v170-briefs-${mode.width}-${mode.theme}.png`), clip: { x: 0, y: 0, width: Math.min(mode.width, 1440), height: 420 } });
             }
             await page.keyboard.press('Escape');
             await page.mouse.move(0, 0);
             await page.locator('#workMenu').waitFor({ state: 'hidden' }).catch(() => {});
+
+            for (const [label, trigSel, menuSel, expCount] of [
+              ['Services', '#servicesTrigger', '#servicesMenu', 3],
+              ['About', '#aboutTrigger', '#aboutMenu', 3],
+            ]) {
+              await page.click(trigSel);
+              await page.locator(menuSel).waitFor({ state: 'visible' });
+              await page.waitForTimeout(100);
+              const dRest = await page.evaluate((ms) => {
+                const m = document.querySelector(ms);
+                const msStyle = m ? getComputedStyle(m) : null;
+                const anims = document.getAnimations().filter((a) => a instanceof CSSAnimation && m && m.contains(a.effect?.target) && a.playState === 'running').length;
+                return {
+                  prismCount: m ? m.querySelectorAll('.nav__card-icon.prism-ico').length : 0,
+                  anims,
+                  pad: msStyle ? msStyle.paddingTop : '',
+                  radius: msStyle ? msStyle.borderRadius : '',
+                };
+              }, menuSel);
+              if (dRest.prismCount !== expCount) cellErrors.push(`desktop ${label} prism icon count ${dRest.prismCount} !== ${expCount}`);
+              if (dRest.anims !== 0) cellErrors.push(`desktop ${label} resting anims ${dRest.anims} !== 0`);
+              if (dRest.pad !== '0px' || dRest.radius !== '0px') cellErrors.push(`desktop ${label} overlay SR-7 mismatch: pad=${dRest.pad} radius=${dRest.radius}`);
+              await page.locator(`${menuSel} .nav__card`).first().hover();
+              await page.waitForTimeout(300);
+              const dHovAnims = await page.evaluate((ms) => {
+                const m = document.querySelector(ms);
+                return document.getAnimations().filter((a) => a instanceof CSSAnimation && m && m.contains(a.effect?.target) && a.playState === 'running').length;
+              }, menuSel);
+              if (dHovAnims < 1) cellErrors.push(`desktop ${label} hover did not start animation (anims=${dHovAnims})`);
+              await page.keyboard.press('Escape');
+              await page.mouse.move(0, 0);
+              await page.locator(menuSel).waitFor({ state: 'hidden' }).catch(() => {});
+            }
           }
 
           if (route === '/history/' && mode.width < 768) {
@@ -455,7 +542,7 @@ async function main() {
                 anims,
               };
             });
-            if (closedCheck.prismCount !== 9) cellErrors.push(`mobile overlay prism icon count ${closedCheck.prismCount} !== 9`);
+            if (closedCheck.prismCount !== 14) cellErrors.push(`mobile overlay prism icon count ${closedCheck.prismCount} !== 14`);
             if (closedCheck.anims !== 0) cellErrors.push(`mobile overlay closed running anims ${closedCheck.anims} !== 0`);
 
             await page.click('#hamburger');
@@ -464,24 +551,31 @@ async function main() {
             await page.waitForTimeout(180);
             const openCheck = await page.evaluate(() => {
               const ov = document.getElementById('navOverlay');
-              const cur = ov?.querySelector('.nav__overlay-link.is-current');
+              const aboutTrig = document.getElementById('overlayAboutTrigger');
+              const aboutMenu = document.getElementById('overlayAboutMenu');
+              const cur = ov?.querySelector('.nav__overlay-subitem.is-current');
               const running = document.getAnimations().filter((a) => a instanceof CSSAnimation && ov && ov.contains(a.effect?.target) && a.playState === 'running');
               const curAnims = running.filter((a) => cur && cur.contains(a.effect?.target)).length;
               const otherAnims = running.filter((a) => !cur || !cur.contains(a.effect?.target)).length;
               return {
+                aboutExpanded: aboutTrig?.getAttribute('aria-expanded') || '',
+                aboutHidden: aboutMenu ? aboutMenu.hidden : true,
                 curHref: cur?.getAttribute('data-nav-page') || '',
                 curAria: cur?.getAttribute('aria-current') || '',
                 curAnims,
                 otherAnims,
               };
             });
+            if (openCheck.aboutExpanded !== 'true' || openCheck.aboutHidden) {
+              cellErrors.push(`mobile /history/ #overlayAboutMenu not auto-expanded: ${JSON.stringify(openCheck)}`);
+            }
             if (openCheck.curHref !== 'history/' || openCheck.curAria !== 'page') {
               cellErrors.push(`mobile /history/ active overlay row invalid: ${JSON.stringify(openCheck)}`);
             }
             if (openCheck.curAnims < 1) cellErrors.push('mobile /history/ active row not animating when overlay open');
             if (openCheck.otherAnims !== 0) cellErrors.push(`mobile overlay inactive rows running anims=${openCheck.otherAnims}`);
             if (screenshots !== 'none') {
-              await page.screenshot({ path: path.join(outDir, `v160-mobile-history-${mode.width}-${mode.theme}.png`) });
+              await page.screenshot({ path: path.join(outDir, `v170-mobile-history-${mode.width}-${mode.theme}.png`) });
             }
             await page.click('#hamburger');
             await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
@@ -525,20 +619,67 @@ async function main() {
             if (dsCheck.prismCount !== 9) cellErrors.push(`design-system #ds-icons prism count ${dsCheck.prismCount} !== 9`);
             if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system C1 chevrons missing: ${JSON.stringify(dsCheck)}`);
             if (screenshots !== 'none' && mode.width >= 1024) {
-              await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v160-ds-brand-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v160-ds-type-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v160-ds-color-head-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v160-ds-icons-${mode.width}-${mode.theme}.png`) });
-              await page.locator('.ds-states').screenshot({ path: path.join(outDir, `v160-ds-mols-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v170-ds-brand-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v170-ds-type-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v170-ds-color-head-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v170-ds-icons-${mode.width}-${mode.theme}.png`) });
+              await page.locator('.ds-states').screenshot({ path: path.join(outDir, `v170-ds-mols-${mode.width}-${mode.theme}.png`) });
             }
           }
         }
         if (route === '/') {
-          const card4Label = await page.evaluate(() =>
-            document.querySelectorAll('.work-card')[3]?.getAttribute('aria-label') || '',
-          );
-          if (card4Label !== 'Access the Portfolio Evolution brief') {
-            cellErrors.push(`unexpected card 4 aria-label: ${card4Label}`);
+          const homeCheck = await page.evaluate((w) => {
+            const aboutEl = document.getElementById('about');
+            const bridgeEl = document.getElementById('bridge-positioning');
+            const smallTargets = [];
+            if (w < 768) {
+              document.querySelectorAll('main a, main button, footer .footer__cta, footer .footer__map-link, footer .legal__link').forEach((el) => {
+                if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
+                const r = el.getBoundingClientRect();
+                if (r.width < 43.5 || r.height < 43.5) {
+                  smallTargets.push(`${el.tagName}.${el.className}:${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
+                }
+              });
+            }
+            return {
+              workCount: document.querySelectorAll('#work .work-masonry-card').length,
+              svcCount: document.querySelectorAll('#services .work-masonry-card--service').length,
+              statusCount: document.querySelectorAll('.cta-status').length,
+              capsuleCount: document.querySelectorAll('.capsule-cta').length,
+              secCount: document.querySelectorAll('#about .secondary-card').length,
+              workDots: document.querySelectorAll('#work .carousel-dot').length,
+              srvDots: document.querySelectorAll('#services .carousel-dot').length,
+              aboutDisp: aboutEl ? getComputedStyle(aboutEl).display : 'none',
+              bridgeDisp: bridgeEl ? getComputedStyle(bridgeEl).display : 'none',
+              smallTargets,
+              heroH1Font: getComputedStyle(document.querySelector('.hero__h1')).fontFamily,
+              workH2Font: getComputedStyle(document.querySelector('#work .section__headline')).fontFamily,
+              workH2Weight: getComputedStyle(document.querySelector('#work .section__headline')).fontWeight,
+              cardH3Font: getComputedStyle(document.querySelector('#work .work-masonry-card__title')).fontFamily,
+              cardH3Weight: getComputedStyle(document.querySelector('#work .work-masonry-card__title')).fontWeight,
+            };
+          }, mode.width);
+          if (!homeCheck.heroH1Font.includes('Archivo')) cellErrors.push(`Hero H1 left Archivo: ${homeCheck.heroH1Font}`);
+          if (!homeCheck.workH2Font.includes('Google Sans') || homeCheck.workH2Weight !== '600') {
+            cellErrors.push(`Main #work H2 font/weight mismatch: ${homeCheck.workH2Font} w${homeCheck.workH2Weight}`);
+          }
+          if (!homeCheck.cardH3Font.includes('Google Sans') || homeCheck.cardH3Weight !== '500') {
+            cellErrors.push(`Main #work H3 font/weight mismatch: ${homeCheck.cardH3Font} w${homeCheck.cardH3Weight}`);
+          }
+          if (homeCheck.workCount !== 6) cellErrors.push(`Main #work card count ${homeCheck.workCount} !== 6`);
+          if (homeCheck.svcCount !== 3) cellErrors.push(`Main #services card count ${homeCheck.svcCount} !== 3`);
+          if (homeCheck.statusCount !== 2) cellErrors.push(`Main .cta-status count ${homeCheck.statusCount} !== 2`);
+          if (homeCheck.capsuleCount < 10) cellErrors.push(`Main .capsule-cta count ${homeCheck.capsuleCount} < 10`);
+          if (mode.width >= 768) {
+            if (homeCheck.secCount !== 3) cellErrors.push(`Desktop #about card count ${homeCheck.secCount} !== 3`);
+            if (homeCheck.aboutDisp === 'none') cellErrors.push('Desktop #about unexpectedly hidden');
+            if (homeCheck.bridgeDisp !== 'none') cellErrors.push(`Desktop #bridge-positioning not hidden (display=${homeCheck.bridgeDisp})`);
+          } else {
+            if (homeCheck.aboutDisp !== 'none') cellErrors.push(`Mobile #about not hidden (display=${homeCheck.aboutDisp})`);
+            if (homeCheck.bridgeDisp === 'none') cellErrors.push('Mobile #bridge-positioning unexpectedly hidden');
+            if (homeCheck.workDots !== 6) cellErrors.push(`Mobile #work dot count ${homeCheck.workDots} !== 6`);
+            if (homeCheck.srvDots !== 3) cellErrors.push(`Mobile #services dot count ${homeCheck.srvDots} !== 3`);
+            if (homeCheck.smallTargets.length) cellErrors.push(`Mobile targets <44px: ${homeCheck.smallTargets.join(', ')}`);
           }
         }
 
