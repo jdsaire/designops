@@ -554,6 +554,17 @@ a.nav__card:focus-visible .ico-pal__d4,
 .nav__overlay--open .nav__overlay-link:active .ico-mail__core,
 .nav__overlay--open .nav__overlay-link:focus-visible .ico-mail__core { animation:jdCorePulse 1150ms ease-in-out infinite; }
 
+@keyframes jdMarkAmbientGlow {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+html[data-nav-context="home"]:not([data-hero-paused="true"]):not([data-hero-offscreen="true"]) #navbar .nav__logo:not(:hover):not(:focus-visible):not(:active) .nav__mark .mark__core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jdMarkAmbientGlow 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__services-caret, .nav__about-caret, .nav__mark .mark__core,
   .nav__util-icon, .nav__contact, .nav__contact-icon, .nav__contact-icon svg,

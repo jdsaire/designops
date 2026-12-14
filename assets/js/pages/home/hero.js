@@ -102,13 +102,58 @@ function init() {
     fitted = true;
   }
 
+  /* ── Motion control: 44x44 Pause/Play button + reduced motion + off-screen auto-pause ── */
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pauseBtn = hero.querySelector('[data-hero-motion-toggle]');
+  let heroPaused = reducedMotion;
+  let pauseLabel = 'Pause hero ambient motion';
+  let playLabel = 'Play hero ambient motion';
+
+  function syncHeroMotionUI() {
+    hero.classList.toggle('is-motion-paused', heroPaused);
+    document.documentElement.setAttribute('data-hero-paused', heroPaused ? 'true' : 'false');
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', String(heroPaused));
+      pauseBtn.setAttribute('aria-label', heroPaused ? playLabel : pauseLabel);
+    }
+  }
+
+  syncHeroMotionUI();
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      heroPaused = !heroPaused;
+      syncHeroMotionUI();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const offscreen = !entry.isIntersecting;
+        hero.classList.toggle('is-offscreen', offscreen);
+        document.documentElement.setAttribute('data-hero-offscreen', offscreen ? 'true' : 'false');
+      });
+    }, { threshold: 0.04 });
+    heroObs.observe(hero);
+  }
+
   /* ── Boot: the face and the first dictionary, then fit; refit on language and size ── */
   let fontsOK = false, i18nOK = false;
   function ready() {
     if (!fontsOK || !i18nOK) return;
     fit();
   }
-  document.addEventListener('i18n:changed', () => { i18nOK = true; ready(); });
+  document.addEventListener('i18n:changed', (e) => {
+    const dict = e && e.detail && e.detail.dict;
+    if (dict) {
+      if (dict.hero_motion_pause) pauseLabel = dict.hero_motion_pause;
+      if (dict.hero_motion_play) playLabel = dict.hero_motion_play;
+      syncHeroMotionUI();
+    }
+    i18nOK = true;
+    ready();
+  });
   setTimeout(() => { if (!i18nOK) { i18nOK = true; ready(); } }, 1200);
   const faces = document.fonts ? Promise.all([document.fonts.load('900 100px Archivo'), document.fonts.load('italic 900 100px Archivo')]) : Promise.resolve();
   faces.catch(() => {}).then(() => { fontsOK = true; ready(); });
