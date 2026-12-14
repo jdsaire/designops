@@ -10,7 +10,7 @@
   align-items: flex-start;
   gap: 0.25rem 2.25rem;
 }
-.contact-channels .cta {
+.contact-channels .capsule-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -18,9 +18,9 @@
   margin: 0;
   color: var(--color-brand-purple);
 }
-.contact-channels .cta:hover .cta__label,
-.contact-channels .cta:focus-visible .cta__label { color: var(--color-brand-purple); }
-.contact-channels .cta:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
+.contact-channels .capsule-cta:hover .capsule-cta__label,
+.contact-channels .capsule-cta:focus-visible .capsule-cta__label { color: var(--color-brand-purple); }
+.contact-channels .capsule-cta:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
 @media (min-width: 768px) {
   .contact-channels { flex-direction: row; flex-wrap: wrap; align-items: center; }
 }

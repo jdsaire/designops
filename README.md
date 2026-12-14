@@ -80,7 +80,7 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
                                           v
 +-----------------------------------------------------------------------------------+
 | 4. Bilingual Dictionaries, Governed Media & Governance Ledger                     |
-|    - 14 EN/ES dictionary pairs (1,317 keys per language mapped in DICTIONARIES.md)|
+|    - 14 EN/ES dictionary pairs (1,336 keys per language mapped in DICTIONARIES.md)|
 |    - 18 manifest-governed WebP rasters (imagery-manifest.json) + 10 OG PNG cards  |
 |    - docs/ v1-v4 plans, completion reports, specs, and standing rules (SR-1..SR-7)|
 +-----------------------------------------+-----------------------------------------+
@@ -101,7 +101,7 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 | Decision | Alternative Considered | Rationale | Trade-Off |
 |---|---|---|---|
 | **Zero-build vanilla ES modules + per-page CSS cascade (`IA-CONVENTION.md`)** | Bundling with Vite, Astro, or Next.js | Keeps all `10` canonical pages directly inspectable from disk with zero runtime dependencies and predictable cascade order | Requires explicit `?v=X.Y.Z` cache-bust query strings on CSS/JS links across pages when site code changes, enforced by `tools/regress.mjs` |
-| **Three-tier JSON dictionary merge (`global` -> `regional` -> `page`) with pre-paint cache** | Generating separate static `/en/` and `/es/` HTML trees | Eliminates duplicated markup across `1,317` EN/ES keys and lets automated scripts enforce `0` parity, orphan, or ordering defects | First-visit Spanish loads run a compact synchronous head script to preload dictionaries and prevent layout shift |
+| **Three-tier JSON dictionary merge (`global` -> `regional` -> `page`) with pre-paint cache** | Generating separate static `/en/` and `/es/` HTML trees | Eliminates duplicated markup across `1,336` EN/ES keys and lets automated scripts enforce `0` parity, orphan, or ordering defects | First-visit Spanish loads run a compact synchronous head script to preload dictionaries and prevent layout shift |
 | **Explicit `data-nav-depth` prefix resolution (`paths.js`) + static redirect stubs** | Root-absolute `/assets/` paths or client-side router | Ensures identical behavior whether hosted at custom domain apex `jdsaire.com/` or GitHub Pages subpath `/designops/` | Retired routes must preserve lightweight static meta-refresh HTML stubs (`about/`, `report/`, `work/*`) so external links never `404` |
 | **Zero-dependency Python validators + `40`-cell Chromium CI matrix (`ci.yml`)** | Manual visual spot checks before merge | Verifies dictionary parity, relative links, manifest budgets, CSP violations, `SR-6`/`SR-7` design system rules, and horizontal overflow on every PR | Adding or changing site strings or visual chrome requires updating `DICTIONARIES.md` and `tools/regress.mjs` assertions in lockstep (`SR-4`) |
 
@@ -112,10 +112,10 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 All counts below are verified directly against disk and automated validator runs:
 
 * **Canonical Pages & HTML Surfaces:** `10` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `4` depth-2 briefs), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`18` total HTML files).
-* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,337` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
+* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,336` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
 * **Frontend Assets ([`assets/`](assets/README.md)):** `38` CSS files (`base/`, `shared/`, `pages/`), `26` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
 * **Automated Verification ([`tools/`](tools/README.md)):** `6` standard-library Python validators + `1` Node.js Chromium matrix runner, executing a `40`-cell verification matrix (`10` pages x `4` viewport/language/theme combinations) plus modal animation, favicon/OG, and sole-author checks.
-* **Markdown & Documentation Ledger:** `178` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
+* **Markdown & Documentation Ledger:** `180` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
 
 ```text
 designops/
@@ -130,7 +130,7 @@ designops/
 ├── tools/                    # 6 Python integrity scripts + 40-cell headless Chromium regress.mjs
 ├── work/                     # 4 self-contained case-study briefs + 3 retired redirect stubs
 ├── CHANGELOG.md              # Full PR-by-PR ledger oldest first (#1 through latest)
-├── DICTIONARIES.md           # Authoritative 14-pair / 1,317-key i18n map
+├── DICTIONARIES.md           # Authoritative 14-pair / 1,336-key i18n map
 ├── LICENSE                   # All Rights Reserved legal notice
 ├── README.md                 # Portfolio hub architecture, showcase & verification guide
 ├── index.html                # Main landing page (jdsaire.com/)
@@ -158,7 +158,7 @@ Requires **Python 3.12+** (standard library only for all six Python validators) 
 # 1. Clone the repository and activate local authorship hooks
 git clone https://github.com/jdsaire/designops.git && cd designops && git config core.hooksPath .github/hooks
 
-# 2. Run all 6 Python static-integrity gates (authorship, 1,317 EN/ES keys, links, orphans, strict order, imagery)
+# 2. Run all 6 Python static-integrity gates (authorship, 1,336 EN/ES keys, links, orphans, strict order, imagery)
 python3 tools/authorship.py --range HEAD~1..HEAD --allow-github-merge-committer && python3 tools/parity.py && python3 tools/links.py && python3 tools/orphans.py && python3 tools/order.py --strict && python3 tools/imagery.py
 
 # 3. Install Playwright outside the repository tree
@@ -177,11 +177,11 @@ python3 -m http.server 8080
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
+| [#104](https://github.com/jdsaire/designops/pull/104) | v1.7.1 | 13 Dec 2026 | Unified site on single-family Archivo (retiring Google Sans preloads), shipped compact `CTA-D` non-glare capsules across Main & shared chrome (`w700` focal Nav/Footer vs `w600` card CTAs), decoupled quieted `.footer__links` external channel rows, upgraded Main Hero to `HERO-3` (`3px` rail + smart subline scale + radial vignette), and synced live Dark/Light `/design-system/` `CTA-D` specimens (`1,337` EN/ES keys) | [plan](docs/v4/plans/Plan-v171-MainCtaHeroSpec.md) · [report](docs/v4/completion-reports/v171-main-cta-hero-spec-completion-report.md) |
 | [#102](https://github.com/jdsaire/designops/pull/102) | v1.7.0 | 13 Dec 2026 | Main cut-line architecture across desktop and mobile: `FROM BRAND TO CODE. / FOR DECISIVE LEADERS.` & ES `DE LA MARCA AL CÓDIGO. / PARA LÍDERES QUE DECIDEN.` Hero positioning with upward `DE / LA` rail, GPU ambient motion layers + `44x44` Pause/Play control, global 3-dropdown navigation (`Work · Services · Profile`) & 3-column footer, 6-card `4:5` Work masonry, 3-card Services triad, separated `#about` strip vs mobile `#bridge-positioning` & `#backing` ticker, `18` `main-batch-2` WebP rasters, and `1,317` EN/ES keys | [plan](docs/v4/plans/Plan-v170-MainCutLine.md) · [report](docs/v4/completion-reports/v170-main-cut-line-completion-report.md) |
 | [#94](https://github.com/jdsaire/designops/pull/94) | v1.6.2 | 11 Dec 2026 | Upgraded root `README.md` to 9-section portfolio hub layout (`Closes #69`) with desktop (`1440px`) and mobile (`390px`) WebP previews, all six public portfolio repository links, 5-layer architecture diagram, trade-offs table, 5-step local verification (`1,266` keys, `40`-cell CI), and `Latest changes` capped to 5 releases | [plan](docs/v4/plans/Plan-v162-ReadmePortfolioHub.md) · [report](docs/v4/completion-reports/v162-readme-portfolio-hub-completion-report.md) |
 | [#93](https://github.com/jdsaire/designops/pull/93) | v1.6.1 | 10 Dec 2026 | Non-clickable archived labels for retired v1 predecessor repositories on `/history/`, fenced Gherkin issue template and PR release metadata fields, release ledger sync (`#87`, `#90`, `#91`), and `v1.6.1` footer and cache-bust parity | [plan](docs/v4/plans/Plan-v161-HistoryRepoHygiene.md) · [report](docs/v4/completion-reports/v161-history-repo-hygiene-completion-report.md) |
 | [#90](https://github.com/jdsaire/designops/pull/90) / [#91](https://github.com/jdsaire/designops/pull/91) | v1.6.0 | 8 Dec 2026 | Unified faceted electric-purple prism iconography across `>768` Briefs dropdown (`SR-7` `1px` hairline grid with `#A100FF` tag chip hover) and `<768` mobile drawer (active-only loop gating); sharp `T1` theme glyphs; `C1` kinetic chevrons; canonical `/about/` -> `/history/` migration with redirect stub and `sitemap.xml` update; `/design-system/` `01 · Brand & Logo`, `SR-6` single-word headings, `Typeface -> Weights -> Scale` reorder, and `?v=1.6.0` cache-bust parity | [plan](docs/v4/plans/Plan-v160-PrismIconography.md) · [report](docs/v4/completion-reports/v160-prism-iconography-completion-report.md) |
-| [#87](https://github.com/jdsaire/designops/pull/87) | v1.5.3 | 7 Dec 2026 | WhatsApp-friendly electric-purple AI Lab `og:image` (`1200x630`, `121.2 KB`, `?v=2`) on Main with full Open Graph and `summary_large_image` Twitter card metadata, automated `< 180 KB` regression checks, and `v1.5.3` footer colophon | [plan](docs/v4/plans/Plan-v153-MainOgImage.md) · [report](docs/v4/completion-reports/v153-main-og-image-completion-report.md) |
 
 The complete history from pull request `#1` onward lives in [`CHANGELOG.md`](CHANGELOG.md).
 

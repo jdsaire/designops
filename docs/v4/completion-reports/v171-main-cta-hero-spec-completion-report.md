@@ -1,6 +1,6 @@
 # Completion report · v1.7.1 · Main internal CTA overhaul (`#103`), single-family Archivo & Hero stage polish
 
-**Branch:** `feat/v171-main-cta-hero-spec` (from `main` @ `a799965`) · **Author:** jdsaire · **Pull request:** pending PR · **Merge:** manual (pending review) · **Plan:** [`Plan-v171-MainCtaHeroSpec.md`](../plans/Plan-v171-MainCtaHeroSpec.md)
+**Branch:** `feat/v171-main-cta-hero-spec` (from `main` @ `a799965`) · **Author:** jdsaire · **Pull request:** [#104](https://github.com/jdsaire/designops/pull/104) · **Merge:** 13 Dec 2026 (`#104`) · **Plan:** [`Plan-v171-MainCtaHeroSpec.md`](../plans/Plan-v171-MainCtaHeroSpec.md)
 
 ## What a reader now sees
 
