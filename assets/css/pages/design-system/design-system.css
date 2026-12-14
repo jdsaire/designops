@@ -51,7 +51,7 @@
 /* ---- 01 Atoms ---- */
 .ds-atom { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 7.5rem; padding: 1.5rem;
   border: 1px solid var(--color-border-soft); }
-.ds-atom .cta, .ds-atom .ah-label { margin: 0; }
+.ds-atom .capsule-cta, .ds-atom .ah-label { margin: 0; }
 .ds-atom .section__eyebrow { margin: 0; align-items: flex-start; }
 .ds-sw, .ds-ladder, .ds-kv { list-style: none; margin: 0; padding: 0; }
 .ds-sw { display: grid; gap: 0.75rem; }
@@ -207,11 +207,16 @@ html[data-theme="light"] .ds-icons--ui .nav__util-icon--light { display: block; 
 .ds-icons--ui .nav__util-icon { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 .ds-icons--ui .ds-ico:hover .nav__util-icon--dark { transform: rotate(-10deg); }
 .ds-icons--ui .ds-ico:hover .nav__util-icon--light { transform: rotate(22.5deg); }
-.ds-icons--ui .ds-ico .cta__icon { width: 2rem; height: 2rem; }
-.ds-icons--ui .ds-ico:hover .cta__icon { background: var(--color-purple-hover); }
-.ds-icons--ui .ds-ico:hover .cta__icon::before { transform: translateX(110%); }
-.ds-icons--ui .ds-ico:hover .cta__icon .chev__a { transform: translateX(18px); opacity: 0; }
-.ds-icons--ui .ds-ico:hover .cta__icon .chev__b { transform: translateX(0); opacity: 1; }
+.ds-icons--ui .ds-ico-chev {
+  width: 2.35rem; height: 2rem; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-raised); border: 1px solid rgba(var(--ink), 0.22);
+  color: var(--color-brand-white);
+  transition: background-color 220ms var(--ease-standard), color 220ms var(--ease-standard), border-color 220ms var(--ease-standard);
+}
+.ds-icons--ui .ds-ico:hover .ds-ico-chev { background: var(--color-brand-purple); border-color: var(--color-brand-purple); color: #FFFFFF; }
+.ds-icons--ui .ds-ico:hover .ds-ico-chev .chev__a { transform: translateX(14px); opacity: 0; }
+.ds-icons--ui .ds-ico:hover .ds-ico-chev .chev__b { transform: translateX(0); opacity: 1; }
 
 /* Swatch strokes read in both themes: white on dark, black on light (V120-Q26) */
 .ds-sw i, .ds-pairs i { border-color: var(--color-brand-white); }
@@ -300,6 +305,7 @@ html .capsule-cta.capsule-cta--media.ds-is-focus {
   .ds-brand-modal *,
   .ds-brand-card:hover .nav__mark *,
   .ds-hover *,
+  .ds-ico-chev,
   .ds-ico * { animation: none !important; transition: none !important; transform: none !important; }
   .ds-is-hover .chev__a, .ds-is-focus .chev__a { transform: none !important; opacity: 1 !important; }
   .ds-is-hover .chev__b, .ds-is-focus .chev__b { opacity: 0 !important; }
