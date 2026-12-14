@@ -164,24 +164,28 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__util-code { font-size:0.72rem; font-weight:var(--fw-semibold); letter-spacing:0.08em; }
 .nav__util-tri { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4px solid var(--color-text-muted); }
 
-/* Unified 9999px navbar CTA capsule (#101, v1.7.0): Archivo Bold focal action. */
+/* Tier-1 focal 9999px navbar CTA capsule (#103, v1.7.1): non-glare obsidian/tinted surface + 0.78rem micro-chevron. */
 .nav__contact {
-  display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; margin-left:0.5rem;
-  min-height:38px; padding:0 1.05rem 0 1.2rem; border-radius:9999px;
-  background:var(--color-brand-white); color:var(--color-brand-black); border:1px solid var(--color-brand-white);
-  font-family:var(--font-primary); font-size:0.94rem; font-weight:var(--fw-bold); letter-spacing:-0.005em; text-transform:none; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; gap:0.35rem; margin-left:0.5rem;
+  min-height:36px; padding:0 0.78rem 0 0.90rem; border-radius:9999px;
+  background:#14101D; color:#FFFFFF; border:1px solid rgba(194,163,255,0.52);
+  font-family:var(--font-primary); font-size:0.88rem; font-weight:var(--fw-bold); letter-spacing:-0.005em; line-height:1; text-transform:none; white-space:nowrap;
   transition:background-color var(--duration-ui) var(--ease-standard), color var(--duration-ui) var(--ease-standard), border-color var(--duration-ui) var(--ease-standard);
 }
-.nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:0.95rem; height:0.95rem; flex-shrink:0; background:transparent; }
+html[data-theme="light"] .nav__contact {
+  background:#F5EEFF; color:#0A0A0A; border-color:rgba(140,0,217,0.45);
+}
+.nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:0.78rem; height:0.78rem; flex-shrink:0; background:transparent; }
 .nav__contact-icon::before { display:none; }
-.nav__contact:hover, .nav__contact:focus-visible, .nav__contact[aria-current="page"] {
+.nav__contact:hover, .nav__contact:focus-visible, .nav__contact[aria-current="page"],
+html[data-theme="light"] .nav__contact:hover, html[data-theme="light"] .nav__contact:focus-visible, html[data-theme="light"] .nav__contact[aria-current="page"] {
   background:var(--color-brand-purple); border-color:var(--color-brand-purple); color:#FFFFFF; text-shadow:none;
 }
 .nav__contact:focus-visible { outline:2px solid var(--color-brand-purple); outline-offset:3px; }
-.nav__contact-icon svg { position:absolute; width:0.88rem; height:0.88rem; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+.nav__contact-icon svg { position:absolute; width:0.78rem; height:0.78rem; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 240ms cubic-bezier(0.22,1,0.36,1), opacity 180ms var(--ease-standard); }
 .nav__contact-icon .chev__a { transform:translateX(0); opacity:1; }
-.nav__contact-icon .chev__b { transform:translateX(-18px); opacity:0; }
-.nav__contact:hover .nav__contact-icon .chev__a, .nav__contact:focus-visible .nav__contact-icon .chev__a { transform:translateX(18px); opacity:0; }
+.nav__contact-icon .chev__b { transform:translateX(-14px); opacity:0; }
+.nav__contact:hover .nav__contact-icon .chev__a, .nav__contact:focus-visible .nav__contact-icon .chev__a { transform:translateX(14px); opacity:0; }
 .nav__contact:hover .nav__contact-icon .chev__b, .nav__contact:focus-visible .nav__contact-icon .chev__b { transform:translateX(0); opacity:1; }
 
 /* Hamburger — hidden at desktop/tablet, real display at ≤767px.
@@ -271,7 +275,7 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
   .nav__link { padding:0.45rem 0.42rem; font-size:0.7rem; letter-spacing:0.07em; white-space:nowrap; }
   .nav__utility { gap:0.35rem; }
   .nav__util-btn { min-width:1.95rem; padding:0 0.25rem; }
-  .nav__contact { font-size:0.84rem; min-height:34px; padding:0 0.85rem 0 0.95rem; margin-left:0.2rem; gap:0.35rem; }
+  .nav__contact { font-size:0.84rem; min-height:34px; padding:0 0.72rem 0 0.84rem; margin-left:0.2rem; gap:0.30rem; }
   .nav__hamburger { display:none; }
   .nav__center { display:flex; }
 }
