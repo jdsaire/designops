@@ -164,12 +164,12 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__util-code { font-size:0.72rem; font-weight:var(--fw-semibold); letter-spacing:0.08em; }
 .nav__util-tri { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4px solid var(--color-text-muted); }
 
-/* Unified 9999px navbar CTA capsule (#101, v1.7.0): Google Sans Bold focal action. */
+/* Unified 9999px navbar CTA capsule (#101, v1.7.0): Archivo Bold focal action. */
 .nav__contact {
   display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; margin-left:0.5rem;
   min-height:38px; padding:0 1.05rem 0 1.2rem; border-radius:9999px;
   background:var(--color-brand-white); color:var(--color-brand-black); border:1px solid var(--color-brand-white);
-  font-family:var(--font-heading); font-size:0.94rem; font-weight:var(--fw-bold); letter-spacing:-0.005em; text-transform:none; white-space:nowrap;
+  font-family:var(--font-primary); font-size:0.94rem; font-weight:var(--fw-bold); letter-spacing:-0.005em; text-transform:none; white-space:nowrap;
   transition:background-color var(--duration-ui) var(--ease-standard), color var(--duration-ui) var(--ease-standard), border-color var(--duration-ui) var(--ease-standard);
 }
 .nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:0.95rem; height:0.95rem; flex-shrink:0; background:transparent; }

@@ -25,7 +25,7 @@ button.cta { background:none; border:none; font-family:var(--font-primary); }
   min-height: 44px;
   padding: 0 1.25rem;
   border-radius: 9999px;
-  font-family: var(--font-heading);
+  font-family: var(--font-primary);
   font-size: 0.92rem;
   font-weight: var(--fw-medium);
   letter-spacing: -0.005em;
