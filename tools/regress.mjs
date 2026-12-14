@@ -308,6 +308,14 @@ async function main() {
           const navCtaCs = navCta ? getComputedStyle(navCta) : null;
           const footerCta = document.querySelector('.footer__cta');
           const footerCtaCs = footerCta ? getComputedStyle(footerCta) : null;
+          const footerLinkMeta = [...document.querySelectorAll('.footer__links a')].map((el) => {
+            const cs = getComputedStyle(el);
+            return {
+              hasCtaClass: el.classList.contains('cta'),
+              font: cs.fontFamily,
+              weight: cs.fontWeight,
+            };
+          });
           const navTriggerTexts = [...document.querySelectorAll('.nav__center .nav__link')].map((el) => el.textContent.trim());
           return {
             csp,
@@ -332,6 +340,7 @@ async function main() {
             footerCtaText: footerCta?.textContent?.trim() || '',
             footerCtaFont: footerCtaCs?.fontFamily || '',
             footerCtaWeight: footerCtaCs?.fontWeight || '',
+            footerLinkMeta,
             navTriggerTexts,
           };
         }, mode);
@@ -339,7 +348,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.7.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.7.1') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
@@ -366,7 +375,7 @@ async function main() {
           const expCta = mode.lang === 'ES' ? 'Contacto' : 'Contact';
           if (
             metrics.navCtaText !== expCta ||
-            !metrics.navCtaFont.includes('Google Sans') ||
+            !metrics.navCtaFont.includes('Archivo') ||
             Number(metrics.navCtaWeight) < 700 ||
             metrics.navCtaH > 44
           ) {
@@ -377,11 +386,14 @@ async function main() {
           const expFootCta = mode.lang === 'ES' ? 'Iniciar conversación' : 'Start a conversation';
           if (
             metrics.footerCtaText !== expFootCta ||
-            !metrics.footerCtaFont.includes('Google Sans') ||
-            Number(metrics.footerCtaWeight) !== 500
+            !metrics.footerCtaFont.includes('Archivo') ||
+            Number(metrics.footerCtaWeight) !== 700
           ) {
             cellErrors.push(`footer__cta check failed: ${JSON.stringify({ t: metrics.footerCtaText, f: metrics.footerCtaFont, w: metrics.footerCtaWeight })}`);
           }
+        }
+        if (metrics.footerLinkMeta.some((fl) => fl.hasCtaClass || !fl.font.includes('Archivo') || Number(fl.weight) !== 500)) {
+          cellErrors.push(`footer__link quiet hierarchy check failed: ${JSON.stringify(metrics.footerLinkMeta)}`);
         }
 
         if (route === '/') {
@@ -601,8 +613,11 @@ async function main() {
                 darkDisp: darkEl ? getComputedStyle(darkEl).display : 'none',
                 lightDisp: lightEl ? getComputedStyle(lightEl).display : 'none',
                 prismCount: document.querySelectorAll('#ds-icons .prism-ico').length,
-                chevA: document.querySelectorAll('.ds-atom .cta__icon .chev__a').length,
-                chevB: document.querySelectorAll('.ds-atom .cta__icon .chev__b').length,
+                chevA: document.querySelectorAll('.ds-atom .capsule-cta__icon .chev__a').length,
+                chevB: document.querySelectorAll('.ds-atom .capsule-cta__icon .chev__b').length,
+                ctaRoleCards: document.querySelectorAll('.ds-cta-grid .ds-cta-card').length,
+                ctaSpecsCount: document.querySelectorAll('.ds-cta-specs li').length,
+                dsExtDemoCount: document.querySelectorAll('.ds-cta-grid .ds-ext-demo').length,
               };
             });
             if (!dsCheck.hasBrand) cellErrors.push('design-system missing #ds-brand');
@@ -617,13 +632,16 @@ async function main() {
             if (dsCheck.darkW <= 20 || dsCheck.darkDisp === 'none') cellErrors.push(`design-system dark UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.lightW <= 20 || dsCheck.lightDisp === 'none') cellErrors.push(`design-system light UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.prismCount !== 9) cellErrors.push(`design-system #ds-icons prism count ${dsCheck.prismCount} !== 9`);
-            if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system C1 chevrons missing: ${JSON.stringify(dsCheck)}`);
+            if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system CTA-D micro-chevrons missing: ${JSON.stringify(dsCheck)}`);
+            if (dsCheck.ctaRoleCards !== 6 || dsCheck.ctaSpecsCount !== 4 || dsCheck.dsExtDemoCount !== 1) {
+              cellErrors.push(`design-system #ds-cta-roles specimen mismatch: ${JSON.stringify(dsCheck)}`);
+            }
             if (screenshots !== 'none' && mode.width >= 1024) {
-              await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v170-ds-brand-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v170-ds-type-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v170-ds-color-head-${mode.width}-${mode.theme}.png`) });
-              await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v170-ds-icons-${mode.width}-${mode.theme}.png`) });
-              await page.locator('.ds-states').screenshot({ path: path.join(outDir, `v170-ds-mols-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v171-ds-brand-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v171-ds-type-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v171-ds-color-head-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v171-ds-icons-${mode.width}-${mode.theme}.png`) });
+              await page.locator('#ds-atomic').screenshot({ path: path.join(outDir, `v171-ds-atomic-${mode.width}-${mode.theme}.png`) });
             }
           }
         }
@@ -636,6 +654,8 @@ async function main() {
             const cueEl = document.querySelector('.hero__cue');
             const auraEl = document.querySelector('.hero__aura');
             const beamsEl = document.querySelector('.hero__beams');
+            const subHl = document.querySelector('.hero__sub-hl');
+            const subHlCs = subHl ? getComputedStyle(subHl) : null;
             const pRect = pauseBtn ? pauseBtn.getBoundingClientRect() : null;
             const cRect = cueEl ? cueEl.getBoundingClientRect() : null;
             const pauseOverlapsCue = Boolean(
@@ -692,6 +712,11 @@ async function main() {
               bridgeDisp: bridgeEl ? getComputedStyle(bridgeEl).display : 'none',
               smallTargets,
               heroH1Font: getComputedStyle(document.querySelector('.hero__h1')).fontFamily,
+              heroSubFont: subHlCs?.fontFamily || '',
+              heroSubWeight: subHlCs?.fontWeight || '',
+              heroSubSize: parseFloat(subHlCs?.fontSize || '0'),
+              heroSubBorderLeft: subHlCs?.borderLeftWidth || '',
+              heroCtaCount: hero ? hero.querySelectorAll('.capsule-cta, .cta').length : -1,
               workH2Font: getComputedStyle(document.querySelector('#work .section__headline')).fontFamily,
               workH2Weight: getComputedStyle(document.querySelector('#work .section__headline')).fontWeight,
               cardH3Font: getComputedStyle(document.querySelector('#work .work-masonry-card__title')).fontFamily,
@@ -711,10 +736,19 @@ async function main() {
             };
           }, mode.width);
           if (!homeCheck.heroH1Font.includes('Archivo')) cellErrors.push(`Hero H1 left Archivo: ${homeCheck.heroH1Font}`);
-          if (!homeCheck.workH2Font.includes('Google Sans') || homeCheck.workH2Weight !== '600') {
+          if (
+            !homeCheck.heroSubFont.includes('Archivo') ||
+            homeCheck.heroSubWeight !== '500' ||
+            homeCheck.heroSubBorderLeft !== '3px' ||
+            homeCheck.heroCtaCount !== 0 ||
+            (mode.width >= 1024 && homeCheck.heroSubSize < 24)
+          ) {
+            cellErrors.push(`Hero HERO-3 subline check failed: ${JSON.stringify({ f: homeCheck.heroSubFont, w: homeCheck.heroSubWeight, s: homeCheck.heroSubSize, bl: homeCheck.heroSubBorderLeft, cta: homeCheck.heroCtaCount })}`);
+          }
+          if (!homeCheck.workH2Font.includes('Archivo') || homeCheck.workH2Weight !== '600') {
             cellErrors.push(`Main #work H2 font/weight mismatch: ${homeCheck.workH2Font} w${homeCheck.workH2Weight}`);
           }
-          if (!homeCheck.cardH3Font.includes('Google Sans') || homeCheck.cardH3Weight !== '500') {
+          if (!homeCheck.cardH3Font.includes('Archivo') || homeCheck.cardH3Weight !== '600') {
             cellErrors.push(`Main #work H3 font/weight mismatch: ${homeCheck.cardH3Font} w${homeCheck.cardH3Weight}`);
           }
           if (homeCheck.workCount !== 6) cellErrors.push(`Main #work card count ${homeCheck.workCount} !== 6`);

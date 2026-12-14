@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.7.1 · Main internal CTA overhaul (`#103`), single-family Archivo & Hero stage polish | [`Plan-v171-MainCtaHeroSpec.md`](Plan-v171-MainCtaHeroSpec.md) |
 | v1.7.0 · Main cut-line architecture, global 3-dropdown chrome & imagery batch 2 | [`Plan-v170-MainCutLine.md`](Plan-v170-MainCutLine.md) |
 | v1.6.2 · Issue #95 · Sole-author git identity & attribution CI/hook guard | [`Plan-ci-AuthorshipGuard.md`](Plan-ci-AuthorshipGuard.md) |
 | v1.6.2 · C06/C12 portfolio hub README, WebP previews and Issue #69 closure | [`Plan-v162-ReadmePortfolioHub.md`](Plan-v162-ReadmePortfolioHub.md) |

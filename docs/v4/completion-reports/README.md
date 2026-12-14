@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.7.1 · Main internal CTA overhaul (`#103`), single-family Archivo & Hero stage polish | [`v171-main-cta-hero-spec-completion-report.md`](v171-main-cta-hero-spec-completion-report.md) |
 | v1.7.0 · Main cut-line architecture, global 3-dropdown chrome & imagery batch 2 | [`v170-main-cut-line-completion-report.md`](v170-main-cut-line-completion-report.md) |
 | v1.6.2 · Issue #95 · Sole-author git identity & attribution CI/hook guard | [`ci-authorship-guard-completion-report.md`](ci-authorship-guard-completion-report.md) |
 | v1.6.2 · C06/C12 portfolio hub README, WebP previews and Issue #69 closure | [`v162-readme-portfolio-hub-completion-report.md`](v162-readme-portfolio-hub-completion-report.md) |

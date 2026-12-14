@@ -43,11 +43,11 @@
 .work__header--centered .section__headline,
 .editorial-head .section__headline,
 .backing-head .section__headline {
-  font-family: var(--font-heading);
+  font-family: var(--font-primary);
   font-size: clamp(2.35rem, 4.6vw + 0.35rem, 4.05rem);
   font-weight: var(--fw-semibold);
   line-height: 1.06;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.030em;
 }
 
 .masonry-stagger {
@@ -179,15 +179,15 @@ html[data-theme="light"] .work-masonry-card {
   color: #D5B8FF;
 }
 
-/* Google-scale card headings */
+/* Card headings in Archivo Semibold */
 .work-masonry-card__title,
 .work-masonry-card--service .work-masonry-card__title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-primary);
   font-size: clamp(1.8rem, 2.4vw + 0.15rem, 2.35rem);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-semibold);
   line-height: 1.09;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.026em;
   color: #FFFFFF;
 }
 
@@ -402,11 +402,11 @@ html[data-theme="light"] .secondary-card__meta {
 
 .secondary-card__title {
   margin: 0 0 1.2rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-primary);
   font-size: clamp(1.3rem, 1.6vw, 1.55rem);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-semibold);
   line-height: 1.2;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.026em;
   color: var(--color-brand-white);
 }
 

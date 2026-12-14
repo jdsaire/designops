@@ -226,9 +226,81 @@ html[data-theme="light"] .ds-icons--ui .nav__util-icon--light { display: block; 
 @media (max-width: 359px) { .ds-kv b { white-space: normal; } }
 /* Below 768 the icon cells read left-aligned: glyph over its name, both on the cell's left edge (V120-Q30) */
 @media (max-width: 767px) { .ds-ico { align-items: flex-start; text-align: left; padding: 1rem; } }
+/* ---- 05 CTA Roles & Interactive States (#103, v1.7.1) ---- */
+.ds-cta-grid { margin-bottom: 1.5rem; }
+.ds-cta-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+  min-width: 0; padding: 1.35rem; border: 1px solid var(--color-border-soft);
+  background: rgba(var(--ink), 0.02);
+}
+.ds-cta-card .ds-label { margin: 0; }
+.ds-cta-card--photo {
+  background: linear-gradient(160deg, #1B122B 0%, #0D0E14 68%, #08090D 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+.ds-cta-card--photo .ds-label { color: rgba(255, 255, 255, 0.72); }
+.ds-cta-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 0.65rem; }
+.ds-cta-state { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.ds-state-tag {
+  font-size: 0.62rem; font-weight: var(--fw-semibold); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--color-text-dim);
+}
+.ds-cta-card--photo .ds-state-tag { color: rgba(255, 255, 255, 0.68); }
+.ds-cta-card .nav__contact { margin-left: 0; }
+.ds-cta-card .cta-status { align-self: flex-start; }
+.ds-cta-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  word-break: break-word;
+}
+.ds-cta-card--photo code { color: rgba(255, 255, 255, 0.62); }
+
+/* Pinned Hover & Focus-Visible states for Dark/Light visual parity */
+.nav__contact.ds-is-hover,
+html[data-theme="light"] .nav__contact.ds-is-hover,
+.nav__contact.ds-is-focus,
+html[data-theme="light"] .nav__contact.ds-is-focus,
+.capsule-cta.ds-is-hover,
+.capsule-cta.ds-is-focus,
+.footer__cta.ds-is-hover,
+html[data-theme="light"] .footer__cta.ds-is-hover,
+.footer__cta.ds-is-focus,
+html[data-theme="light"] .footer__cta.ds-is-focus {
+  background: var(--color-brand-purple);
+  border-color: var(--color-brand-purple);
+  color: #FFFFFF;
+}
+html .capsule-cta.capsule-cta--media.ds-is-hover,
+html .capsule-cta.capsule-cta--media.ds-is-focus {
+  background: var(--color-brand-purple);
+  border-color: #DF7FFF;
+  color: #FFFFFF;
+}
+.ds-is-focus { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
+.ds-is-hover .chev__a, .ds-is-focus .chev__a { transform: translateX(14px); opacity: 0; }
+.ds-is-hover .chev__b, .ds-is-focus .chev__b { transform: translateX(0); opacity: 1; }
+
+.ds-ext-demo {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px;
+  font-family: var(--font-primary); font-size: 0.88rem; font-weight: var(--fw-medium);
+  color: var(--color-text-muted); text-decoration: none;
+  transition: color var(--duration-ui) var(--ease-standard);
+}
+.ds-ext-demo:hover, .ds-ext-demo:focus-visible { color: var(--color-brand-white); }
+.ds-ext-demo:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
+.ds-ext-demo svg {
+  width: 1.05rem; height: 1.05rem; flex-shrink: 0; color: var(--color-brand-purple);
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.ds-cta-specs { margin-top: 0.5rem; margin-bottom: 1.5rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .ds-brand-modal *,
   .ds-brand-card:hover .nav__mark *,
   .ds-hover *,
   .ds-ico * { animation: none !important; transition: none !important; transform: none !important; }
+  .ds-is-hover .chev__a, .ds-is-focus .chev__a { transform: none !important; opacity: 1 !important; }
+  .ds-is-hover .chev__b, .ds-is-focus .chev__b { opacity: 0 !important; }
 }

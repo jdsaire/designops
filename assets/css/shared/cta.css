@@ -15,57 +15,51 @@
 .cta:hover .cta__icon .chev__b, .cta:focus-visible .cta__icon .chev__b { transform:translateX(0); opacity:1; }
 button.cta { background:none; border:none; font-family:var(--font-primary); }
 
-/* Unified 9999px capsule CTA architecture (#101, v1.7.0) */
+/* Compact 9999px capsule CTA with 0.78rem kinetic micro-chevron (#103, v1.7.1) */
 .capsule-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.35rem;
   width: fit-content;
-  min-height: 44px;
-  padding: 0 1.25rem;
+  min-height: 38px;
+  padding: 0 0.80rem 0 0.92rem;
   border-radius: 9999px;
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  font-weight: var(--fw-medium);
+  font-family: var(--font-primary);
+  font-size: 0.88rem;
+  font-weight: var(--fw-semibold);
   letter-spacing: -0.005em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--surface-raised);
+  color: var(--color-brand-white);
+  border: 1px solid rgba(var(--ink), 0.22);
   transition:
     background-color 220ms var(--ease-standard),
     color 220ms var(--ease-standard),
     border-color 220ms var(--ease-standard);
 }
+@media (max-width: 767px) {
+  .capsule-cta {
+    min-height: 44px;
+  }
+}
 .capsule-cta:hover,
 .capsule-cta:focus-visible {
-  background: #FFFFFF;
-  color: #0A0A0A;
-  border-color: #FFFFFF;
+  background: var(--color-brand-purple);
+  color: #FFFFFF;
+  border-color: var(--color-brand-purple);
 }
 .capsule-cta:focus-visible {
   outline: 2px solid var(--color-brand-purple);
   outline-offset: 3px;
 }
-html[data-theme="light"] .capsule-cta {
-  background: rgba(10, 10, 18, 0.05);
-  color: #0A0A0A;
-  border-color: rgba(10, 10, 18, 0.24);
-}
-html[data-theme="light"] .capsule-cta:hover,
-html[data-theme="light"] .capsule-cta:focus-visible {
-  background: #0A0A0A;
-  color: #FFFFFF;
-  border-color: #0A0A0A;
-}
 
 /* Over dark photography — stays dark-invariant in both themes */
 html .capsule-cta.capsule-cta--media {
-  background: rgba(12, 12, 18, 0.72);
+  background: rgba(10, 10, 16, 0.78);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(12px);
@@ -73,22 +67,9 @@ html .capsule-cta.capsule-cta--media {
 }
 html .capsule-cta.capsule-cta--media:hover,
 html .capsule-cta.capsule-cta--media:focus-visible {
-  background: #FFFFFF;
-  color: #0A0A0A;
-  border-color: #FFFFFF;
-}
-
-/* High-emphasis inverted capsule */
-.capsule-cta--primary {
-  background: var(--color-brand-white);
-  color: var(--color-brand-black);
-  border: 1px solid var(--color-brand-white);
-}
-.capsule-cta--primary:hover,
-.capsule-cta--primary:focus-visible {
   background: var(--color-brand-purple);
   color: #FFFFFF;
-  border-color: var(--color-brand-purple);
+  border-color: #DF7FFF;
 }
 
 .capsule-cta__label {
@@ -101,25 +82,25 @@ html .capsule-cta.capsule-cta--media:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1rem;
-  height: 1rem;
+  width: 0.78rem;
+  height: 0.78rem;
   flex-shrink: 0;
 }
 .capsule-cta__icon svg {
   position: absolute;
-  width: 0.92rem;
-  height: 0.92rem;
+  width: 0.78rem;
+  height: 0.78rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2.3;
   stroke-linecap: square;
   stroke-linejoin: miter;
-  transition: transform 260ms cubic-bezier(0.22,1,0.36,1), opacity 200ms var(--ease-standard);
+  transition: transform 240ms cubic-bezier(0.22,1,0.36,1), opacity 180ms var(--ease-standard);
 }
 .capsule-cta__icon .chev__a { transform: translateX(0); opacity: 1; }
-.capsule-cta__icon .chev__b { transform: translateX(-16px); opacity: 0; }
+.capsule-cta__icon .chev__b { transform: translateX(-14px); opacity: 0; }
 .capsule-cta:hover .capsule-cta__icon .chev__a,
-.capsule-cta:focus-visible .capsule-cta__icon .chev__a { transform: translateX(16px); opacity: 0; }
+.capsule-cta:focus-visible .capsule-cta__icon .chev__a { transform: translateX(14px); opacity: 0; }
 .capsule-cta:hover .capsule-cta__icon .chev__b,
 .capsule-cta:focus-visible .capsule-cta__icon .chev__b { transform: translateX(0); opacity: 1; }
 
