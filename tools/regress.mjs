@@ -702,6 +702,10 @@ async function main() {
               pauseOverlapsCue,
               auraDisp: auraEl ? getComputedStyle(auraEl).display : 'none',
               beamsDisp: beamsEl ? getComputedStyle(beamsEl).display : 'none',
+              nounUnderlineDisp: (() => {
+                const n = document.querySelector('.hero__l1 .hero__w--noun');
+                return n ? getComputedStyle(n, '::before').display : 'none';
+              })(),
               heroAnimsRunning,
               deLaCheck,
             };
@@ -737,6 +741,9 @@ async function main() {
             if (homeCheck.auraDisp === 'none' || homeCheck.beamsDisp === 'none') {
               cellErrors.push(`Desktop Hero ambient layers hidden: aura=${homeCheck.auraDisp} beams=${homeCheck.beamsDisp}`);
             }
+            if (homeCheck.nounUnderlineDisp === 'none') {
+              cellErrors.push('Desktop Hero noun purple underline unexpectedly hidden');
+            }
             if (homeCheck.heroAnimsRunning < 4) {
               cellErrors.push(`Desktop Hero running animations ${homeCheck.heroAnimsRunning} < 4`);
             }
@@ -745,6 +752,9 @@ async function main() {
             if (homeCheck.bridgeDisp === 'none') cellErrors.push('Mobile #bridge-positioning unexpectedly hidden');
             if (homeCheck.auraDisp !== 'none' || homeCheck.beamsDisp !== 'none') {
               cellErrors.push(`Mobile Hero bg aura/beams not hidden: aura=${homeCheck.auraDisp} beams=${homeCheck.beamsDisp}`);
+            }
+            if (homeCheck.nounUnderlineDisp !== 'none') {
+              cellErrors.push(`Mobile Hero noun purple underline not hidden: display=${homeCheck.nounUnderlineDisp}`);
             }
             if (homeCheck.heroAnimsRunning < 1) {
               cellErrors.push(`Mobile Hero lite shimmer animations ${homeCheck.heroAnimsRunning} < 1`);

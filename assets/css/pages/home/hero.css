@@ -264,6 +264,7 @@ html.js .hero:not(.hero--fit) .hero__h1 { visibility:visible; min-height:0; opac
   .hero__inner { padding:2.25rem var(--gutter) 4.5rem; align-content:center; }
   .hero__aura, .hero__beams { display:none; }
   .hero__w--noun { font-size:1em; }
+  .hero__w--noun::before, .hero__w--noun::after { display:none; content:none; animation:none !important; }
   .hero__hook.hero__w--brk,
   .hero__w--brk { display:block; width:max-content; }
   .hero__attr { flex-direction:column; align-items:flex-start; row-gap:0.15rem; margin-bottom:1.5rem; }
