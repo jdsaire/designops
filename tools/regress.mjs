@@ -316,6 +316,13 @@ async function main() {
               weight: cs.fontWeight,
             };
           });
+          const legacyCtaCount = document.querySelectorAll(
+            '.cta, .cta__icon, .cta__label, .dl__cta-l, .dl__cta-i, .submit-icon, .submit-label, .rv-btn--primary',
+          ).length;
+          const legalCapsules = [...document.querySelectorAll('#legalChoices .capsule-cta')].map((el) => ({
+            radius: parseFloat(getComputedStyle(el).borderRadius || '0'),
+            chev: el.querySelectorAll('.capsule-cta__icon svg').length,
+          }));
           const navTriggerTexts = [...document.querySelectorAll('.nav__center .nav__link')].map((el) => el.textContent.trim());
           return {
             csp,
@@ -341,6 +348,8 @@ async function main() {
             footerCtaFont: footerCtaCs?.fontFamily || '',
             footerCtaWeight: footerCtaCs?.fontWeight || '',
             footerLinkMeta,
+            legacyCtaCount,
+            legalCapsules,
             navTriggerTexts,
           };
         }, mode);
@@ -348,7 +357,14 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.7.1') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.7.2') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.legacyCtaCount > 0) cellErrors.push(`legacy .cta elements found (${metrics.legacyCtaCount})`);
+        if (
+          metrics.legalCapsules.length !== 2 ||
+          metrics.legalCapsules.some((c) => c.radius < 999 || c.chev !== 2)
+        ) {
+          cellErrors.push(`#legalChoices CTA-D capsules invalid: ${JSON.stringify(metrics.legalCapsules)}`);
+        }
         if (metrics.navMarkW < 20 || metrics.navMarkH < 20) cellErrors.push(`nav__mark size invalid: ${metrics.navMarkW}x${metrics.navMarkH}`);
         if (metrics.wordmarkH > 28) cellErrors.push(`nav__wordmark wrapped (height=${metrics.wordmarkH}px)`);
         if (metrics.subText !== 'AI Lab') cellErrors.push(`wordmark sub mismatch: "${metrics.subText}"`);
@@ -485,7 +501,11 @@ async function main() {
             if (rest.menuPad !== '0px' || rest.menuRadius !== '0px') cellErrors.push(`desktop Briefs overlay SR-7 mismatch: pad=${rest.menuPad} radius=${rest.menuRadius}`);
 
             await page.locator('#workMenu .nav__card').nth(2).hover();
-            await page.waitForTimeout(300);
+            await page.waitForTimeout(350);
+            await page.waitForFunction(() => {
+              const tag = document.querySelectorAll('#workMenu .nav__card')[2]?.querySelector('.nav__card-tag');
+              return tag && getComputedStyle(tag).backgroundColor === 'rgb(161, 0, 255)';
+            }, { timeout: 1000 }).catch(() => {});
             const hov = await page.evaluate(() => {
               const menu = document.getElementById('workMenu');
               const card = menu?.querySelectorAll('.nav__card')[2];
@@ -603,6 +623,7 @@ async function main() {
                 return { id: h.id, txt, singleWord: !/\s/.test(txt), fullEm: txt === emTxt };
               });
               const typeSubs = [...document.querySelectorAll('#ds-type .ds-sub')].map((el) => el.getAttribute('data-i18n'));
+              const icoChev = document.querySelector('.ds-icons--ui .ds-ico-chev');
               return {
                 hasBrand: Boolean(document.getElementById('ds-brand')),
                 idxCount: document.querySelectorAll('#idxList a').length,
@@ -615,6 +636,7 @@ async function main() {
                 prismCount: document.querySelectorAll('#ds-icons .prism-ico').length,
                 chevA: document.querySelectorAll('.ds-atom .capsule-cta__icon .chev__a').length,
                 chevB: document.querySelectorAll('.ds-atom .capsule-cta__icon .chev__b').length,
+                icoChevRadius: icoChev ? parseFloat(getComputedStyle(icoChev).borderRadius || '0') : 0,
                 ctaRoleCards: document.querySelectorAll('.ds-cta-grid .ds-cta-card').length,
                 ctaSpecsCount: document.querySelectorAll('.ds-cta-specs li').length,
                 dsExtDemoCount: document.querySelectorAll('.ds-cta-grid .ds-ext-demo').length,
@@ -632,7 +654,7 @@ async function main() {
             if (dsCheck.darkW <= 20 || dsCheck.darkDisp === 'none') cellErrors.push(`design-system dark UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.lightW <= 20 || dsCheck.lightDisp === 'none') cellErrors.push(`design-system light UI glyph hidden: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.prismCount !== 9) cellErrors.push(`design-system #ds-icons prism count ${dsCheck.prismCount} !== 9`);
-            if (dsCheck.chevA < 1 || dsCheck.chevB < 1) cellErrors.push(`design-system CTA-D micro-chevrons missing: ${JSON.stringify(dsCheck)}`);
+            if (dsCheck.chevA < 1 || dsCheck.chevB < 1 || dsCheck.icoChevRadius < 999) cellErrors.push(`design-system CTA-D micro-chevrons invalid: ${JSON.stringify(dsCheck)}`);
             if (dsCheck.ctaRoleCards !== 6 || dsCheck.ctaSpecsCount !== 4 || dsCheck.dsExtDemoCount !== 1) {
               cellErrors.push(`design-system #ds-cta-roles specimen mismatch: ${JSON.stringify(dsCheck)}`);
             }
@@ -643,6 +665,86 @@ async function main() {
               await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v171-ds-icons-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-atomic').screenshot({ path: path.join(outDir, `v171-ds-atomic-${mode.width}-${mode.theme}.png`) });
             }
+          }
+        }
+        if (route === '/contact/' || route === '/feedback/') {
+          const formCheck = await page.evaluate(() => {
+            const btn = document.querySelector('#contact .submit-btn');
+            const cs = btn ? getComputedStyle(btn) : null;
+            const rect = btn ? btn.getBoundingClientRect() : { width: 0, height: 0 };
+            const opts = [...document.querySelectorAll('#engagementType option')].map((o) => o.value);
+            return {
+              hasCapsule: Boolean(btn?.classList.contains('capsule-cta--focal')),
+              radius: parseFloat(cs?.borderRadius || '0'),
+              font: cs?.fontFamily || '',
+              weight: Number(cs?.fontWeight || '0'),
+              w: rect.width,
+              h: rect.height,
+              opts,
+            };
+          });
+          if (!formCheck.hasCapsule || formCheck.radius < 999 || !formCheck.font.includes('Archivo') || formCheck.weight !== 700 || formCheck.h < 43.5) {
+            cellErrors.push(`${route} .submit-btn CTA-D focal invalid: ${JSON.stringify(formCheck)}`);
+          }
+          if (route === '/contact/' && formCheck.opts.join(',') !== ',fde,educator,web-architect,other') {
+            cellErrors.push(`/contact/ #engagementType tracks mismatch: ${JSON.stringify(formCheck.opts)}`);
+          }
+        }
+        if (route === '/resume/' && mode.width < 768) {
+          const rvCheck = await page.evaluate(() => {
+            const btn = document.querySelector('.rv-btn');
+            const cs = btn ? getComputedStyle(btn) : null;
+            const rect = btn ? btn.getBoundingClientRect() : { width: 0, height: 0 };
+            return {
+              hasFocal: Boolean(btn?.classList.contains('capsule-cta--focal')),
+              radius: parseFloat(cs?.borderRadius || '0'),
+              weight: Number(cs?.fontWeight || '0'),
+              h: rect.height,
+              w: rect.width,
+            };
+          });
+          if (!rvCheck.hasFocal || rvCheck.radius < 999 || rvCheck.weight !== 700 || rvCheck.h < 43.5) {
+            cellErrors.push(`/resume/ mobile .rv-btn CTA-D focal invalid: ${JSON.stringify(rvCheck)}`);
+          }
+        }
+        if (route === '/history/') {
+          const histCheck = await page.evaluate(() => {
+            const ctas = [...document.querySelectorAll('.dl__cta.capsule-cta')];
+            const hrefs = ctas.map((a) => a.getAttribute('href') || '');
+            return {
+              count: ctas.length,
+              radii: ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0')),
+              hasFde: hrefs.includes('../contact/?service=fde'),
+              hasEdu: hrefs.includes('../contact/?service=educator'),
+            };
+          });
+          if (histCheck.count !== 6 || histCheck.radii.some((r) => r < 999) || !histCheck.hasFde || !histCheck.hasEdu) {
+            cellErrors.push(`/history/ carousel CTA-D check failed: ${JSON.stringify(histCheck)}`);
+          }
+        }
+        if (route.startsWith('/work/')) {
+          const briefCheck = await page.evaluate((w) => {
+            const setCtas = [...document.querySelectorAll('.ctaset .capsule-cta')];
+            const dlCtas = [...document.querySelectorAll('.dl__cta.capsule-cta')];
+            const smallVisible = [];
+            if (w < 768) {
+              document.querySelectorAll('main a.capsule-cta, main button.capsule-cta').forEach((el) => {
+                if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
+                const r = el.getBoundingClientRect();
+                if (r.width < 43.5 || r.height < 43.5) {
+                  smallVisible.push(`${el.textContent.trim()}:${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
+                }
+              });
+            }
+            return {
+              setCount: setCtas.length,
+              dlCount: dlCtas.length,
+              radii: [...setCtas, ...dlCtas].map((el) => parseFloat(getComputedStyle(el).borderRadius || '0')),
+              smallVisible,
+            };
+          }, mode.width);
+          if (briefCheck.setCount < 2 || briefCheck.dlCount < 3 || briefCheck.radii.some((r) => r < 999) || briefCheck.smallVisible.length) {
+            cellErrors.push(`${route} brief CTA-D check failed: ${JSON.stringify(briefCheck)}`);
           }
         }
         if (route === '/') {
@@ -914,6 +1016,21 @@ async function main() {
       }));
       if (closedState.active || closedState.sparkAnims !== 0) {
         failures.push(`${modalRoute} modal failed close check: ${JSON.stringify(closedState)}`);
+      }
+      await ctx.close();
+    }
+
+    // 4. Contact ?service= URL query pre-selection (#99)
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      for (const svc of ['fde', 'educator', 'web-architect']) {
+        const p = await ctx.newPage();
+        await p.goto(`${baseUrl}/contact/?service=${svc}`, { waitUntil: 'networkidle' });
+        const selected = await p.evaluate(() => document.getElementById('engagementType')?.value || '');
+        if (selected !== svc) {
+          failures.push(`/contact/?service=${svc} pre-select mismatch: got "${selected}"`);
+        }
+        await p.close();
       }
       await ctx.close();
     }
