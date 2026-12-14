@@ -1,6 +1,6 @@
 # Completion report · v1.7.0 · Main cut-line architecture, global 3-dropdown chrome & imagery batch 2
 
-**Branch:** `feat/v170-main-cutline` (from `main` @ `77b9f64`) · **Author:** jdsaire · **Pull request:** pending PR · **Merge:** manual (pending review) · **Plan:** [`Plan-v170-MainCutLine.md`](../plans/Plan-v170-MainCutLine.md)
+**Branch:** `feat/v170-main-cutline` (from `main` @ `77b9f64`) · **Author:** jdsaire · **Pull request:** [#102](https://github.com/jdsaire/designops/pull/102) · **Merge:** manual (merged 13 Dec 2026) · **Plan:** [`Plan-v170-MainCutLine.md`](../plans/Plan-v170-MainCutLine.md)
 
 ## What a reader now sees
 
