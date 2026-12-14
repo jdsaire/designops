@@ -249,6 +249,13 @@ html[data-theme="light"] .ds-icons--ui .nav__util-icon--light { display: block; 
 .ds-cta-card--photo .ds-state-tag { color: rgba(255, 255, 255, 0.68); }
 .ds-cta-card .nav__contact { margin-left: 0; }
 .ds-cta-card .cta-status { align-self: flex-start; }
+.ds-cta-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  word-break: break-word;
+}
+.ds-cta-card--photo code { color: rgba(255, 255, 255, 0.62); }
 
 /* Pinned Hover & Focus-Visible states for Dark/Light visual parity */
 .nav__contact.ds-is-hover,

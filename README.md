@@ -112,10 +112,10 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 All counts below are verified directly against disk and automated validator runs:
 
 * **Canonical Pages & HTML Surfaces:** `10` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `4` depth-2 briefs), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`18` total HTML files).
-* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,317` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
+* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `14` English/Spanish JSON pairs totaling `1,337` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
 * **Frontend Assets ([`assets/`](assets/README.md)):** `38` CSS files (`base/`, `shared/`, `pages/`), `26` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
 * **Automated Verification ([`tools/`](tools/README.md)):** `6` standard-library Python validators + `1` Node.js Chromium matrix runner, executing a `40`-cell verification matrix (`10` pages x `4` viewport/language/theme combinations) plus modal animation, favicon/OG, and sole-author checks.
-* **Markdown & Documentation Ledger:** `176` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
+* **Markdown & Documentation Ledger:** `178` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
 
 ```text
 designops/
