@@ -23,12 +23,16 @@
   background: var(--border-hairline);
 }
 .nav__menu--briefs { grid-template-columns: repeat(4, minmax(9.25rem, 1fr)); }
+.nav__menu--services,
+.nav__menu--about { grid-template-columns: repeat(3, minmax(11rem, 1fr)); }
 .nav__card {
   display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
   min-width: 9.25rem; padding: 0.95rem 0.9rem;
   background: var(--surface-panel); text-align: center; color: var(--color-brand-white); border: 0;
   transition: background var(--duration-ui) var(--ease-standard), box-shadow var(--duration-ui) var(--ease-standard);
 }
+.nav__menu--services .nav__card,
+.nav__menu--about .nav__card { min-width: 11rem; }
 a.nav__card:hover, a.nav__card:focus-visible {
   background: var(--surface-raised);
   box-shadow: inset 0 2px 0 var(--color-brand-purple);
@@ -55,7 +59,11 @@ a.nav__card:hover .nav__card-tag, a.nav__card:focus-visible .nav__card-tag {
 @media (min-width: 768px) and (max-width: 1023px) {
   .nav__menu { padding: 0; gap: 1px; }
   .nav__menu--briefs { grid-template-columns: repeat(4, 6.75rem); }
-  .nav__card { min-width: 0; padding: 0.75rem 0.45rem; }
+  .nav__menu--services,
+  .nav__menu--about { grid-template-columns: repeat(3, 8.75rem); }
+  .nav__card,
+  .nav__menu--services .nav__card,
+  .nav__menu--about .nav__card { min-width: 0; padding: 0.75rem 0.45rem; }
   .nav__card-icon { width: 48px; height: 48px; }
   .nav__card-name { font-size: 0.8rem; }
 }

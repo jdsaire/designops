@@ -23,6 +23,7 @@
 /* LEFT — wordmark lockup: faceted prism beaker + JD·SAIRE AI LAB (single-line) */
 .nav__logo {
   display:inline-flex; align-items:center; gap:0.55rem; flex-shrink:0; white-space:nowrap;
+  min-height:44px; min-width:44px;
   font-weight:var(--fw-black); letter-spacing:-0.01em; font-size:1.05rem;
   color:var(--color-brand-white);
 }
@@ -119,24 +120,27 @@ html[data-theme="light"] .nav__mark .mark__spark--3 { fill:#C44DFF; }
 @media (min-width:768px) { .nav__link { font-size:0.8rem; font-weight:var(--fw-semibold); letter-spacing:0.14em; } }
 /* P-6a scrollspy — current section link holds solid white + semibold weight
    (reconciliation for the retired underline; aria-current still set in JS). */
-.nav__link--current { color:var(--color-brand-white); font-weight:var(--fw-semibold); }
-/* W6.2.2 — dedicated pages carry an explicit page-level current state as an
-   authored attribute (scrollspy no longer applies once the categories are page
-   routes). Attribute-based so navbar/overlay CLASS sequences stay byte-identical. */
+.nav__link--current,
 .nav__link[aria-current="page"],
 .nav__overlay-link[aria-current="page"] { color:var(--color-brand-white); font-weight:var(--fw-semibold); }
 
-/* Briefs and Lab: disclosures whose panels live in shared/dropdown.css. The chevron marks a navbar menu; the small
+/* Briefs, Services, About: disclosures whose panels live in shared/dropdown.css. The chevron marks a navbar menu; the small
    triangle marks a compact one (.nav__util-tri). The open label keeps its hover state, so it says which menu is open. */
 .nav__dropdown { position:relative; display:inline-flex; }
-.nav__work-caret {
+.nav__work-caret,
+.nav__services-caret,
+.nav__about-caret {
   width:0.42rem; height:0.42rem; margin-left:0.1rem;
   border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor;
   transform:translateY(-0.12rem) rotate(45deg);
   transition:transform var(--duration-ui) var(--ease-standard);
 }
-.nav__work-trigger[aria-expanded="true"] .nav__work-caret { transform:translateY(0.06rem) rotate(225deg); }
-.nav__work-trigger[aria-expanded="true"] { color:var(--color-brand-white); text-shadow:0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
+.nav__work-trigger[aria-expanded="true"] .nav__work-caret,
+.nav__services-trigger[aria-expanded="true"] .nav__services-caret,
+.nav__about-trigger[aria-expanded="true"] .nav__about-caret { transform:translateY(0.06rem) rotate(225deg); }
+.nav__work-trigger[aria-expanded="true"],
+.nav__services-trigger[aria-expanded="true"],
+.nav__about-trigger[aria-expanded="true"] { color:var(--color-brand-white); text-shadow:0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
 
 /* The wordmark lockup sits directly in the grid left track without a version tag. */
 .nav__brand { display:flex; align-items:center; min-width:0; }
@@ -160,15 +164,21 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__util-code { font-size:0.72rem; font-weight:var(--fw-semibold); letter-spacing:0.08em; }
 .nav__util-tri { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4px solid var(--color-text-muted); }
 
-/* The main call, last in the bar: the site's CTA at the bar's size, in the navbar's label type. The briefs don't link
-   shared/cta.css yet (it moves to them with the Design System), so these are the bar's own classes. */
-.nav__contact { display:inline-flex; align-items:center; gap:0.75rem; margin-left:0.5rem; font-size:0.8rem; font-weight:var(--fw-semibold); letter-spacing:0.14em; text-transform:uppercase; color:var(--color-brand-white); white-space:nowrap; }
-.nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; flex-shrink:0; background:var(--color-brand-purple); transition:background var(--duration-ui) var(--ease-standard); }
-.nav__contact-icon::before { content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform:translateX(-110%); transition:transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events:none; }
-.nav__contact:hover, .nav__contact:focus-visible { text-shadow:0.35px 0 0 currentColor, -0.35px 0 0 currentColor; }
-.nav__contact:hover .nav__contact-icon, .nav__contact:focus-visible .nav__contact-icon { background:var(--color-purple-hover); }
-.nav__contact:hover .nav__contact-icon::before, .nav__contact:focus-visible .nav__contact-icon::before { transform:translateX(110%); }
-.nav__contact-icon svg { position:absolute; width:0.88rem; height:0.88rem; fill:none; stroke:var(--color-on-brand); stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+/* Unified 9999px navbar CTA capsule (#101, v1.7.0): Google Sans Bold focal action. */
+.nav__contact {
+  display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; margin-left:0.5rem;
+  min-height:38px; padding:0 1.05rem 0 1.2rem; border-radius:9999px;
+  background:var(--color-brand-white); color:var(--color-brand-black); border:1px solid var(--color-brand-white);
+  font-family:var(--font-heading); font-size:0.94rem; font-weight:var(--fw-bold); letter-spacing:-0.005em; text-transform:none; white-space:nowrap;
+  transition:background-color var(--duration-ui) var(--ease-standard), color var(--duration-ui) var(--ease-standard), border-color var(--duration-ui) var(--ease-standard);
+}
+.nav__contact-icon { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:0.95rem; height:0.95rem; flex-shrink:0; background:transparent; }
+.nav__contact-icon::before { display:none; }
+.nav__contact:hover, .nav__contact:focus-visible, .nav__contact[aria-current="page"] {
+  background:var(--color-brand-purple); border-color:var(--color-brand-purple); color:#FFFFFF; text-shadow:none;
+}
+.nav__contact:focus-visible { outline:2px solid var(--color-brand-purple); outline-offset:3px; }
+.nav__contact-icon svg { position:absolute; width:0.88rem; height:0.88rem; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:square; stroke-linejoin:miter; transition:transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
 .nav__contact-icon .chev__a { transform:translateX(0); opacity:1; }
 .nav__contact-icon .chev__b { transform:translateX(-18px); opacity:0; }
 .nav__contact:hover .nav__contact-icon .chev__a, .nav__contact:focus-visible .nav__contact-icon .chev__a { transform:translateX(18px); opacity:0; }
@@ -204,6 +214,7 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__overlay-close { display:none; }
 .nav__overlay-logo {
   display:inline-flex; align-items:center; gap:0.55rem; flex-shrink:0; white-space:nowrap;
+  min-height:44px; min-width:44px;
   font-weight:var(--fw-black); letter-spacing:-0.01em; font-size:1.05rem;
   color:var(--color-brand-white);
 }
@@ -253,19 +264,19 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 
 /* ============================================================ TABLET ============================================================ */
 @media (min-width:768px) and (max-width:1023px) {
-  .nav__inner { grid-template-columns:1fr auto 1fr; gap:0.75rem; }
-  /* Four top-level links since PR #53 (PR53-Q13): smaller and tighter in this band, so the wordmark keeps its full width. */
-  .nav__link { padding:0.5rem 0.25rem; font-size:0.7rem; letter-spacing:0.08em; }
-  .nav__utility { gap:0.5rem; }
+  .nav__inner { grid-template-columns:auto 1fr auto; gap:0.5rem; }
+  .nav__wordmark { font-size:0.98rem; }
+  .nav__wordmark small { font-size:0.56rem; letter-spacing:0.1em; }
+  .nav__center { gap:0.1rem; justify-self:center; }
+  .nav__link { padding:0.45rem 0.42rem; font-size:0.7rem; letter-spacing:0.07em; white-space:nowrap; }
+  .nav__utility { gap:0.35rem; }
+  .nav__util-btn { min-width:1.95rem; padding:0 0.25rem; }
+  .nav__contact { font-size:0.84rem; min-height:34px; padding:0 0.85rem 0 0.95rem; margin-left:0.2rem; gap:0.35rem; }
   .nav__hamburger { display:none; }
   .nav__center { display:flex; }
 }
 
 /* ============================================================ MOBILE ============================================================ */
-/* Per the principal's dispatch note: the mobile bar carries ONLY the wordmark
-   (left) and the hamburger (right). SwapLang and the Contact CTA (both in
-   .nav__utility) are hidden here — language switching + Work/Contact live in
-   the overlay reached by tapping the hamburger. */
 @media (max-width:767px) {
   .nav__inner { display:flex; align-items:center; justify-content:space-between; gap:0; }
   .nav__brand { order:1; }
@@ -276,38 +287,33 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 
 /* ============================================================
    PRIMARY NAVIGATION — uppercase labels (S4D · F3.1).
-   Presentation only: the dictionary values stay mixed-case in both
-   languages, so no key changes and no ES debt is created. Deleting
-   this block restores the original casing exactly.
    ============================================================ */
 .nav__link,
 .nav__work-trigger,
+.nav__services-trigger,
+.nav__about-trigger,
 .nav__overlay-link,
 .nav__overlay-subitem {
   text-transform: uppercase;
 }
 
 /* ============================================================
-   NAV POLISH (S4D-fix) — hover weight and the Work dropdown.
+   NAV POLISH (S4D-fix) — hover weight and dropdown triggers.
    ============================================================ */
-
-/* Hover and keyboard focus resolve to solid white and heavier. The default
-   stays muted and unweighted. The weight is drawn with a hairline shadow on
-   either side, not set with font-weight: bold is wider than medium, and the
-   labels beside the hovered one used to move (PR #45, PR45-Q25). Same rule
-   as the footer's legal row (shared/legal.css). */
 .nav__link:hover,
 .nav__link:focus-visible,
 .nav__work-trigger:hover,
-.nav__work-trigger:focus-visible {
+.nav__work-trigger:focus-visible,
+.nav__services-trigger:hover,
+.nav__services-trigger:focus-visible,
+.nav__about-trigger:hover,
+.nav__about-trigger:focus-visible {
   color: var(--color-brand-white);
   text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
 }
 
 /* ============================================================
-   OPEN MENU (PR #46, PR46-Q24, Q31; first drawn in PR #37). Phones only: the overlay never paints at 768+.
-   The pages, one group open at a time, then a bar pinned to the screen's foot with Feedback, theme and language.
-   Every row is at least 44 px. The close is the menu button itself, open: the same 44 px purple square, a white X.
+   OPEN MENU (PR #46, PR46-Q24, Q31; v1.7.0 3-group drawer).
    ============================================================ */
 .nav__hamburger--open { margin-right:0; background:var(--color-brand-purple); }
 .nav__hamburger--open span { height:2px; background:#FFFFFF; }
@@ -322,14 +328,13 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__drawer-feedback { display:inline-flex; align-items:center; min-height:44px; font-size:0.95rem; font-weight:var(--fw-medium); color:var(--color-brand-white); }
 .nav__drawer-utils { display:flex; align-items:center; gap:0.25rem; }
 .nav__drawer-utils .nav__util-btn { min-width:44px; min-height:44px; }
-/* Work's briefs ride a purple rail inside Work's cluster */
+/* Submenu links ride a purple rail inside each drawer group */
 .nav__overlay-links .nav__overlay-submenu { align-self:stretch; margin:4px 0 12px var(--gutter); border-left:2px solid var(--color-brand-purple); }
 .nav__overlay-links .nav__overlay-subitem { min-height:44px; display:flex; align-items:center; box-sizing:border-box;
-  border-bottom:0; padding:0.62rem 0.5rem 0.62rem 1rem; }
+  border-bottom:0; padding:0.62rem 0.5rem 0.62rem 1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nav__overlay-links .nav__overlay-subitem > span { overflow:hidden; text-overflow:ellipsis; }
 
-/* ---- Phone-menu icons (PR #43; v1.6.0 unified prism family).
-   Line strokes stay scoped to monochrome :not(.prism-ico) glyphs (Feedback Home row); prism icons use shared
-   <svg class="nav__defs"> gradients. Inactive drawer rows stay static; .is-current loops while open; tap/focus animates. ---- */
+/* ---- Phone-menu icons (PR #43; v1.6.0–v1.7.0 unified prism family). ---- */
 .nav__ov-row { display:inline-flex; align-items:center; gap:0.85rem; }
 .nav__ov-icon { flex:0 0 auto; width:24px; height:24px; display:block; }
 .nav__ov-icon:not(.prism-ico) {
@@ -339,7 +344,7 @@ html[data-theme="light"] .nav__util-icon--dark { display:none; }
 .nav__overlay-subitem { gap:0.7rem; }
 .nav__overlay-subitem .nav__ov-icon { width:20px; height:20px; }
 
-/* ---- Faceted Electric-Purple Prism Icon Family (v1.6.0) ---- */
+/* ---- Faceted Electric-Purple Prism Icon Family (v1.6.0–v1.7.0) ---- */
 .prism-ico { overflow:visible; }
 .prism-ico .p-rim { fill:#E6A6FF; transition:fill var(--duration-ui) var(--ease-standard); }
 html[data-theme="light"] .prism-ico .p-rim { fill:#C44DFF; }
@@ -364,8 +369,12 @@ html[data-theme="light"] .prism-ico .p-spark-b { fill:#0A0A0A; }
 @keyframes jdDocLine { 0%, 100% { opacity:0.9; transform:scaleX(1); } 40% { opacity:1; transform:scaleX(1.1); } }
 @keyframes jdClockSweep { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
 @keyframes jdRewindNudge { 0%, 100% { transform:rotate(0deg); } 45% { transform:rotate(-14deg); } 75% { transform:rotate(0deg); } }
+@keyframes jdCubeLift { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-2.4px); } }
+@keyframes jdCapFloat { 0%, 100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-2.2px) rotate(-2deg); } }
+@keyframes jdFramePulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.07); } }
+@keyframes jdDiamondPulse { 0%, 100% { transform:scale(1) rotate(0deg); } 50% { transform:scale(1.14) rotate(8deg); } }
 
-/* Active triggers: desktop Briefs hover/focus + mobile open .is-current / tap / focus */
+/* Active triggers: desktop Briefs/Services/About hover/focus + mobile open .is-current / tap / focus */
 a.nav__card:hover .ico-badge__scan,
 a.nav__card:focus-visible .ico-badge__scan,
 .nav__overlay--open .nav__overlay-subitem.is-current .ico-badge__scan,
@@ -432,6 +441,99 @@ a.nav__card:focus-visible .ico-code__spark,
 .nav__overlay--open .nav__overlay-subitem:active .ico-code__spark,
 .nav__overlay--open .nav__overlay-subitem:focus-visible .ico-code__spark { animation:jdCorePulse 1150ms ease-in-out infinite; }
 
+a.nav__card:hover .ico-fde__cube,
+a.nav__card:focus-visible .ico-fde__cube,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-fde__cube,
+.nav__overlay--open .nav__overlay-subitem:active .ico-fde__cube,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-fde__cube { animation:jdCubeLift 1200ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-fde__spark,
+a.nav__card:focus-visible .ico-fde__spark,
+a.nav__card:hover .ico-edu__spark,
+a.nav__card:focus-visible .ico-edu__spark,
+a.nav__card:hover .ico-web__spark,
+a.nav__card:focus-visible .ico-web__spark,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-fde__spark,
+.nav__overlay--open .nav__overlay-subitem:active .ico-fde__spark,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-fde__spark,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-edu__spark,
+.nav__overlay--open .nav__overlay-subitem:active .ico-edu__spark,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-edu__spark,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-web__spark,
+.nav__overlay--open .nav__overlay-subitem:active .ico-web__spark,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-web__spark { animation:jdCorePulse 1150ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-edu__cap,
+a.nav__card:focus-visible .ico-edu__cap,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-edu__cap,
+.nav__overlay--open .nav__overlay-subitem:active .ico-edu__cap,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-edu__cap { animation:jdCapFloat 1300ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-web__frame,
+a.nav__card:focus-visible .ico-web__frame,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-web__frame,
+.nav__overlay--open .nav__overlay-subitem:active .ico-web__frame,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-web__frame { animation:jdFramePulse 1250ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-doc__l1,
+a.nav__card:focus-visible .ico-doc__l1,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-doc__l1,
+.nav__overlay--open .nav__overlay-subitem:active .ico-doc__l1,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-doc__l1 { animation:jdDocLine 1200ms ease-in-out 0ms infinite; }
+
+a.nav__card:hover .ico-doc__l2,
+a.nav__card:focus-visible .ico-doc__l2,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-doc__l2,
+.nav__overlay--open .nav__overlay-subitem:active .ico-doc__l2,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-doc__l2 { animation:jdDocLine 1200ms ease-in-out 180ms infinite; }
+
+a.nav__card:hover .ico-doc__l3,
+a.nav__card:focus-visible .ico-doc__l3,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-doc__l3,
+.nav__overlay--open .nav__overlay-subitem:active .ico-doc__l3,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-doc__l3 { animation:jdDocLine 1200ms ease-in-out 360ms infinite; }
+
+a.nav__card:hover .ico-clk__hand,
+a.nav__card:focus-visible .ico-clk__hand,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-clk__hand,
+.nav__overlay--open .nav__overlay-subitem:active .ico-clk__hand,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-clk__hand { animation:jdClockSweep 1800ms cubic-bezier(0.4,0,0.2,1) infinite; }
+
+a.nav__card:hover .ico-clk__arc,
+a.nav__card:focus-visible .ico-clk__arc,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-clk__arc,
+.nav__overlay--open .nav__overlay-subitem:active .ico-clk__arc,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-clk__arc { animation:jdRewindNudge 1400ms ease-in-out infinite; }
+
+a.nav__card:hover .ico-pal__d1,
+a.nav__card:focus-visible .ico-pal__d1,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-pal__d1,
+.nav__overlay--open .nav__overlay-subitem:active .ico-pal__d1,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-pal__d1 { animation:jdCorePulse 1250ms ease-in-out 0ms infinite; }
+
+a.nav__card:hover .ico-pal__d2,
+a.nav__card:focus-visible .ico-pal__d2,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-pal__d2,
+.nav__overlay--open .nav__overlay-subitem:active .ico-pal__d2,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-pal__d2 { animation:jdCorePulse 1250ms ease-in-out 160ms infinite; }
+
+a.nav__card:hover .ico-pal__d3,
+a.nav__card:focus-visible .ico-pal__d3,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-pal__d3,
+.nav__overlay--open .nav__overlay-subitem:active .ico-pal__d3,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-pal__d3 { animation:jdCorePulse 1250ms ease-in-out 320ms infinite; }
+
+a.nav__card:hover .ico-pal__d4,
+a.nav__card:focus-visible .ico-pal__d4,
+.nav__overlay--open .nav__overlay-subitem.is-current .ico-pal__d4,
+.nav__overlay--open .nav__overlay-subitem:active .ico-pal__d4,
+.nav__overlay--open .nav__overlay-subitem:focus-visible .ico-pal__d4 { animation:jdCorePulse 1250ms ease-in-out 480ms infinite; }
+
+.nav__overlay--open .nav__overlay-link:active .ico-about__core,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-about__core,
+.nav__overlay--open .nav__overlay-link:active .ico-srv__spark,
+.nav__overlay--open .nav__overlay-link:focus-visible .ico-srv__spark { animation:jdDiamondPulse 1200ms ease-in-out infinite; }
+
 .nav__overlay--open .nav__overlay-link.is-current .ico-grid__t1,
 .nav__overlay--open .nav__overlay-link:active .ico-grid__t1,
 .nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t1 { animation:jdTileWave 1300ms ease-in-out 0ms infinite; }
@@ -445,36 +547,6 @@ a.nav__card:focus-visible .ico-code__spark,
 .nav__overlay--open .nav__overlay-link:active .ico-grid__t4,
 .nav__overlay--open .nav__overlay-link:focus-visible .ico-grid__t4 { animation:jdTileWave 1300ms ease-in-out 450ms infinite; }
 
-.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l1,
-.nav__overlay--open .nav__overlay-link:active .ico-doc__l1,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l1 { animation:jdDocLine 1200ms ease-in-out 0ms infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l2,
-.nav__overlay--open .nav__overlay-link:active .ico-doc__l2,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l2 { animation:jdDocLine 1200ms ease-in-out 180ms infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-doc__l3,
-.nav__overlay--open .nav__overlay-link:active .ico-doc__l3,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-doc__l3 { animation:jdDocLine 1200ms ease-in-out 360ms infinite; }
-
-.nav__overlay--open .nav__overlay-link.is-current .ico-clk__hand,
-.nav__overlay--open .nav__overlay-link:active .ico-clk__hand,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-clk__hand { animation:jdClockSweep 1800ms cubic-bezier(0.4,0,0.2,1) infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-clk__arc,
-.nav__overlay--open .nav__overlay-link:active .ico-clk__arc,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-clk__arc { animation:jdRewindNudge 1400ms ease-in-out infinite; }
-
-.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d1,
-.nav__overlay--open .nav__overlay-link:active .ico-pal__d1,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d1 { animation:jdCorePulse 1250ms ease-in-out 0ms infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d2,
-.nav__overlay--open .nav__overlay-link:active .ico-pal__d2,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d2 { animation:jdCorePulse 1250ms ease-in-out 160ms infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d3,
-.nav__overlay--open .nav__overlay-link:active .ico-pal__d3,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d3 { animation:jdCorePulse 1250ms ease-in-out 320ms infinite; }
-.nav__overlay--open .nav__overlay-link.is-current .ico-pal__d4,
-.nav__overlay--open .nav__overlay-link:active .ico-pal__d4,
-.nav__overlay--open .nav__overlay-link:focus-visible .ico-pal__d4 { animation:jdCorePulse 1250ms ease-in-out 480ms infinite; }
-
 .nav__overlay--open .nav__overlay-link.is-current .ico-mail__spark,
 .nav__overlay--open .nav__overlay-link:active .ico-mail__spark,
 .nav__overlay--open .nav__overlay-link:focus-visible .ico-mail__spark { animation:jdDiamondRiseA 1150ms cubic-bezier(0.22,1,0.36,1) infinite; }
@@ -482,12 +554,22 @@ a.nav__card:focus-visible .ico-code__spark,
 .nav__overlay--open .nav__overlay-link:active .ico-mail__core,
 .nav__overlay--open .nav__overlay-link:focus-visible .ico-mail__core { animation:jdCorePulse 1150ms ease-in-out infinite; }
 
+@keyframes jdMarkAmbientGlow {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+html[data-nav-context="home"]:not([data-hero-paused="true"]):not([data-hero-offscreen="true"]) #navbar .nav__logo:not(:hover):not(:focus-visible):not(:active) .nav__mark .mark__core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jdMarkAmbientGlow 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__mark .mark__core,
-  .nav__util-icon, .nav__contact-icon, .nav__contact-icon::before, .nav__contact-icon svg,
+  .nav, .nav__overlay, .nav__hamburger span, .nav__work-caret, .nav__services-caret, .nav__about-caret, .nav__mark .mark__core,
+  .nav__util-icon, .nav__contact, .nav__contact-icon, .nav__contact-icon svg,
   .prism-ico .p-rim, .prism-ico .p-rim-stroke, .prism-ico .p-part { transition: none; }
   .nav__mark .mark__spark, .nav__mark .mark__core, .prism-ico * { animation: none !important; transform: none !important; }
-  .nav__contact-icon::before { display: none; }
   .nav__contact-icon .chev__a { transform: none !important; opacity: 1 !important; }
   .nav__contact-icon .chev__b { opacity: 0 !important; }
 }

@@ -1,71 +1,99 @@
-/* home/work.js — WORK v5 touch interaction (mobile + tablet) + dot pagination. */
+/* home/work.js — Main masonry ambient motion controls and mobile swipe carousels (v1.7.0) */
 function init() {
-  var workCards = document.querySelectorAll('.work-card');
-  var workTrack = document.querySelector('.work__track');
-  var workDots  = document.querySelectorAll('.work__dot');
-  var isTouch   = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (isTouch) {
-    workCards.forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('.work-card__close')) {
-          card.classList.remove('is-active');
-          return;
-        }
-        if (e.target.closest('.work-card__cta')) return;
-        workCards.forEach(function (c) {
-          if (c !== card) c.classList.remove('is-active');
-        });
-        card.classList.toggle('is-active');
-      });
+  /* ── 1. Masonry Card Ambient Pause/Play Toggle (44x44 overlay button) ── */
+  const cardMotionButtons = Array.from(document.querySelectorAll('[data-card-motion-toggle]'));
+  const cardsWithAmbient = Array.from(document.querySelectorAll('.work-masonry-card--ambient'));
+  let cardsPaused = reducedMotion;
+  let pauseLabel = 'Pause ambient card motion';
+  let playLabel = 'Play ambient card motion';
 
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.classList.toggle('is-active');
-        }
-        if (e.key === 'Escape') {
-          card.classList.remove('is-active');
-        }
-      });
+  function syncCardMotionUI() {
+    cardsWithAmbient.forEach((c) => c.classList.toggle('is-motion-paused', cardsPaused));
+    cardMotionButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(cardsPaused));
+      btn.setAttribute('aria-label', cardsPaused ? playLabel : pauseLabel);
     });
   }
 
-  /* Dot pagination */
-  if (workTrack && workDots.length) {
-    function updateDots () {
-      var first = workTrack.firstElementChild;
-      if (!first) return;
-      var cardWidth = first.getBoundingClientRect().width;
-      var gap = parseFloat(getComputedStyle(workTrack).gap) || 12;
-      var idx = Math.round(workTrack.scrollLeft / (cardWidth + gap));
-      workDots.forEach(function (d, i) {
-        d.classList.toggle('work__dot--active', i === idx);
+  syncCardMotionUI();
+
+  document.addEventListener('i18n:changed', (e) => {
+    const dict = e && e.detail && e.detail.dict;
+    if (!dict) return;
+    if (dict.card_motion_pause) pauseLabel = dict.card_motion_pause;
+    if (dict.card_motion_play) playLabel = dict.card_motion_play;
+    syncCardMotionUI();
+  });
+
+  cardMotionButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      cardsPaused = !cardsPaused;
+      syncCardMotionUI();
+    });
+  });
+
+  /* ── 2. Mobile Horizontal Swipe Carousels + Pagination Dot Sync (#work 6 + #services 3) ── */
+  function wireCarousel(trackSelector, dotsSelector) {
+    const track = document.querySelector(trackSelector);
+    const dotsWrap = document.querySelector(dotsSelector);
+    if (!track || !dotsWrap) return;
+    const cards = Array.from(track.children);
+    const dots = Array.from(dotsWrap.querySelectorAll('.carousel-dot'));
+    if (!cards.length || !dots.length) return;
+
+    function syncActiveDot() {
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - trackCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
       });
-      workCards.forEach(function (c, i) {
-        if (i !== idx) c.classList.remove('is-active');
+      dots.forEach((dot, idx) => {
+        const active = idx === bestIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
       });
     }
 
-    var ticking = false;
-    workTrack.addEventListener('scroll', function () {
-      if (!ticking) {
-        requestAnimationFrame(function () { updateDots(); ticking = false; });
-        ticking = true;
-      }
-    }, { passive: true });
+    let scrollTimer;
+    track.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(syncActiveDot, 45);
+      },
+      { passive: true }
+    );
 
-    workDots.forEach(function (dot) {
-      dot.addEventListener('click', function () {
-        var idx = parseInt(dot.dataset.cardIndex, 10);
-        var first = workTrack.firstElementChild;
-        if (!first) return;
-        var cardWidth = first.getBoundingClientRect().width;
-        var gap = parseFloat(getComputedStyle(workTrack).gap) || 12;
-        workTrack.scrollTo({ left: idx * (cardWidth + gap), behavior: 'smooth' });
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        const card = cards[idx];
+        if (!card) return;
+        const leftTarget = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+        track.scrollTo({
+          left: Math.max(0, leftTarget),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+        dots.forEach((d, i) => {
+          const active = i === idx;
+          d.classList.toggle('is-active', active);
+          d.setAttribute('aria-selected', String(active));
+        });
       });
     });
   }
+
+  wireCarousel('#work .masonry-stagger', '#work .work-dots');
+  wireCarousel('#services .masonry-stagger--services', '#services .srv-dots');
 }
 
 export { init };

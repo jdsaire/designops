@@ -16,7 +16,6 @@ import { init as initLegal }    from './core/legal.js';
 import { init as initHero }      from './pages/home/hero.js';
 import { init as initWork }      from './pages/home/work.js';
 import { init as initTicker }    from './pages/home/ticker.js';
-import { init as initCarousel }  from './pages/capabilities/carousel.js';
 import { init as initDecoration } from './core/decoration.js';
 import { init as initNavCue }    from './pages/home/navcue.js';
 import { init as initDeferImages } from './core/defer-images.js';
@@ -34,6 +33,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initHero();
   initWork();
   initTicker();
-  initCarousel();
   initDecoration();
 });

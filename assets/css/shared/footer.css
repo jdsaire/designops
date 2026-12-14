@@ -88,30 +88,28 @@
 
 /* The site's one closing action (PR #46): the Contact organism's call, now in the footer. Same drawing as shared/cta.css;
    the briefs don't link that file yet. Not on Contact or Feedback, where it would compete with the form. */
-.footer__cta { display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content; min-height: 44px; font-size: 1rem; font-weight: var(--fw-bold); letter-spacing: 0.005em; color: var(--color-brand-white); text-decoration: none; }
-.footer__cta-icon { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; background: var(--color-brand-purple); transition: background var(--duration-ui) var(--ease-standard); }
-.footer__cta-icon::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); transform: translateX(-110%); transition: transform 420ms cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
-.footer__cta:hover .footer__cta-icon, .footer__cta:focus-visible .footer__cta-icon { background: var(--color-purple-hover); }
-.footer__cta:hover .footer__cta-icon::before, .footer__cta:focus-visible .footer__cta-icon::before { transform: translateX(110%); }
-.footer__cta-icon svg { position: absolute; width: 0.92rem; height: 0.92rem; fill: none; stroke: var(--color-on-brand); stroke-width: 2.3; stroke-linecap: square; stroke-linejoin: miter; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
+.footer__cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: fit-content; min-height: 46px; padding: 0 1.45rem; border-radius: 9999px; background: var(--color-brand-white); color: var(--color-brand-black); border: 1px solid var(--color-brand-white); font-family: var(--font-heading); font-size: 1rem; font-weight: var(--fw-medium); letter-spacing: -0.005em; text-decoration: none; transition: background-color var(--duration-ui) var(--ease-standard), color var(--duration-ui) var(--ease-standard), border-color var(--duration-ui) var(--ease-standard); }
+.footer__cta:hover, .footer__cta:focus-visible { background: var(--color-brand-purple); border-color: var(--color-brand-purple); color: #FFFFFF; }
+.footer__cta-icon { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; width: 1rem; height: 1rem; flex-shrink: 0; background: transparent; }
+.footer__cta-icon::before { display: none; }
+.footer__cta-icon svg { position: absolute; width: 0.92rem; height: 0.92rem; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: square; stroke-linejoin: miter; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms var(--ease-standard); }
 .footer__cta-icon .chev__a { transform: translateX(0); opacity: 1; }
 .footer__cta-icon .chev__b { transform: translateX(-18px); opacity: 0; }
 .footer__cta:hover .footer__cta-icon .chev__a, .footer__cta:focus-visible .footer__cta-icon .chev__a { transform: translateX(18px); opacity: 0; }
 .footer__cta:hover .footer__cta-icon .chev__b, .footer__cta:focus-visible .footer__cta-icon .chev__b { transform: translateX(0); opacity: 1; }
 .footer__cta:focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 3px; }
-@media (max-width: 767px) { .footer__cta-icon { width: 1.75rem; height: 1.75rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .footer__cta-icon, .footer__cta-icon::before, .footer__cta-icon svg { transition: none; }
-  .footer__cta-icon::before { display: none; }
+  .footer__cta, .footer__cta-icon svg { transition: none; }
   .footer__cta-icon .chev__a { transform: none !important; opacity: 1 !important; }
   .footer__cta-icon .chev__b { opacity: 0 !important; }
 }
 
-/* Tier 2: the sitemap (PR46-Q21). Text only: the navbar's icons stay in the navbar. Four clusters; two by two on phones,
-   rows of 32 px; centred as a block from 768. */
+/* Tier 2: the sitemap (PR46-Q21). Text only: the navbar's icons stay in the navbar. Three balanced clusters;
+   2+1 on phones (44 px rows), centered 3 columns from 768. */
 .footer__map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
 .footer__col-head { margin: 0 0 0.5rem; font-size: 0.72rem; font-weight: var(--fw-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
 .footer__map-link { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; font-size: 0.9rem; color: var(--color-brand-white); text-decoration: none; transition: color var(--duration-ui) var(--ease-standard); }
+@media (max-width: 767px) { .footer__map-link { min-height: 44px; } }
 a.footer__map-link:hover, a.footer__map-link:focus-visible { color: var(--color-brand-purple); }
 .footer__icon--line { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -121,6 +119,6 @@ a.footer__map-link:hover, a.footer__map-link:focus-visible { color: var(--color-
   .footer__content { align-items: center; text-align: center; gap: 1.25rem; }
   .footer .footer__bar { margin-left: auto; margin-right: auto; }
   .footer__links { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; }
-  .footer__map { grid-template-columns: repeat(4, max-content); justify-content: center; column-gap: clamp(3rem, 7vw, 7rem); padding-top: 1.75rem; border-top: 1px solid var(--color-border-faint); }
+  .footer__map { grid-template-columns: repeat(3, max-content); justify-content: center; column-gap: clamp(3.5rem, 8vw, 8rem); padding-top: 1.75rem; border-top: 1px solid var(--color-border-faint); }
   .footer__map-link { font-size: 0.92rem; }
 }

@@ -1,70 +1,650 @@
-/* pages/home/home-layout.css — Main-only layout corrections (S4).
-   Linked from index.html alone, so nothing here can reach a child page.
-   That isolation is the point: shared/footer.css is linked by four pages, so
-   the rules below would leak if they lived in a shared file. */
+/* pages/home/home-layout.css — Main (v1.7.0) layout & masonry architecture */
 
-/* ---- CAPABILITIES · card art to purple label ----
-   The pre-migration organism was a carousel whose slide-inner is a two-column
-   grid, so the art and the text never sat one above the other and no vertical
-   gap was ever specified. Main's triptych stacks them, which left the label
-   flush against the image at every breakpoint. */
-.teaser__item .services__media {
-  margin-bottom: clamp(1rem, 1.6vw, 1.5rem);
+.hero,
+.section,
+.footer {
+  width: 100%;
+  max-width: 100%;
 }
 
-/* ---- ABOUT · editorial + CTA ----
-   The milestone list was redundant with about/, which carries the same eight
-   events with their bodies, notes and reveal panels. Main keeps the editorial
-   and the route in. The CTA follows the header's own alignment contract from
-   shared/designops-variant.css: centred at desktop and tablet, left at mobile.
-   .cta is inline-flex, so the parent's text-align is what moves it. */
+.section,
+#bridge-positioning {
+  scroll-margin-top: calc(var(--nav-height) + 0.35rem);
+}
+
+.imagery-note {
+  max-width: 65ch;
+}
+
+/* Hide section eyebrows & ledes on Main across viewports for cleaner visual pacing */
+.section__eyebrow,
+.section__lede {
+  display: none !important;
+}
+
+/* ── 1. #work (3x2 Staggered Masonry, 6 Equal 4:5 Cards) & #services (3 Cards) ── */
+#work.section--work,
+#services.section--services-grid {
+  padding: clamp(3rem, 4.8vw, 4.25rem) 0 clamp(2.75rem, 4vw, 3.75rem);
+  background: var(--color-brand-black);
+  overflow-x: clip;
+}
+
+#services.section--services-grid {
+  border-top: 1px solid rgba(var(--ink), 0.08);
+}
+
+.work__header--centered {
+  text-align: center;
+  max-width: 60rem;
+  margin: 0 auto clamp(2.25rem, 3.8vw, 3.5rem);
+}
+
+.work__header--centered .section__headline,
+.editorial-head .section__headline,
+.backing-head .section__headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 4.6vw + 0.35rem, 4.05rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.masonry-stagger {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.work-masonry-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: clamp(1.5rem, 2.35vw, 2.15rem);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111116;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.50);
+  color: #FFFFFF;
+  transition: border-color 280ms var(--ease-standard), box-shadow 280ms var(--ease-standard);
+}
+
+html[data-theme="light"] .work-masonry-card {
+  border-color: rgba(10, 10, 18, 0.16);
+  box-shadow: 0 18px 44px rgba(14, 10, 26, 0.14);
+}
+
+/* Stagger center column on desktop across Work (cards 2 & 5) and Services (card 2) */
+@media (min-width: 1024px) {
+  .masonry-stagger {
+    padding-top: 3.45rem;
+  }
+  .masonry-stagger > .work-masonry-card:nth-child(3n + 2) {
+    transform: translateY(-3.45rem);
+  }
+}
+
+.work-masonry-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.work-masonry-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  display: block;
+  transform: scale(1);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-masonry-card__img--brief04 {
+  object-position: 68% 50%;
+}
+
+@keyframes jdAmbientBreath {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+.work-masonry-card--ambient:not(.is-motion-paused) .work-masonry-card__img {
+  animation: jdAmbientBreath 9s ease-in-out infinite;
+}
+
+.work-masonry-card:hover .work-masonry-card__img,
+.work-masonry-card:focus-within .work-masonry-card__img {
+  animation-play-state: paused;
+  transform: scale(1.06);
+}
+
+.work-masonry-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 13, 0.88) 0%,
+    rgba(8, 9, 13, 0.48) 46%,
+    rgba(8, 9, 13, 0.14) 74%,
+    rgba(8, 9, 13, 0.72) 100%
+  );
+  pointer-events: none;
+  transition: background 280ms var(--ease-standard);
+}
+
+.work-masonry-card--service .work-masonry-card__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 13, 0.86) 0%,
+    rgba(8, 9, 13, 0.42) 45%,
+    rgba(8, 9, 13, 0.12) 75%,
+    rgba(8, 9, 13, 0.64) 100%
+  );
+}
+
+.work-masonry-card--service:hover .work-masonry-card__scrim,
+.work-masonry-card--service:focus-within .work-masonry-card__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 13, 0.92) 0%,
+    rgba(8, 9, 13, 0.56) 50%,
+    rgba(8, 9, 13, 0.18) 78%,
+    rgba(8, 9, 13, 0.72) 100%
+  );
+}
+
+.work-masonry-card__top {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+}
+
+.work-masonry-card__cat {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #D5B8FF;
+}
+
+/* Google-scale card headings */
+.work-masonry-card__title,
+.work-masonry-card--service .work-masonry-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.4vw + 0.15rem, 2.35rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.09;
+  letter-spacing: -0.022em;
+  color: #FFFFFF;
+}
+
+.work-masonry-card__bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+.work-masonry-card__note {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  background: rgba(10, 10, 16, 0.74);
+  border-left: 2px solid #DF7FFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 34ch;
+}
+
+.srv-card__role-chip {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 9999px;
+  background: rgba(16, 12, 24, 0.72);
+  border: 1px solid rgba(223, 127, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.63rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #F2E4FF;
+  transition: opacity 240ms var(--ease-standard), transform 260ms var(--ease-decelerate);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .srv-card__role-chip {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  .work-masonry-card--service:hover .srv-card__role-chip,
+  .work-masonry-card--service:focus-within .srv-card__role-chip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.work-masonry-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.card-pause-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 16, 22, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 200ms var(--ease-standard), border-color 200ms var(--ease-standard);
+}
+
+.card-pause-btn:hover,
+.card-pause-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(223, 127, 255, 0.65);
+}
+
+.card-pause-btn:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+
+.card-pause-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+}
+
+.card-pause-btn__play { display: none; }
+.card-pause-btn[aria-pressed="true"] .card-pause-btn__pause { display: none; }
+.card-pause-btn[aria-pressed="true"] .card-pause-btn__play { display: block; }
+
+.work-masonry-card:hover,
+.work-masonry-card:focus-within {
+  border-color: rgba(223, 127, 255, 0.50);
+  box-shadow: 0 20px 48px rgba(161, 0, 255, 0.16);
+}
+
+#work .imagery-note,
+#services .imagery-note {
+  margin-top: 1.5rem;
+}
+
+.carousel-dots {
+  display: none;
+}
+
+/* ── 2. DESKTOP SECONDARY 3-CARD STRIP (#about — Résumé, History, Design System) ── */
+#about.section--secondary-desktop {
+  padding: clamp(2.5rem, 4vw, 3.75rem) 0;
+  background: var(--color-brand-black);
+  border-top: 1px solid rgba(var(--ink), 0.08);
+}
+
+.editorial-head,
+.backing-head {
+  max-width: 60rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.secondary-3grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.secondary-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111116;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.40);
+  transition: border-color 260ms var(--ease-standard), box-shadow 260ms var(--ease-standard);
+}
+
+html[data-theme="light"] .secondary-card {
+  background: #FFFFFF;
+  border-color: rgba(10, 10, 18, 0.14);
+  box-shadow: 0 14px 36px rgba(14, 10, 26, 0.08);
+}
+
+.secondary-card:hover,
+.secondary-card:focus-within {
+  border-color: rgba(223, 127, 255, 0.48);
+}
+
+.secondary-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #14121C;
+}
+
+.secondary-card__media--portrait {
+  background: radial-gradient(circle at 50% 34%, #281B3A 0%, #14121C 62%, #0B0B10 100%);
+}
+
+.secondary-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secondary-card__media--portrait .secondary-card__img {
+  object-position: 50% 8%;
+  filter: grayscale(1) contrast(1.10) brightness(0.92);
+}
+
+.secondary-card:hover .secondary-card__img,
+.secondary-card:focus-within .secondary-card__img {
+  transform: scale(1.05);
+}
+
+.secondary-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.45rem 1.45rem;
+}
+
+.secondary-card__meta {
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+  margin-bottom: 0.5rem;
+}
+
+html[data-theme="light"] .secondary-card__meta {
+  color: #7D00C6;
+}
+
+.secondary-card__title {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 1.6vw, 1.55rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: var(--color-brand-white);
+}
+
+.secondary-card__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop hides Mobile-only Portrait Bridge & Mobile Backing History CTA */
 @media (min-width: 768px) {
-  #about .section__inner { text-align: center; }
+  #bridge-positioning {
+    display: none !important;
+  }
+  .backing-history-wrap {
+    display: none;
+  }
 }
-#about .cta { margin-top: clamp(0.5rem, 1vw, 1rem); }
-/* CTA to ticker lanes (S10C): two thirds of the stacked default, the .cta's
-   2rem bottom margin plus the lanes' clamp(2.5rem, 4vw, 4rem) top margin,
-   carried by the lanes alone so the ratio holds at every breakpoint. */
-#about .cta { margin-bottom: 0; }
-#about .ticker__lanes { margin-top: calc((2rem + clamp(2.5rem, 4vw, 4rem)) * 2 / 3); }
 
-/* ---- CONTACT · moved to shared/section-extras.css (.section--contact-cta) ----
-   About now ends on the same organism (PR35-Q55), so its rules live in one shared place. */
+/* ── 3. #backing DEDICATED INSTITUTIONAL BACKING SECTION ── */
+#backing.section--backing {
+  padding: clamp(2.5rem, 4vw, 3.75rem) 0 clamp(2rem, 3.5vw, 3rem);
+  background: var(--color-brand-black);
+  border-top: 1px solid rgba(var(--ink), 0.08);
+  overflow-x: clip;
+}
 
-/* ---- CAPABILITIES · slide carousel on mobile, triptych above (S10C) ----
-   Main carries both forms of the three pillars. At 767px and below, the
-   legacy slide chassis (capabilities.css) replaces the vertical stack;
-   from tablet up, the triptych stays and the carousel is withheld. Hidden
-   forms are display:none, so assistive tech meets each pillar once. */
+#backing .backing-head {
+  margin-bottom: 1.5rem;
+}
+
+#backing .ticker__lanes {
+  margin-top: 0;
+}
+
+/* ── 4. TABLET BREAKPOINT (768px-1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .masonry-stagger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 0;
+  }
+  .masonry-stagger > .work-masonry-card:nth-child(3n + 2) {
+    transform: none;
+  }
+  .work-masonry-card__title,
+  .work-masonry-card--service .work-masonry-card__title {
+    font-size: clamp(1.55rem, 2.85vw, 1.95rem);
+  }
+  .secondary-3grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── 5. MOBILE ARCHITECTURE (<=767px) ── */
 @media (max-width: 767px) {
-  #capabilities .teaser__triptych { display: none; }
-  /* The chassis bleeds its track into the right gutter, a peek device from
-     the desktop carousel. With one full-width slide it only pushed each slide
-     to the screen edge: 0px right margin against the gutter on the left, the
-     next button flush with the edge, long lines running into it. */
-  #capabilities .services__carousel { margin-right: 0; }
-  /* Phones: the chassis's 4:3 slot, the 3:2 image filling it from the centre (PR #46 G5A); the subject sits in the
-     image's central 4:3. */
-  #capabilities .services__image { object-position: 50% 50%; }
-}
-@media (min-width: 768px) {
-  #capabilities .services__carousel-outer,
-  #capabilities .services__controls,
-  #capabilities .services__dots { display: none; }
+  #about.section--secondary-desktop {
+    display: none !important;
+  }
+
+  /* Left-aligned clean GEO H2 headings on Mobile */
+  .work__header--centered,
+  .editorial-head,
+  .backing-head {
+    text-align: left !important;
+    margin: 0 0 1.25rem !important;
+    max-width: 100%;
+  }
+  .work__header--centered .section__headline,
+  .editorial-head .section__headline,
+  .backing-head .section__headline {
+    font-size: clamp(2.2rem, 8.5vw, 2.75rem);
+    line-height: 1.07;
+  }
+
+  /* Horizontal Swipe Carousels (#work 6 Briefs + #services 3 Services) */
+  .masonry-stagger,
+  .masonry-stagger--services {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.9rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 0.65rem;
+  }
+  .masonry-stagger::-webkit-scrollbar,
+  .masonry-stagger--services::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-masonry-card {
+    flex: 0 0 84vw;
+    width: 84vw;
+    aspect-ratio: 4 / 5;
+    min-height: 23.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transform: none !important;
+    border-radius: 22px;
+    padding: 1.35rem;
+  }
+  .work-masonry-card__title,
+  .work-masonry-card--service .work-masonry-card__title {
+    font-size: clamp(1.65rem, 6.8vw, 2rem);
+    line-height: 1.1;
+  }
+  .work-masonry-card__note {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.65rem;
+  }
+  .capsule-cta--media {
+    font-size: 0.88rem;
+  }
+
+  /* Accessible >=44x44 Tap-Area Pagination Dots */
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    margin-top: 0.65rem;
+    flex-wrap: nowrap;
+  }
+  .carousel-dot {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .carousel-dot::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(var(--ink), 0.28);
+    transition: width 220ms var(--ease-standard), background-color 220ms var(--ease-standard);
+  }
+  .carousel-dot.is-active::after {
+    width: 24px;
+    background: var(--color-brand-purple);
+  }
+  .carousel-dot:focus-visible {
+    outline: 2px solid var(--color-brand-purple);
+    outline-offset: -4px;
+    border-radius: 9999px;
+  }
+
+  #work .imagery-note,
+  #services .imagery-note {
+    margin-top: 0.75rem;
+  }
+
+  /* Preserved Mobile Portrait Bridge (#bridge-positioning) */
+  #bridge-positioning.bridge {
+    display: flex;
+    min-height: 80svh;
+    border-top: 1px solid rgba(var(--ink), 0.08);
+    background: radial-gradient(circle at 50% 28%, #281B3A 0%, #14121C 58%, #000000 100%);
+  }
+  #bridge-positioning .bridge__image {
+    object-position: 50% 6%;
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  }
+  #bridge-positioning .bridge__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 9, 15, 0.14) 0%,
+      rgba(10, 9, 15, 0.48) 44%,
+      rgba(0, 0, 0, 0.94) 100%
+    );
+  }
+  #bridge-positioning .bridge__content {
+    padding: 2rem var(--gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  #bridge-positioning .bridge__heading-wrapper {
+    margin-bottom: 1.15rem;
+    max-width: 24ch;
+  }
+  #bridge-positioning .bridge__heading {
+    font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+    line-height: 1.56;
+    color: #FFFFFF;
+  }
+
+  .backing-history-wrap {
+    max-width: var(--max-content-width);
+    margin: 1.15rem auto 0;
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  #work.section--work,
+  #services.section--services-grid,
+  #backing.section--backing {
+    padding: 2.1rem 0;
+  }
+  .footer {
+    padding: 2rem 0 1.25rem;
+  }
 }
 
-/* ---- CAPABILITIES · per-vertical CTAs hidden (S4D · F3.6) ----
-   Main's Contact organism already carries a conversation CTA, which makes
-   three more redundant. Markup and cap_slide_cta are retained: the key stays
-   in both dictionaries and the child page still references it six times.
-   Deleting this one rule restores all three. */
-.teaser__triptych .services__cta { display: none; }
-
-/* ---- CAPABILITIES · lede centring (S4D-fix) ----
-   shared/designops-variant.css gives auto margins to .evolution__header and
-   .track-record__header ledes but omits .capabilities__header, so this lede
-   kept its 36rem block hard-left under centred text. Home-only: index.html is
-   the sole page carrying .capabilities__header. */
-@media (min-width: 768px) {
-  #capabilities .section__lede { margin-left: auto; margin-right: auto; }
+/* ── 6. REDUCED MOTION PARITY ── */
+@media (prefers-reduced-motion: reduce) {
+  .work-masonry-card--ambient .work-masonry-card__img {
+    animation: none !important;
+  }
+  .work-masonry-card,
+  .work-masonry-card__img,
+  .work-masonry-card__scrim,
+  .srv-card__role-chip,
+  .secondary-card,
+  .secondary-card__img,
+  .carousel-dot::after {
+    transition: none !important;
+  }
+  .srv-card__role-chip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
