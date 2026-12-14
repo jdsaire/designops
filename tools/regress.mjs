@@ -629,8 +629,47 @@ async function main() {
         }
         if (route === '/') {
           const homeCheck = await page.evaluate((w) => {
+            const hero = document.querySelector('.hero');
             const aboutEl = document.getElementById('about');
             const bridgeEl = document.getElementById('bridge-positioning');
+            const pauseBtn = document.querySelector('[data-hero-motion-toggle]');
+            const cueEl = document.querySelector('.hero__cue');
+            const auraEl = document.querySelector('.hero__aura');
+            const beamsEl = document.querySelector('.hero__beams');
+            const pRect = pauseBtn ? pauseBtn.getBoundingClientRect() : null;
+            const cRect = cueEl ? cueEl.getBoundingClientRect() : null;
+            const pauseOverlapsCue = Boolean(
+              pRect && cRect && !(pRect.right <= cRect.left || pRect.left >= cRect.right || pRect.bottom <= cRect.top || pRect.top >= cRect.bottom),
+            );
+            const heroAnimsRunning = document.getAnimations({ subtree: true }).filter((a) => {
+              const t = a.effect && a.effect.target;
+              const el = t && t.nodeType === 1 ? t : t?.parentElement;
+              return a instanceof CSSAnimation && el && hero && hero.contains(el) && a.playState === 'running';
+            }).length;
+
+            let deLaCheck = null;
+            if (document.documentElement.getAttribute('lang') === 'es') {
+              const w1 = document.querySelector('.hero__l1 [data-i18n="hero_d1_w1"]');
+              const w2 = document.querySelector('.hero__l1 [data-i18n="hero_d1_w2"]');
+              const noun1 = document.querySelector('.hero__l1 .hero__w--noun');
+              const adj2 = document.querySelector('.hero__l2 .hero__w--adj');
+              const noun2 = document.querySelector('.hero__l2 .hero__w--noun');
+              if (w1 && w2 && noun1 && adj2 && noun2) {
+                const r1 = w1.getBoundingClientRect();
+                const r2 = w2.getBoundingClientRect();
+                const rn1 = noun1.getBoundingClientRect();
+                const ra2 = adj2.getBoundingClientRect();
+                const rn2 = noun2.getBoundingClientRect();
+                deLaCheck = {
+                  gap: Number((r1.top - r2.bottom).toFixed(1)),
+                  laTopOk: r2.top >= rn1.top - 2,
+                  deBottomOk: r1.bottom <= rn1.bottom - 1,
+                  paraTopOk: ra2.top >= rn2.top - 2,
+                  paraBottomOk: ra2.bottom <= rn2.bottom - 1,
+                };
+              }
+            }
+
             const smallTargets = [];
             if (w < 768) {
               document.querySelectorAll('main a, main button, footer .footer__cta, footer .footer__map-link, footer .legal__link').forEach((el) => {
@@ -657,6 +696,14 @@ async function main() {
               workH2Weight: getComputedStyle(document.querySelector('#work .section__headline')).fontWeight,
               cardH3Font: getComputedStyle(document.querySelector('#work .work-masonry-card__title')).fontFamily,
               cardH3Weight: getComputedStyle(document.querySelector('#work .work-masonry-card__title')).fontWeight,
+              pauseW: pRect ? pRect.width : 0,
+              pauseH: pRect ? pRect.height : 0,
+              pausePressed: pauseBtn ? pauseBtn.getAttribute('aria-pressed') : null,
+              pauseOverlapsCue,
+              auraDisp: auraEl ? getComputedStyle(auraEl).display : 'none',
+              beamsDisp: beamsEl ? getComputedStyle(beamsEl).display : 'none',
+              heroAnimsRunning,
+              deLaCheck,
             };
           }, mode.width);
           if (!homeCheck.heroH1Font.includes('Archivo')) cellErrors.push(`Hero H1 left Archivo: ${homeCheck.heroH1Font}`);
@@ -670,17 +717,63 @@ async function main() {
           if (homeCheck.svcCount !== 3) cellErrors.push(`Main #services card count ${homeCheck.svcCount} !== 3`);
           if (homeCheck.statusCount !== 2) cellErrors.push(`Main .cta-status count ${homeCheck.statusCount} !== 2`);
           if (homeCheck.capsuleCount < 10) cellErrors.push(`Main .capsule-cta count ${homeCheck.capsuleCount} < 10`);
+          if (homeCheck.pauseW < 43.5 || homeCheck.pauseH < 43.5) {
+            cellErrors.push(`Hero pause button <44px: ${homeCheck.pauseW.toFixed(1)}x${homeCheck.pauseH.toFixed(1)}`);
+          }
+          if (homeCheck.pausePressed !== 'false') {
+            cellErrors.push(`Hero pause button unexpected initial aria-pressed=${homeCheck.pausePressed}`);
+          }
+          if (homeCheck.pauseOverlapsCue) cellErrors.push('Hero pause button overlaps .hero__cue');
+          if (mode.lang === 'ES') {
+            const d = homeCheck.deLaCheck;
+            if (!d || d.gap < 2.5 || !d.laTopOk || !d.deBottomOk || !d.paraTopOk || !d.paraBottomOk) {
+              cellErrors.push(`ES vertical DE LA / PARA rail alignment invalid: ${JSON.stringify(d)}`);
+            }
+          }
           if (mode.width >= 768) {
             if (homeCheck.secCount !== 3) cellErrors.push(`Desktop #about card count ${homeCheck.secCount} !== 3`);
             if (homeCheck.aboutDisp === 'none') cellErrors.push('Desktop #about unexpectedly hidden');
             if (homeCheck.bridgeDisp !== 'none') cellErrors.push(`Desktop #bridge-positioning not hidden (display=${homeCheck.bridgeDisp})`);
+            if (homeCheck.auraDisp === 'none' || homeCheck.beamsDisp === 'none') {
+              cellErrors.push(`Desktop Hero ambient layers hidden: aura=${homeCheck.auraDisp} beams=${homeCheck.beamsDisp}`);
+            }
+            if (homeCheck.heroAnimsRunning < 4) {
+              cellErrors.push(`Desktop Hero running animations ${homeCheck.heroAnimsRunning} < 4`);
+            }
           } else {
             if (homeCheck.aboutDisp !== 'none') cellErrors.push(`Mobile #about not hidden (display=${homeCheck.aboutDisp})`);
             if (homeCheck.bridgeDisp === 'none') cellErrors.push('Mobile #bridge-positioning unexpectedly hidden');
+            if (homeCheck.auraDisp !== 'none' || homeCheck.beamsDisp !== 'none') {
+              cellErrors.push(`Mobile Hero bg aura/beams not hidden: aura=${homeCheck.auraDisp} beams=${homeCheck.beamsDisp}`);
+            }
+            if (homeCheck.heroAnimsRunning < 1) {
+              cellErrors.push(`Mobile Hero lite shimmer animations ${homeCheck.heroAnimsRunning} < 1`);
+            }
             if (homeCheck.workDots !== 6) cellErrors.push(`Mobile #work dot count ${homeCheck.workDots} !== 6`);
             if (homeCheck.srvDots !== 3) cellErrors.push(`Mobile #services dot count ${homeCheck.srvDots} !== 3`);
             if (homeCheck.smallTargets.length) cellErrors.push(`Mobile targets <44px: ${homeCheck.smallTargets.join(', ')}`);
           }
+
+          await page.click('[data-hero-motion-toggle]');
+          const pausedCheck = await page.evaluate(() => {
+            const hero = document.querySelector('.hero');
+            const btn = document.querySelector('[data-hero-motion-toggle]');
+            const anims = document.getAnimations({ subtree: true }).filter((a) => {
+              const t = a.effect && a.effect.target;
+              const el = t && t.nodeType === 1 ? t : t?.parentElement;
+              return a instanceof CSSAnimation && el && hero && hero.contains(el) && a.playState === 'running';
+            }).length;
+            return {
+              pressed: btn?.getAttribute('aria-pressed') || null,
+              attr: document.documentElement.getAttribute('data-hero-paused'),
+              anims,
+            };
+          });
+          if (pausedCheck.pressed !== 'true' || pausedCheck.attr !== 'true' || pausedCheck.anims !== 0) {
+            cellErrors.push(`Hero pause click failed to freeze motion: ${JSON.stringify(pausedCheck)}`);
+          }
+          await page.click('[data-hero-motion-toggle]');
+          await page.mouse.move(0, 0);
         }
 
         if (cellErrors.length) {
