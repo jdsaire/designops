@@ -4,6 +4,14 @@ function init() {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
+  const engagementSelect = document.getElementById('engagementType');
+  if (engagementSelect) {
+    const serviceParam = new URLSearchParams(window.location.search).get('service');
+    if (serviceParam && Array.from(engagementSelect.options).some((opt) => !opt.disabled && opt.value === serviceParam)) {
+      engagementSelect.value = serviceParam;
+    }
+  }
+
   const modalOverlay  = document.getElementById('successModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   let lastFocusedElement = null;
