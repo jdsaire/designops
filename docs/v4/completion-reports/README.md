@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.8.4 · Full-site bilingual head metadata, brief i18n unification & descriptive cross-brief cards (`#63`, `#64`, `#66`) | [`v184-bilingual-head-cross-briefs-completion-report.md`](v184-bilingual-head-cross-briefs-completion-report.md) |
 | v1.8.3 · Standardized Index Chassis (`nav[data-idx]`) & `SR-8` spec across `7` live index pages (`Partial #89`) | [`v183-index-chassis-spec-completion-report.md`](v183-index-chassis-spec-completion-report.md) |
 | v1.8.2 · Full-site AI Lab `og:image` rollout across all `11` deployed subpages (`#86`) | [`v182-og-images-rollout-completion-report.md`](v182-og-images-rollout-completion-report.md) |
 | v1.8.1 · Lean `48`-cell regression matrix & streamlined PR CI | [`ci-lean-regress-matrix-completion-report.md`](ci-lean-regress-matrix-completion-report.md) |
