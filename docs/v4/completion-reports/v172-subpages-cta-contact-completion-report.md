@@ -1,6 +1,6 @@
 # Completion report · v1.7.2 · Subpage `CTA-D` rollout (`#101`) & Contact inquiry alignment (`#99`)
 
-**Branch:** `feat/v172-subpages-cta-contact` (from `main` @ `e20b9d2`) · **Author:** jdsaire · **Pull request:** pending PR · **Merge:** manual (pending review) · **Plan:** [`Plan-v172-SubpagesCtaContact.md`](../plans/Plan-v172-SubpagesCtaContact.md)
+**Branch:** `feat/v172-subpages-cta-contact` (from `main` @ `e20b9d2`) · **Author:** jdsaire · **Pull request:** [#105](https://github.com/jdsaire/designops/pull/105) · **Merge:** manual (merged 14 Dec 2026) · **Plan:** [`Plan-v172-SubpagesCtaContact.md`](../plans/Plan-v172-SubpagesCtaContact.md)
 
 ## What a reader now sees
 

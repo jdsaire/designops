@@ -4,7 +4,7 @@ family whose stem appears quoted ('gantt_ph_' + id, count('sch_prs', n) -> sch_p
 import json, glob, re, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 src = ''.join(open(f, encoding='utf-8').read() for f in glob.glob('**/*.html', recursive=True) + glob.glob('assets/js/**/*.js', recursive=True) if not f.startswith('docs/'))
-files = sorted(set(glob.glob('assets/i18n/en.json') + glob.glob('assets/i18n/briefs/*.en.json') + glob.glob('i18n/*.en.json') + glob.glob('*/i18n/*.en.json') + glob.glob('work/*/i18n/*.en.json')))
+files = sorted(set(glob.glob('assets/i18n/en.json') + glob.glob('assets/i18n/briefs/*.en.json') + glob.glob('i18n/*.en.json') + glob.glob('*/i18n/*.en.json') + glob.glob('work/*/i18n/*.en.json') + glob.glob('services/*/i18n/*.en.json')))
 orph, n = [], 0
 for f in files:
     for k in json.load(open(f, encoding='utf-8')):

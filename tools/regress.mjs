@@ -112,6 +112,7 @@ const PAGES = [
   '/work/trust-verify-brief/',
   '/work/airport/',
   '/work/portfolio-evolution/',
+  '/services/forward-deployed-engineer/',
 ];
 
 const MATRIX_MODES = [
@@ -131,6 +132,19 @@ const EXPECTED_MAIN_HEAD = {
   ES: {
     title: 'Juan Diego Saire · AI Lab | De la Marca al Código',
     desc: 'AI Product & Experience Engineer en Lima. Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del spec al código probado.',
+  },
+};
+
+const EXPECTED_FDE_HEAD = {
+  EN: {
+    title: 'Forward Deployed Engineer · Juan Diego Saire',
+    desc: 'Forward Deployed Engineer profile of Juan Diego Saire: spec-driven builds, UX architecture, and full-stack foundations for corporate AI and product teams.',
+    ogDesc: 'Spec-driven builds, UX architecture, and full-stack foundations embedded inside corporate AI teams, from discovery to tested code.',
+  },
+  ES: {
+    title: 'Forward Deployed Engineer · Juan Diego Saire',
+    desc: 'Perfil Forward Deployed Engineer de Juan Diego Saire: especificaciones escritas, arquitectura UX y bases full-stack para equipos de IA.',
+    ogDesc: 'De la ambigüedad al código probado: especificaciones escritas, arquitectura UX y bases full-stack integradas en equipos corporativos de IA.',
   },
 };
 
@@ -217,7 +231,7 @@ async function main() {
     }
     await favCtx.close();
 
-    // 2. Full 40-cell matrix
+    // 2. Full 44-cell matrix
     for (const mode of MATRIX_MODES) {
       const ctx = await browser.newContext({ viewport: { width: mode.width, height: mode.height } });
       await ctx.addInitScript(({ lang, theme }) => {
@@ -357,7 +371,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.7.2') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.8.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.legacyCtaCount > 0) cellErrors.push(`legacy .cta elements found (${metrics.legacyCtaCount})`);
         if (
           metrics.legalCapsules.length !== 2 ||
@@ -613,6 +627,40 @@ async function main() {
             await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
           }
 
+          if (route === '/services/forward-deployed-engineer/' && mode.width < 768) {
+            await page.click('#hamburger');
+            await page.waitForSelector('#navOverlay.nav__overlay--open');
+            await page.mouse.move(0, 0);
+            await page.waitForTimeout(180);
+            const fdeOvCheck = await page.evaluate(() => {
+              const ov = document.getElementById('navOverlay');
+              const srvTrig = document.getElementById('overlayServicesTrigger');
+              const srvMenu = document.getElementById('overlayServicesMenu');
+              const cur = ov?.querySelector('.nav__overlay-subitem.is-current');
+              const running = document.getAnimations().filter((a) => a instanceof CSSAnimation && ov && ov.contains(a.effect?.target) && a.playState === 'running');
+              const curAnims = running.filter((a) => cur && cur.contains(a.effect?.target)).length;
+              const otherAnims = running.filter((a) => !cur || !cur.contains(a.effect?.target)).length;
+              return {
+                srvExpanded: srvTrig?.getAttribute('aria-expanded') || '',
+                srvHidden: srvMenu ? srvMenu.hidden : true,
+                curPage: cur?.getAttribute('data-nav-page') || '',
+                curAria: cur?.getAttribute('aria-current') || '',
+                curAnims,
+                otherAnims,
+              };
+            });
+            if (fdeOvCheck.srvExpanded !== 'true' || fdeOvCheck.srvHidden) {
+              cellErrors.push(`mobile FDE #overlayServicesMenu not auto-expanded: ${JSON.stringify(fdeOvCheck)}`);
+            }
+            if (fdeOvCheck.curPage !== 'services/forward-deployed-engineer/' || fdeOvCheck.curAria !== 'page') {
+              cellErrors.push(`mobile FDE active overlay row invalid: ${JSON.stringify(fdeOvCheck)}`);
+            }
+            if (fdeOvCheck.curAnims < 1) cellErrors.push('mobile FDE active row not animating when overlay open');
+            if (fdeOvCheck.otherAnims !== 0) cellErrors.push(`mobile FDE overlay inactive rows running anims=${fdeOvCheck.otherAnims}`);
+            await page.click('#hamburger');
+            await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
+          }
+
           if (route === '/design-system/') {
             const dsCheck = await page.evaluate(() => {
               const darkEl = document.querySelector('.ds-icons--ui .nav__util-icon--dark');
@@ -721,6 +769,245 @@ async function main() {
           if (histCheck.count !== 6 || histCheck.radii.some((r) => r < 999) || !histCheck.hasFde || !histCheck.hasEdu) {
             cellErrors.push(`/history/ carousel CTA-D check failed: ${JSON.stringify(histCheck)}`);
           }
+        }
+        if (route === '/services/forward-deployed-engineer/') {
+          const expFde = EXPECTED_FDE_HEAD[mode.lang];
+          const fdeCheck = await page.evaluate(({ lang, width, exp }) => {
+            const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+            const title = document.title.trim();
+            const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+            const ogDesc = document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '';
+            const ogImg = document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '';
+            const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+            const sections = ['#fde-hero', '#fde-pain', '#fde-model', '#fde-proof', '#fde-faq', '#fde-cta']
+              .filter((sel) => Boolean(document.querySelector(sel))).length;
+            const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
+            const focalHero = document.querySelector('#fde-hero a.capsule-cta--focal');
+            const focalFunnel = document.querySelector('nav[data-srv-funnel] a.capsule-cta--focal');
+            const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
+            const focalClose = document.querySelector('#fde-cta a.capsule-cta--focal');
+            const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
+            const smallVisible = [];
+            if (width < 768) {
+              document.querySelectorAll(
+                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q, main .srv-recruiter-cue__link',
+              ).forEach((el) => {
+                if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
+                const r = el.getBoundingClientRect();
+                if (r.width < 43.5 || r.height < 43.5) {
+                  smallVisible.push(`${el.textContent.trim() || el.getAttribute('aria-label') || el.className}:${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
+                }
+              });
+            }
+            const frameRadii = [
+              document.querySelector('.srv-hero__card'),
+              document.querySelector('.srv-kpi'),
+              document.querySelector('.srv-story'),
+              document.querySelector('.relay.srv-relay'),
+              document.querySelector('.srv-dcell'),
+              document.querySelector('.srv-cred-bar'),
+              document.querySelector('.srv-mid-cta'),
+              document.querySelector('.srv-faq__item'),
+              document.querySelector('.srv-close-card'),
+            ].map((el) => (el ? parseFloat(getComputedStyle(el).borderRadius || '0') : -1));
+            const zeroRadiusOk = frameRadii.every((r) => r === 0);
+            const heroKpi2Text = norm(document.querySelectorAll('#fde-hero .srv-kpi__num')[1]?.textContent);
+            const proofNumTexts = [...document.querySelectorAll('#fde-proof .srv-dcell__n')].map((el) => norm(el.textContent));
+            const proofSignalsOk = heroKpi2Text.startsWith('4 ') &&
+              proofNumTexts.length === 4 &&
+              proofNumTexts.every((t) => !t.includes('45/45') && !t.includes('44-cell') && !t.includes('44-celdas') && !t.includes('545'));
+            const ldEl = document.querySelector('script[type="application/ld+json"]');
+            let ldTypes = [];
+            let ldFaq = [];
+            let ldErr = '';
+            try {
+              const parsed = JSON.parse(ldEl?.textContent || '{}');
+              const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
+              ldTypes = graph.map((n) => n['@type']);
+              const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+              ldFaq = Array.isArray(faqNode?.mainEntity) ? faqNode.mainEntity : [];
+            } catch (e) {
+              ldErr = String(e);
+            }
+            const faqItems = [...document.querySelectorAll('#fde-faq .srv-faq__item')];
+            const domFaq = faqItems.map((d) => ({
+              open: d.open,
+              q: norm(d.querySelector('.srv-faq__q-text')?.textContent),
+              a: norm(d.querySelector('.srv-faq__a')?.textContent),
+            }));
+            const faqSyncOk = lang !== 'EN' || (
+              ldFaq.length === domFaq.length &&
+              ldFaq.every((q, idx) => norm(q.name) === domFaq[idx]?.q && norm(q.acceptedAnswer?.text) === domFaq[idx]?.a)
+            );
+            return {
+              title,
+              metaDesc,
+              ogDesc,
+              ogImg,
+              canonical,
+              headOk: title === exp.title && metaDesc === exp.desc && ogDesc === exp.ogDesc &&
+                title.length <= 60 && metaDesc.length <= 160 && ogDesc.length <= 160,
+              sections,
+              heroKpis: document.querySelectorAll('#fde-hero .srv-kpi').length,
+              heroCard: Boolean(document.querySelector('#fde-hero .srv-hero__card')),
+              noBridgeSolid: !document.querySelector('#fde-hero .bridge__heading'),
+              funnelBar: Boolean(document.querySelector('nav[data-srv-funnel]')),
+              funnelSteps: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__step').length,
+              funnelOpts: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__select option').length,
+              storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
+              storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
+              storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
+              storyKeys: document.querySelectorAll('[data-srv-story] .srv-story__key').length,
+              storyCards: document.querySelectorAll('[data-srv-story] [data-story-card]').length,
+              hasRelayChassis: Boolean(document.querySelector('#fde-model .relay.relay--solo.srv-relay')),
+              relayTabs: document.querySelectorAll('[data-srv-relay] [data-relay-tab]').length,
+              relayVisibleNodes: [...document.querySelectorAll('[data-srv-relay] .srv-relay-node')].filter((n) => n.getClientRects().length > 0).length,
+              relayPanels: document.querySelectorAll('[data-srv-relay] [data-relay-panel]').length,
+              proofNums: proofNumTexts.length,
+              proofDots: document.querySelectorAll('#fde-proof .srv-proof-dot').length,
+              proofSignalsOk,
+              revealsCount: document.querySelectorAll('main details.srv-reveal').length,
+              zeroRadiusOk,
+              credPills: document.querySelectorAll('#fde-proof .srv-cred-bar .srv-pill').length,
+              faqTopics: document.querySelectorAll('#fde-faq .srv-faq__topic').length,
+              trustChips: document.querySelectorAll('#fde-cta .srv-close-card .srv-trust-chip').length,
+              ctaCount: ctas.length,
+              radiiOk: radii.every((r) => r >= 999),
+              focalOk: focalHero?.getAttribute('href')?.endsWith('contact/?service=fde') &&
+                focalFunnel?.getAttribute('href')?.endsWith('contact/?service=fde') &&
+                focalMid?.getAttribute('href')?.endsWith('contact/?service=fde') &&
+                focalClose?.getAttribute('href')?.endsWith('contact/?service=fde'),
+              smallVisible,
+              ldErr,
+              ldTypes,
+              faqCount: domFaq.length,
+              ldFaqCount: ldFaq.length,
+              allFaqClosed: domFaq.every((x) => x.open === false),
+              faqSyncOk,
+            };
+          }, { lang: mode.lang, width: mode.width, exp: expFde });
+          if (!fdeCheck.headOk) cellErrors.push(`FDE head meta parity/budget mismatch (${mode.lang}): ${JSON.stringify({ t: fdeCheck.title, d: fdeCheck.metaDesc, o: fdeCheck.ogDesc })}`);
+          if (fdeCheck.ogImg !== 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2') cellErrors.push(`FDE og:image mismatch: ${fdeCheck.ogImg}`);
+          if (fdeCheck.canonical !== 'https://jdsaire.com/services/forward-deployed-engineer/') cellErrors.push(`FDE canonical mismatch: ${fdeCheck.canonical}`);
+          if (fdeCheck.sections !== 6) cellErrors.push(`FDE section count ${fdeCheck.sections} !== 6`);
+          if (fdeCheck.heroKpis !== 3 || !fdeCheck.heroCard || !fdeCheck.noBridgeSolid) {
+            cellErrors.push(`FDE hero funnel structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (!fdeCheck.funnelBar || fdeCheck.funnelSteps !== 4 || fdeCheck.funnelOpts !== 4) {
+            cellErrors.push(`FDE sticky funnel bar invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (fdeCheck.storyTabs !== 3 || fdeCheck.storyVisuals !== 3 || fdeCheck.storyPanels !== 3 || fdeCheck.storyKeys !== 0 || fdeCheck.storyCards !== 0) {
+            cellErrors.push(`FDE storyboard trimmed structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (!fdeCheck.hasRelayChassis || fdeCheck.relayTabs !== 4 || fdeCheck.relayVisibleNodes !== 4 || fdeCheck.relayPanels !== 4 || fdeCheck.proofNums !== 4 || fdeCheck.proofDots !== 4 || !fdeCheck.proofSignalsOk || fdeCheck.revealsCount !== 5 || !fdeCheck.zeroRadiusOk || fdeCheck.credPills !== 6 || fdeCheck.trustChips !== 3) {
+            cellErrors.push(`FDE relay/proof/0px structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (fdeCheck.ctaCount < 12 || !fdeCheck.radiiOk || !fdeCheck.focalOk || fdeCheck.smallVisible.length) {
+            cellErrors.push(`FDE CTA-D/touch-target check failed: ${JSON.stringify(fdeCheck)}`);
+          }
+          const reqTypes = ['Person', 'WebSite', 'BreadcrumbList', 'Service', 'WebPage', 'FAQPage'];
+          const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog'];
+          if (
+            fdeCheck.ldErr ||
+            reqTypes.some((t) => !fdeCheck.ldTypes.includes(t)) ||
+            banTypes.some((t) => fdeCheck.ldTypes.includes(t))
+          ) {
+            cellErrors.push(`FDE JSON-LD check failed: ${JSON.stringify({ err: fdeCheck.ldErr, types: fdeCheck.ldTypes })}`);
+          }
+          if (fdeCheck.faqCount !== 5 || fdeCheck.faqTopics !== 5 || fdeCheck.ldFaqCount !== 5 || !fdeCheck.allFaqClosed || !fdeCheck.faqSyncOk) {
+            cellErrors.push(`FDE FAQ / GEO sync failed: ${JSON.stringify(fdeCheck)}`);
+          }
+
+          // Interactive Storyboard progression & reset
+          await page.click('[data-srv-story] [data-story-tab="1"]');
+          await page.click('[data-srv-story] [data-story-tab="2"]');
+          const storySwitched = await page.evaluate(() => (
+            document.querySelector('[data-srv-story] [data-story-tab="2"]')?.getAttribute('aria-selected') === 'true' &&
+            document.querySelector('[data-srv-story] [data-story-panel="2"]')?.classList.contains('is-active') &&
+            document.querySelector('[data-srv-story] [data-story-visual="2"]')?.classList.contains('is-active')
+          ));
+          await page.click('[data-srv-story] [data-story-tab="0"]');
+          if (!storySwitched) cellErrors.push('FDE Storyboard interactive tab switch failed');
+
+          // Interactive 4-stage Brief 03 Relay & minimal reveal toggle
+          await page.click('[data-srv-relay] [data-relay-tab="2"]');
+          await page.click('[data-srv-relay] [data-relay-tab="3"]');
+          const relaySwitchedTo3 = await page.evaluate(() => {
+            const t0 = document.querySelector('[data-srv-relay] [data-relay-tab="0"]');
+            const t3 = document.querySelector('[data-srv-relay] [data-relay-tab="3"]');
+            return Boolean(
+              t0 && !t0.classList.contains('is-active') &&
+              t3 && t3.classList.contains('is-active') &&
+              t3.getAttribute('aria-selected') === 'true' &&
+              document.querySelector('[data-srv-relay] [data-relay-panel="3"]')?.classList.contains('is-active')
+            );
+          });
+          await page.click('[data-srv-relay] [data-relay-tab="0"]');
+          const relayResetTo0 = await page.evaluate(() => {
+            const t0 = document.querySelector('[data-srv-relay] [data-relay-tab="0"]');
+            const t3 = document.querySelector('[data-srv-relay] [data-relay-tab="3"]');
+            return Boolean(
+              t0 && t0.classList.contains('is-active') &&
+              t0.getAttribute('aria-selected') === 'true' &&
+              t3 && !t3.classList.contains('is-active') &&
+              document.querySelector('[data-srv-relay] [data-relay-panel="0"]')?.classList.contains('is-active')
+            );
+          });
+          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
+          const boundaryOpen = await page.evaluate(() => document.querySelector('#fde-model .srv-reveals-row .srv-reveal:first-of-type')?.open === true);
+          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
+          if (!relaySwitchedTo3 || !relayResetTo0 || !boundaryOpen) {
+            cellErrors.push(`FDE Relay or reveal toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0} reveal=${boundaryOpen}`);
+          }
+
+          // Proof disclosure toggle + mobile swipe dots check
+          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
+          const proofMoreOpen = await page.evaluate(() => document.querySelector('#fde-proof > .section__inner > details.srv-reveal')?.open === true);
+          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
+          if (!proofMoreOpen) cellErrors.push('FDE proof <details> disclosure toggle failed');
+
+          if (mode.width < 768) {
+            await page.click('#fde-proof .srv-proof-dot:nth-child(3)');
+            const dotSwitched = await page.evaluate(() => (
+              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.classList.contains('is-active') &&
+              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.getAttribute('aria-selected') === 'true'
+            ));
+            await page.click('#fde-proof .srv-proof-dot:first-child');
+            await page.evaluate(() => {
+              const t = document.querySelector('#fde-proof [data-srv-proof-track]');
+              if (t) t.scrollTo({ left: 0, behavior: 'instant' });
+            });
+            if (!dotSwitched) cellErrors.push('FDE Proof mobile swipe dot switch failed');
+          }
+
+          // Collapsed FAQ toggle on item 1
+          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
+          const firstOpened = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === true);
+          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
+          const firstClosed = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === false);
+          if (!firstOpened || !firstClosed) {
+            cellErrors.push(`FDE <details> FAQ toggle failed: opened=${firstOpened} closed=${firstClosed}`);
+          }
+
+          await page.evaluate(() => {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+          });
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(300);
+
+          if (screenshots === 'all') {
+            await page.locator('#fde-pain .srv-story').screenshot({ path: path.join(outDir, `fde-storyboard-${mode.name}.png`) });
+            await page.locator('#fde-model .srv-relay').screenshot({ path: path.join(outDir, `fde-relay-${mode.name}.png`) });
+            await page.locator('#fde-proof .srv-proof-reel').screenshot({ path: path.join(outDir, `fde-proof-${mode.name}.png`) });
+            await page.locator('#fde-cta .srv-close-card').screenshot({ path: path.join(outDir, `fde-close-${mode.name}.png`) });
+          }
+
+          await page.evaluate(() => {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(220);
         }
         if (route.startsWith('/work/')) {
           const briefCheck = await page.evaluate((w) => {
@@ -931,6 +1218,9 @@ async function main() {
         } else if (screenshots === 'all') {
           const slug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '_');
           await page.screenshot({ path: path.join(outDir, `${slug}-${mode.name}.png`), fullPage: false });
+          if (route === '/services/forward-deployed-engineer/') {
+            await page.screenshot({ path: path.join(outDir, `${slug}-${mode.name}-full.png`), fullPage: true });
+          }
         }
 
         results.push({ route, mode: mode.name, ok: cellErrors.length === 0, errors: cellErrors });
@@ -1033,6 +1323,38 @@ async function main() {
         await p.close();
       }
       await ctx.close();
+    }
+
+    // 5. Reduced-motion check on /services/forward-deployed-engineer/
+    {
+      const rmCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      const rmPage = await rmCtx.newPage();
+      await rmPage.goto(`${baseUrl}/services/forward-deployed-engineer/`, { waitUntil: 'networkidle' });
+      await rmPage.waitForTimeout(150);
+      const rmAnims = await rmPage.evaluate(() =>
+        document.getAnimations().filter((a) => a instanceof CSSAnimation && a.playState === 'running').length
+      );
+      if (rmAnims !== 0) {
+        failures.push(`FDE prefers-reduced-motion running CSSAnimation count ${rmAnims} !== 0`);
+      }
+      await rmCtx.close();
+    }
+
+    // 6. FDE Hero focal CTA-D click-through -> /contact/?service=fde
+    {
+      const navCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const navPage = await navCtx.newPage();
+      await navPage.goto(`${baseUrl}/services/forward-deployed-engineer/`, { waitUntil: 'networkidle' });
+      await Promise.all([
+        navPage.waitForURL('**/contact/?service=fde', { timeout: 5000 }),
+        navPage.click('#fde-hero a.capsule-cta--focal'),
+      ]);
+      await navPage.waitForLoadState('networkidle');
+      const selected = await navPage.evaluate(() => document.getElementById('engagementType')?.value || '');
+      if (selected !== 'fde') {
+        failures.push(`FDE hero CTA click-through #engagementType mismatch: "${selected}"`);
+      }
+      await navCtx.close();
     }
   } finally {
     await browser.close();
