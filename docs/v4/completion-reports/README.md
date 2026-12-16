@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.8.0 · Services Track 02: AI Educator & University Courses (`/services/ai-educator/`) | [`v180-services-educator-completion-report.md`](v180-services-educator-completion-report.md) |
 | v1.8.0 · Shared Services chassis & Forward Deployed Engineer (`/services/forward-deployed-engineer/`) | [`v180-services-chassis-fde-completion-report.md`](v180-services-chassis-fde-completion-report.md) |
 | v1.7.2 · Subpage `CTA-D` rollout (`#101`) & Contact inquiry alignment (`#99`) | [`v172-subpages-cta-contact-completion-report.md`](v172-subpages-cta-contact-completion-report.md) |
 | v1.7.1 · Main internal CTA overhaul (`#103`), single-family Archivo & Hero stage polish | [`v171-main-cta-hero-spec-completion-report.md`](v171-main-cta-hero-spec-completion-report.md) |
