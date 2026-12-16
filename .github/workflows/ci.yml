@@ -4,6 +4,20 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      screenshots:
+        description: 'Screenshot capture mode (failures, modals, all)'
+        required: false
+        default: 'modals'
+        type: choice
+        options:
+          - failures
+          - modals
+          - all
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -35,27 +49,56 @@ jobs:
           python3 tools/order.py --strict
           python3 tools/imagery.py
 
+      - name: Detect runtime or tooling changes
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run_browser=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}")
+          if [ -n "$CHANGED" ] && ! printf '%s\n' "$CHANGED" | grep -qvE '^(docs/.*|.*\.md)$'; then
+            echo "Docs-only PR detected; skipping headless Chromium matrix."
+            echo "run_browser=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_browser=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Node.js
+        if: steps.scope.outputs.run_browser == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      - name: Cache Playwright outside repository tree
+        if: steps.scope.outputs.run_browser == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/pw-ci
+          key: pw-ci-v1-${{ runner.os }}-node22
+
       - name: Install Playwright outside repository tree
+        if: steps.scope.outputs.run_browser == 'true'
         run: |
-          mkdir -p /tmp/pw-ci
-          npm --prefix /tmp/pw-ci install --no-save playwright-core
+          if [ ! -d /tmp/pw-ci/node_modules/playwright-core ]; then
+            mkdir -p /tmp/pw-ci
+            npm --prefix /tmp/pw-ci install --no-save playwright-core
+          fi
           if ! command -v google-chrome >/dev/null 2>&1; then
             /tmp/pw-ci/node_modules/.bin/playwright-core install --with-deps chromium
           fi
 
-      - name: Run 40-cell headless browser regression matrix
+      - name: Run 48-cell headless browser regression matrix
+        if: steps.scope.outputs.run_browser == 'true'
         run: |
-          NODE_PATH=/tmp/pw-ci/node_modules node tools/regress.mjs --out /tmp/regress-artifacts --screenshots modals
+          SHOTS="${{ github.event_name == 'workflow_dispatch' && (inputs.screenshots || 'modals') || 'failures' }}"
+          NODE_PATH=/tmp/pw-ci/node_modules node tools/regress.mjs --out /tmp/regress-artifacts --screenshots "$SHOTS"
 
       - name: Upload ephemeral regression proof artifacts
-        if: always()
+        if: (failure() || github.event_name == 'workflow_dispatch') && steps.scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pr-regression-artifacts
           path: /tmp/regress-artifacts
+          if-no-files-found: ignore
           retention-days: 7
