@@ -1,160 +1,16 @@
-/* pages/services/funnel.js — Shared interactive conversion funnel runtime for /services/<track>/ subpages.
-   Wires four progressive-disclosure organisms without framework dependencies:
-   1) nav[data-srv-funnel]: sticky funnel rail with desktop scrollspy, mobile <select> picker synced on i18n:changed,
-      2px funnel progress fill, navbar hide-offset mirroring (html.srv-nav-off), and auto-fold at [data-srv-funnel-end].
-   2) [data-srv-story]: interactive 3-scene storytelling storyboard (tabs, clickable scene cards, prev/next, keyboard).
-   3) [data-srv-relay]: interactive 4-stage delivery relay stepper (clickable numbered nodes, track fill, next-stage CTA).
+/* pages/services/funnel.js — Shared interactive conversion widgets for /services/<track>/ subpages.
+   Sticky section index (nav[data-idx]) is driven by core/brief-index.js. This module wires:
+   1) [data-srv-story]: interactive 3-scene storytelling storyboard (tabs, prev/next, keyboard).
+   2) [data-srv-relay]: interactive 4-stage delivery relay stepper (clickable numbered nodes, track fill, next-stage CTA).
+   3) [data-srv-proof-reel]: mobile proof-card scroll-snap pagination dots.
    4) main details.srv-reveal: inline accordion <=1023px / Brief 03 Act 01 non-blocking right panel >=1024px. */
 
 export function init() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  initStickyFunnel(reduce);
   initStoryboards();
   initRelays();
   initProofReels(reduce);
   initRevealPanels();
-}
-
-function initStickyFunnel(reduce) {
-  const nav = document.getElementById('navbar') || document.querySelector('.nav');
-
-  document.querySelectorAll('nav[data-srv-funnel]').forEach((root) => {
-    const links = [...root.querySelectorAll('.srv-funnel__steps a[href^="#"]')];
-    const select = root.querySelector('.srv-funnel__select');
-    const fill = root.querySelector('.srv-funnel__progress i');
-    const sentinel = root.previousElementSibling && root.previousElementSibling.hasAttribute('data-srv-funnel-sentinel')
-      ? root.previousElementSibling
-      : null;
-    const endTarget = document.querySelector('[data-srv-funnel-end]');
-    if (!links.length) return;
-
-    const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
-    const heads = targets.map((t) =>
-      t && (document.getElementById(t.getAttribute('aria-labelledby') || '') || t.querySelector('h2, h3') || t),
-    );
-    heads.forEach((h) => {
-      if (h && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
-    });
-
-    let activeIdx = -2;
-    let ticking = false;
-
-    const stepLabel = (a) => {
-      const n = a.querySelector('.srv-funnel__n')?.textContent?.trim() || '';
-      const t = a.querySelector('.srv-funnel__t')?.textContent?.trim() || '';
-      return n ? `${n} · ${t}` : t;
-    };
-
-    function syncOptions() {
-      if (!select) return;
-      links.forEach((a, i) => {
-        let opt = select.querySelector(`option[data-funnel-opt="${i}"]`);
-        if (!opt) {
-          opt = document.createElement('option');
-          opt.dataset.funnelOpt = String(i);
-          opt.value = a.getAttribute('href') || '';
-          select.appendChild(opt);
-        }
-        opt.textContent = stepLabel(a);
-      });
-    }
-
-    function go(i) {
-      const target = targets[i];
-      const heading = heads[i];
-      if (!target) return;
-      target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
-      try {
-        history.replaceState(null, '', links[i].getAttribute('href'));
-      } catch {}
-      if (heading) heading.focus({ preventScroll: true });
-    }
-
-    function update() {
-      ticking = false;
-      const probe = innerHeight * 0.36;
-      let k = -1;
-      targets.forEach((t, i) => {
-        if (t && t.getBoundingClientRect().top <= probe) k = i;
-      });
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-        for (let i = targets.length - 1; i >= 0; i--) {
-          const t = targets[i];
-          if (t && t.getBoundingClientRect().top < innerHeight) {
-            k = Math.max(k, i);
-            break;
-          }
-        }
-      }
-      if (k !== activeIdx) {
-        activeIdx = k;
-        links.forEach((a, i) => {
-          if (i === k) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-        if (select) select.selectedIndex = Math.max(0, k);
-      }
-
-      const navH = nav ? nav.offsetHeight : 0;
-      const stuck = sentinel
-        ? sentinel.getBoundingClientRect().bottom <= navH + 1
-        : root.getBoundingClientRect().top <= navH + 1;
-      root.classList.toggle('is-stuck', stuck);
-
-      if (endTarget) {
-        const er = endTarget.getBoundingClientRect();
-        const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-        const done = er.top <= innerHeight * 0.55 || (atBottom && er.top < innerHeight);
-        root.classList.toggle('is-done', done);
-      }
-
-      if (fill) {
-        const first = targets[0];
-        const last = targets[targets.length - 1];
-        if (first && last) {
-          const startY = first.getBoundingClientRect().top + scrollY;
-          const endY = last.getBoundingClientRect().bottom + scrollY - innerHeight * 0.55;
-          const pct = endY > startY ? Math.min(1, Math.max(0, (scrollY - startY + probe) / (endY - startY + probe))) : 0;
-          fill.style.transform = `scaleX(${pct.toFixed(4)})`;
-        }
-      }
-    }
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    links.forEach((a, i) => {
-      a.addEventListener('click', () => {
-        const heading = heads[i];
-        if (heading) setTimeout(() => heading.focus({ preventScroll: true }), 0);
-      });
-    });
-
-    if (select) {
-      select.addEventListener('change', () => go(select.selectedIndex));
-    }
-
-    if (nav) {
-      const syncNavHidden = () =>
-        document.documentElement.classList.toggle('srv-nav-off', nav.classList.contains('nav--hidden'));
-      new MutationObserver(syncNavHidden).observe(nav, { attributes: true, attributeFilter: ['class'] });
-      syncNavHidden();
-    }
-
-    document.addEventListener('i18n:changed', () => {
-      syncOptions();
-      onScroll();
-    });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    syncOptions();
-    update();
-  });
 }
 
 function initStoryboards() {

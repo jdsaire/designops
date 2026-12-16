@@ -112,10 +112,10 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 All counts below are verified directly against disk and automated validator runs:
 
 * **Canonical Pages & HTML Surfaces:** `12` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `6` depth-2 pages across `4` briefs, `/services/forward-deployed-engineer/`, and `/services/ai-educator/`), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`20` total HTML files).
-* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `16` English/Spanish JSON pairs totaling `1,624` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
+* **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `16` English/Spanish JSON pairs totaling `1,639` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
 * **Frontend Assets ([`assets/`](assets/README.md)):** `39` CSS files (`base/`, `shared/`, `pages/`), `28` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `12` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
 * **Automated Verification ([`tools/`](tools/README.md)):** `6` standard-library Python validators + `1` Node.js Chromium matrix runner, executing a `48`-cell verification matrix (`12` pages x `4` viewport/language/theme combinations) plus modal animation, favicon/OG, and sole-author checks.
-* **Markdown & Documentation Ledger:** `196` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
+* **Markdown & Documentation Ledger:** `198` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
 
 ```text
 designops/
@@ -123,15 +123,15 @@ designops/
 ├── .well-known/              # security.txt disclosure pointer
 ├── assets/                   # Shared CSS (39), ES modules (28), global/regional i18n, images, fonts & CVs
 ├── contact/ & feedback/      # CSP-derived Web3Forms pages + EN/ES dictionaries
-├── design-system/            # Interactive Design System specimen page (6 sections, SR-6/SR-7)
-├── docs/                     # Project ledger (v1-v4), specs, SR-1..SR-7 rules, media/ WebP previews
+├── design-system/            # Interactive Design System specimen page (6 sections, SR-6/SR-7/SR-8)
+├── docs/                     # Project ledger (v1-v4), specs, SR-1..SR-8 rules, media/ WebP previews
 ├── history/ & resume/        # Two-arc Lab/Pre-Lab timeline & bilingual PDF CV viewer
 ├── i18n/                     # Main landing page EN/ES dictionaries (90 keys)
 ├── services/                 # Shared Services conversion chassis + Forward Deployed Engineer & AI Educator pages
 ├── tools/                    # 6 Python integrity scripts + 48-cell headless Chromium regress.mjs
 ├── work/                     # 4 self-contained case-study briefs + 3 retired redirect stubs
 ├── CHANGELOG.md              # Full PR-by-PR ledger oldest first (#1 through latest)
-├── DICTIONARIES.md           # Authoritative 16-pair / 1,624-key i18n map
+├── DICTIONARIES.md           # Authoritative 16-pair / 1,639-key i18n map
 ├── LICENSE                   # All Rights Reserved legal notice
 ├── README.md                 # Portfolio hub architecture, showcase & verification guide
 ├── index.html                # Main landing page (jdsaire.com/)
@@ -159,7 +159,7 @@ Requires **Python 3.12+** (standard library only for all six Python validators) 
 # 1. Clone the repository and activate local authorship hooks
 git clone https://github.com/jdsaire/designops.git && cd designops && git config core.hooksPath .github/hooks
 
-# 2. Run all 6 Python static-integrity gates (authorship, 1,624 EN/ES keys, links, orphans, strict order, imagery)
+# 2. Run all 6 Python static-integrity gates (authorship, 1,639 EN/ES keys, links, orphans, strict order, imagery)
 python3 tools/authorship.py --range HEAD~1..HEAD --allow-github-merge-committer && python3 tools/parity.py && python3 tools/links.py && python3 tools/orphans.py && python3 tools/order.py --strict && python3 tools/imagery.py
 
 # 3. Install Playwright outside the repository tree
@@ -181,11 +181,11 @@ python3 -m http.server 8080
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
-| pending PR | v1.8.2 | pending merge | Extended Main's WhatsApp-optimized electric-purple AI Lab `og:image` system (`1200×630` PNG, `94–108 KB`, `?v=2`) across all `11` deployed subpages (renamed `og-02-about.png` -> `og-02-history.png`, upgraded `og-03`–`og-10`, added `og-11-service-fde.png` & `og-12-service-educator.png`; excluded undeployed PR `#109`), added `og:site_name`, `og:image:type`, `og:image:alt`, and matching `twitter:card` tags without altering `SR-2` CSP hashes, extended `tools/regress.mjs` across all `12` pages, synced `#111`, and bumped `v1.8.2` parity (`Closes #86`) | [plan](docs/v4/plans/Plan-v182-OgImagesRollout.md) · [report](docs/v4/completion-reports/v182-og-images-rollout-completion-report.md) |
+| pending PR | v1.8.3 | pending merge | Standardized the in-page index chassis (`nav[data-idx]`) and codified `SR-8` across all `7` deployed index pages (`Partial #89`): unified `brief-index.css` & `brief-index.js` (`D-A` `0px` hairline grid at `>=12px` desktop + fluid single-line tablet scale so all sections fit `768–1199px`, `<768px` full-bleed `M-C` picker with `div.idx__field` right-inside `▾` caret, `3px` left `#A100FF` rail & UPPERCASE Design System typography, item-0 pre-light, dynamic `--idx-h`, `[data-idx-end]` fold, and zero duplicate progress bars); migrated Services onto `nav.idx.idx--has-cta`; retired Design System's left sidebar onto a full-width top bar + `#ds-idx-chassis` specimen (`1,639` keys); upgraded `4` Work Briefs (`SR-2`/`SR-3` intact); synced `#112` & `v1.8.3` parity | [plan](docs/v4/plans/Plan-v183-IndexChassisSpec.md) · [report](docs/v4/completion-reports/v183-index-chassis-spec-completion-report.md) |
+| [#112](https://github.com/jdsaire/designops/pull/112) | v1.8.2 | 16 Dec 2026 | Extended Main's WhatsApp-optimized electric-purple AI Lab `og:image` system (`1200×630` PNG, `94–108 KB`, `?v=2`) across all `11` deployed subpages (renamed `og-02-about.png` -> `og-02-history.png`, upgraded `og-03`–`og-10`, added `og-11-service-fde.png` & `og-12-service-educator.png`; excluded undeployed PR `#109`), added `og:site_name`, `og:image:type`, `og:image:alt`, and matching `twitter:card` tags without altering `SR-2` CSP hashes, extended `tools/regress.mjs` across all `12` pages, synced `#111`, and bumped `v1.8.2` parity (`Closes #86`) | [plan](docs/v4/plans/Plan-v182-OgImagesRollout.md) · [report](docs/v4/completion-reports/v182-og-images-rollout-completion-report.md) |
 | [#110](https://github.com/jdsaire/designops/pull/110) | v1.8.1 | 16 Dec 2026 | Polished Main Spanish copy and Card 04/05/06 hierarchy, added silent fast-start AccreditaPass Card 01 preview MP4 with hover/mobile playback and CSP guard, wired live Forward Deployed Engineer & AI Educator tracks across Main `#services`, 2-column dropdowns, and 4-column footer sitemap (`1,624` EN/ES keys), standardized `.footer__tagline` display scale, and bumped `v1.8.1` cache-bust parity | [plan](docs/v4/plans/Plan-v181-MainServicesPolish.md) · [report](docs/v4/completion-reports/v181-main-services-polish-completion-report.md) |
 | [#108](https://github.com/jdsaire/designops/pull/108) | v1.8.0 | 16 Dec 2026 | Shipped Services Track 02 `/services/ai-educator/` (`BRAND TO CODE / IN CLASS.` & `DE MARCA A CÓDIGO / EN EL AULA.`, Brand-to-Code + Growth/GEO 4-pillar relay, `143` EN/ES keys, 6-node JSON-LD) and upgraded shared Services Chassis across FDE & Educator (shortened `<=42`-char headlines, responsive Brief 03 right `#srvPanel` for `⊕` disclosures) | [plan](docs/v4/plans/Plan-v180-ServicesEducator.md) · [report](docs/v4/completion-reports/v180-services-educator-completion-report.md) |
 | [#107](https://github.com/jdsaire/designops/pull/107) | v1.8.0 | 16 Dec 2026 | Built shared six-section interactive Services conversion chassis (sticky funnel bar, trimmed 3-scene dark-editorial storyboard, Work Brief 03 Act 01 `.relay--solo` 4-stage interactive track, `.srv-dcell` proof cards & mobile swipe dots, minimal `⊕` reveals, topic FAQs, and `CTA-D` closing card) and shipped flagship Track 01 `/services/forward-deployed-engineer/` (`146` EN/ES `usted` keys, JSON-LD `Service` + 5-item `FAQPage`, derived `SR-2` CSP, `v1.8.0` cache-bust parity) | [plan](docs/v4/plans/Plan-v180-ServicesChassisFde.md) · [report](docs/v4/completion-reports/v180-services-chassis-fde-completion-report.md) |
-| [#105](https://github.com/jdsaire/designops/pull/105) | v1.7.2 | 14 Dec 2026 | Retired legacy `.cta` square rules, promoted Tier-1 `.capsule-cta--focal` tokens, aligned `/contact/` `#engagementType` to four Services tracks with `?service=fde\|educator\|web-architect` URL pre-selection (`#99`, `1,336` EN/ES keys), rolled out `CTA-D` capsules across Briefs `01–04`, History, Résumé, Contact, Feedback, Design System UI specimens, and `#legalChoices` modal actions (`#101`), synced `#104` release ledger, and bumped `v1.7.2` cache-bust parity | [plan](docs/v4/plans/Plan-v172-SubpagesCtaContact.md) · [report](docs/v4/completion-reports/v172-subpages-cta-contact-completion-report.md) |
 
 The complete history from pull request `#1` onward lives in [`CHANGELOG.md`](CHANGELOG.md).
 

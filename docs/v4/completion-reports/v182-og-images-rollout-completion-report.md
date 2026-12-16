@@ -1,6 +1,6 @@
 # Completion report · v1.8.2 · Full-Site AI Lab `og:image` Rollout & Social Meta Parity
 
-**Branch:** `feat/v182-og-images-rollout` on `e71aebb` · **Author:** jdsaire · **Issue:** https://github.com/jdsaire/designops/issues/86 (`Closes #86`) · **Merge:** manual (pending review) · **Plan:** [`Plan-v182-OgImagesRollout.md`](../plans/Plan-v182-OgImagesRollout.md)
+**Branch:** `feat/v182-og-images-rollout` on `e71aebb` · **Pull request:** [#112](https://github.com/jdsaire/designops/pull/112) · **Author:** jdsaire · **Issue:** https://github.com/jdsaire/designops/issues/86 (`Closes #86`) · **Merge:** 16 Dec 2026 · **Plan:** [`Plan-v182-OgImagesRollout.md`](../plans/Plan-v182-OgImagesRollout.md)
 
 ## What a reader now sees
 
