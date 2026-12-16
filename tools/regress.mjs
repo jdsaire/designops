@@ -65,6 +65,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -90,7 +91,27 @@ function startServer() {
         return;
       }
       const ext = path.extname(target).toLowerCase();
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      const contentType = MIME[ext] || 'application/octet-stream';
+      const stat = fs.statSync(target);
+      const range = req.headers.range;
+      if (range) {
+        const m = /bytes=(\d+)-(\d*)/.exec(range);
+        const start = m ? Math.min(parseInt(m[1], 10), Math.max(0, stat.size - 1)) : 0;
+        const end = m && m[2] ? Math.min(parseInt(m[2], 10), stat.size - 1) : stat.size - 1;
+        res.writeHead(206, {
+          'Content-Type': contentType,
+          'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': end - start + 1,
+        });
+        fs.createReadStream(target, { start, end }).pipe(res);
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': stat.size,
+      });
       fs.createReadStream(target).pipe(res);
     });
     server.on('error', reject);
@@ -131,8 +152,8 @@ const EXPECTED_MAIN_HEAD = {
     desc: 'AI Product & Experience Engineer in Lima. Forward Deployed AI builds, university AI instruction, and GEO-ready web platforms, from spec to tested code.',
   },
   ES: {
-    title: 'Juan Diego Saire · AI Lab | De la Marca al Código',
-    desc: 'AI Product & Experience Engineer en Lima. Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del spec al código probado.',
+    title: 'Juan Diego Saire · AI Lab | De la marca al código',
+    desc: 'AI Product & Experience Engineer en Lima. Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del alcance escrito al código probado.',
   },
 };
 
@@ -406,7 +427,7 @@ async function main() {
         if (metrics.csp.length) cellErrors.push(`CSP violations: ${metrics.csp.join('; ')}`);
         if (metrics.overflow > 1) cellErrors.push(`horizontal overflow: ${metrics.overflow}px`);
         if (metrics.navVersionCount > 0) cellErrors.push(`unexpected .nav__version elements: ${metrics.navVersionCount}`);
-        if (metrics.footerVer !== 'v1.8.0') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
+        if (metrics.footerVer !== 'v1.8.1') cellErrors.push(`footer .footer__version mismatch: "${metrics.footerVer}"`);
         if (metrics.legacyCtaCount > 0) cellErrors.push(`legacy .cta elements found (${metrics.legacyCtaCount})`);
         if (
           metrics.legalCapsules.length !== 2 ||
@@ -423,13 +444,13 @@ async function main() {
         if (metrics.unbustedAssets.length) cellErrors.push(`missing ${metrics.footerVer} cache-bust query on: ${metrics.unbustedAssets.join(', ')}`);
 
         const expCols = mode.lang === 'ES'
-          ? [['Casos', 4], ['Perfil', 3], ['Formularios', 2]]
-          : [['Work', 4], ['Profile', 3], ['Forms', 2]];
+          ? [['Casos', 4], ['Servicios', 2], ['Perfil', 3], ['Formularios', 2]]
+          : [['Work', 4], ['Services', 2], ['Profile', 3], ['Forms', 2]];
         if (
-          metrics.footerCols.length !== 3 ||
+          metrics.footerCols.length !== 4 ||
           metrics.footerCols.some((c, idx) => c.head.toLowerCase() !== expCols[idx][0].toLowerCase() || c.count !== expCols[idx][1])
         ) {
-          cellErrors.push(`footer 3-col mismatch (${mode.lang}): ${JSON.stringify(metrics.footerCols)}`);
+          cellErrors.push(`footer 4-col mismatch (${mode.lang}): ${JSON.stringify(metrics.footerCols)}`);
         }
         if (mode.width >= 768) {
           const expNav = mode.lang === 'ES' ? ['Casos', 'Servicios', 'Perfil'] : ['Work', 'Services', 'Profile'];
@@ -581,7 +602,7 @@ async function main() {
             await page.locator('#workMenu').waitFor({ state: 'hidden' }).catch(() => {});
 
             for (const [label, trigSel, menuSel, expCount] of [
-              ['Services', '#servicesTrigger', '#servicesMenu', 3],
+              ['Services', '#servicesTrigger', '#servicesMenu', 2],
               ['About', '#aboutTrigger', '#aboutMenu', 3],
             ]) {
               await page.click(trigSel);
@@ -623,7 +644,7 @@ async function main() {
                 anims,
               };
             });
-            if (closedCheck.prismCount !== 14) cellErrors.push(`mobile overlay prism icon count ${closedCheck.prismCount} !== 14`);
+            if (closedCheck.prismCount !== 13) cellErrors.push(`mobile overlay prism icon count ${closedCheck.prismCount} !== 13`);
             if (closedCheck.anims !== 0) cellErrors.push(`mobile overlay closed running anims ${closedCheck.anims} !== 0`);
 
             await page.click('#hamburger');
@@ -1279,8 +1300,8 @@ async function main() {
           }
           if (homeCheck.workCount !== 6) cellErrors.push(`Main #work card count ${homeCheck.workCount} !== 6`);
           if (homeCheck.svcCount !== 3) cellErrors.push(`Main #services card count ${homeCheck.svcCount} !== 3`);
-          if (homeCheck.statusCount !== 2) cellErrors.push(`Main .cta-status count ${homeCheck.statusCount} !== 2`);
-          if (homeCheck.capsuleCount < 10) cellErrors.push(`Main .capsule-cta count ${homeCheck.capsuleCount} < 10`);
+          if (homeCheck.statusCount !== 3) cellErrors.push(`Main .cta-status count ${homeCheck.statusCount} !== 3`);
+          if (homeCheck.capsuleCount < 9) cellErrors.push(`Main .capsule-cta count ${homeCheck.capsuleCount} < 9`);
           if (homeCheck.pauseW < 43.5 || homeCheck.pauseH < 43.5) {
             cellErrors.push(`Hero pause button <44px: ${homeCheck.pauseW.toFixed(1)}x${homeCheck.pauseH.toFixed(1)}`);
           }

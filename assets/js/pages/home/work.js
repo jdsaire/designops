@@ -19,12 +19,122 @@ function init() {
 
   syncCardMotionUI();
 
+  /* ── 1b. Card 01 Video Preview Controller (Desktop Hover · Mobile Autoplay) ── */
+  const videoCard = document.querySelector('.work-masonry-card--video');
+  const videoEl = videoCard ? videoCard.querySelector('[data-card-video]') : null;
+  const videoBtn = videoCard ? videoCard.querySelector('[data-card-video-toggle]') : null;
+  let videoPauseLabel = 'Pause AccreditaPass preview video';
+  let videoPlayLabel = 'Play AccreditaPass preview video';
+  const mqDesktopHover = window.matchMedia
+    ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)')
+    : { matches: false };
+  let userPausedVideo = reducedMotion;
+  let videoPlaying = false;
+  let videoInView = false;
+
+  function syncVideoBtn() {
+    if (!videoBtn) return;
+    videoBtn.setAttribute('aria-pressed', String(!videoPlaying));
+    videoBtn.setAttribute('aria-label', videoPlaying ? videoPauseLabel : videoPlayLabel);
+  }
+
+  function ensureVideoSrc() {
+    if (!videoEl || videoEl.getAttribute('src') || !videoEl.dataset.videoSrc) return;
+    videoEl.src = videoEl.dataset.videoSrc;
+    videoEl.load();
+  }
+
+  function startVideo() {
+    if (!videoEl) return;
+    ensureVideoSrc();
+    videoEl.muted = true;
+    const p = videoEl.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function stopVideo() {
+    if (!videoEl) return;
+    videoEl.pause();
+    videoPlaying = false;
+    syncVideoBtn();
+  }
+
+  if (videoCard && videoEl) {
+    syncVideoBtn();
+    videoEl.addEventListener('playing', () => {
+      videoPlaying = true;
+      videoCard.classList.add('is-video-active');
+      syncVideoBtn();
+    });
+    videoEl.addEventListener('pause', () => {
+      videoPlaying = false;
+      syncVideoBtn();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const preloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            ensureVideoSrc();
+            preloadObserver.disconnect();
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+      preloadObserver.observe(videoCard);
+
+      const playObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            videoInView = entry.isIntersecting;
+            if (mqDesktopHover.matches) return;
+            if (videoInView && !reducedMotion && !userPausedVideo) startVideo();
+            else if (!videoInView) stopVideo();
+          });
+        },
+        { threshold: 0.35 }
+      );
+      playObserver.observe(videoCard);
+    }
+
+    videoCard.addEventListener('mouseenter', () => {
+      if (mqDesktopHover.matches && !reducedMotion && !userPausedVideo) startVideo();
+    });
+    videoCard.addEventListener('mouseleave', () => {
+      if (mqDesktopHover.matches && !videoCard.contains(document.activeElement)) stopVideo();
+      else if (mqDesktopHover.matches) stopVideo();
+    });
+    videoCard.addEventListener('focusin', () => {
+      if (mqDesktopHover.matches && !reducedMotion && !userPausedVideo) startVideo();
+    });
+    videoCard.addEventListener('focusout', (e) => {
+      if (mqDesktopHover.matches && (!e.relatedTarget || !videoCard.contains(e.relatedTarget))) stopVideo();
+    });
+
+    if (videoBtn) {
+      videoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (videoPlaying) {
+          userPausedVideo = true;
+          stopVideo();
+        } else {
+          userPausedVideo = false;
+          startVideo();
+        }
+      });
+    }
+  }
+
   document.addEventListener('i18n:changed', (e) => {
     const dict = e && e.detail && e.detail.dict;
     if (!dict) return;
     if (dict.card_motion_pause) pauseLabel = dict.card_motion_pause;
     if (dict.card_motion_play) playLabel = dict.card_motion_play;
+    if (dict.card_video_pause) videoPauseLabel = dict.card_video_pause;
+    if (dict.card_video_play) videoPlayLabel = dict.card_video_play;
     syncCardMotionUI();
+    syncVideoBtn();
   });
 
   cardMotionButtons.forEach((btn) => {

@@ -112,6 +112,28 @@ html[data-theme="light"] .work-masonry-card {
   object-position: 68% 50%;
 }
 
+.work-masonry-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-standard);
+}
+
+.work-masonry-card--video.is-video-active .work-masonry-card__video {
+  opacity: 1;
+}
+
+.work-masonry-card--video:hover .work-masonry-card__img,
+.work-masonry-card--video:focus-within .work-masonry-card__img {
+  transform: scale(1);
+}
+
 @keyframes jdAmbientBreath {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.035); }
@@ -140,6 +162,16 @@ html[data-theme="light"] .work-masonry-card {
   );
   pointer-events: none;
   transition: background 280ms var(--ease-standard);
+}
+
+.work-masonry-card--upcoming .work-masonry-card__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 13, 0.88) 0%,
+    rgba(8, 9, 13, 0.48) 44%,
+    rgba(8, 9, 13, 0.42) 68%,
+    rgba(8, 9, 13, 0.90) 100%
+  );
 }
 
 .work-masonry-card--service .work-masonry-card__scrim {
@@ -203,14 +235,14 @@ html[data-theme="light"] .work-masonry-card {
 
 .work-masonry-card__note {
   margin: 0;
-  padding: 0.55rem 0.75rem;
-  background: rgba(10, 10, 16, 0.74);
+  padding: 0 0 0 0.65rem;
+  background: transparent;
   border-left: 2px solid #DF7FFF;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
+  font-weight: var(--fw-medium);
   line-height: 1.42;
   color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
   max-width: 34ch;
 }
 
@@ -521,8 +553,8 @@ html[data-theme="light"] .secondary-card__meta {
     line-height: 1.1;
   }
   .work-masonry-card__note {
-    font-size: 0.78rem;
-    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+    padding: 0 0 0 0.6rem;
   }
   .capsule-cta--media {
     font-size: 0.88rem;
@@ -636,6 +668,7 @@ html[data-theme="light"] .secondary-card__meta {
   }
   .work-masonry-card,
   .work-masonry-card__img,
+  .work-masonry-card__video,
   .work-masonry-card__scrim,
   .srv-card__role-chip,
   .secondary-card,

@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.8.1 · Main Spanish polish, AccreditaPass video & live Services wiring | [`Plan-v181-MainServicesPolish.md`](Plan-v181-MainServicesPolish.md) |
 | v1.8.0 · Services Track 02: AI Educator & University Courses (`/services/ai-educator/`) | [`Plan-v180-ServicesEducator.md`](Plan-v180-ServicesEducator.md) |
 | v1.8.0 · Shared Services chassis & Forward Deployed Engineer (`/services/forward-deployed-engineer/`) | [`Plan-v180-ServicesChassisFde.md`](Plan-v180-ServicesChassisFde.md) |
 | v1.7.2 · Subpage `CTA-D` rollout (`#101`) & Contact inquiry alignment (`#99`) | [`Plan-v172-SubpagesCtaContact.md`](Plan-v172-SubpagesCtaContact.md) |

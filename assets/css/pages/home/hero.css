@@ -201,6 +201,10 @@ html[lang="es"] .hero__l1 .hero__pair .hero__w--fn {
   border-left:3px solid var(--color-brand-purple);
   border-radius:0;
 }
+.hero__sub .hero__sub-hl em {
+  font-style:italic;
+  color:inherit;
+}
 
 .hero__cue {
   position:absolute; left:50%; bottom:1.15rem; z-index:2; transform:translateX(-50%);
