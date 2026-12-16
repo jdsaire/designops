@@ -5,4 +5,4 @@ Dedicated bilingual conversion funnel page served at `/services/forward-deployed
 | File | Who it's for |
 |---|---|
 | [`index.html`](index.html) | Interactive 6-section conversion funnel markup, JSON-LD GEO graph, and `SR-2` CSP policy |
-| [`i18n/fde.en.json`](i18n/fde.en.json), [`i18n/fde.es.json`](i18n/fde.es.json) | 159 EN and formal ES (`usted`) keys in strict DOM order |
+| [`i18n/fde.en.json`](i18n/fde.en.json), [`i18n/fde.es.json`](i18n/fde.es.json) | 146 EN and formal ES (`usted`) keys in strict DOM order |

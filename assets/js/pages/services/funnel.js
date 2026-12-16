@@ -10,6 +10,7 @@ export function init() {
   initStickyFunnel(reduce);
   initStoryboards();
   initRelays();
+  initProofReels(reduce);
 }
 
 function initStickyFunnel(reduce) {
@@ -188,11 +189,13 @@ function initStoryboards() {
         p.classList.toggle('is-active', active);
         p.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
-      cards.forEach((c, i) => {
-        const active = i === idx;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
+      if (cards.length) {
+        cards.forEach((c, i) => {
+          const active = i === idx;
+          c.classList.toggle('is-active', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
       if (counter) {
         counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
       }
@@ -209,7 +212,7 @@ function initStoryboards() {
       });
     });
 
-    cards.forEach((card, i) => card.addEventListener('click', () => setScene(i, false)));
+    if (cards.length) cards.forEach((card, i) => card.addEventListener('click', () => setScene(i, false)));
     if (prevBtn) prevBtn.addEventListener('click', () => setScene(current - 1, false));
     if (nextBtn) nextBtn.addEventListener('click', () => setScene(current + 1, false));
 
@@ -218,6 +221,8 @@ function initStoryboards() {
 }
 
 function initRelays() {
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
   document.querySelectorAll('[data-srv-relay]').forEach((root) => {
     const tabs = [...root.querySelectorAll('[data-relay-tab]')];
     const panels = [...root.querySelectorAll('[data-relay-panel]')];
@@ -251,6 +256,9 @@ function initRelays() {
 
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => setStage(i, false));
+      if (canHover) {
+        tab.addEventListener('mouseenter', () => setStage(i, false));
+      }
       tab.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); setStage(current + 1, true); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); setStage(current - 1, true); }
@@ -262,5 +270,63 @@ function initRelays() {
     nextBtns.forEach((btn) => btn.addEventListener('click', () => setStage(current + 1, false)));
 
     setStage(current, false);
+  });
+}
+
+function initProofReels(reduce) {
+  document.querySelectorAll('[data-srv-proof-reel]').forEach((root) => {
+    const track = root.querySelector('[data-srv-proof-track]');
+    const dotsWrap = root.querySelector('[data-srv-proof-dots]');
+    if (!track || !dotsWrap) return;
+
+    const cards = [...track.children];
+    const dots = [...dotsWrap.querySelectorAll('.srv-proof-dot')];
+    if (!cards.length || !dots.length) return;
+
+    function syncActiveDot() {
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - trackCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      dots.forEach((dot, idx) => {
+        const active = idx === bestIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    let scrollTimer;
+    track.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(syncActiveDot, 45);
+      },
+      { passive: true },
+    );
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        const card = cards[idx];
+        if (!card) return;
+        const leftTarget = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+        track.scrollTo({
+          left: Math.max(0, leftTarget),
+          behavior: reduce.matches ? 'auto' : 'smooth',
+        });
+        dots.forEach((d, i) => {
+          const active = i === idx;
+          d.classList.toggle('is-active', active);
+          d.setAttribute('aria-selected', String(active));
+        });
+      });
+    });
   });
 }

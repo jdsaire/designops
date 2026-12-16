@@ -790,15 +790,32 @@ async function main() {
             const smallVisible = [];
             if (width < 768) {
               document.querySelectorAll(
-                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-story__card, main .srv-relay__node, main .srv-disclosure__btn, main .srv-boundary-card__sum, main .srv-card-more__btn, main summary.srv-faq__q, main .srv-recruiter-cue__link',
+                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q, main .srv-recruiter-cue__link',
               ).forEach((el) => {
                 if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
                 const r = el.getBoundingClientRect();
                 if (r.width < 43.5 || r.height < 43.5) {
-                  smallVisible.push(`${el.textContent.trim()}:${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
+                  smallVisible.push(`${el.textContent.trim() || el.getAttribute('aria-label') || el.className}:${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
                 }
               });
             }
+            const frameRadii = [
+              document.querySelector('.srv-hero__card'),
+              document.querySelector('.srv-kpi'),
+              document.querySelector('.srv-story'),
+              document.querySelector('.relay.srv-relay'),
+              document.querySelector('.srv-dcell'),
+              document.querySelector('.srv-cred-bar'),
+              document.querySelector('.srv-mid-cta'),
+              document.querySelector('.srv-faq__item'),
+              document.querySelector('.srv-close-card'),
+            ].map((el) => (el ? parseFloat(getComputedStyle(el).borderRadius || '0') : -1));
+            const zeroRadiusOk = frameRadii.every((r) => r === 0);
+            const heroKpi2Text = norm(document.querySelectorAll('#fde-hero .srv-kpi__num')[1]?.textContent);
+            const proofNumTexts = [...document.querySelectorAll('#fde-proof .srv-dcell__n')].map((el) => norm(el.textContent));
+            const proofSignalsOk = heroKpi2Text.startsWith('4 ') &&
+              proofNumTexts.length === 4 &&
+              proofNumTexts.every((t) => !t.includes('45/45') && !t.includes('44-cell') && !t.includes('44-celdas') && !t.includes('545'));
             const ldEl = document.querySelector('script[type="application/ld+json"]');
             let ldTypes = [];
             let ldFaq = [];
@@ -840,10 +857,17 @@ async function main() {
               storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
               storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
               storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
+              storyKeys: document.querySelectorAll('[data-srv-story] .srv-story__key').length,
               storyCards: document.querySelectorAll('[data-srv-story] [data-story-card]').length,
+              hasRelayChassis: Boolean(document.querySelector('#fde-model .relay.relay--solo.srv-relay')),
               relayTabs: document.querySelectorAll('[data-srv-relay] [data-relay-tab]').length,
+              relayVisibleNodes: [...document.querySelectorAll('[data-srv-relay] .srv-relay-node')].filter((n) => n.getClientRects().length > 0).length,
               relayPanels: document.querySelectorAll('[data-srv-relay] [data-relay-panel]').length,
-              proofNums: document.querySelectorAll('#fde-proof .srv-proof-card__num').length,
+              proofNums: proofNumTexts.length,
+              proofDots: document.querySelectorAll('#fde-proof .srv-proof-dot').length,
+              proofSignalsOk,
+              revealsCount: document.querySelectorAll('main details.srv-reveal').length,
+              zeroRadiusOk,
               credPills: document.querySelectorAll('#fde-proof .srv-cred-bar .srv-pill').length,
               faqTopics: document.querySelectorAll('#fde-faq .srv-faq__topic').length,
               trustChips: document.querySelectorAll('#fde-cta .srv-close-card .srv-trust-chip').length,
@@ -872,11 +896,11 @@ async function main() {
           if (!fdeCheck.funnelBar || fdeCheck.funnelSteps !== 4 || fdeCheck.funnelOpts !== 4) {
             cellErrors.push(`FDE sticky funnel bar invalid: ${JSON.stringify(fdeCheck)}`);
           }
-          if (fdeCheck.storyTabs !== 3 || fdeCheck.storyVisuals !== 3 || fdeCheck.storyPanels !== 3 || fdeCheck.storyCards !== 3) {
-            cellErrors.push(`FDE storyboard structure invalid: ${JSON.stringify(fdeCheck)}`);
+          if (fdeCheck.storyTabs !== 3 || fdeCheck.storyVisuals !== 3 || fdeCheck.storyPanels !== 3 || fdeCheck.storyKeys !== 0 || fdeCheck.storyCards !== 0) {
+            cellErrors.push(`FDE storyboard trimmed structure invalid: ${JSON.stringify(fdeCheck)}`);
           }
-          if (fdeCheck.relayTabs !== 4 || fdeCheck.relayPanels !== 4 || fdeCheck.proofNums !== 4 || fdeCheck.credPills !== 6 || fdeCheck.trustChips !== 3) {
-            cellErrors.push(`FDE relay/proof/close structure invalid: ${JSON.stringify(fdeCheck)}`);
+          if (!fdeCheck.hasRelayChassis || fdeCheck.relayTabs !== 4 || fdeCheck.relayVisibleNodes !== 4 || fdeCheck.relayPanels !== 4 || fdeCheck.proofNums !== 4 || fdeCheck.proofDots !== 4 || !fdeCheck.proofSignalsOk || fdeCheck.revealsCount !== 5 || !fdeCheck.zeroRadiusOk || fdeCheck.credPills !== 6 || fdeCheck.trustChips !== 3) {
+            cellErrors.push(`FDE relay/proof/0px structure invalid: ${JSON.stringify(fdeCheck)}`);
           }
           if (fdeCheck.ctaCount < 12 || !fdeCheck.radiiOk || !fdeCheck.focalOk || fdeCheck.smallVisible.length) {
             cellErrors.push(`FDE CTA-D/touch-target check failed: ${JSON.stringify(fdeCheck)}`);
@@ -902,27 +926,59 @@ async function main() {
             document.querySelector('[data-srv-story] [data-story-panel="2"]')?.classList.contains('is-active') &&
             document.querySelector('[data-srv-story] [data-story-visual="2"]')?.classList.contains('is-active')
           ));
-          await page.click('[data-srv-story] [data-story-card="0"]');
+          await page.click('[data-srv-story] [data-story-tab="0"]');
           if (!storySwitched) cellErrors.push('FDE Storyboard interactive tab switch failed');
 
-          // Interactive 4-stage Relay & Boundary toggle
+          // Interactive 4-stage Brief 03 Relay & minimal reveal toggle
           await page.click('[data-srv-relay] [data-relay-tab="2"]');
-          await page.click('[data-srv-relay] [data-relay-panel="2"] [data-relay-next]');
-          const relaySwitched = await page.evaluate(() => (
-            document.querySelector('[data-srv-relay] [data-relay-tab="3"]')?.getAttribute('aria-selected') === 'true' &&
-            document.querySelector('[data-srv-relay] [data-relay-panel="3"]')?.classList.contains('is-active')
-          ));
+          await page.click('[data-srv-relay] [data-relay-tab="3"]');
+          const relaySwitchedTo3 = await page.evaluate(() => {
+            const t0 = document.querySelector('[data-srv-relay] [data-relay-tab="0"]');
+            const t3 = document.querySelector('[data-srv-relay] [data-relay-tab="3"]');
+            return Boolean(
+              t0 && !t0.classList.contains('is-active') &&
+              t3 && t3.classList.contains('is-active') &&
+              t3.getAttribute('aria-selected') === 'true' &&
+              document.querySelector('[data-srv-relay] [data-relay-panel="3"]')?.classList.contains('is-active')
+            );
+          });
           await page.click('[data-srv-relay] [data-relay-tab="0"]');
-          await page.click('#fde-model .srv-boundary-card:first-of-type summary');
-          const boundaryOpen = await page.evaluate(() => document.querySelector('#fde-model .srv-boundary-card:first-of-type')?.open === true);
-          await page.click('#fde-model .srv-boundary-card:first-of-type summary');
-          if (!relaySwitched || !boundaryOpen) cellErrors.push(`FDE Relay or boundary toggle failed: relay=${relaySwitched} boundary=${boundaryOpen}`);
+          const relayResetTo0 = await page.evaluate(() => {
+            const t0 = document.querySelector('[data-srv-relay] [data-relay-tab="0"]');
+            const t3 = document.querySelector('[data-srv-relay] [data-relay-tab="3"]');
+            return Boolean(
+              t0 && t0.classList.contains('is-active') &&
+              t0.getAttribute('aria-selected') === 'true' &&
+              t3 && !t3.classList.contains('is-active') &&
+              document.querySelector('[data-srv-relay] [data-relay-panel="0"]')?.classList.contains('is-active')
+            );
+          });
+          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
+          const boundaryOpen = await page.evaluate(() => document.querySelector('#fde-model .srv-reveals-row .srv-reveal:first-of-type')?.open === true);
+          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
+          if (!relaySwitchedTo3 || !relayResetTo0 || !boundaryOpen) {
+            cellErrors.push(`FDE Relay or reveal toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0} reveal=${boundaryOpen}`);
+          }
 
-          // Proof disclosure toggle
-          await page.click('#fde-proof .srv-proof-card:first-of-type .srv-card-more__btn');
-          const proofMoreOpen = await page.evaluate(() => document.querySelector('#fde-proof .srv-proof-card:first-of-type .srv-card-more')?.open === true);
-          await page.click('#fde-proof .srv-proof-card:first-of-type .srv-card-more__btn');
+          // Proof disclosure toggle + mobile swipe dots check
+          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
+          const proofMoreOpen = await page.evaluate(() => document.querySelector('#fde-proof > .section__inner > details.srv-reveal')?.open === true);
+          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
           if (!proofMoreOpen) cellErrors.push('FDE proof <details> disclosure toggle failed');
+
+          if (mode.width < 768) {
+            await page.click('#fde-proof .srv-proof-dot:nth-child(3)');
+            const dotSwitched = await page.evaluate(() => (
+              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.classList.contains('is-active') &&
+              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.getAttribute('aria-selected') === 'true'
+            ));
+            await page.click('#fde-proof .srv-proof-dot:first-child');
+            await page.evaluate(() => {
+              const t = document.querySelector('#fde-proof [data-srv-proof-track]');
+              if (t) t.scrollTo({ left: 0, behavior: 'instant' });
+            });
+            if (!dotSwitched) cellErrors.push('FDE Proof mobile swipe dot switch failed');
+          }
 
           // Collapsed FAQ toggle on item 1
           await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
@@ -933,10 +989,16 @@ async function main() {
             cellErrors.push(`FDE <details> FAQ toggle failed: opened=${firstOpened} closed=${firstClosed}`);
           }
 
+          await page.evaluate(() => {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+          });
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(300);
+
           if (screenshots === 'all') {
             await page.locator('#fde-pain .srv-story').screenshot({ path: path.join(outDir, `fde-storyboard-${mode.name}.png`) });
             await page.locator('#fde-model .srv-relay').screenshot({ path: path.join(outDir, `fde-relay-${mode.name}.png`) });
-            await page.locator('#fde-proof .srv-proof-grid').screenshot({ path: path.join(outDir, `fde-proof-${mode.name}.png`) });
+            await page.locator('#fde-proof .srv-proof-reel').screenshot({ path: path.join(outDir, `fde-proof-${mode.name}.png`) });
             await page.locator('#fde-cta .srv-close-card').screenshot({ path: path.join(outDir, `fde-close-${mode.name}.png`) });
           }
 

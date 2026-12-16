@@ -5,4 +5,4 @@ Shared JavaScript modules for `/services/<track>/` pages (`data-nav-depth="2"`).
 | File | Purpose |
 |---|---|
 | [`main.js`](main.js) | Initializes `i18n`, `theme`, `progress`, `navchrome`, `legal`, `slogan`, `decoration`, and `funnel` using `<html data-i18n-page>` |
-| [`funnel.js`](funnel.js) | Track-agnostic interactive conversion funnel runtime: `nav[data-srv-funnel]` sticky scrollspy & mobile `<select>`, `[data-srv-story]` 3-scene storyboard controller, and `[data-srv-relay]` 4-stage delivery relay controller |
+| [`funnel.js`](funnel.js) | Track-agnostic interactive conversion funnel runtime: `nav[data-srv-funnel]` sticky scrollspy & mobile `<select>`, `[data-srv-story]` 3-scene storyboard controller, `[data-srv-relay]` 4-stage Work Brief 03 relay controller (click/hover/keyboard), and `[data-srv-proof-reel]` mobile swipe pagination controller |
