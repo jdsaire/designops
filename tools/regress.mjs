@@ -143,8 +143,8 @@ const EXPECTED_FDE_HEAD = {
   },
   ES: {
     title: 'Forward Deployed Engineer · Juan Diego Saire',
-    desc: 'Perfil Forward Deployed Engineer de Juan Diego Saire: desarrollo por specs, arquitectura UX y fundamentos full-stack para equipos corporativos de IA.',
-    ogDesc: 'Desarrollo por specs, arquitectura UX y fundamentos full-stack integrados en equipos corporativos de IA, del descubrimiento al código probado.',
+    desc: 'Perfil Forward Deployed Engineer de Juan Diego Saire: especificaciones escritas, arquitectura UX y bases full-stack para equipos de IA.',
+    ogDesc: 'De la ambigüedad al código probado: especificaciones escritas, arquitectura UX y bases full-stack integradas en equipos corporativos de IA.',
   },
 };
 
