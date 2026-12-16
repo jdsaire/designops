@@ -5,3 +5,4 @@ Dedicated bilingual audience pages under `/services/<slug>/`. Every page sits tw
 | Folder | Who it's for |
 |---|---|
 | [`forward-deployed-engineer/`](forward-deployed-engineer/README.md) | Track 01 · Companies (`Forward Deployed Engineer`) |
+| [`ai-educator/`](ai-educator/README.md) | Track 02 · Universities & Programs (`AI Educator` / `Docente en IA`) |
