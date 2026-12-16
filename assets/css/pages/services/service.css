@@ -1,0 +1,508 @@
+/* pages/services/service.css — Shared 6-section layout for /services/<track>/ subpages (v1.8.0).
+   Inherits base tokens, shared/cta.css (CTA-D capsules), shared/display.css (Scorpio display),
+   shared/editorial.css, shared/page-hero.css, shared/section-extras.css, and shared/nav.css prism keyframes. */
+
+/* ---- 1. Hero Stage ---- */
+.pagehero--service {
+  min-height: min(88svh, 52rem);
+  padding-top: calc(var(--nav-height) + clamp(2rem, 4vw, 3.5rem));
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+.srv-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+}
+.srv-hero__copy {
+  min-width: 0;
+  width: 100%;
+}
+.srv-hero__mark {
+  order: -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.75rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+}
+.srv-hero__ico {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+@media (min-width: 1024px) {
+  .srv-hero__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--col-gap);
+  }
+  .srv-hero__mark {
+    order: 0;
+    padding: 1.25rem;
+  }
+  .srv-hero__ico {
+    width: 88px;
+    height: 88px;
+  }
+}
+.srv-hero__mark:hover .ico-fde__cube,
+.srv-hero__mark:hover .ico-edu__cap,
+.srv-hero__mark:hover .ico-web__frame {
+  animation: jdCubeLift 1200ms ease-in-out infinite;
+}
+.srv-hero__mark:hover .ico-fde__spark,
+.srv-hero__mark:hover .ico-edu__spark,
+.srv-hero__mark:hover .ico-web__spark {
+  animation: jdCorePulse 1150ms ease-in-out infinite;
+}
+.srv-hero__mark:hover .p-rim {
+  opacity: 1;
+}
+
+.srv-identity {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+.srv-hero__ctas {
+  margin-top: 1.5rem;
+}
+
+/* ---- Shared Section Frame & Typography ---- */
+.srv-section,
+html[data-theme="light"] .srv-section.section--alt {
+  border-top: 1px solid var(--color-border-faint);
+  scroll-margin-top: calc(var(--nav-height) + 0.5rem);
+}
+.srv-section .section__headline {
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.030em;
+  max-width: 24ch;
+}
+.srv-section .section__lede {
+  max-width: 44rem;
+}
+
+.srv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- 2. Executive Definition & Pain Triggers ---- */
+.srv-def {
+  margin-top: 1.5rem;
+  padding-left: 1.15rem;
+  border-left: 3px solid var(--color-brand-purple);
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: var(--color-brand-white);
+}
+.srv-triggers {
+  list-style: none;
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+@media (min-width: 768px) {
+  .srv-triggers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.srv-trigger {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  background: var(--surface-card);
+}
+.srv-tag {
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-purple-light);
+}
+.srv-trigger__h {
+  font-size: clamp(1.125rem, 1.45vw, 1.3rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.024em;
+  line-height: 1.22;
+  color: var(--color-brand-white);
+}
+.srv-trigger__p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 42ch;
+}
+
+/* ---- 3. Operating Model Matrix & Scope Boundaries ---- */
+.srv-matrix-wrap {
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+.srv-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+}
+.srv-matrix thead th {
+  padding: 0.95rem 1.25rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+}
+.srv-matrix thead th:last-child {
+  border-right: 0;
+}
+.srv-matrix tbody th.srv-matrix__stage {
+  width: 26%;
+  padding: 1.2rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.98rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--color-brand-white);
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+}
+.srv-matrix tbody td {
+  padding: 1.2rem 1.25rem;
+  vertical-align: top;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+}
+.srv-matrix tbody td:last-child {
+  border-right: 0;
+}
+.srv-matrix tbody tr:last-child th,
+.srv-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+.srv-matrix__mhead {
+  display: none;
+}
+@media (max-width: 767px) {
+  .srv-matrix,
+  .srv-matrix tbody,
+  .srv-matrix tr,
+  .srv-matrix th,
+  .srv-matrix td {
+    display: block;
+    width: 100%;
+  }
+  .srv-matrix thead {
+    display: none;
+  }
+  .srv-matrix tbody tr {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--surface-card);
+  }
+  .srv-matrix tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .srv-matrix tbody th.srv-matrix__stage {
+    width: 100%;
+    padding: 0 0 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--color-border-faint);
+    font-size: 1.05rem;
+  }
+  .srv-matrix tbody td {
+    padding: 0.85rem 0 0;
+    border: 0;
+  }
+  .srv-matrix__mhead {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.68rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--color-purple-light);
+  }
+}
+
+.srv-boundaries {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+@media (min-width: 768px) {
+  .srv-boundaries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.srv-boundary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  background: var(--surface-card);
+}
+.srv-boundary__h {
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--color-brand-white);
+}
+.srv-boundary__p {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--color-text-muted);
+  max-width: 58ch;
+}
+
+/* ---- 4. Curated Proof Strip & Foundations Bar ---- */
+.srv-proof-grid {
+  list-style: none;
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+@media (min-width: 768px) {
+  .srv-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.srv-proof-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 2.5vw, 2.15rem);
+  background: var(--surface-card);
+  transition: background-color var(--duration-ui) var(--ease-standard),
+              box-shadow var(--duration-ui) var(--ease-standard);
+}
+.srv-proof-card:hover,
+.srv-proof-card:focus-within {
+  background: var(--surface-raised);
+  box-shadow: inset 0 2px 0 var(--color-brand-purple);
+}
+.srv-proof-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.srv-proof-card__title {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.026em;
+  line-height: 1.2;
+  color: var(--color-brand-white);
+}
+.srv-proof-card__body {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+}
+.srv-proof-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+.srv-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-soft);
+  background: var(--surface-sunken);
+  font-size: 0.68rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+}
+
+.srv-foundations {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-brand-purple);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.srv-foundations__title {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.024em;
+  line-height: 1.22;
+  color: var(--color-brand-white);
+}
+.srv-foundations__body {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--color-text-muted);
+  max-width: 65ch;
+}
+.srv-foundations__ctas {
+  margin-top: 0.4rem;
+}
+
+/* ---- 5. Native <details> FAQ & Provenance Strip ---- */
+.srv-faq-list {
+  max-width: 54rem;
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--border-hairline);
+}
+.srv-faq__item {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.srv-faq__q {
+  min-height: 48px;
+  padding: 1.15rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-brand-white);
+}
+.srv-faq__q::-webkit-details-marker {
+  display: none;
+}
+.srv-faq__q:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 4px;
+}
+.srv-faq__q-text {
+  min-width: 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.srv-faq__chev {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--color-brand-purple);
+  border-bottom: 2px solid var(--color-brand-purple);
+  transform: rotate(45deg);
+  transition: transform 240ms var(--ease-decelerate);
+}
+.srv-faq__item[open] .srv-faq__chev {
+  transform: rotate(-135deg);
+}
+.srv-faq__a {
+  padding: 0 0 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 64ch;
+}
+
+.srv-provenance {
+  max-width: 54rem;
+  margin-top: 2rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface-card);
+  border: 1px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--color-text-dim);
+}
+.srv-provenance__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+/* ---- 6. Pre-Scoped Closing CTA-D Band ---- */
+.srv-close,
+html[data-theme="light"] .srv-close.section--alt {
+  border-top: 2px solid var(--color-brand-purple);
+}
+.srv-close__body {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 42rem;
+}
+.srv-close__ctas {
+  margin-top: 1.75rem;
+}
+@media (min-width: 768px) {
+  .srv-close__inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .srv-close__inner .section__eyebrow {
+    align-items: center;
+  }
+  .srv-close__ctas {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-proof-card,
+  .srv-faq__chev {
+    transition: none;
+  }
+  .srv-hero__ico * {
+    animation: none !important;
+    transform: none !important;
+  }
+}
