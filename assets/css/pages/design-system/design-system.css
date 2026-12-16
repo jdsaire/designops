@@ -358,8 +358,8 @@ html[data-theme="light"] .ds-idx-demo a.ds-idx-is-current {
 .ds-idx-mob-bar .idx__select {
   appearance: none; -webkit-appearance: none; display: block; width: 100%; min-height: 44px;
   border-radius: 0; cursor: pointer; font-family: var(--font-primary);
-  font-size: 0.86rem; font-weight: var(--fw-semibold); color: var(--color-brand-white);
-  background: var(--surface-raised); border: 1px solid var(--border-hairline);
+  font-size: 0.78rem; font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-brand-white); background: var(--surface-raised); border: 1px solid var(--border-hairline);
   border-left: 3px solid var(--color-brand-purple); padding: 0.5rem 2rem 0.5rem 0.75rem;
   text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
 }

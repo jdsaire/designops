@@ -1409,24 +1409,34 @@ async function main() {
                 const cs = getComputedStyle(a);
                 const t = a.querySelector('.idx__t');
                 const tcs = t ? getComputedStyle(t) : null;
+                const tr = t ? t.getBoundingClientRect() : null;
+                const lh = tcs ? (parseFloat(tcs.lineHeight || '0') || parseFloat(tcs.fontSize || '12') * 1.25) : 16;
                 const r = a.getBoundingClientRect();
                 return {
                   rad: parseFloat(cs.borderRadius || '0'),
                   h: r.height,
                   fs: tcs ? parseFloat(tcs.fontSize || '0') : 0,
                   tt: tcs ? tcs.textTransform : '',
+                  clipped: t ? t.scrollWidth > t.clientWidth + 1 : false,
+                  wrapped: tr ? tr.height > lh * 1.45 : false,
                 };
               }) : [];
+              const list = idx.querySelector('.idx__list');
+              const listOver = w >= 768 && list ? list.scrollWidth - list.clientWidth : 0;
               const field = idx.querySelector('.idx__field');
               const sel = idx.querySelector('.idx__select');
               const ir = idx.getBoundingClientRect();
               const sr = sel ? sel.getBoundingClientRect() : null;
               const scs = sel ? getComputedStyle(sel) : null;
+              const mobOptsUpper = sel ? [...sel.options].every((o) => o.textContent === o.textContent.toUpperCase()) : false;
               const mobOk = w < 768 ? {
                 fullBleed: Math.abs(ir.left) <= 0.5 && Math.abs(ir.width - window.innerWidth) <= 1.5,
                 fieldBlock: field ? getComputedStyle(field).display === 'block' : false,
                 selH: sr ? sr.height : 0,
                 selLeftW: scs ? scs.borderLeftWidth : '',
+                selTt: scs ? scs.textTransform : '',
+                selFw: scs ? scs.fontWeight : '',
+                mobOptsUpper,
               } : null;
 
               window.scrollTo({ top: 1400, behavior: 'instant' });
@@ -1443,6 +1453,7 @@ async function main() {
                 firstActive,
                 stickyOk,
                 linkCheck,
+                listOver,
                 mobOk,
               };
             }, mode.width);
@@ -1456,11 +1467,12 @@ async function main() {
               if (!idxCheck.firstActive) cellErrors.push(`${route} index item 0 not pre-lit on load`);
               if (!idxCheck.stickyOk) cellErrors.push(`${route} index failed sticky persistence at scrollY=1400`);
               if (mode.width >= 768) {
-                const badLinks = idxCheck.linkCheck.filter((l) => l.rad !== 0 || l.h < 43.5 || l.fs < 11.9 || l.tt !== 'uppercase');
-                if (badLinks.length) cellErrors.push(`${route} >=768px SR-8 cell check failed: ${JSON.stringify(badLinks[0])}`);
+                const minFs = mode.width >= 1200 ? 11.9 : 9.8;
+                const badLinks = idxCheck.linkCheck.filter((l) => l.rad !== 0 || l.h < 43.5 || l.fs < minFs || l.tt !== 'uppercase' || l.clipped || l.wrapped);
+                if (badLinks.length || idxCheck.listOver > 2) cellErrors.push(`${route} >=768px SR-8 cell check failed: over=${idxCheck.listOver} ${JSON.stringify(badLinks[0])}`);
               } else {
                 const m = idxCheck.mobOk;
-                if (!m || !m.fullBleed || !m.fieldBlock || m.selH < 43.5 || m.selLeftW !== '3px') {
+                if (!m || !m.fullBleed || !m.fieldBlock || m.selH < 43.5 || m.selLeftW !== '3px' || m.selTt !== 'uppercase' || m.selFw !== '600' || !m.mobOptsUpper) {
                   cellErrors.push(`${route} <768px SR-8 picker check failed: ${JSON.stringify(m)}`);
                 }
               }

@@ -1,12 +1,13 @@
 /* shared/brief-index.css — Canonical Page Index Chassis (SR-8, v1.8.3).
    Single sticky section navigation bar under the hero across all Work Briefs, Services tracks,
    Design System, and future index-bearing pages:
-   - >=768px (D-A + T-1): full-width 0px 1px-hairline stacked cell grid (NN · above UPPERCASE label,
-     >=12px label floor, 3px left #A100FF active rail), with horizontal scroll-snap on narrow tablets
-     when N > 6 plus a dynamic right-edge fade cue; optional trailing CTA-D slot (.idx--has-cta);
+   - >=768px: full-width 0px 1px-hairline stacked cell grid (NN · above UPPERCASE label, 3px left
+     #A100FF active rail). Fluid tablet scale + proportional compartments (768–1199px) ensure all
+     sections fit on a single row without 2-line wrapping or horizontal clipping; equal grid tracks
+     take over from 1200px at >=12px. Optional trailing CTA-D slot (.idx--has-cta);
    - <768px (M-C): full-bleed constant-height sticky bar, native 44px 0px <select> with 3px left
-     #A100FF rail and Sentence-case "NN · Label" options, compact <=420px CTA split, zero duplicate
-     progress bar (relying solely on global 3px #progressFill).
+     #A100FF rail and UPPERCASE "NN · LABEL" typography matching Design System, compact <=420px
+     CTA split, zero duplicate progress bar (relying solely on global 3px #progressFill).
    An accessible .sr-only eyebrow names the landmark; core/brief-index.js drives scrollspy,
    <select> sync, --idx-h scroll padding, navbar hide mirroring, and [data-idx-end] auto-fold. */
 
@@ -92,7 +93,7 @@ html.idx-nav-off .idx.is-stuck {
   display: none;
 }
 
-/* ---- From 768px: D-A Stacked Architectural Hairline Grid + T-1 Tablet Scroll-Snap ---- */
+/* ---- From 768px: Stacked Architectural Hairline Grid (all sections fit 1 line cleanly across tablet & desktop) ---- */
 @media (min-width: 768px) {
   .idx--has-cta .idx__in {
     display: flex;
@@ -105,8 +106,8 @@ html.idx-nav-off .idx.is-stuck {
     min-width: 0;
   }
   .idx__list {
-    display: grid;
-    grid-template-columns: repeat(var(--idx-n, 8), minmax(7.1rem, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
     gap: 1px;
     margin: 5px 0;
     background: var(--border-hairline);
@@ -120,6 +121,7 @@ html.idx-nav-off .idx.is-stuck {
     display: none;
   }
   .idx__list > li {
+    flex: 1 0 auto;
     min-width: 0;
     scroll-snap-align: start;
   }
@@ -148,7 +150,7 @@ html.idx-nav-off .idx.is-stuck {
     gap: 0.12rem;
     height: 100%;
     min-height: 44px;
-    padding: 0.48rem 0.72rem;
+    padding: 0.42rem clamp(0.42rem, 0.7vw, 0.72rem);
     border-radius: 0;
     color: var(--color-text-muted);
     background: var(--surface-sunken);
@@ -158,9 +160,9 @@ html.idx-nav-off .idx.is-stuck {
                 box-shadow var(--duration-ui) var(--ease-standard);
   }
   .idx__list .idx__n {
-    font-size: max(11px, 0.66rem);
+    font-size: clamp(9.5px, 0.28vw + 7.2px, 11px);
     font-weight: var(--fw-bold);
-    letter-spacing: 0.08em;
+    letter-spacing: clamp(0.05em, 0.06vw + 0.02em, 0.08em);
     line-height: 1.2;
     text-transform: uppercase;
     color: var(--color-text-dim);
@@ -168,14 +170,12 @@ html.idx-nav-off .idx.is-stuck {
   }
   .idx__list .idx__t {
     max-width: 100%;
-    font-size: max(12px, 0.74rem);
-    font-weight: var(--fw-medium);
-    letter-spacing: 0.06em;
-    line-height: 1.25;
+    font-size: clamp(10px, 0.48vw + 6.3px, 12px);
+    font-weight: var(--fw-semibold);
+    letter-spacing: clamp(0.03em, 0.07vw, 0.06em);
+    line-height: 1.22;
     text-transform: uppercase;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-    overflow-wrap: break-word;
+    white-space: nowrap;
   }
   .idx__list a:hover,
   .idx__list a:focus-visible,
@@ -212,7 +212,25 @@ html.idx-nav-off .idx.is-stuck {
   }
 }
 
-/* ---- Below 768px: M-C Full-Bleed Constant-Height Sticky Picker + Compact CTA Split ---- */
+@media (min-width: 1200px) {
+  .idx__list {
+    display: grid;
+    grid-template-columns: repeat(var(--idx-n, 8), minmax(0, 1fr));
+  }
+  .idx__list > li {
+    flex: initial;
+  }
+  .idx__list a {
+    padding: 0.48rem 0.72rem;
+  }
+  .idx__list .idx__t {
+    font-size: max(12px, 0.74rem);
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ---- Below 768px: M-C Full-Bleed Constant-Height Sticky Picker + Design System Uppercase Typography ---- */
 @media (max-width: 767px) {
   .idx__in {
     display: flex;
@@ -257,8 +275,10 @@ html.idx-nav-off .idx.is-stuck {
     cursor: pointer;
     border-radius: 0;
     font-family: var(--font-primary);
-    font-size: max(13.5px, 0.88rem);
+    font-size: 0.8rem;
     font-weight: var(--fw-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--color-brand-white);
     background: var(--surface-raised);
     border: 1px solid var(--border-hairline);
@@ -270,6 +290,11 @@ html.idx-nav-off .idx.is-stuck {
     overflow: hidden;
     transition: border-color var(--duration-ui) var(--ease-standard),
                 background-color var(--duration-ui) var(--ease-standard);
+  }
+  .idx__select option {
+    text-transform: uppercase;
+    font-family: var(--font-primary);
+    font-weight: var(--fw-semibold);
   }
   .idx__select:hover {
     background: var(--surface-input);
@@ -289,8 +314,9 @@ html.idx-nav-off .idx.is-stuck {
     gap: 0.48rem;
   }
   .idx--has-cta .idx__select {
-    font-size: 13px;
-    padding: 0.5rem 1.8rem 0.5rem 0.65rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 1.75rem 0.5rem 0.65rem;
   }
   .idx--has-cta .idx__field::after {
     right: 0.62rem;

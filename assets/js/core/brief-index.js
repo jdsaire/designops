@@ -3,8 +3,8 @@
    - auto-inserts a 0px flow sentinel immediately before nav[data-idx] for oscillation-free .is-stuck;
    - pre-lights entry 0 on load so the index never renders inactive above the fold, updating aria-current="true"
      and the <768px <select> as targets cross the upper-third scrollspy probe;
-   - normalizes <select> option labels to "NN · Label" regardless of authored separator;
-   - tracks horizontal tablet scroll-snap overflow (has-overflow / at-scroll-end) and centers active tablet item;
+   - normalizes <select> option labels to UPPERCASE "NN · LABEL" matching Design System index typography;
+   - tracks horizontal rail overflow (has-overflow / at-scroll-end) and centers active tablet item if needed;
    - syncs navbar hide/show (html.idx-nav-off), dynamic --idx-h scroll-padding-top, and [data-idx-end] auto-fold. */
 export function init() {
   const nav = document.getElementById('navbar') || document.querySelector('.nav');
@@ -40,7 +40,8 @@ export function init() {
     const label = a => {
       const n = (a.querySelector('.idx__n')?.textContent || '').replace(/[\s·]+$/, '').trim();
       const t = (a.querySelector('.idx__t')?.textContent || '').trim();
-      return n ? `${n} · ${t}` : t;
+      const lang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+      return (n ? `${n} · ${t}` : t).toLocaleUpperCase(lang);
     };
 
     function reserve() {
