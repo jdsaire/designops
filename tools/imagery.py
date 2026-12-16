@@ -13,7 +13,8 @@ MAN = 'assets/img/imagery-manifest.json'
 PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
          'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
          'work/portfolio-evolution/index.html', 'design-system/index.html',
-         'services/forward-deployed-engineer/index.html']
+         'services/forward-deployed-engineer/index.html',
+         'services/ai-web-architect/index.html']
 fail = []
 
 def webp_size(path):
