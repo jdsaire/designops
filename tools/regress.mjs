@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * tools/regress.mjs — Headless Chromium 40-cell matrix and surface verifier.
+ * tools/regress.mjs — Headless Chromium 48-cell matrix and surface verifier.
  * Zero root dependencies: resolves playwright-core / playwright from NODE_PATH
  * or /tmp/{pw-ci,pw-local}/node_modules. Standard Node 22 built-ins otherwise.
  */
@@ -113,6 +113,7 @@ const PAGES = [
   '/work/airport/',
   '/work/portfolio-evolution/',
   '/services/forward-deployed-engineer/',
+  '/services/ai-web-architect/',
 ];
 
 const MATRIX_MODES = [
@@ -145,6 +146,40 @@ const EXPECTED_FDE_HEAD = {
     title: 'Forward Deployed Engineer · Juan Diego Saire',
     desc: 'Perfil Forward Deployed Engineer de Juan Diego Saire: especificaciones escritas, arquitectura UX y bases full-stack para equipos de IA.',
     ogDesc: 'De la ambigüedad al código probado: especificaciones escritas, arquitectura UX y bases full-stack integradas en equipos corporativos de IA.',
+  },
+};
+
+const EXPECTED_WEB_HEAD = {
+  EN: {
+    title: 'AI Web Architect for Founders · Juan Diego Saire',
+    desc: 'Flagship bilingual GEO web platforms for founders and business leaders: positioning, visual tokens, and tested WCAG AA code.',
+    ogDesc: 'One architect taking your flagship GEO web platform from positioning and visual tokens to accessible bilingual code, owned 100% by you.',
+  },
+  ES: {
+    title: 'Arquitecto Web con IA para Negocios · Juan Diego Saire',
+    desc: 'Plataformas web bilingües listas para GEO para fundadores y negocios: posicionamiento, tokens visuales y código probado WCAG AA.',
+    ogDesc: 'Un solo arquitecto lleva su plataforma web GEO desde el posicionamiento y el sistema visual hasta código bilingüe accesible a su nombre.',
+  },
+};
+
+const SERVICE_ROUTES = {
+  '/services/forward-deployed-engineer/': {
+    label: 'FDE',
+    slug: 'fde',
+    prefix: 'fde',
+    serviceParam: 'fde',
+    kpiIdx: 1,
+    canonical: 'https://jdsaire.com/services/forward-deployed-engineer/',
+    head: EXPECTED_FDE_HEAD,
+  },
+  '/services/ai-web-architect/': {
+    label: 'WEB',
+    slug: 'web-architect',
+    prefix: 'web',
+    serviceParam: 'web-architect',
+    kpiIdx: 0,
+    canonical: 'https://jdsaire.com/services/ai-web-architect/',
+    head: EXPECTED_WEB_HEAD,
   },
 };
 
@@ -627,12 +662,13 @@ async function main() {
             await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
           }
 
-          if (route === '/services/forward-deployed-engineer/' && mode.width < 768) {
+          if (SERVICE_ROUTES[route] && mode.width < 768) {
+            const srvCfg = SERVICE_ROUTES[route];
             await page.click('#hamburger');
             await page.waitForSelector('#navOverlay.nav__overlay--open');
             await page.mouse.move(0, 0);
             await page.waitForTimeout(180);
-            const fdeOvCheck = await page.evaluate(() => {
+            const srvOvCheck = await page.evaluate(() => {
               const ov = document.getElementById('navOverlay');
               const srvTrig = document.getElementById('overlayServicesTrigger');
               const srvMenu = document.getElementById('overlayServicesMenu');
@@ -649,14 +685,14 @@ async function main() {
                 otherAnims,
               };
             });
-            if (fdeOvCheck.srvExpanded !== 'true' || fdeOvCheck.srvHidden) {
-              cellErrors.push(`mobile FDE #overlayServicesMenu not auto-expanded: ${JSON.stringify(fdeOvCheck)}`);
+            if (srvOvCheck.srvExpanded !== 'true' || srvOvCheck.srvHidden) {
+              cellErrors.push(`mobile ${srvCfg.label} #overlayServicesMenu not auto-expanded: ${JSON.stringify(srvOvCheck)}`);
             }
-            if (fdeOvCheck.curPage !== 'services/forward-deployed-engineer/' || fdeOvCheck.curAria !== 'page') {
-              cellErrors.push(`mobile FDE active overlay row invalid: ${JSON.stringify(fdeOvCheck)}`);
+            if (srvOvCheck.curPage !== route.replace(/^\//, '') || srvOvCheck.curAria !== 'page') {
+              cellErrors.push(`mobile ${srvCfg.label} active overlay row invalid: ${JSON.stringify(srvOvCheck)}`);
             }
-            if (fdeOvCheck.curAnims < 1) cellErrors.push('mobile FDE active row not animating when overlay open');
-            if (fdeOvCheck.otherAnims !== 0) cellErrors.push(`mobile FDE overlay inactive rows running anims=${fdeOvCheck.otherAnims}`);
+            if (srvOvCheck.curAnims < 1) cellErrors.push(`mobile ${srvCfg.label} active row not animating when overlay open`);
+            if (srvOvCheck.otherAnims !== 0) cellErrors.push(`mobile ${srvCfg.label} overlay inactive rows running anims=${srvOvCheck.otherAnims}`);
             await page.click('#hamburger');
             await page.waitForSelector('#navOverlay:not(.nav__overlay--open)').catch(() => {});
           }
@@ -770,22 +806,24 @@ async function main() {
             cellErrors.push(`/history/ carousel CTA-D check failed: ${JSON.stringify(histCheck)}`);
           }
         }
-        if (route === '/services/forward-deployed-engineer/') {
-          const expFde = EXPECTED_FDE_HEAD[mode.lang];
-          const fdeCheck = await page.evaluate(({ lang, width, exp }) => {
+        if (SERVICE_ROUTES[route]) {
+          const srvCfg = SERVICE_ROUTES[route];
+          const expSrv = srvCfg.head[mode.lang];
+          const srvCheck = await page.evaluate(({ lang, width, exp, cfg }) => {
+            const p = cfg.prefix;
             const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
             const title = document.title.trim();
             const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
             const ogDesc = document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '';
             const ogImg = document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '';
             const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
-            const sections = ['#fde-hero', '#fde-pain', '#fde-model', '#fde-proof', '#fde-faq', '#fde-cta']
+            const sections = [`#${p}-hero`, `#${p}-pain`, `#${p}-model`, `#${p}-proof`, `#${p}-faq`, `#${p}-cta`]
               .filter((sel) => Boolean(document.querySelector(sel))).length;
             const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
-            const focalHero = document.querySelector('#fde-hero a.capsule-cta--focal');
+            const focalHero = document.querySelector(`#${p}-hero a.capsule-cta--focal`);
             const focalFunnel = document.querySelector('nav[data-srv-funnel] a.capsule-cta--focal');
             const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
-            const focalClose = document.querySelector('#fde-cta a.capsule-cta--focal');
+            const focalClose = document.querySelector(`#${p}-cta a.capsule-cta--focal`);
             const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
             const smallVisible = [];
             if (width < 768) {
@@ -811,11 +849,11 @@ async function main() {
               document.querySelector('.srv-close-card'),
             ].map((el) => (el ? parseFloat(getComputedStyle(el).borderRadius || '0') : -1));
             const zeroRadiusOk = frameRadii.every((r) => r === 0);
-            const heroKpi2Text = norm(document.querySelectorAll('#fde-hero .srv-kpi__num')[1]?.textContent);
-            const proofNumTexts = [...document.querySelectorAll('#fde-proof .srv-dcell__n')].map((el) => norm(el.textContent));
-            const proofSignalsOk = heroKpi2Text.startsWith('4 ') &&
+            const heroKpiText = norm(document.querySelectorAll(`#${p}-hero .srv-kpi__num`)[cfg.kpiIdx]?.textContent);
+            const proofNumTexts = [...document.querySelectorAll(`#${p}-proof .srv-dcell__n`)].map((el) => norm(el.textContent));
+            const proofSignalsOk = heroKpiText.startsWith('4 ') &&
               proofNumTexts.length === 4 &&
-              proofNumTexts.every((t) => !t.includes('45/45') && !t.includes('44-cell') && !t.includes('44-celdas') && !t.includes('545'));
+              proofNumTexts.every((t) => !t.includes('45/45') && !t.includes('44-cell') && !t.includes('48-cell') && !t.includes('44-celdas') && !t.includes('48-celdas') && !t.includes('545'));
             const ldEl = document.querySelector('script[type="application/ld+json"]');
             let ldTypes = [];
             let ldFaq = [];
@@ -829,7 +867,7 @@ async function main() {
             } catch (e) {
               ldErr = String(e);
             }
-            const faqItems = [...document.querySelectorAll('#fde-faq .srv-faq__item')];
+            const faqItems = [...document.querySelectorAll(`#${p}-faq .srv-faq__item`)];
             const domFaq = faqItems.map((d) => ({
               open: d.open,
               q: norm(d.querySelector('.srv-faq__q-text')?.textContent),
@@ -839,6 +877,7 @@ async function main() {
               ldFaq.length === domFaq.length &&
               ldFaq.every((q, idx) => norm(q.name) === domFaq[idx]?.q && norm(q.acceptedAnswer?.text) === domFaq[idx]?.a)
             );
+            const expFocalSuffix = `contact/?service=${cfg.serviceParam}`;
             return {
               title,
               metaDesc,
@@ -848,9 +887,9 @@ async function main() {
               headOk: title === exp.title && metaDesc === exp.desc && ogDesc === exp.ogDesc &&
                 title.length <= 60 && metaDesc.length <= 160 && ogDesc.length <= 160,
               sections,
-              heroKpis: document.querySelectorAll('#fde-hero .srv-kpi').length,
-              heroCard: Boolean(document.querySelector('#fde-hero .srv-hero__card')),
-              noBridgeSolid: !document.querySelector('#fde-hero .bridge__heading'),
+              heroKpis: document.querySelectorAll(`#${p}-hero .srv-kpi`).length,
+              heroCard: Boolean(document.querySelector(`#${p}-hero .srv-hero__card`)),
+              noBridgeSolid: !document.querySelector(`#${p}-hero .bridge__heading`),
               funnelBar: Boolean(document.querySelector('nav[data-srv-funnel]')),
               funnelSteps: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__step').length,
               funnelOpts: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__select option').length,
@@ -859,24 +898,24 @@ async function main() {
               storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
               storyKeys: document.querySelectorAll('[data-srv-story] .srv-story__key').length,
               storyCards: document.querySelectorAll('[data-srv-story] [data-story-card]').length,
-              hasRelayChassis: Boolean(document.querySelector('#fde-model .relay.relay--solo.srv-relay')),
+              hasRelayChassis: Boolean(document.querySelector(`#${p}-model .relay.relay--solo.srv-relay`)),
               relayTabs: document.querySelectorAll('[data-srv-relay] [data-relay-tab]').length,
               relayVisibleNodes: [...document.querySelectorAll('[data-srv-relay] .srv-relay-node')].filter((n) => n.getClientRects().length > 0).length,
               relayPanels: document.querySelectorAll('[data-srv-relay] [data-relay-panel]').length,
               proofNums: proofNumTexts.length,
-              proofDots: document.querySelectorAll('#fde-proof .srv-proof-dot').length,
+              proofDots: document.querySelectorAll(`#${p}-proof .srv-proof-dot`).length,
               proofSignalsOk,
               revealsCount: document.querySelectorAll('main details.srv-reveal').length,
               zeroRadiusOk,
-              credPills: document.querySelectorAll('#fde-proof .srv-cred-bar .srv-pill').length,
-              faqTopics: document.querySelectorAll('#fde-faq .srv-faq__topic').length,
-              trustChips: document.querySelectorAll('#fde-cta .srv-close-card .srv-trust-chip').length,
+              credPills: document.querySelectorAll(`#${p}-proof .srv-cred-bar .srv-pill`).length,
+              faqTopics: document.querySelectorAll(`#${p}-faq .srv-faq__topic`).length,
+              trustChips: document.querySelectorAll(`#${p}-cta .srv-close-card .srv-trust-chip`).length,
               ctaCount: ctas.length,
               radiiOk: radii.every((r) => r >= 999),
-              focalOk: focalHero?.getAttribute('href')?.endsWith('contact/?service=fde') &&
-                focalFunnel?.getAttribute('href')?.endsWith('contact/?service=fde') &&
-                focalMid?.getAttribute('href')?.endsWith('contact/?service=fde') &&
-                focalClose?.getAttribute('href')?.endsWith('contact/?service=fde'),
+              focalOk: focalHero?.getAttribute('href')?.endsWith(expFocalSuffix) &&
+                focalFunnel?.getAttribute('href')?.endsWith(expFocalSuffix) &&
+                focalMid?.getAttribute('href')?.endsWith(expFocalSuffix) &&
+                focalClose?.getAttribute('href')?.endsWith(expFocalSuffix),
               smallVisible,
               ldErr,
               ldTypes,
@@ -885,37 +924,38 @@ async function main() {
               allFaqClosed: domFaq.every((x) => x.open === false),
               faqSyncOk,
             };
-          }, { lang: mode.lang, width: mode.width, exp: expFde });
-          if (!fdeCheck.headOk) cellErrors.push(`FDE head meta parity/budget mismatch (${mode.lang}): ${JSON.stringify({ t: fdeCheck.title, d: fdeCheck.metaDesc, o: fdeCheck.ogDesc })}`);
-          if (fdeCheck.ogImg !== 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2') cellErrors.push(`FDE og:image mismatch: ${fdeCheck.ogImg}`);
-          if (fdeCheck.canonical !== 'https://jdsaire.com/services/forward-deployed-engineer/') cellErrors.push(`FDE canonical mismatch: ${fdeCheck.canonical}`);
-          if (fdeCheck.sections !== 6) cellErrors.push(`FDE section count ${fdeCheck.sections} !== 6`);
-          if (fdeCheck.heroKpis !== 3 || !fdeCheck.heroCard || !fdeCheck.noBridgeSolid) {
-            cellErrors.push(`FDE hero funnel structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }, { lang: mode.lang, width: mode.width, exp: expSrv, cfg: { prefix: srvCfg.prefix, serviceParam: srvCfg.serviceParam, kpiIdx: srvCfg.kpiIdx } });
+          const pfx = `#${srvCfg.prefix}`;
+          if (!srvCheck.headOk) cellErrors.push(`${srvCfg.label} head meta parity/budget mismatch (${mode.lang}): ${JSON.stringify({ t: srvCheck.title, d: srvCheck.metaDesc, o: srvCheck.ogDesc })}`);
+          if (srvCheck.ogImg !== 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2') cellErrors.push(`${srvCfg.label} og:image mismatch: ${srvCheck.ogImg}`);
+          if (srvCheck.canonical !== srvCfg.canonical) cellErrors.push(`${srvCfg.label} canonical mismatch: ${srvCheck.canonical}`);
+          if (srvCheck.sections !== 6) cellErrors.push(`${srvCfg.label} section count ${srvCheck.sections} !== 6`);
+          if (srvCheck.heroKpis !== 3 || !srvCheck.heroCard || !srvCheck.noBridgeSolid) {
+            cellErrors.push(`${srvCfg.label} hero funnel structure invalid: ${JSON.stringify(srvCheck)}`);
           }
-          if (!fdeCheck.funnelBar || fdeCheck.funnelSteps !== 4 || fdeCheck.funnelOpts !== 4) {
-            cellErrors.push(`FDE sticky funnel bar invalid: ${JSON.stringify(fdeCheck)}`);
+          if (!srvCheck.funnelBar || srvCheck.funnelSteps !== 4 || srvCheck.funnelOpts !== 4) {
+            cellErrors.push(`${srvCfg.label} sticky funnel bar invalid: ${JSON.stringify(srvCheck)}`);
           }
-          if (fdeCheck.storyTabs !== 3 || fdeCheck.storyVisuals !== 3 || fdeCheck.storyPanels !== 3 || fdeCheck.storyKeys !== 0 || fdeCheck.storyCards !== 0) {
-            cellErrors.push(`FDE storyboard trimmed structure invalid: ${JSON.stringify(fdeCheck)}`);
+          if (srvCheck.storyTabs !== 3 || srvCheck.storyVisuals !== 3 || srvCheck.storyPanels !== 3 || srvCheck.storyKeys !== 0 || srvCheck.storyCards !== 0) {
+            cellErrors.push(`${srvCfg.label} storyboard trimmed structure invalid: ${JSON.stringify(srvCheck)}`);
           }
-          if (!fdeCheck.hasRelayChassis || fdeCheck.relayTabs !== 4 || fdeCheck.relayVisibleNodes !== 4 || fdeCheck.relayPanels !== 4 || fdeCheck.proofNums !== 4 || fdeCheck.proofDots !== 4 || !fdeCheck.proofSignalsOk || fdeCheck.revealsCount !== 5 || !fdeCheck.zeroRadiusOk || fdeCheck.credPills !== 6 || fdeCheck.trustChips !== 3) {
-            cellErrors.push(`FDE relay/proof/0px structure invalid: ${JSON.stringify(fdeCheck)}`);
+          if (!srvCheck.hasRelayChassis || srvCheck.relayTabs !== 4 || srvCheck.relayVisibleNodes !== 4 || srvCheck.relayPanels !== 4 || srvCheck.proofNums !== 4 || srvCheck.proofDots !== 4 || !srvCheck.proofSignalsOk || srvCheck.revealsCount !== 5 || !srvCheck.zeroRadiusOk || srvCheck.credPills !== 6 || srvCheck.trustChips !== 3) {
+            cellErrors.push(`${srvCfg.label} relay/proof/0px structure invalid: ${JSON.stringify(srvCheck)}`);
           }
-          if (fdeCheck.ctaCount < 12 || !fdeCheck.radiiOk || !fdeCheck.focalOk || fdeCheck.smallVisible.length) {
-            cellErrors.push(`FDE CTA-D/touch-target check failed: ${JSON.stringify(fdeCheck)}`);
+          if (srvCheck.ctaCount < 12 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
+            cellErrors.push(`${srvCfg.label} CTA-D/touch-target check failed: ${JSON.stringify(srvCheck)}`);
           }
           const reqTypes = ['Person', 'WebSite', 'BreadcrumbList', 'Service', 'WebPage', 'FAQPage'];
           const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog'];
           if (
-            fdeCheck.ldErr ||
-            reqTypes.some((t) => !fdeCheck.ldTypes.includes(t)) ||
-            banTypes.some((t) => fdeCheck.ldTypes.includes(t))
+            srvCheck.ldErr ||
+            reqTypes.some((t) => !srvCheck.ldTypes.includes(t)) ||
+            banTypes.some((t) => srvCheck.ldTypes.includes(t))
           ) {
-            cellErrors.push(`FDE JSON-LD check failed: ${JSON.stringify({ err: fdeCheck.ldErr, types: fdeCheck.ldTypes })}`);
+            cellErrors.push(`${srvCfg.label} JSON-LD check failed: ${JSON.stringify({ err: srvCheck.ldErr, types: srvCheck.ldTypes })}`);
           }
-          if (fdeCheck.faqCount !== 5 || fdeCheck.faqTopics !== 5 || fdeCheck.ldFaqCount !== 5 || !fdeCheck.allFaqClosed || !fdeCheck.faqSyncOk) {
-            cellErrors.push(`FDE FAQ / GEO sync failed: ${JSON.stringify(fdeCheck)}`);
+          if (srvCheck.faqCount !== 5 || srvCheck.faqTopics !== 5 || srvCheck.ldFaqCount !== 5 || !srvCheck.allFaqClosed || !srvCheck.faqSyncOk) {
+            cellErrors.push(`${srvCfg.label} FAQ / GEO sync failed: ${JSON.stringify(srvCheck)}`);
           }
 
           // Interactive Storyboard progression & reset
@@ -927,7 +967,7 @@ async function main() {
             document.querySelector('[data-srv-story] [data-story-visual="2"]')?.classList.contains('is-active')
           ));
           await page.click('[data-srv-story] [data-story-tab="0"]');
-          if (!storySwitched) cellErrors.push('FDE Storyboard interactive tab switch failed');
+          if (!storySwitched) cellErrors.push(`${srvCfg.label} Storyboard interactive tab switch failed`);
 
           // Interactive 4-stage Brief 03 Relay & minimal reveal toggle
           await page.click('[data-srv-relay] [data-relay-tab="2"]');
@@ -953,40 +993,40 @@ async function main() {
               document.querySelector('[data-srv-relay] [data-relay-panel="0"]')?.classList.contains('is-active')
             );
           });
-          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
-          const boundaryOpen = await page.evaluate(() => document.querySelector('#fde-model .srv-reveals-row .srv-reveal:first-of-type')?.open === true);
-          await page.click('#fde-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn');
+          await page.click(`${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
+          const boundaryOpen = await page.evaluate((sel) => document.querySelector(sel)?.open === true, `${pfx}-model .srv-reveals-row .srv-reveal:first-of-type`);
+          await page.click(`${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
           if (!relaySwitchedTo3 || !relayResetTo0 || !boundaryOpen) {
-            cellErrors.push(`FDE Relay or reveal toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0} reveal=${boundaryOpen}`);
+            cellErrors.push(`${srvCfg.label} Relay or reveal toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0} reveal=${boundaryOpen}`);
           }
 
           // Proof disclosure toggle + mobile swipe dots check
-          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
-          const proofMoreOpen = await page.evaluate(() => document.querySelector('#fde-proof > .section__inner > details.srv-reveal')?.open === true);
-          await page.click('#fde-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn');
-          if (!proofMoreOpen) cellErrors.push('FDE proof <details> disclosure toggle failed');
+          await page.click(`${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
+          const proofMoreOpen = await page.evaluate((sel) => document.querySelector(sel)?.open === true, `${pfx}-proof > .section__inner > details.srv-reveal`);
+          await page.click(`${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
+          if (!proofMoreOpen) cellErrors.push(`${srvCfg.label} proof <details> disclosure toggle failed`);
 
           if (mode.width < 768) {
-            await page.click('#fde-proof .srv-proof-dot:nth-child(3)');
-            const dotSwitched = await page.evaluate(() => (
-              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.classList.contains('is-active') &&
-              document.querySelector('#fde-proof .srv-proof-dot:nth-child(3)')?.getAttribute('aria-selected') === 'true'
-            ));
-            await page.click('#fde-proof .srv-proof-dot:first-child');
-            await page.evaluate(() => {
-              const t = document.querySelector('#fde-proof [data-srv-proof-track]');
+            await page.click(`${pfx}-proof .srv-proof-dot:nth-child(3)`);
+            const dotSwitched = await page.evaluate((sel) => (
+              document.querySelector(sel)?.classList.contains('is-active') &&
+              document.querySelector(sel)?.getAttribute('aria-selected') === 'true'
+            ), `${pfx}-proof .srv-proof-dot:nth-child(3)`);
+            await page.click(`${pfx}-proof .srv-proof-dot:first-child`);
+            await page.evaluate((sel) => {
+              const t = document.querySelector(sel);
               if (t) t.scrollTo({ left: 0, behavior: 'instant' });
-            });
-            if (!dotSwitched) cellErrors.push('FDE Proof mobile swipe dot switch failed');
+            }, `${pfx}-proof [data-srv-proof-track]`);
+            if (!dotSwitched) cellErrors.push(`${srvCfg.label} Proof mobile swipe dot switch failed`);
           }
 
           // Collapsed FAQ toggle on item 1
-          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
-          const firstOpened = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === true);
-          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
-          const firstClosed = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === false);
+          await page.click(`${pfx}-faq .srv-faq__item:first-of-type summary.srv-faq__q`);
+          const firstOpened = await page.evaluate((sel) => document.querySelectorAll(sel)[0]?.open === true, `${pfx}-faq .srv-faq__item`);
+          await page.click(`${pfx}-faq .srv-faq__item:first-of-type summary.srv-faq__q`);
+          const firstClosed = await page.evaluate((sel) => document.querySelectorAll(sel)[0]?.open === false, `${pfx}-faq .srv-faq__item`);
           if (!firstOpened || !firstClosed) {
-            cellErrors.push(`FDE <details> FAQ toggle failed: opened=${firstOpened} closed=${firstClosed}`);
+            cellErrors.push(`${srvCfg.label} <details> FAQ toggle failed: opened=${firstOpened} closed=${firstClosed}`);
           }
 
           await page.evaluate(() => {
@@ -996,10 +1036,10 @@ async function main() {
           await page.waitForTimeout(300);
 
           if (screenshots === 'all') {
-            await page.locator('#fde-pain .srv-story').screenshot({ path: path.join(outDir, `fde-storyboard-${mode.name}.png`) });
-            await page.locator('#fde-model .srv-relay').screenshot({ path: path.join(outDir, `fde-relay-${mode.name}.png`) });
-            await page.locator('#fde-proof .srv-proof-reel').screenshot({ path: path.join(outDir, `fde-proof-${mode.name}.png`) });
-            await page.locator('#fde-cta .srv-close-card').screenshot({ path: path.join(outDir, `fde-close-${mode.name}.png`) });
+            await page.locator(`${pfx}-pain .srv-story`).screenshot({ path: path.join(outDir, `${srvCfg.slug}-storyboard-${mode.name}.png`) });
+            await page.locator(`${pfx}-model .srv-relay`).screenshot({ path: path.join(outDir, `${srvCfg.slug}-relay-${mode.name}.png`) });
+            await page.locator(`${pfx}-proof .srv-proof-reel`).screenshot({ path: path.join(outDir, `${srvCfg.slug}-proof-${mode.name}.png`) });
+            await page.locator(`${pfx}-cta .srv-close-card`).screenshot({ path: path.join(outDir, `${srvCfg.slug}-close-${mode.name}.png`) });
           }
 
           await page.evaluate(() => {
@@ -1218,7 +1258,7 @@ async function main() {
         } else if (screenshots === 'all') {
           const slug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '_');
           await page.screenshot({ path: path.join(outDir, `${slug}-${mode.name}.png`), fullPage: false });
-          if (route === '/services/forward-deployed-engineer/') {
+          if (SERVICE_ROUTES[route]) {
             await page.screenshot({ path: path.join(outDir, `${slug}-${mode.name}-full.png`), fullPage: true });
           }
         }
@@ -1325,34 +1365,40 @@ async function main() {
       await ctx.close();
     }
 
-    // 5. Reduced-motion check on /services/forward-deployed-engineer/
+    // 5. Reduced-motion check across all Services routes
     {
       const rmCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      const rmPage = await rmCtx.newPage();
-      await rmPage.goto(`${baseUrl}/services/forward-deployed-engineer/`, { waitUntil: 'networkidle' });
-      await rmPage.waitForTimeout(150);
-      const rmAnims = await rmPage.evaluate(() =>
-        document.getAnimations().filter((a) => a instanceof CSSAnimation && a.playState === 'running').length
-      );
-      if (rmAnims !== 0) {
-        failures.push(`FDE prefers-reduced-motion running CSSAnimation count ${rmAnims} !== 0`);
+      for (const [srvRoute, srvCfg] of Object.entries(SERVICE_ROUTES)) {
+        const rmPage = await rmCtx.newPage();
+        await rmPage.goto(`${baseUrl}${srvRoute}`, { waitUntil: 'networkidle' });
+        await rmPage.waitForTimeout(150);
+        const rmAnims = await rmPage.evaluate(() =>
+          document.getAnimations().filter((a) => a instanceof CSSAnimation && a.playState === 'running').length
+        );
+        if (rmAnims !== 0) {
+          failures.push(`${srvCfg.label} prefers-reduced-motion running CSSAnimation count ${rmAnims} !== 0`);
+        }
+        await rmPage.close();
       }
       await rmCtx.close();
     }
 
-    // 6. FDE Hero focal CTA-D click-through -> /contact/?service=fde
+    // 6. Services Hero focal CTA-D click-through -> /contact/?service=<track>
     {
       const navCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      const navPage = await navCtx.newPage();
-      await navPage.goto(`${baseUrl}/services/forward-deployed-engineer/`, { waitUntil: 'networkidle' });
-      await Promise.all([
-        navPage.waitForURL('**/contact/?service=fde', { timeout: 5000 }),
-        navPage.click('#fde-hero a.capsule-cta--focal'),
-      ]);
-      await navPage.waitForLoadState('networkidle');
-      const selected = await navPage.evaluate(() => document.getElementById('engagementType')?.value || '');
-      if (selected !== 'fde') {
-        failures.push(`FDE hero CTA click-through #engagementType mismatch: "${selected}"`);
+      for (const [srvRoute, srvCfg] of Object.entries(SERVICE_ROUTES)) {
+        const navPage = await navCtx.newPage();
+        await navPage.goto(`${baseUrl}${srvRoute}`, { waitUntil: 'networkidle' });
+        await Promise.all([
+          navPage.waitForURL(`**/contact/?service=${srvCfg.serviceParam}`, { timeout: 5000 }),
+          navPage.click(`#${srvCfg.prefix}-hero a.capsule-cta--focal`),
+        ]);
+        await navPage.waitForLoadState('networkidle');
+        const selected = await navPage.evaluate(() => document.getElementById('engagementType')?.value || '');
+        if (selected !== srvCfg.serviceParam) {
+          failures.push(`${srvCfg.label} hero CTA click-through #engagementType mismatch: "${selected}"`);
+        }
+        await navPage.close();
       }
       await navCtx.close();
     }

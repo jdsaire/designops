@@ -26,6 +26,7 @@ PAGES = {
     'feedback': ('feedback/index.html', G, ['feedback/i18n/feedback.{lc}.json']),
     'design-system': ('design-system/index.html', G + ['assets/i18n/briefs/net.{lc}.json'], ['design-system/i18n/design-system.{lc}.json']),
     'svc-fde': ('services/forward-deployed-engineer/index.html', G, ['services/forward-deployed-engineer/i18n/fde.{lc}.json']),
+    'svc-web': ('services/ai-web-architect/index.html', G, ['services/ai-web-architect/i18n/web-architect.{lc}.json']),
 }
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 find = {'parity': [], 'missing': [], 'shadow': [], 'fallback': []}

@@ -19,6 +19,7 @@ PAGES = {
     'feedback': ('feedback/index.html', 'feedback/i18n/feedback'),
     'design-system': ('design-system/index.html', 'design-system/i18n/design-system'),
     'svc-fde': ('services/forward-deployed-engineer/index.html', 'services/forward-deployed-engineer/i18n/fde'),
+    'svc-web': ('services/ai-web-architect/index.html', 'services/ai-web-architect/i18n/web-architect'),
 }
 ATTR = re.compile(r'data-i18n(?:-html|-aria|-alt|-placeholder|-title|-content)?="([^"]+)"')
 
