@@ -7,6 +7,8 @@
 :root {
   --srv-radius: 0px;
   --srv-radius-lg: 0px;
+  --srv-panel-w: min(430px, 36vw);
+  --srv-panel-shadow: rgba(0, 0, 0, 0.28);
   --srv-card-bg: #07070A;
   --srv-card-hover: #0F0F15;
   --srv-card-border: rgba(255, 255, 255, 0.16);
@@ -19,6 +21,7 @@
 }
 
 html[data-theme="light"] {
+  --srv-panel-shadow: rgba(10, 10, 18, 0.10);
   --srv-card-bg: #FAFAFC;
   --srv-card-hover: #F5F2FA;
   --srv-card-border: rgba(10, 10, 18, 0.18);
@@ -430,7 +433,7 @@ html[data-theme="light"] .srv-section.section--alt {
 .srv-section .section__headline {
   font-weight: var(--fw-semibold);
   letter-spacing: -0.030em;
-  max-width: 24ch;
+  max-width: 26ch;
 }
 .srv-section .section__lede {
   max-width: 44rem;
@@ -456,7 +459,7 @@ html[data-theme="light"] .srv-section.section--alt {
   border: 0;
 }
 
-/* Minimal Work Brief 03 progressive disclosure (⊕ / ⊖) */
+/* Minimal Work Brief 03 progressive disclosure (⊕ / ⊖: inline <=1023px / right panel >=1024px) */
 .srv-reveal {
   margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
 }
@@ -484,7 +487,8 @@ html[data-theme="light"] .srv-section.section--alt {
   line-height: 1;
   color: var(--color-brand-purple);
 }
-.srv-reveal[open] > .srv-reveal__btn::before {
+.srv-reveal[open] > .srv-reveal__btn::before,
+.srv-reveal.is-panel-open > .srv-reveal__btn::before {
   content: "\2296";
 }
 .srv-reveal__btn:hover,
@@ -506,6 +510,14 @@ html[data-theme="light"] .srv-section.section--alt {
   font-weight: var(--fw-regular);
   line-height: 1.62;
   color: var(--color-text-muted);
+  margin-bottom: 0.7rem;
+}
+.srv-reveal__body p:last-child {
+  margin-bottom: 0;
+}
+.srv-reveal__body strong {
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand-white);
 }
 .srv-reveals-row {
   margin-top: clamp(1rem, 2vw, 1.4rem);
@@ -522,53 +534,106 @@ html[data-theme="light"] .srv-section.section--alt {
   margin-top: 0.35rem;
 }
 
-/* ---- 2. Interactive 3-Scene Storytelling Storyboard (Trimmed 0px Architectural Frame) ---- */
-.srv-recruiter-cue {
-  margin-top: 1.35rem;
-  padding: 0.75rem 1.1rem;
+/* Desktop right-side panel (Work Brief 03 Act 01 non-blocking drawer >=1024px) */
+.srv-panel {
+  position: fixed;
+  top: calc(var(--nav-height) + 3px);
+  right: 0;
+  bottom: 0;
+  width: var(--srv-panel-w);
+  z-index: 70;
+  background: var(--surface-sunken);
+  border-left: 1px solid var(--color-border-soft);
   border-radius: 0;
-  background: var(--srv-purple-soft);
-  border: 1px solid var(--srv-purple-line);
-  border-left: 3px solid var(--color-brand-purple);
+  box-shadow: -12px 0 36px var(--srv-panel-shadow);
+  padding: 1.5rem 1.6rem 2rem;
+  overflow-y: auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1.15rem;
+  transform: translateX(102%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 320ms var(--ease-decelerate),
+              top 220ms var(--ease-standard),
+              visibility 0s linear 320ms;
+}
+.srv-panel.is-open {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 320ms var(--ease-decelerate),
+              top 220ms var(--ease-standard),
+              visibility 0s;
+}
+html.srv-nav-off .srv-panel {
+  top: 3px;
+}
+.srv-panel__head {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1.25rem;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-border-faint);
+  padding-bottom: 0.9rem;
 }
-.srv-recruiter-cue__group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-}
-.srv-recruiter-cue__badge {
-  padding: 0.22rem 0.58rem;
-  border-radius: 9999px;
-  background: var(--color-brand-purple);
-  color: var(--color-on-brand);
-  font-size: 0.65rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
+.srv-panel__title {
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--color-brand-purple);
+  line-height: 1.35;
 }
-.srv-recruiter-cue__text {
-  font-size: 0.88rem;
-  font-weight: var(--fw-medium);
+.srv-panel__close {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0;
+  border: 1px solid var(--color-border-soft);
+  background: transparent;
   color: var(--color-brand-white);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color var(--duration-ui) var(--ease-standard),
+              color var(--duration-ui) var(--ease-standard);
 }
-.srv-recruiter-cue__link {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.84rem;
-  font-weight: var(--fw-bold);
-  color: var(--color-purple-light);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.srv-panel__close:hover,
+.srv-panel__close:focus-visible {
+  border-color: var(--color-brand-purple);
+  color: var(--color-brand-purple);
+}
+.srv-panel__close:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+.srv-panel__slot .srv-reveal__body {
+  border-left: 0;
+  padding: 0;
+  margin-top: 0;
+  max-width: none;
+}
+@media (min-width: 1024px) {
+  .srv-panel__slot .srv-reveal__body p {
+    font-size: clamp(1.12rem, 1.35vw, 1.35rem);
+    line-height: 1.48;
+    font-weight: var(--fw-light);
+    color: var(--color-brand-white);
+  }
+  .srv-panel__slot .srv-reveal__body strong {
+    font-weight: var(--fw-semibold);
+    color: var(--color-brand-white);
+  }
+}
+@media (max-width: 1023px) {
+  .srv-panel {
+    display: none;
+  }
 }
 
+/* ---- 2. Interactive 3-Scene Storytelling Storyboard (Trimmed 0px Architectural Frame) ---- */
 .srv-story {
   margin-top: clamp(1.35rem, 2.8vw, 2rem);
   border-radius: 0;
@@ -1306,6 +1371,8 @@ html[data-theme="light"] .srv-close-card {
   .srv-hero__card,
   .srv-kpi,
   .srv-reveal__btn,
+  .srv-panel,
+  .srv-panel__close,
   .srv-story__tab,
   .srv-icon-btn,
   .srv-relay-node .relay__node,

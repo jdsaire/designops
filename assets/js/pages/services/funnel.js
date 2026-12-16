@@ -1,9 +1,10 @@
 /* pages/services/funnel.js — Shared interactive conversion funnel runtime for /services/<track>/ subpages.
-   Wires three progressive-disclosure organisms without framework dependencies:
+   Wires four progressive-disclosure organisms without framework dependencies:
    1) nav[data-srv-funnel]: sticky funnel rail with desktop scrollspy, mobile <select> picker synced on i18n:changed,
       2px funnel progress fill, navbar hide-offset mirroring (html.srv-nav-off), and auto-fold at [data-srv-funnel-end].
    2) [data-srv-story]: interactive 3-scene storytelling storyboard (tabs, clickable scene cards, prev/next, keyboard).
-   3) [data-srv-relay]: interactive 4-stage delivery relay stepper (clickable numbered nodes, track fill, next-stage CTA). */
+   3) [data-srv-relay]: interactive 4-stage delivery relay stepper (clickable numbered nodes, track fill, next-stage CTA).
+   4) main details.srv-reveal: inline accordion <=1023px / Brief 03 Act 01 non-blocking right panel >=1024px. */
 
 export function init() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,6 +12,7 @@ export function init() {
   initStoryboards();
   initRelays();
   initProofReels(reduce);
+  initRevealPanels();
 }
 
 function initStickyFunnel(reduce) {
@@ -329,4 +331,120 @@ function initProofReels(reduce) {
       });
     });
   });
+}
+
+function initRevealPanels() {
+  const reveals = [...document.querySelectorAll('main details.srv-reveal')];
+  if (!reveals.length || document.getElementById('srvPanel')) return;
+
+  const panel = document.createElement('aside');
+  panel.className = 'srv-panel';
+  panel.id = 'srvPanel';
+  panel.setAttribute('role', 'complementary');
+  panel.setAttribute('aria-label', 'Detail panel');
+  panel.setAttribute('aria-hidden', 'true');
+  panel.innerHTML =
+    '<div class="srv-panel__head">' +
+      '<span class="srv-panel__title" id="srvPanelTitle"></span>' +
+      '<button type="button" class="srv-panel__close" id="srvPanelClose" aria-label="Close detail panel">&#x2715;</button>' +
+    '</div>' +
+    '<div class="srv-panel__slot" id="srvPanelSlot"></div>';
+  document.body.appendChild(panel);
+
+  const panelSlot = panel.querySelector('#srvPanelSlot');
+  const panelTitle = panel.querySelector('#srvPanelTitle');
+  const panelClose = panel.querySelector('#srvPanelClose');
+  const mqDesktop = window.matchMedia('(min-width: 1024px)');
+
+  let panelHome = null;
+  let activeDetails = null;
+  let activeSummary = null;
+
+  function syncLabels() {
+    const lang = (document.documentElement.dataset.lang || document.documentElement.lang || '').toUpperCase();
+    const isEs = lang.startsWith('ES');
+    panel.setAttribute('aria-label', isEs ? 'Panel de detalle' : 'Detail panel');
+    panelClose.setAttribute('aria-label', isEs ? 'Cerrar panel de detalle' : 'Close detail panel');
+    if (activeSummary) panelTitle.textContent = activeSummary.textContent.trim();
+  }
+
+  function closePanel(restoreFocus = false) {
+    if (panelHome && panelSlot.firstElementChild) {
+      const movedBody = panelSlot.firstElementChild;
+      panelHome.replaceWith(movedBody);
+      panelHome = null;
+    }
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (activeDetails) activeDetails.classList.remove('is-panel-open');
+    if (activeSummary) {
+      activeSummary.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && typeof activeSummary.focus === 'function') {
+        activeSummary.focus({ preventScroll: true });
+      }
+    }
+    activeDetails = null;
+    activeSummary = null;
+  }
+
+  reveals.forEach((details) => {
+    const summary = details.querySelector('summary.srv-reveal__btn');
+    const body = details.querySelector('.srv-reveal__body');
+    if (!summary || !body) return;
+
+    summary.setAttribute('aria-expanded', String(details.open));
+
+    details.addEventListener('toggle', () => {
+      if (!mqDesktop.matches) {
+        summary.setAttribute('aria-expanded', String(details.open));
+      }
+    });
+
+    summary.addEventListener('click', (e) => {
+      if (!mqDesktop.matches) return;
+      e.preventDefault();
+      if (activeDetails === details) {
+        closePanel(true);
+        return;
+      }
+      closePanel(false);
+      details.open = false;
+      panelHome = document.createComment('srv-panel-home');
+      body.replaceWith(panelHome);
+      panelSlot.replaceChildren(body);
+      panelTitle.textContent = summary.textContent.trim();
+      details.classList.add('is-panel-open');
+      summary.setAttribute('aria-expanded', 'true');
+      activeDetails = details;
+      activeSummary = summary;
+      panel.classList.add('is-open');
+      panel.setAttribute('aria-hidden', 'false');
+      panelClose.focus({ preventScroll: true });
+    });
+  });
+
+  panelClose.addEventListener('click', () => closePanel(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) closePanel(true);
+  });
+  document.addEventListener('click', (e) => {
+    if (!panel.classList.contains('is-open')) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (panel.contains(t)) return;
+    if (t.closest('a, button, summary, input, select, textarea, label, [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])')) return;
+    if (window.getSelection && window.getSelection().toString()) return;
+    closePanel(false);
+  });
+  mqDesktop.addEventListener('change', () => {
+    closePanel(false);
+    reveals.forEach((d) => {
+      d.open = false;
+      d.classList.remove('is-panel-open');
+      d.querySelector('summary.srv-reveal__btn')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  syncLabels();
+  document.addEventListener('i18n:changed', syncLabels);
 }

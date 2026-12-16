@@ -828,7 +828,7 @@ async function main() {
             const smallVisible = [];
             if (width < 768) {
               document.querySelectorAll(
-                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q, main .srv-recruiter-cue__link',
+                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q',
               ).forEach((el) => {
                 if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
                 const r = el.getBoundingClientRect();
@@ -837,6 +837,16 @@ async function main() {
                 }
               });
             }
+            const cueBannerCount = document.querySelectorAll('.srv-recruiter-cue').length;
+            const tallDesktopHeadlines = width >= 1024
+              ? [...document.querySelectorAll('main .srv-section .section__headline')]
+                .filter((el) => {
+                  const cs = getComputedStyle(el);
+                  const lh = parseFloat(cs.lineHeight || '0') || parseFloat(cs.fontSize || '32') * 1.1;
+                  return el.getBoundingClientRect().height > lh * 2.25;
+                })
+                .map((el) => el.textContent.trim())
+              : [];
             const frameRadii = [
               document.querySelector('.srv-hero__card'),
               document.querySelector('.srv-kpi'),
@@ -932,6 +942,8 @@ async function main() {
                 focalMid?.getAttribute('href')?.endsWith(suffix) &&
                 focalClose?.getAttribute('href')?.endsWith(suffix),
               smallVisible,
+              cueBannerCount,
+              tallDesktopHeadlines,
               ldErr,
               ldTypes,
               faqCount: domFaq.length,
@@ -959,6 +971,9 @@ async function main() {
           if (srvCheck.ctaCount < 12 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
             cellErrors.push(`${srvTrack.tag} CTA-D/touch-target check failed: ${JSON.stringify(srvCheck)}`);
           }
+          if (srvCheck.cueBannerCount !== 0 || srvCheck.tallDesktopHeadlines.length) {
+            cellErrors.push(`${srvTrack.tag} cue/headline standard failed: cue=${srvCheck.cueBannerCount} tall=${JSON.stringify(srvCheck.tallDesktopHeadlines)}`);
+          }
           const reqTypes = ['Person', 'WebSite', 'BreadcrumbList', 'Service', 'WebPage', 'FAQPage'];
           const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog'];
           if (
@@ -983,7 +998,7 @@ async function main() {
           await page.click('[data-srv-story] [data-story-tab="0"]');
           if (!storySwitched) cellErrors.push(`${srvTrack.tag} Storyboard interactive tab switch failed`);
 
-          // Interactive 4-stage Brief 03 Relay & minimal reveal toggle
+          // Interactive 4-stage Brief 03 Relay & responsive disclosure behavior
           await page.click('[data-srv-relay] [data-relay-tab="2"]');
           await page.click('[data-srv-relay] [data-relay-tab="3"]');
           const relaySwitchedTo3 = await page.evaluate(() => {
@@ -1007,18 +1022,86 @@ async function main() {
               document.querySelector('[data-srv-relay] [data-relay-panel="0"]')?.classList.contains('is-active')
             );
           });
-          await page.click(`#${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
-          const boundaryOpen = await page.evaluate((p) => document.querySelector(`#${p}-model .srv-reveals-row .srv-reveal:first-of-type`)?.open === true, pfx);
-          await page.click(`#${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
-          if (!relaySwitchedTo3 || !relayResetTo0 || !boundaryOpen) {
-            cellErrors.push(`${srvTrack.tag} Relay or reveal toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0} reveal=${boundaryOpen}`);
+          if (!relaySwitchedTo3 || !relayResetTo0) {
+            cellErrors.push(`${srvTrack.tag} Relay stage toggle failed: to3=${relaySwitchedTo3} reset0=${relayResetTo0}`);
           }
 
-          // Proof disclosure toggle + mobile swipe dots check
-          await page.click(`#${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
-          const proofMoreOpen = await page.evaluate((p) => document.querySelector(`#${p}-proof > .section__inner > details.srv-reveal`)?.open === true, pfx);
-          await page.click(`#${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
-          if (!proofMoreOpen) cellErrors.push(`${srvTrack.tag} proof <details> disclosure toggle failed`);
+          if (mode.width >= 1024) {
+            await page.click(`#${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
+            await page.waitForTimeout(360);
+            const panelState = await page.evaluate((p) => {
+              const panel = document.getElementById('srvPanel');
+              const closeBtn = document.getElementById('srvPanelClose');
+              const title = document.getElementById('srvPanelTitle');
+              const slot = document.getElementById('srvPanelSlot');
+              const det = document.querySelector(`#${p}-model .srv-reveals-row .srv-reveal:first-of-type`);
+              return {
+                open: Boolean(panel && panel.classList.contains('is-open') && panel.getAttribute('aria-hidden') === 'false'),
+                detClosed: Boolean(det && det.open === false && det.classList.contains('is-panel-open')),
+                hasBodyStrong: Boolean(slot && slot.querySelector('.srv-reveal__body strong') && title?.textContent?.trim()),
+                radiusZero: Boolean(
+                  panel && closeBtn &&
+                  parseFloat(getComputedStyle(panel).borderRadius || '0') === 0 &&
+                  parseFloat(getComputedStyle(closeBtn).borderRadius || '0') === 0
+                ),
+                noOverflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
+              };
+            }, pfx);
+            if (!panelState.open || !panelState.detClosed || !panelState.hasBodyStrong || !panelState.radiusZero || !panelState.noOverflow) {
+              cellErrors.push(`${srvTrack.tag} Desktop right panel open state invalid: ${JSON.stringify(panelState)}`);
+            }
+            if (screenshots === 'all') {
+              await page.screenshot({ path: path.join(outDir, `${srvTrack.shotPrefix}-panel-${mode.name}.png`), fullPage: false });
+            }
+            await page.click(`#${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
+            const swapped = await page.evaluate((p) => {
+              const panel = document.getElementById('srvPanel');
+              const modelDet = document.querySelector(`#${p}-model .srv-reveals-row .srv-reveal:first-of-type`);
+              const proofDet = document.querySelector(`#${p}-proof > .section__inner > details.srv-reveal`);
+              return Boolean(
+                panel && panel.classList.contains('is-open') &&
+                modelDet && !modelDet.classList.contains('is-panel-open') && modelDet.querySelector('.srv-reveal__body') &&
+                proofDet && proofDet.classList.contains('is-panel-open') && proofDet.open === false
+              );
+            }, pfx);
+            await page.click('#srvPanelClose');
+            const closedByBtn = await page.evaluate((p) => {
+              const panel = document.getElementById('srvPanel');
+              const proofDet = document.querySelector(`#${p}-proof > .section__inner > details.srv-reveal`);
+              return Boolean(
+                panel && !panel.classList.contains('is-open') && panel.getAttribute('aria-hidden') === 'true' &&
+                proofDet && !proofDet.classList.contains('is-panel-open') && proofDet.querySelector('.srv-reveal__body')
+              );
+            }, pfx);
+            await page.click(`#${pfx}-pain details.srv-reveal summary.srv-reveal__btn`);
+            await page.keyboard.press('Escape');
+            const closedByEsc = await page.evaluate(() => !document.getElementById('srvPanel')?.classList.contains('is-open'));
+            await page.click(`#${pfx}-pain details.srv-reveal summary.srv-reveal__btn`);
+            await page.evaluate((p) => {
+              document.querySelector(`#${p}-pain .section__headline`)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+            }, pfx);
+            await page.mouse.click(24, Math.round(mode.height * 0.5));
+            const closedByOutside = await page.evaluate(() => !document.getElementById('srvPanel')?.classList.contains('is-open'));
+            if (!swapped || !closedByBtn || !closedByEsc || !closedByOutside) {
+              cellErrors.push(`${srvTrack.tag} Desktop right panel swap/dismiss failed: swapped=${swapped} btn=${closedByBtn} esc=${closedByEsc} out=${closedByOutside}`);
+            }
+          } else {
+            await page.click(`#${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
+            const boundaryOpen = await page.evaluate((p) => (
+              document.querySelector(`#${p}-model .srv-reveals-row .srv-reveal:first-of-type`)?.open === true &&
+              !document.getElementById('srvPanel')?.classList.contains('is-open')
+            ), pfx);
+            await page.click(`#${pfx}-model .srv-reveals-row .srv-reveal:first-of-type summary.srv-reveal__btn`);
+            await page.click(`#${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
+            const proofMoreOpen = await page.evaluate((p) => (
+              document.querySelector(`#${p}-proof > .section__inner > details.srv-reveal`)?.open === true &&
+              !document.getElementById('srvPanel')?.classList.contains('is-open')
+            ), pfx);
+            await page.click(`#${pfx}-proof > .section__inner > details.srv-reveal > summary.srv-reveal__btn`);
+            if (!boundaryOpen || !proofMoreOpen) {
+              cellErrors.push(`${srvTrack.tag} Mobile inline <details> reveal toggle failed: boundary=${boundaryOpen} proof=${proofMoreOpen}`);
+            }
+          }
 
           if (mode.width < 768) {
             await page.click(`#${pfx}-proof .srv-proof-dot:nth-child(3)`);
