@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.8.0 · Shared Services chassis & Forward Deployed Engineer (`/services/forward-deployed-engineer/`) | [`Plan-v180-ServicesChassisFde.md`](Plan-v180-ServicesChassisFde.md) |
 | v1.7.2 · Subpage `CTA-D` rollout (`#101`) & Contact inquiry alignment (`#99`) | [`Plan-v172-SubpagesCtaContact.md`](Plan-v172-SubpagesCtaContact.md) |
 | v1.7.1 · Main internal CTA overhaul (`#103`), single-family Archivo & Hero stage polish | [`Plan-v171-MainCtaHeroSpec.md`](Plan-v171-MainCtaHeroSpec.md) |
 | v1.7.0 · Main cut-line architecture, global 3-dropdown chrome & imagery batch 2 | [`Plan-v170-MainCutLine.md`](Plan-v170-MainCutLine.md) |
