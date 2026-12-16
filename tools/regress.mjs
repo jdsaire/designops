@@ -151,14 +151,14 @@ const EXPECTED_FDE_HEAD = {
 
 const EXPECTED_EDU_HEAD = {
   EN: {
-    title: 'AI Educator & University Courses · Juan Diego Saire',
-    desc: 'Practical university courses and executive programs in AI workflows and UX systems, built on six years of lecturing to 1,200+ students and 29 UX teams.',
-    ogDesc: 'Customizable AI workflows and UX systems courses for universities and non-MBA executive programs, grounded in six years of lecturing and live lab builds.',
+    title: 'AI Educator: Brand to Code Courses · Juan Diego Saire',
+    desc: 'University courses and non-MBA programs taking From Brand to Code specs, UX, growth, and GEO into the classroom, backed by 1,200+ students and 29 UX teams.',
+    ogDesc: 'From Brand to Code in class: customizable university and non-MBA courses uniting specs, UX, code, marketing, growth, and GEO, backed by 6 years lecturing.',
   },
   ES: {
-    title: 'Docente en IA y Programas Ejecutivos · Juan Diego Saire',
-    desc: 'Cursos universitarios y programas ejecutivos en flujos de IA y sistemas UX, con seis años de docencia a más de 1,200 estudiantes y 29 equipos de UX.',
-    ogDesc: 'Cursos adaptables en flujos de IA y sistemas UX para universidades y programas ejecutivos (no MBA), con seis años de docencia y práctica viva de laboratorio.',
+    title: 'Cursos de IA: Marca a Código · Juan Diego Saire',
+    desc: 'Cursos universitarios y programas no MBA que llevan marca a código, UX, marketing, growth y GEO al aula, respaldados por 1,200+ alumnos y 29 equipos UX.',
+    ogDesc: 'De marca a código en el aula: cursos universitarios y programas no MBA que unen especificaciones, UX, código, growth y visibilidad GEO, con 6 años en aulas.',
   },
 };
 
