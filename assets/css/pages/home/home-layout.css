@@ -129,6 +129,10 @@ html[data-theme="light"] .work-masonry-card {
   opacity: 1;
 }
 
+.work-masonry-card--video .work-masonry-card__img {
+  object-position: 50% 55%;
+}
+
 .work-masonry-card--video:hover .work-masonry-card__img,
 .work-masonry-card--video:focus-within .work-masonry-card__img {
   transform: scale(1);

@@ -19,15 +19,12 @@ function init() {
 
   syncCardMotionUI();
 
-  /* ── 1b. Card 01 Video Preview Controller (Desktop Hover · Mobile Autoplay) ── */
+  /* ── 1b. Card 01 Video Preview Controller (Viewport Autoplay · Reduced-Motion Safe) ── */
   const videoCard = document.querySelector('.work-masonry-card--video');
   const videoEl = videoCard ? videoCard.querySelector('[data-card-video]') : null;
   const videoBtn = videoCard ? videoCard.querySelector('[data-card-video-toggle]') : null;
   let videoPauseLabel = 'Pause AccreditaPass preview video';
   let videoPlayLabel = 'Play AccreditaPass preview video';
-  const mqDesktopHover = window.matchMedia
-    ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)')
-    : { matches: false };
   let userPausedVideo = reducedMotion;
   let videoPlaying = false;
   let videoInView = false;
@@ -87,29 +84,14 @@ function init() {
         (entries) => {
           entries.forEach((entry) => {
             videoInView = entry.isIntersecting;
-            if (mqDesktopHover.matches) return;
             if (videoInView && !reducedMotion && !userPausedVideo) startVideo();
             else if (!videoInView) stopVideo();
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0.25 }
       );
       playObserver.observe(videoCard);
     }
-
-    videoCard.addEventListener('mouseenter', () => {
-      if (mqDesktopHover.matches && !reducedMotion && !userPausedVideo) startVideo();
-    });
-    videoCard.addEventListener('mouseleave', () => {
-      if (mqDesktopHover.matches && !videoCard.contains(document.activeElement)) stopVideo();
-      else if (mqDesktopHover.matches) stopVideo();
-    });
-    videoCard.addEventListener('focusin', () => {
-      if (mqDesktopHover.matches && !reducedMotion && !userPausedVideo) startVideo();
-    });
-    videoCard.addEventListener('focusout', (e) => {
-      if (mqDesktopHover.matches && (!e.relatedTarget || !videoCard.contains(e.relatedTarget))) stopVideo();
-    });
 
     if (videoBtn) {
       videoBtn.addEventListener('click', (e) => {

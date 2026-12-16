@@ -4,4 +4,4 @@ Web-optimized silent preview videos used by interactive portfolio cards. Kept ou
 
 | File | Specs | Role |
 |---|---|---|
-| `work-01-sports.mp4` | `720×1280` · 8.04 s · H.264 `yuv420p` · silent · `+faststart` (~966 KB) | Main `#work` Card 01 (`AccreditaPass`) hover/viewport preview loop paired with [`../img/work/work-01-sports-800.webp`](../img/work/work-01-sports-800.webp) |
+| `work-01-sports.mp4` | `720×1280` · 8.04 s · H.264 `yuv420p` · silent · `+faststart` (~966 KB) | Main `#work` Card 01 (`AccreditaPass`) viewport autoplay preview loop paired with frame-1-matched [`../img/work/work-01-sports-800.webp`](../img/work/work-01-sports-800.webp) |
