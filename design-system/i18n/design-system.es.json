@@ -1,4 +1,7 @@
 {
+  "page_title": "Design System · JD·SAIRE AI Lab | Tokens y WCAG",
+  "page_description": "Revise el Design System de jdsaire.com: tokens de 0px, tipografía Archivo, temas oscuro y claro, y reglas WCAG AA que gobiernan todo el AI Lab.",
+  "og_description": "El sistema vivo detrás de jdsaire.com mostrado con sus propias piezas: tokens de 0px, escala Archivo, dos temas y reglas WCAG AA.",
   "ds_arc_label": "Los tokens",
   "ds_arc_pre": "DESIGN",
   "ds_arc_k": "SYSTEM",

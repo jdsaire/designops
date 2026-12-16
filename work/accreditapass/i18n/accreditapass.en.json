@@ -1,4 +1,7 @@
 {
+  "page_title": "World Cup 2026 Press Pass App · Juan Diego Saire",
+  "page_description": "AccreditaPass case study: simulated World Cup 2026 press accreditation app in Blazor and .NET tracking journalist access across 3 countries and 16 stadiums.",
+  "og_description": "AccreditaPass tells reporters covering the 2026 World Cup what their press pass allows across 16 stadiums before security turns them away.",
   "hero_title": "The World Cup like never before",
   "hero_deck": "My app guides press teams in their journey across the tournament.",
   "hero_role1": "<b>Roles</b> — UX researcher · Product designer · Front-end developer",

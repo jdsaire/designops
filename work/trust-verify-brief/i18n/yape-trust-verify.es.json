@@ -1,4 +1,7 @@
 {
+  "page_title": "App para verificar pagos móviles · Juan Diego Saire",
+  "page_description": "Caso Trust & Verify: app simulada en React y TypeScript para comprobar pagos con Yape frente a capturas falsas en comercios del Perú.",
+  "og_description": "App simulada para comercios que comprueba si un pago móvil es genuino frente a capturas falsas antes de entregar la mercadería.",
   "hero_title": "Combate de pagos fraudulentos",
   "hero_lede": "Mi app verifica que un pago de Yape en la pantalla del cliente sea real.",
   "hero_role1": "<b>Roles</b> — Product designer · Front-end developer · Tester",
