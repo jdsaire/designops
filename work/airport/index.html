@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-nav-context="brief" data-nav-depth="2">
+<html lang="en" data-lang="EN" data-nav-context="brief" data-nav-depth="2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' 'sha256-f95KkVwOQeleIRBB1YqAS6Zfy31V2pwDihKoUIvkdGs=' 'sha256-iJEGB+1iZ9kwZrnJM0AeUho12hD2vOgGS6ciQvqBy/0=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-6FqXIqtY/jAOrGQRIgDsrJARKqO5GN/k/Ljvf/i/0YM='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
-<title>Paying what was never paid · Juan Diego Saire</title>
-<meta name="description" content="Lima Airport had never charged international transfer passengers a fee. I designed the web channel to collect it and handed it over.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' 'sha256-5dNUN11abPtLdTgBottEvk5Lm3qd+428wTfi0PqnzbE=' 'sha256-KcC+3eCvVfzmVur4QaIO9R2ehK0GW71NJHM/HjZx1uo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-6FqXIqtY/jAOrGQRIgDsrJARKqO5GN/k/Ljvf/i/0YM='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<title data-i18n="page_title">Airport Transfer Payment UX · Juan Diego Saire</title>
+<meta name="description" data-i18n-content="page_description" content="TUUA Transfer case study: UX mockup, PCI DSS scopes, and process blueprint designed at Lima Airport for 130,000+ monthly connecting passengers.">
 <link rel="canonical" href="https://jdsaire.com/work/airport/">
 <meta property="og:url" content="https://jdsaire.com/work/airport/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JD·SAIRE AI Lab">
-<meta property="og:title" content="Paying what was never paid · Juan Diego Saire">
-<meta property="og:description" content="Lima Airport had never charged international transfer passengers a fee. I designed the web channel to collect it and handed it over.">
+<meta property="og:title" data-i18n-content="page_title" content="Airport Transfer Payment UX · Juan Diego Saire">
+<meta property="og:description" data-i18n-content="og_description" content="Lima Airport had never charged connecting passengers a transfer fee. Inside the UX prototype and technical scopes handed over to collect it.">
 <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-06-airport.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta property="og:image:alt" content="JD·SAIRE AI Lab · Work Brief 03: TUUA Transfer, paying what was never paid. AI Product &amp; Experience Engineer.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Paying what was never paid · Juan Diego Saire">
-<meta name="twitter:description" content="Lima Airport had never charged international transfer passengers a fee. I designed the web channel to collect it and handed it over.">
+<meta name="twitter:title" data-i18n-content="page_title" content="Airport Transfer Payment UX · Juan Diego Saire">
+<meta name="twitter:description" data-i18n-content="og_description" content="Lima Airport had never charged connecting passengers a transfer fee. Inside the UX prototype and technical scopes handed over to collect it.">
 <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-06-airport.png?v=2">
 <meta name="twitter:image:alt" content="JD·SAIRE AI Lab · Work Brief 03: TUUA Transfer, paying what was never paid. AI Product &amp; Experience Engineer.">
 <script type="application/ld+json">
@@ -70,6 +70,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="../../assets/fonts/archivo/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="../../assets/img/ai-lab-favicon.svg">
+  <link rel="modulepreload" href="../../assets/js/core/i18n.js">
   <link rel="modulepreload" href="../../assets/js/core/progress.js">
   <link rel="modulepreload" href="../../assets/js/core/decoration.js">
   <link rel="modulepreload" href="../../assets/js/core/navchrome.js">
@@ -79,21 +80,21 @@
   <link rel="modulepreload" href="../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-index.js">
   <script data-p="../../assets/i18n/es.json ../../assets/i18n/briefs/briefs-ui.es.json ../../assets/i18n/briefs/tags.es.json ../../assets/i18n/briefs/net.es.json i18n/airport.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
-<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/net.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.8.3">
-<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.8.3">
+<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/net.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.8.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.8.4">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -1106,16 +1107,16 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="moreH" tabindex="0">
           <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/yape-trust-verify.svg" alt="" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANKING</p><h3 class="dl__title" data-i18n="work_card2_heading">Yape photo says paid. This app checks it's genuine.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: a React and TypeScript app that lets a merchant check a Yape payment is genuine. Built in under a week.</p><a class="dl__cta capsule-cta" href="../trust-verify-brief/"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/yape-trust-verify.svg" alt="Trust &amp; Verify illustration: sending phone transmitting a payment across an arc to a verified merchant phone." data-i18n-alt="work_card2_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANKING</p><h3 class="dl__title" data-i18n="work_card2_heading">Yape photo says paid. This app checks it's genuine.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: a React and TypeScript app that lets a merchant check a Yape payment is genuine. Built in under a week.</p><a class="dl__cta capsule-cta" href="../trust-verify-brief/" aria-label="Inspect Trust &amp; Verify: mobile payment proof verification app brief" data-i18n-aria="work_card2_cta_aria"><span class="capsule-cta__label" data-i18n="work_card2_cta">Trust &amp; Verify: payment check</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/accreditapass.svg" alt="" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card1_label">SPORTS</p><h3 class="dl__title" data-i18n="work_card1_heading">World Cup 2026 press pass: know your access before you arrive.</h3><p class="dl__body" data-i18n="work_card1_body">AccreditaPass: a Blazor and .NET app that tracks the whole journey of journalists across 3 countries and 16 stadiums. Built in five weeks.</p><a class="dl__cta capsule-cta" href="../accreditapass/"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/accreditapass.svg" alt="AccreditaPass illustration: illuminated stadium bowl and pitch beside a press accreditation badge." data-i18n-alt="work_card1_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card1_label">SPORTS</p><h3 class="dl__title" data-i18n="work_card1_heading">World Cup 2026 press pass: know your access before you arrive.</h3><p class="dl__body" data-i18n="work_card1_body">AccreditaPass: a Blazor and .NET app that tracks the whole journey of journalists across 3 countries and 16 stadiums. Built in five weeks.</p><a class="dl__cta capsule-cta" href="../accreditapass/" aria-label="Inspect AccreditaPass: World Cup 2026 press accreditation app brief" data-i18n-aria="work_card1_cta_aria"><span class="capsule-cta__label" data-i18n="work_card1_cta">AccreditaPass: press pass app</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/front-end-evolution.svg" alt="" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card4_label">WEB ARCHITECTURE</p><h3 class="dl__title" data-i18n="work_card4_heading">How I built this website with no coding degree.</h3><p class="dl__body" data-i18n="work_card4_body">DesignOps System: from a single page to a bilingual multi-page site in Vanilla HTML, CSS and JavaScript code. Built in five months.</p><a class="dl__cta capsule-cta" href="../portfolio-evolution/"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/front-end-evolution.svg" alt="Portfolio Evolution illustration: code editor highlighting a flagged line under inspection." data-i18n-alt="work_card4_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card4_label">WEB ARCHITECTURE</p><h3 class="dl__title" data-i18n="work_card4_heading">How I built this website with no coding degree.</h3><p class="dl__body" data-i18n="work_card4_body">DesignOps System: from a single page to a bilingual multi-page site in Vanilla HTML, CSS and JavaScript code. Built in five months.</p><a class="dl__cta capsule-cta" href="../portfolio-evolution/" aria-label="Inspect Portfolio Evolution: bilingual Design System and web architecture brief" data-i18n-aria="work_card4_cta_aria"><span class="capsule-cta__label" data-i18n="work_card4_cta">Portfolio: Design System case</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           </ol>
         </div>
@@ -1185,7 +1186,7 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.3</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.4</span></span>
         <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -1260,76 +1261,7 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
 
 <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
 <script>
-/* ============================================================
-   i18n — CHROME/BODY split, mirrors skeleton convention.
-   CHROME → assets/i18n/{en,es}.json (site chrome, shared)
-   BODY   → this page's own i18n/airport.en.json (page-scoped)
-   EN ships. ES staged — key parity FULL:
-   act1 El Problema · act2 La Reinvención · act3 La Arquitectura ·
-   act4 El Dashboard · act5 La Reflexión
-   ============================================================ */
-/* i18n loader — fetches + merges the shared CHROME dict and the
-   per-page BODY dict at runtime, then applies the same sweep the
-   home engine (assets/js/core/i18n.js) uses. Language persists via
-   localStorage 'jds-lang' (shared with home); default ES sitewide.
-   CHROME → ../../assets/i18n/{lang}.json  (shared, site root)
-   BODY   → i18n/airport.{lang}.json     (page-scoped, colocated) */
-const I18N_BASE = "../../assets/i18n/";
-const BODY_BASE = "i18n/";
-const chromeCache = {}, bodyCache = {};
-function fetchDict(url){
-  return fetch(url)
-    .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
-    .catch(err => { console.warn("i18n fetch failed for " + url + ":", err); return null; });
-}
-/* EN ships alone on this page. The site default is ES, so when the ES body
-   dictionary is absent the loader falls back to the EN one: the body renders
-   in English rather than failing, with no console error and no fabricated
-   translation. Chrome still resolves to ES. REMOVE AT S9. */
-function fetchBody(lc){
-  return fetchDict(BODY_BASE + "airport." + lc + ".json")
-    .then(d => (d || lc === "en") ? { d, lc } : fetchDict(BODY_BASE + "airport.en.json").then(d => ({ d, lc: "en" })));
-}
-/* Regional layer (WB-Q8): strings shared by the briefs live once in
-   ../../assets/i18n/briefs/. Merge order: chrome → regional → body. */
-const REGIONAL_BASE = "../../assets/i18n/briefs/";
-const REGIONAL_FILES = ["briefs-ui", "tags", "net"];
-const regionalCache = {};
-function fetchRegional(lc){
-  return regionalCache[lc] || (regionalCache[lc] = Promise.all(REGIONAL_FILES.map(f => fetchDict(REGIONAL_BASE + f + "." + lc + ".json")))
-    .then(ds => Object.assign({}, ...ds.map(d => d || {}))));
-}
-function loadMerged(lang){
-  const lc = lang === "ES" ? "es" : "en";
-  const c = chromeCache[lc] || (chromeCache[lc] = fetchDict(I18N_BASE + lc + ".json"));
-  const b = bodyCache[lc]   || (bodyCache[lc]   = fetchBody(lc));
-  return b.then(bo => Promise.all([c, fetchRegional(bo.lc)])
-    .then(([cd, rd]) => ({ ...(cd || {}), ...rd, ...(bo.d || {}) })));
-}
-let curLang = "ES";
-try { curLang = localStorage.getItem("jds-lang") || "ES"; } catch(e) {}
-function applyI18n(lang){
-  return loadMerged(lang).then(d => {
-    if(curLang !== lang) return;
-    document.documentElement.setAttribute("lang", lang === "ES" ? "es" : "en");
-    document.documentElement.setAttribute("data-lang", lang);
-    document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(d[k]!==undefined && el.children.length===0) el.textContent=d[k]; });
-    document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ const k=el.getAttribute("data-i18n-aria"); if(d[k]!==undefined) el.setAttribute("aria-label",d[k]); });
-    document.querySelectorAll("[data-i18n-title]").forEach(el=>{ const k=el.getAttribute("data-i18n-title"); if(d[k]!==undefined) el.setAttribute("title",d[k]); });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{ const k=el.getAttribute("data-i18n-placeholder"); if(d[k]!==undefined) el.placeholder=d[k]; });
-    document.querySelectorAll("[data-i18n-alt]").forEach(el=>{ const k=el.getAttribute("data-i18n-alt"); if(d[k]!==undefined) el.alt=d[k]; });
-    /* Blocks whose copy carries inline emphasis. The [data-i18n] pass above
-       only writes textContent on childless elements, so an emphasised block
-       needs its own opt-in branch rather than a key it would silently skip. */
-    document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.getAttribute("data-i18n-html"); if(d[k]!==undefined) el.innerHTML=d[k]; });
-    if(lang !== "EN"){ try{ localStorage.setItem("jds-i18n:" + location.pathname + ":" + lang, JSON.stringify(d)); }catch(e){} }   /* read by the i18n early script on the next visit */
-    document.dispatchEvent(new CustomEvent("i18n:changed",{ detail:{ lang, dict:d } }));
-  });
-}
-function swapLang(lang){ curLang=lang; try{ localStorage.setItem("jds-lang",lang); }catch(e){} applyI18n(lang); }
-applyI18n(curLang);
-
-/* Nav chrome (href rewrite + SwapLang panel) — promoted to core/navchrome.js (task 6.2.1). */
+/* i18n loader + Nav chrome (href rewrite + SwapLang panel) — shared via core/i18n.js and core/navchrome.js. */
 
 /* Scroll progress bar — moved to shared assets/js/core/progress.js (P-5), loaded via the module bootstrap at the end of the page (P-5). */
 
@@ -1541,6 +1473,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
 
 </script>
 <script type="module">
+  import { init as initI18n, swapLang, setPage } from "../../assets/js/core/i18n.js";
   import { init as initProgress } from "../../assets/js/core/progress.js";
   import { init as initDecoration } from "../../assets/js/core/decoration.js";
   import { init as initNavChrome } from "../../assets/js/core/navchrome.js";
@@ -1549,11 +1482,13 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   import { init as initCarousel } from "../../assets/js/core/carousel.js";
   import { init as initIndex }    from "../../assets/js/core/brief-index.js";
   import { init as initNet }      from "../../assets/js/core/net.js";
+  setPage(["assets/i18n/briefs/briefs-ui", "assets/i18n/briefs/tags", "assets/i18n/briefs/net", "work/airport/i18n/airport"]);
+  initI18n();
   initTheme();
   initProgress();
   initDecoration();
-  initNavChrome({ swapLang: window.swapLang });
-  initLegal({ swapLang: window.swapLang });   // the footer's legal row and overlays (PR #45)
+  initNavChrome({ swapLang });
+  initLegal({ swapLang });   // the footer's legal row and overlays (PR #45)
   initCarousel({ store: uiState });   // Act 03: the slide survives a reload, under the page's own b03:ui key
   initIndex();   // the act index between the hero and Act 00 (PR #43)
   initNet({ store: uiState });   // Act 02: the stakeholder network (shared since v1.2.0), under the page's own b03:ui key

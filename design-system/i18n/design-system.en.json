@@ -1,4 +1,7 @@
 {
+  "page_title": "Design System · JD·SAIRE AI Lab | Tokens & WCAG",
+  "page_description": "Inspect the jdsaire.com Design System: sharp 0px tokens, Archivo typography, dark and light themes, and WCAG AA accessibility rules governing the AI Lab.",
+  "og_description": "The live system behind jdsaire.com shown with its own parts: 0px tokens, Archivo scale, dual themes, and WCAG AA accessibility.",
   "ds_arc_label": "The tokens",
   "ds_arc_pre": "DESIGN",
   "ds_arc_k": "SYSTEM",
@@ -75,6 +78,7 @@
   "ds_state_hover": "Hover",
   "ds_state_focus": "Focus",
   "ds_cta_role_media": "Photo card overlay",
+  "ds_cta_media_sample": "Inspect case",
   "ds_cta_role_flat": "Flat surface card",
   "ds_cta_role_footer": "Closing footer CTA",
   "ds_cta_role_status": "Passive status badge",

@@ -1,4 +1,7 @@
 {
+  "page_title": "Design System bilingüe en código · Juan Diego Saire",
+  "page_description": "Caso Portfolio Evolution: cómo diseñé y gobierno jdsaire.com de inicio a fin en HTML, CSS y JS nativos con paridad bilingüe y pruebas en Chromium.",
+  "og_description": "Cómo pasé de entregar estrategia a construir jdsaire.com de inicio a fin: un sistema de diseño bilingüe gobernado con controles automáticos.",
   "hero_title": "Mi propia web.",
   "hero_lede": "Cómo diseñé y construí este sitio con IA, de inicio a fin.",
   "hero_role1": "<b>Roles</b> — Product owner · UX designer · Front-end developer",

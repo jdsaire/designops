@@ -1,4 +1,7 @@
 {
+  "page_title": "Payment Proof Verification App · Juan Diego Saire",
+  "page_description": "Trust & Verify case study: simulated merchant app checking fake Yape payment screenshots in Peru with randomized keypad and 45 fraud scenario tests.",
+  "og_description": "Simulated React and TypeScript merchant app checking whether a mobile payment screenshot is genuine before goods leave the counter.",
   "hero_title": "Fighting fraudulent payments",
   "hero_lede": "My app verifies that a Yape payment on a customer's screen is real.",
   "hero_role1": "<b>Roles</b> — Product designer · Front-end developer · Tester",

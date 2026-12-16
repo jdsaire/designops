@@ -7,8 +7,8 @@
        allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
        positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'none'; base-uri 'none'">
-  <title>Design System · Juan Diego Saire — AI Lab</title>
-  <meta name="description" content="The system behind jdsaire.com, shown with its own parts: tokens, components, themes and accessibility.">
+  <title data-i18n="page_title">Design System · JD·SAIRE AI Lab | Tokens &amp; WCAG</title>
+  <meta name="description" data-i18n-content="page_description" content="Inspect the jdsaire.com Design System: sharp 0px tokens, Archivo typography, dark and light themes, and WCAG AA accessibility rules governing the AI Lab.">
   <link rel="canonical" href="https://jdsaire.com/design-system/">
   <meta property="og:url" content="https://jdsaire.com/design-system/">
   <link rel="icon" type="image/svg+xml" href="../assets/img/ai-lab-favicon.svg">
@@ -16,8 +16,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JD·SAIRE AI Lab">
-  <meta property="og:title" content="Design System · Juan Diego Saire — AI Lab">
-  <meta property="og:description" content="The system behind jdsaire.com, shown with its own parts: tokens, components, themes and accessibility.">
+  <meta property="og:title" data-i18n-content="page_title" content="Design System · JD·SAIRE AI Lab | Tokens &amp; WCAG">
+  <meta property="og:description" data-i18n-content="og_description" content="The live system behind jdsaire.com shown with its own parts: 0px tokens, Archivo scale, dual themes, and WCAG AA accessibility.">
   <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-10-design-system.png?v=2">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -27,8 +27,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Design System · Juan Diego Saire — AI Lab">
-  <meta name="twitter:description" content="The system behind jdsaire.com, shown with its own parts: tokens, components, themes and accessibility.">
+  <meta name="twitter:title" data-i18n-content="page_title" content="Design System · JD·SAIRE AI Lab | Tokens &amp; WCAG">
+  <meta name="twitter:description" data-i18n-content="og_description" content="The live system behind jdsaire.com shown with its own parts: 0px tokens, Archivo scale, dual themes, and WCAG AA accessibility.">
   <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-10-design-system.png?v=2">
   <meta name="twitter:image:alt" content="JD·SAIRE AI Lab · Design System: Tokens, components, themes, and accessibility. AI Product &amp; Experience Engineer.">
 
@@ -45,23 +45,23 @@
   <link rel="modulepreload" href="../assets/js/core/net.js">
   <link rel="modulepreload" href="../assets/js/pages/about/slogan.js">
   <script data-p="../assets/i18n/es.json ../design-system/i18n/design-system.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/brief-index.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/net.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/pages/design-system/design-system.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.8.3">
-  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.8.3">
+  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/brief-index.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/net.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/pages/design-system/design-system.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.8.4">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.8.4">
 </head>
 <body>
 
@@ -277,7 +277,7 @@
 </div>
 <h3 class="ds-sub" id="ds-cta-roles" data-i18n="ds_cta_roles_sub">CTA roles &amp; interactive states</h3><p class="section__lede ds-tier-desc" data-i18n="ds_cta_roles_desc">Internal actions vs passive status badges and external footer channels.</p><div class="ds-grid ds-grid--3 ds-cta-grid">
 <div class="ds-cta-card"><span class="ds-label" data-i18n="ds_cta_role_nav">Navbar focal</span><div class="ds-cta-row"><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_default">Default</span><a class="nav__contact" href="#ds-cta-roles"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_hover">Hover</span><a class="nav__contact ds-is-hover" href="#ds-cta-roles"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_focus">Focus</span><a class="nav__contact ds-is-focus" href="#ds-cta-roles"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div></div></div>
-<div class="ds-cta-card ds-cta-card--photo"><span class="ds-label" data-i18n="ds_cta_role_media">Photo card overlay</span><div class="ds-cta-row"><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_default">Default</span><a class="capsule-cta capsule-cta--media" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_hover">Hover</span><a class="capsule-cta capsule-cta--media ds-is-hover" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_focus">Focus</span><a class="capsule-cta capsule-cta--media ds-is-focus" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="work_card_cta">Access Brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div></div></div>
+<div class="ds-cta-card ds-cta-card--photo"><span class="ds-label" data-i18n="ds_cta_role_media">Photo card overlay</span><div class="ds-cta-row"><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_default">Default</span><a class="capsule-cta capsule-cta--media" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="ds_cta_media_sample">Inspect case</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_hover">Hover</span><a class="capsule-cta capsule-cta--media ds-is-hover" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="ds_cta_media_sample">Inspect case</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_focus">Focus</span><a class="capsule-cta capsule-cta--media ds-is-focus" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="ds_cta_media_sample">Inspect case</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div></div></div>
 <div class="ds-cta-card"><span class="ds-label" data-i18n="ds_cta_role_flat">Flat surface card</span><div class="ds-cta-row"><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_default">Default</span><a class="capsule-cta" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_hover">Hover</span><a class="capsule-cta ds-is-hover" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_focus">Focus</span><a class="capsule-cta ds-is-focus" href="#ds-cta-roles"><span class="capsule-cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div></div></div>
 <div class="ds-cta-card"><span class="ds-label" data-i18n="ds_cta_role_footer">Closing footer CTA</span><div class="ds-cta-row"><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_default">Default</span><a class="footer__cta" href="#ds-cta-roles"><span data-i18n="chrome_nav_cta">Start a conversation</span><span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_hover">Hover</span><a class="footer__cta ds-is-hover" href="#ds-cta-roles"><span data-i18n="chrome_nav_cta">Start a conversation</span><span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div><div class="ds-cta-state"><span class="ds-state-tag" data-i18n="ds_state_focus">Focus</span><a class="footer__cta ds-is-focus" href="#ds-cta-roles"><span data-i18n="chrome_nav_cta">Start a conversation</span><span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div></div></div>
 <div class="ds-cta-card ds-cta-card--photo"><span class="ds-label" data-i18n="ds_cta_role_status">Passive status badge</span><div class="cta-status" role="status"><span class="cta-status__dot" aria-hidden="true"></span><span data-i18n="ds_cta_status_sample">Coming soon</span></div><code>.cta-status · non-interactive</code></div>
@@ -425,7 +425,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.3</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.4</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -491,4 +491,4 @@
 </div>
 
   <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
-  <script type="module" src="../assets/js/pages/design-system/main.js?v=1.8.3"></script>
+  <script type="module" src="../assets/js/pages/design-system/main.js?v=1.8.4"></script>
