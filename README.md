@@ -1,7 +1,7 @@
 # designops: JD·SAIRE AI LAB Portfolio Hub & Design System
 
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-333333.svg)](LICENSE)
-[![Release: v1.8.1](https://img.shields.io/badge/Release-v1.8.1-742c8a.svg)](CHANGELOG.md)
+[![Release: v1.8.2](https://img.shields.io/badge/Release-v1.8.2-742c8a.svg)](CHANGELOG.md)
 [![CI](https://github.com/jdsaire/designops/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![i18n: 1,624 keys EN/ES](https://img.shields.io/badge/i18n-1%2C624%20keys%20EN%2FES-1D76DB.svg)](DICTIONARIES.md)
 
@@ -34,13 +34,13 @@ Each brief on [jdsaire.com](https://jdsaire.com/) documents one case study in En
 | **Brief 01 · AccreditaPass · Sports** | [jdsaire.com/work/accreditapass/](https://jdsaire.com/work/accreditapass/) | [`work/accreditapass/`](work/accreditapass/README.md) | Press-accreditation tracker across multi-venue tournament operations. Standalone repo: [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) (`v1.0.1`) · Demo: [jdsaire.github.io/accreditapass/](https://jdsaire.github.io/accreditapass/) |
 | **Brief 02 · Trust & Verify · Banking** | [jdsaire.com/work/trust-verify-brief/](https://jdsaire.com/work/trust-verify-brief/) | [`work/trust-verify-brief/`](work/trust-verify-brief/README.md) | Payment-confirmation verification flow against simulated ledger records. Standalone repo: [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) (`v1.0.1`) · Demo: [jdsaire.github.io/trust-verify/](https://jdsaire.github.io/trust-verify/) |
 | **Brief 03 · TUUA Transfer · Airport** | [jdsaire.com/work/airport/](https://jdsaire.com/work/airport/) | [`work/airport/`](work/airport/README.md) | Web payment flow prototype and stakeholder alignment study for an international transfer passenger fee. Design brief only (no standalone code repository). |
-| **Brief 04 · Portfolio · Software** | [jdsaire.com/work/portfolio-evolution/](https://jdsaire.com/work/portfolio-evolution/) | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | Multi-page architecture, `1,624`-key i18n split, and automated quality gates behind this site. Source repo: [`jdsaire/designops`](https://github.com/jdsaire/designops) (`v1.8.1`) · Live: [jdsaire.com/](https://jdsaire.com/) |
+| **Brief 04 · Portfolio · Software** | [jdsaire.com/work/portfolio-evolution/](https://jdsaire.com/work/portfolio-evolution/) | [`work/portfolio-evolution/`](work/portfolio-evolution/README.md) | Multi-page architecture, `1,624`-key i18n split, and automated quality gates behind this site. Source repo: [`jdsaire/designops`](https://github.com/jdsaire/designops) (`v1.8.2`) · Live: [jdsaire.com/](https://jdsaire.com/) |
 
 ### Public Portfolio Repositories (`6` Public Showcase Repositories)
 
 | # | Repository | Release / Build Status | License | Live / Brief Link | Engineering Scope |
 |:-:|:---|:---|:---|:---|:---|
-| **1** | [`jdsaire/designops`](https://github.com/jdsaire/designops) | `v1.8.1` · Active | `All Rights Reserved` | [jdsaire.com/](https://jdsaire.com/) | Bilingual `EN`/`ES` portfolio hub, Design System, `4` briefs, Forward Deployed Engineer & AI Educator pages (`1,624` keys, `48`-cell Chromium CI) |
+| **1** | [`jdsaire/designops`](https://github.com/jdsaire/designops) | `v1.8.2` · Active | `All Rights Reserved` | [jdsaire.com/](https://jdsaire.com/) | Bilingual `EN`/`ES` portfolio hub, Design System, `4` briefs, Forward Deployed Engineer & AI Educator pages (`1,624` keys, `48`-cell Chromium CI) |
 | **2** | [`jdsaire/accreditapass`](https://github.com/jdsaire/accreditapass) | `v1.0.1` · Public Baseline | `All Rights Reserved` | [Demo](https://jdsaire.github.io/accreditapass/) · [Brief 01](https://jdsaire.com/work/accreditapass/) | Blazor WebAssembly + ASP.NET Core 10 Web API & SignalR (`545` xUnit/bUnit tests, `EN`/`ES`/`PT`) |
 | **3** | [`jdsaire/trust-verify`](https://github.com/jdsaire/trust-verify) | `v1.0.1` · Public Baseline | `All Rights Reserved` | [Demo](https://jdsaire.github.io/trust-verify/) · [Brief 02](https://jdsaire.com/work/trust-verify-brief/) | React 19 + TypeScript + Vite verification state machine (`52` Vitest assertions, `EN`/`ES`) |
 | **4** | [`jdsaire/fullstack_c8_safevault`](https://github.com/jdsaire/fullstack_c8_safevault) | `v1.0.0` · Public Baseline | `Apache-2.0` | [Demo](https://jdsaire.github.io/fullstack_c8_safevault/) | ASP.NET Core 8.0 + SQLite RBAC, BCrypt, and input-allowlist lab (`28` NUnit assertions) |
@@ -81,7 +81,7 @@ Main ([`index.html`](index.html)), [History](history/README.md) (`/history/`), [
 +-----------------------------------------------------------------------------------+
 | 4. Bilingual Dictionaries, Governed Media & Governance Ledger                     |
 |    - 16 EN/ES dictionary pairs (1,624 keys per language mapped in DICTIONARIES.md)|
-|    - 18 manifest-governed WebP rasters (imagery-manifest.json) + 10 OG PNG cards  |
+|    - 18 manifest-governed WebP rasters (imagery-manifest.json) + 12 OG PNG cards  |
 |    - docs/ v1-v4 plans, completion reports, specs, and standing rules (SR-1..SR-7)|
 +-----------------------------------------+-----------------------------------------+
                                           |
@@ -113,9 +113,9 @@ All counts below are verified directly against disk and automated validator runs
 
 * **Canonical Pages & HTML Surfaces:** `12` canonical pages indexed in [`sitemap.xml`](sitemap.xml) (`1` root, `5` depth-1 subpages, `6` depth-2 pages across `4` briefs, `/services/forward-deployed-engineer/`, and `/services/ai-educator/`), `5` retired redirect stubs, and `3` organism spec HTML specimens in [`docs/v3/organisms/`](docs/v3/README.md) (`20` total HTML files).
 * **Bilingual Engine ([`DICTIONARIES.md`](DICTIONARIES.md)):** `16` English/Spanish JSON pairs totaling `1,624` keys per language (`0` parity failures, `0` missing keys, `0` shadows, `0` fallback mismatches, `0` orphans, `0` out-of-place keys).
-* **Frontend Assets ([`assets/`](assets/README.md)):** `39` CSS files (`base/`, `shared/`, `pages/`), `28` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `10` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
+* **Frontend Assets ([`assets/`](assets/README.md)):** `39` CSS files (`base/`, `shared/`, `pages/`), `28` ES modules (`core/`, `pages/`, `main.js`), `18` manifest-governed WebP rasters ([`imagery-manifest.json`](assets/img/imagery-manifest.json)), `12` Open Graph PNG cards (`assets/img/og/`), `2` self-hosted Archivo WOFF2 fonts, and `2` EN/ES PDF CVs.
 * **Automated Verification ([`tools/`](tools/README.md)):** `6` standard-library Python validators + `1` Node.js Chromium matrix runner, executing a `48`-cell verification matrix (`12` pages x `4` viewport/language/theme combinations) plus modal animation, favicon/OG, and sole-author checks.
-* **Markdown & Documentation Ledger:** `194` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
+* **Markdown & Documentation Ledger:** `196` Markdown files with verified relative links (`python3 tools/links.py`, `0` broken).
 
 ```text
 designops/
@@ -181,11 +181,11 @@ python3 -m http.server 8080
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
+| pending PR | v1.8.2 | pending merge | Extended Main's WhatsApp-optimized electric-purple AI Lab `og:image` system (`1200×630` PNG, `94–108 KB`, `?v=2`) across all `11` deployed subpages (renamed `og-02-about.png` -> `og-02-history.png`, upgraded `og-03`–`og-10`, added `og-11-service-fde.png` & `og-12-service-educator.png`; excluded undeployed PR `#109`), added `og:site_name`, `og:image:type`, `og:image:alt`, and matching `twitter:card` tags without altering `SR-2` CSP hashes, extended `tools/regress.mjs` across all `12` pages, synced `#111`, and bumped `v1.8.2` parity (`Closes #86`) | [plan](docs/v4/plans/Plan-v182-OgImagesRollout.md) · [report](docs/v4/completion-reports/v182-og-images-rollout-completion-report.md) |
 | [#110](https://github.com/jdsaire/designops/pull/110) | v1.8.1 | 16 Dec 2026 | Polished Main Spanish copy and Card 04/05/06 hierarchy, added silent fast-start AccreditaPass Card 01 preview MP4 with hover/mobile playback and CSP guard, wired live Forward Deployed Engineer & AI Educator tracks across Main `#services`, 2-column dropdowns, and 4-column footer sitemap (`1,624` EN/ES keys), standardized `.footer__tagline` display scale, and bumped `v1.8.1` cache-bust parity | [plan](docs/v4/plans/Plan-v181-MainServicesPolish.md) · [report](docs/v4/completion-reports/v181-main-services-polish-completion-report.md) |
 | [#108](https://github.com/jdsaire/designops/pull/108) | v1.8.0 | 16 Dec 2026 | Shipped Services Track 02 `/services/ai-educator/` (`BRAND TO CODE / IN CLASS.` & `DE MARCA A CÓDIGO / EN EL AULA.`, Brand-to-Code + Growth/GEO 4-pillar relay, `143` EN/ES keys, 6-node JSON-LD) and upgraded shared Services Chassis across FDE & Educator (shortened `<=42`-char headlines, responsive Brief 03 right `#srvPanel` for `⊕` disclosures) | [plan](docs/v4/plans/Plan-v180-ServicesEducator.md) · [report](docs/v4/completion-reports/v180-services-educator-completion-report.md) |
 | [#107](https://github.com/jdsaire/designops/pull/107) | v1.8.0 | 16 Dec 2026 | Built shared six-section interactive Services conversion chassis (sticky funnel bar, trimmed 3-scene dark-editorial storyboard, Work Brief 03 Act 01 `.relay--solo` 4-stage interactive track, `.srv-dcell` proof cards & mobile swipe dots, minimal `⊕` reveals, topic FAQs, and `CTA-D` closing card) and shipped flagship Track 01 `/services/forward-deployed-engineer/` (`146` EN/ES `usted` keys, JSON-LD `Service` + 5-item `FAQPage`, derived `SR-2` CSP, `v1.8.0` cache-bust parity) | [plan](docs/v4/plans/Plan-v180-ServicesChassisFde.md) · [report](docs/v4/completion-reports/v180-services-chassis-fde-completion-report.md) |
 | [#105](https://github.com/jdsaire/designops/pull/105) | v1.7.2 | 14 Dec 2026 | Retired legacy `.cta` square rules, promoted Tier-1 `.capsule-cta--focal` tokens, aligned `/contact/` `#engagementType` to four Services tracks with `?service=fde\|educator\|web-architect` URL pre-selection (`#99`, `1,336` EN/ES keys), rolled out `CTA-D` capsules across Briefs `01–04`, History, Résumé, Contact, Feedback, Design System UI specimens, and `#legalChoices` modal actions (`#101`), synced `#104` release ledger, and bumped `v1.7.2` cache-bust parity | [plan](docs/v4/plans/Plan-v172-SubpagesCtaContact.md) · [report](docs/v4/completion-reports/v172-subpages-cta-contact-completion-report.md) |
-| [#104](https://github.com/jdsaire/designops/pull/104) | v1.7.1 | 13 Dec 2026 | Unified site on single-family Archivo (retiring Google Sans preloads), shipped compact `CTA-D` non-glare capsules across Main & shared chrome (`w700` focal Nav/Footer vs `w600` card CTAs), decoupled quieted `.footer__links` external channel rows, upgraded Main Hero to `HERO-3` (`3px` rail + smart subline scale + radial vignette), and synced live Dark/Light `/design-system/` `CTA-D` specimens (`1,337` EN/ES keys) | [plan](docs/v4/plans/Plan-v171-MainCtaHeroSpec.md) · [report](docs/v4/completion-reports/v171-main-cta-hero-spec-completion-report.md) |
 
 The complete history from pull request `#1` onward lives in [`CHANGELOG.md`](CHANGELOG.md).
 

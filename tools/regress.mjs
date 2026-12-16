@@ -56,6 +56,21 @@ const PAGES = [
   '/services/ai-educator/',
 ];
 
+const EXPECTED_OG_CARDS = {
+  '/': 'og-01-main.png',
+  '/history/': 'og-02-history.png',
+  '/resume/': 'og-03-resume.png',
+  '/contact/': 'og-08-contact.png',
+  '/feedback/': 'og-09-feedback.png',
+  '/design-system/': 'og-10-design-system.png',
+  '/work/accreditapass/': 'og-04-accreditapass.png',
+  '/work/trust-verify-brief/': 'og-05-trust-verify.png',
+  '/work/airport/': 'og-06-airport.png',
+  '/work/portfolio-evolution/': 'og-07-portfolio-evolution.png',
+  '/services/forward-deployed-engineer/': 'og-11-service-fde.png',
+  '/services/ai-educator/': 'og-12-service-educator.png',
+};
+
 const MATRIX_MODES = [
   { name: 'desktop-es-dark', width: 1440, height: 900, lang: 'ES', theme: 'dark' },
   { name: 'desktop-en-light', width: 1440, height: 900, lang: 'EN', theme: 'light' },
@@ -206,6 +221,7 @@ function loadDicts() {
       navPage: 'services/forward-deployed-engineer/',
       canonical: 'https://jdsaire.com/services/forward-deployed-engineer/',
       serviceSlug: 'fde',
+      ogFile: 'og-11-service-fde.png',
       dictBase: 'services/forward-deployed-engineer/i18n/fde',
       shotPrefix: 'fde',
     },
@@ -216,6 +232,7 @@ function loadDicts() {
       navPage: 'services/ai-educator/',
       canonical: 'https://jdsaire.com/services/ai-educator/',
       serviceSlug: 'educator',
+      ogFile: 'og-12-service-educator.png',
       dictBase: 'services/ai-educator/i18n/educator',
       shotPrefix: 'edu',
     },
@@ -1131,7 +1148,7 @@ async function main() {
             }, { lang: mode.lang, width: mode.width, exp: expSrv, pfx, slug: srvTrack.serviceSlug });
 
             if (!srvCheck.headOk) cellErrors.push(`${srvTrack.tag} head meta parity/budget mismatch (${mode.lang}): ${JSON.stringify({ t: srvCheck.title, d: srvCheck.metaDesc, o: srvCheck.ogDesc })}`);
-            if (srvCheck.ogImg !== 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2') cellErrors.push(`${srvTrack.tag} og:image mismatch: ${srvCheck.ogImg}`);
+            if (srvCheck.ogImg !== `https://jdsaire.com/assets/img/og/${srvTrack.ogFile}?v=2`) cellErrors.push(`${srvTrack.tag} og:image mismatch: ${srvCheck.ogImg}`);
             if (srvCheck.canonical !== srvTrack.canonical) cellErrors.push(`${srvTrack.tag} canonical mismatch: ${srvCheck.canonical}`);
             if (srvCheck.sections !== 6) cellErrors.push(`${srvTrack.tag} section count ${srvCheck.sections} !== 6`);
             if (srvCheck.heroKpis !== 3 || !srvCheck.heroCard || !srvCheck.noBridgeSolid) {
@@ -1585,44 +1602,59 @@ async function main() {
         failures.push(`favicon svg: ${JSON.stringify(iconCheck)}`);
       }
 
-      const ogMeta = await favPage.evaluate(() => {
-        const getProp = (p) => document.querySelector(`meta[property="${p}"]`)?.getAttribute('content') || '';
-        const getName = (n) => document.querySelector(`meta[name="${n}"]`)?.getAttribute('content') || '';
-        return {
-          siteName: getProp('og:site_name'),
-          image: getProp('og:image'),
-          imageType: getProp('og:image:type'),
-          imageWidth: getProp('og:image:width'),
-          imageHeight: getProp('og:image:height'),
-          imageAlt: getProp('og:image:alt'),
-          twitterCard: getName('twitter:card'),
-          twitterImage: getName('twitter:image'),
-          twitterAlt: getName('twitter:image:alt'),
-        };
-      });
-      const expectedOgUrl = 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2';
-      if (
-        ogMeta.siteName !== 'JD·SAIRE AI Lab' ||
-        ogMeta.image !== expectedOgUrl ||
-        ogMeta.imageType !== 'image/png' ||
-        ogMeta.imageWidth !== '1200' ||
-        ogMeta.imageHeight !== '630' ||
-        !ogMeta.imageAlt ||
-        ogMeta.twitterCard !== 'summary_large_image' ||
-        ogMeta.twitterImage !== expectedOgUrl ||
-        ogMeta.twitterAlt !== ogMeta.imageAlt
-      ) {
-        failures.push(`main og/twitter meta mismatch: ${JSON.stringify(ogMeta)}`);
+      for (const [ogRoute, ogFile] of Object.entries(EXPECTED_OG_CARDS)) {
+        if (ogRoute !== '/') {
+          await favPage.goto(`${baseUrl}${ogRoute}`, { waitUntil: 'load' });
+        }
+        const ogMeta = await favPage.evaluate(() => {
+          const getProp = (p) => document.querySelector(`meta[property="${p}"]`)?.getAttribute('content') || '';
+          const getName = (n) => document.querySelector(`meta[name="${n}"]`)?.getAttribute('content') || '';
+          return {
+            ogType: getProp('og:type'),
+            siteName: getProp('og:site_name'),
+            image: getProp('og:image'),
+            imageType: getProp('og:image:type'),
+            imageWidth: getProp('og:image:width'),
+            imageHeight: getProp('og:image:height'),
+            imageAlt: getProp('og:image:alt'),
+            twitterCard: getName('twitter:card'),
+            twitterTitle: getName('twitter:title'),
+            twitterDesc: getName('twitter:description'),
+            twitterImage: getName('twitter:image'),
+            twitterAlt: getName('twitter:image:alt'),
+          };
+        });
+        const expectedOgUrl = `https://jdsaire.com/assets/img/og/${ogFile}?v=2`;
+        if (
+          ogMeta.ogType !== 'website' ||
+          ogMeta.siteName !== 'JD·SAIRE AI Lab' ||
+          ogMeta.image !== expectedOgUrl ||
+          ogMeta.imageType !== 'image/png' ||
+          ogMeta.imageWidth !== '1200' ||
+          ogMeta.imageHeight !== '630' ||
+          !ogMeta.imageAlt ||
+          ogMeta.twitterCard !== 'summary_large_image' ||
+          !ogMeta.twitterTitle ||
+          !ogMeta.twitterDesc ||
+          ogMeta.twitterImage !== expectedOgUrl ||
+          ogMeta.twitterAlt !== ogMeta.imageAlt
+        ) {
+          failures.push(`${ogRoute} og/twitter meta mismatch: ${JSON.stringify(ogMeta)}`);
+        }
+        const ogRes = await fetch(`${baseUrl}/assets/img/og/${ogFile}`);
+        const ogBuf = Buffer.from(await ogRes.arrayBuffer());
+        const isPng = ogBuf.length >= 24 && ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+        const pngW = isPng ? ogBuf.readUInt32BE(16) : 0;
+        const pngH = isPng ? ogBuf.readUInt32BE(20) : 0;
+        if (ogRes.status !== 200 || !isPng || pngW !== 1200 || pngH !== 630 || ogBuf.length > 184320) {
+          failures.push(
+            `${ogRoute} ${ogFile} invalid: status=${ogRes.status}, png=${isPng}, dims=${pngW}x${pngH}, bytes=${ogBuf.length} (max 184320)`,
+          );
+        }
       }
-      const ogRes = await fetch(`${baseUrl}/assets/img/og/og-01-main.png`);
-      const ogBuf = Buffer.from(await ogRes.arrayBuffer());
-      const isPng = ogBuf.length >= 24 && ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
-      const pngW = isPng ? ogBuf.readUInt32BE(16) : 0;
-      const pngH = isPng ? ogBuf.readUInt32BE(20) : 0;
-      if (ogRes.status !== 200 || !isPng || pngW !== 1200 || pngH !== 630 || ogBuf.length > 184320) {
-        failures.push(
-          `main og-01-main.png invalid: status=${ogRes.status}, png=${isPng}, dims=${pngW}x${pngH}, bytes=${ogBuf.length} (max 184320)`,
-        );
+      const staleAboutOgRes = await fetch(`${baseUrl}/assets/img/og/og-02-about.png`);
+      if (staleAboutOgRes.status !== 404) {
+        failures.push(`stale og-02-about.png still reachable: status=${staleAboutOgRes.status}`);
       }
       await favCtx.close();
     });
