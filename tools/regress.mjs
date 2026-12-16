@@ -249,7 +249,30 @@ function loadDicts() {
       },
     };
   }
-  return { chrome, main, serviceTracks };
+  const pageHeadBases = {
+    '/': 'i18n/main',
+    '/history/': 'history/i18n/history',
+    '/resume/': 'resume/i18n/resume',
+    '/contact/': 'contact/i18n/contact',
+    '/feedback/': 'feedback/i18n/feedback',
+    '/design-system/': 'design-system/i18n/design-system',
+    '/work/accreditapass/': 'work/accreditapass/i18n/accreditapass',
+    '/work/trust-verify-brief/': 'work/trust-verify-brief/i18n/yape-trust-verify',
+    '/work/airport/': 'work/airport/i18n/airport',
+    '/work/portfolio-evolution/': 'work/portfolio-evolution/i18n/designops',
+    '/services/forward-deployed-engineer/': 'services/forward-deployed-engineer/i18n/fde',
+    '/services/ai-educator/': 'services/ai-educator/i18n/educator',
+  };
+  const pageHeads = {};
+  for (const [route, dictBase] of Object.entries(pageHeadBases)) {
+    const en = dictBase === 'i18n/main' ? main.EN : readJson(`${dictBase}.en.json`);
+    const es = dictBase === 'i18n/main' ? main.ES : readJson(`${dictBase}.es.json`);
+    pageHeads[route] = {
+      EN: { title: en.page_title, desc: en.page_description, ogDesc: en.og_description },
+      ES: { title: es.page_title, desc: es.page_description, ogDesc: es.og_description },
+    };
+  }
+  return { chrome, main, serviceTracks, pageHeads };
 }
 
 function loadCanonicalBaseline() {
@@ -379,7 +402,7 @@ function attachPageListeners(page, cellErrors, getIsClosing) {
 async function main() {
   const startedAt = Date.now();
   const { outDir, screenshots, fast, activeRoutes, activeModes, concurrency } = parseArgs(process.argv.slice(2));
-  const { chrome: CHROME_DICT, main: MAIN_DICT, serviceTracks: SERVICE_TRACKS } = loadDicts();
+  const { chrome: CHROME_DICT, main: MAIN_DICT, serviceTracks: SERVICE_TRACKS, pageHeads: PAGE_HEADS } = loadDicts();
   const canonical = loadCanonicalBaseline();
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -479,6 +502,20 @@ async function main() {
             const themeOk = m.theme === 'light' ? themeAttr === 'light' : themeAttr === null;
             const navStateCount = document.querySelectorAll('[data-nav-state]').length;
             const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+            const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content') || '';
+            const ogDesc = document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '';
+            const twTitle = document.querySelector('meta[name="twitter:title"]')?.getAttribute('content') || '';
+            const twDesc = document.querySelector('meta[name="twitter:description"]')?.getAttribute('content') || '';
+            const emptyAlts = [...document.querySelectorAll('img')]
+              .filter((img) => {
+                if (img.getAttribute('aria-hidden') === 'true' || img.getAttribute('role') === 'presentation') return false;
+                return !(img.getAttribute('alt') || '').trim();
+              })
+              .map((img) => ({
+                src: img.getAttribute('src') || '',
+                cls: img.className || '',
+                key: img.getAttribute('data-i18n-alt') || '',
+              }));
             const localCss = [...document.querySelectorAll('link[rel="stylesheet"][href]')]
               .map((el) => el.getAttribute('href') || '')
               .filter((h) => h.includes('assets/css/'));
@@ -524,6 +561,11 @@ async function main() {
               localAssets: [...localCss, ...localJs],
               title: document.title,
               metaDesc,
+              ogTitle,
+              ogDesc,
+              twTitle,
+              twDesc,
+              emptyAlts,
               footerCols,
               navCtaText: navCta?.textContent?.trim() || '',
               navCtaFont: navCtaCs?.fontFamily || '',
@@ -608,13 +650,46 @@ async function main() {
             cellErrors.push(`footer__link quiet hierarchy check failed: ${JSON.stringify(metrics.footerLinkMeta)}`);
           }
 
+          const expHead = PAGE_HEADS[route]?.[mode.lang];
+          if (!expHead) {
+            cellErrors.push(`missing PAGE_HEADS dictionary mapping for ${route} (${mode.lang})`);
+          } else {
+            if (metrics.title !== expHead.title) {
+              cellErrors.push(`title mismatch (${mode.lang}): "${metrics.title}" !== "${expHead.title}"`);
+            }
+            if (metrics.title.length > 60) {
+              cellErrors.push(`title exceeds 60 chars (${mode.lang}): ${metrics.title.length} ("${metrics.title}")`);
+            }
+            if (route.startsWith('/work/') && !metrics.title.endsWith(' · Juan Diego Saire')) {
+              cellErrors.push(`brief title suffix mismatch (${mode.lang}): "${metrics.title}"`);
+            }
+            if (metrics.metaDesc !== expHead.desc) {
+              cellErrors.push(`meta description mismatch (${mode.lang}): "${metrics.metaDesc}" !== "${expHead.desc}"`);
+            }
+            if (metrics.metaDesc.length > 160) {
+              cellErrors.push(`meta description exceeds 160 chars (${mode.lang}): ${metrics.metaDesc.length}`);
+            }
+            if (metrics.ogTitle !== expHead.title) {
+              cellErrors.push(`og:title mismatch (${mode.lang}): "${metrics.ogTitle}" !== "${expHead.title}"`);
+            }
+            if (metrics.twTitle !== expHead.title) {
+              cellErrors.push(`twitter:title mismatch (${mode.lang}): "${metrics.twTitle}" !== "${expHead.title}"`);
+            }
+            if (metrics.ogDesc !== expHead.ogDesc) {
+              cellErrors.push(`og:description mismatch (${mode.lang}): "${metrics.ogDesc}" !== "${expHead.ogDesc}"`);
+            }
+            if (metrics.twDesc !== expHead.ogDesc) {
+              cellErrors.push(`twitter:description mismatch (${mode.lang}): "${metrics.twDesc}" !== "${expHead.ogDesc}"`);
+            }
+            if (metrics.ogDesc.length > 160) {
+              cellErrors.push(`og:description exceeds 160 chars (${mode.lang}): ${metrics.ogDesc.length}`);
+            }
+          }
+          if (metrics.emptyAlts.length) {
+            cellErrors.push(`non-decorative empty alt="" found (${mode.lang}): ${JSON.stringify(metrics.emptyAlts)}`);
+          }
+
           if (route === '/') {
-            if (metrics.title !== mainDict.page_title) {
-              cellErrors.push(`title mismatch (${mode.lang}): "${metrics.title}"`);
-            }
-            if (metrics.metaDesc !== mainDict.page_description) {
-              cellErrors.push(`meta description mismatch (${mode.lang}): "${metrics.metaDesc}"`);
-            }
             if (screenshots === 'modals' || screenshots === 'all') {
               if (mode.name === 'desktop-es-dark') {
                 await page.screenshot({ path: path.join(outDir, 'home-nav-dark.png'), clip: { x: 0, y: 0, width: 1440, height: 120 } });
@@ -1367,7 +1442,7 @@ async function main() {
 
           // Work briefs
           if (route.startsWith('/work/')) {
-            const briefCheck = await page.evaluate((w) => {
+            const briefCheck = await page.evaluate(({ w, routePath, chromeDict }) => {
               const setCtas = [...document.querySelectorAll('.ctaset .capsule-cta')];
               const dlCtas = [...document.querySelectorAll('.dl__cta.capsule-cta')];
               const smallVisible = [];
@@ -1380,15 +1455,64 @@ async function main() {
                   }
                 });
               }
+              const cardMap = {
+                accreditapass: 1,
+                'trust-verify-brief': 2,
+                airport: 3,
+                'portfolio-evolution': 4,
+              };
+              const selfSlug = routePath.replace(/^\/work\/|\/$/g, '');
+              const moreSlides = [...document.querySelectorAll('.brief-more .dl__slide')];
+              let selfLinks = 0;
+              const moreErrors = [];
+              const seenSlugs = new Set();
+              for (const slide of moreSlides) {
+                const img = slide.querySelector('img.dl__img');
+                const cta = slide.querySelector('a.dl__cta');
+                const href = cta?.getAttribute('href') || '';
+                const slug = href.replace(/^\.\.\//, '').replace(/\/$/, '');
+                if (slug === selfSlug) {
+                  selfLinks += 1;
+                }
+                if (seenSlugs.has(slug)) {
+                  moreErrors.push(`duplicate slide target "${slug}"`);
+                }
+                seenSlugs.add(slug);
+                const cardNum = cardMap[slug];
+                if (!cardNum) {
+                  moreErrors.push(`unknown slide target "${href}"`);
+                  continue;
+                }
+                const alt = img?.getAttribute('alt') || '';
+                const label = cta?.querySelector('.capsule-cta__label')?.textContent?.trim() || '';
+                const aria = cta?.getAttribute('aria-label') || '';
+                const expAlt = chromeDict[`work_card${cardNum}_img_alt`];
+                const expLabel = chromeDict[`work_card${cardNum}_cta`];
+                const expAria = chromeDict[`work_card${cardNum}_cta_aria`];
+                if (!alt || alt !== expAlt) moreErrors.push(`card${cardNum} img alt mismatch: "${alt}" !== "${expAlt}"`);
+                if (!label || label !== expLabel) moreErrors.push(`card${cardNum} cta mismatch: "${label}" !== "${expLabel}"`);
+                if (!aria || aria !== expAria) moreErrors.push(`card${cardNum} aria mismatch: "${aria}" !== "${expAria}"`);
+              }
               return {
                 setCount: setCtas.length,
                 dlCount: dlCtas.length,
                 radii: [...setCtas, ...dlCtas].map((el) => parseFloat(getComputedStyle(el).borderRadius || '0')),
                 smallVisible,
+                moreCount: moreSlides.length,
+                selfLinks,
+                moreErrors,
               };
-            }, mode.width);
-            if (briefCheck.setCount < 2 || briefCheck.dlCount < 3 || briefCheck.radii.some((r) => r < 999) || briefCheck.smallVisible.length) {
-              cellErrors.push(`${route} brief CTA-D check failed: ${JSON.stringify(briefCheck)}`);
+            }, { w: mode.width, routePath: route, chromeDict: chrome });
+            if (
+              briefCheck.setCount < 2 ||
+              briefCheck.dlCount < 3 ||
+              briefCheck.radii.some((r) => r < 999) ||
+              briefCheck.smallVisible.length ||
+              briefCheck.moreCount !== 3 ||
+              briefCheck.selfLinks !== 0 ||
+              briefCheck.moreErrors.length
+            ) {
+              cellErrors.push(`${route} brief CTA-D/cross-brief check failed: ${JSON.stringify(briefCheck)}`);
             }
           }
 
