@@ -131,7 +131,7 @@ designops/
 ├── tools/                    # 6 Python integrity scripts + 48-cell headless Chromium regress.mjs
 ├── work/                     # 4 self-contained case-study briefs + 3 retired redirect stubs
 ├── CHANGELOG.md              # Full PR-by-PR ledger oldest first (#1 through latest)
-├── DICTIONARIES.md           # Authoritative 16-pair / 1,622-key i18n map
+├── DICTIONARIES.md           # Authoritative 16-pair / 1,624-key i18n map
 ├── LICENSE                   # All Rights Reserved legal notice
 ├── README.md                 # Portfolio hub architecture, showcase & verification guide
 ├── index.html                # Main landing page (jdsaire.com/)
@@ -159,7 +159,7 @@ Requires **Python 3.12+** (standard library only for all six Python validators) 
 # 1. Clone the repository and activate local authorship hooks
 git clone https://github.com/jdsaire/designops.git && cd designops && git config core.hooksPath .github/hooks
 
-# 2. Run all 6 Python static-integrity gates (authorship, 1,622 EN/ES keys, links, orphans, strict order, imagery)
+# 2. Run all 6 Python static-integrity gates (authorship, 1,624 EN/ES keys, links, orphans, strict order, imagery)
 python3 tools/authorship.py --range HEAD~1..HEAD --allow-github-merge-committer && python3 tools/parity.py && python3 tools/links.py && python3 tools/orphans.py && python3 tools/order.py --strict && python3 tools/imagery.py
 
 # 3. Install Playwright outside the repository tree
@@ -178,11 +178,11 @@ python3 -m http.server 8080
 
 | PR | Version | Merged | What a reader sees | Plan · Report |
 |---|---|---|---|---|
+| [#108](https://github.com/jdsaire/designops/pull/108) | v1.8.0 | 16 Dec 2026 | Shipped Services Track 02 `/services/ai-educator/` (`BRAND TO CODE / IN CLASS.` & `DE MARCA A CÓDIGO / EN EL AULA.`, Brand-to-Code + Growth/GEO 4-pillar relay, `143` EN/ES keys, 6-node JSON-LD) and upgraded shared Services Chassis across FDE & Educator (shortened `<=42`-char headlines, responsive Brief 03 right `#srvPanel` for `⊕` disclosures) | [plan](docs/v4/plans/Plan-v180-ServicesEducator.md) · [report](docs/v4/completion-reports/v180-services-educator-completion-report.md) |
 | [#107](https://github.com/jdsaire/designops/pull/107) | v1.8.0 | 16 Dec 2026 | Built shared six-section interactive Services conversion chassis (sticky funnel bar, trimmed 3-scene dark-editorial storyboard, Work Brief 03 Act 01 `.relay--solo` 4-stage interactive track, `.srv-dcell` proof cards & mobile swipe dots, minimal `⊕` reveals, topic FAQs, and `CTA-D` closing card) and shipped flagship Track 01 `/services/forward-deployed-engineer/` (`146` EN/ES `usted` keys, JSON-LD `Service` + 5-item `FAQPage`, derived `SR-2` CSP, `v1.8.0` cache-bust parity) | [plan](docs/v4/plans/Plan-v180-ServicesChassisFde.md) · [report](docs/v4/completion-reports/v180-services-chassis-fde-completion-report.md) |
 | [#105](https://github.com/jdsaire/designops/pull/105) | v1.7.2 | 14 Dec 2026 | Retired legacy `.cta` square rules, promoted Tier-1 `.capsule-cta--focal` tokens, aligned `/contact/` `#engagementType` to four Services tracks with `?service=fde\|educator\|web-architect` URL pre-selection (`#99`, `1,336` EN/ES keys), rolled out `CTA-D` capsules across Briefs `01–04`, History, Résumé, Contact, Feedback, Design System UI specimens, and `#legalChoices` modal actions (`#101`), synced `#104` release ledger, and bumped `v1.7.2` cache-bust parity | [plan](docs/v4/plans/Plan-v172-SubpagesCtaContact.md) · [report](docs/v4/completion-reports/v172-subpages-cta-contact-completion-report.md) |
 | [#104](https://github.com/jdsaire/designops/pull/104) | v1.7.1 | 13 Dec 2026 | Unified site on single-family Archivo (retiring Google Sans preloads), shipped compact `CTA-D` non-glare capsules across Main & shared chrome (`w700` focal Nav/Footer vs `w600` card CTAs), decoupled quieted `.footer__links` external channel rows, upgraded Main Hero to `HERO-3` (`3px` rail + smart subline scale + radial vignette), and synced live Dark/Light `/design-system/` `CTA-D` specimens (`1,337` EN/ES keys) | [plan](docs/v4/plans/Plan-v171-MainCtaHeroSpec.md) · [report](docs/v4/completion-reports/v171-main-cta-hero-spec-completion-report.md) |
 | [#102](https://github.com/jdsaire/designops/pull/102) | v1.7.0 | 13 Dec 2026 | Main cut-line architecture across desktop and mobile: `FROM BRAND TO CODE. / FOR DECISIVE LEADERS.` & ES `DE LA MARCA AL CÓDIGO. / PARA LÍDERES QUE DECIDEN.` Hero positioning with upward `DE / LA` rail, GPU ambient motion layers + `44x44` Pause/Play control, global 3-dropdown navigation (`Work · Services · Profile`) & 3-column footer, 6-card `4:5` Work masonry, 3-card Services triad, separated `#about` strip vs mobile `#bridge-positioning` & `#backing` ticker, `18` `main-batch-2` WebP rasters, and `1,317` EN/ES keys | [plan](docs/v4/plans/Plan-v170-MainCutLine.md) · [report](docs/v4/completion-reports/v170-main-cut-line-completion-report.md) |
-| [#94](https://github.com/jdsaire/designops/pull/94) | v1.6.2 | 11 Dec 2026 | Upgraded root `README.md` to 9-section portfolio hub layout (`Closes #69`) with desktop (`1440px`) and mobile (`390px`) WebP previews, all six public portfolio repository links, 5-layer architecture diagram, trade-offs table, 5-step local verification (`1,266` keys, `40`-cell CI), and `Latest changes` capped to 5 releases | [plan](docs/v4/plans/Plan-v162-ReadmePortfolioHub.md) · [report](docs/v4/completion-reports/v162-readme-portfolio-hub-completion-report.md) |
 
 The complete history from pull request `#1` onward lives in [`CHANGELOG.md`](CHANGELOG.md).
 

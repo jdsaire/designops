@@ -34,11 +34,17 @@
 
 .footer__tagline {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2.35rem, 4.6vw + 0.35rem, 4.05rem);
   font-weight: var(--fw-bold);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: var(--color-brand-white);
+}
+@media (max-width: 767px) {
+  .footer__tagline {
+    font-size: clamp(2.2rem, 8.5vw, 2.75rem);
+    line-height: 1.07;
+  }
 }
 .footer__line { display: block; text-wrap: balance; }
 .footer__tagline .purple { color: var(--color-brand-purple); }
@@ -122,8 +128,8 @@ html[data-theme="light"] .footer__cta:hover, html[data-theme="light"] .footer__c
   .footer__cta-icon .chev__b { opacity: 0 !important; }
 }
 
-/* Tier 2: the sitemap (PR46-Q21). Text only: the navbar's icons stay in the navbar. Three balanced clusters;
-   2+1 on phones (44 px rows), centered 3 columns from 768. */
+/* Tier 2: the sitemap (PR46-Q21; 4 columns from v1.8.1). Text only: the navbar's icons stay in the navbar.
+   2x2 on phones (44 px rows), centered 4 columns from 768. */
 .footer__map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
 .footer__col-head { margin: 0 0 0.5rem; font-size: 0.72rem; font-weight: var(--fw-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
 .footer__map-link { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; font-size: 0.9rem; color: var(--color-brand-white); text-decoration: none; transition: color var(--duration-ui) var(--ease-standard); }
@@ -139,6 +145,6 @@ a.footer__map-link:hover, a.footer__map-link:focus-visible { color: var(--color-
   .footer__links { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; }
   .footer__links::before { left: 50%; transform: translateX(-50%); }
   .footer .footer__link { min-height: 36px; }
-  .footer__map { grid-template-columns: repeat(3, max-content); justify-content: center; column-gap: clamp(3.5rem, 8vw, 8rem); padding-top: 1.75rem; border-top: 1px solid var(--color-border-faint); }
+  .footer__map { grid-template-columns: repeat(4, max-content); justify-content: center; column-gap: clamp(2rem, 5vw, 5.5rem); padding-top: 1.75rem; border-top: 1px solid var(--color-border-faint); }
   .footer__map-link { font-size: 0.92rem; }
 }
