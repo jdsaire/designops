@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.8.1 · Lean `48`-cell regression matrix & streamlined PR CI | [`ci-lean-regress-matrix-completion-report.md`](ci-lean-regress-matrix-completion-report.md) |
 | v1.8.1 · Main Spanish polish, AccreditaPass video & live Services wiring | [`v181-main-services-polish-completion-report.md`](v181-main-services-polish-completion-report.md) |
 | v1.8.0 · Services Track 02: AI Educator & University Courses (`/services/ai-educator/`) | [`v180-services-educator-completion-report.md`](v180-services-educator-completion-report.md) |
 | v1.8.0 · Shared Services chassis & Forward Deployed Engineer (`/services/forward-deployed-engineer/`) | [`v180-services-chassis-fde-completion-report.md`](v180-services-chassis-fde-completion-report.md) |
