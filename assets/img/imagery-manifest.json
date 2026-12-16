@@ -66,16 +66,16 @@
         "height": 1067
       },
       "alt_key": "home_work_c2_img_alt",
-      "description": "Merchant hand holding a dark matte smartphone beside an artisan ceramic cup at a walnut coffee counter at dusk.",
-      "replaces": "main-batch-1 work-02-banking posters",
+      "description": "Customer holding a smartphone over a wooden produce market stall with avocados, granadillas, and a dark QR stand under a warm hanging bulb, matching frame 1 of the Card 02 preview loop.",
+      "replaces": "main-batch-1 work-02-banking posters (v1.8.5 market round)",
       "fence": [
         "no real UI screenshots",
         "no third-party logos"
       ],
       "status": "locked",
       "bytes_kb": {
-        "work-02-banking-480.webp": 23.5,
-        "work-02-banking-800.webp": 44.1
+        "work-02-banking-480.webp": 44.5,
+        "work-02-banking-800.webp": 90.1
       }
     },
     {
@@ -93,15 +93,15 @@
         "height": 1067
       },
       "alt_key": "home_work_c3_img_alt",
-      "description": "Modern steel-and-glass international airport concourse at blue hour with traveler walking toward departure gates.",
-      "replaces": "main-batch-1 work-03-airport posters",
+      "description": "Travelers with rolling luggage queuing at illuminated automated biometric airport gates beneath a dark terminal ceiling, matching frame 1 of the Card 03 preview loop.",
+      "replaces": "main-batch-1 work-03-airport posters (v1.8.5 e-gate round)",
       "fence": [
         "no airline livery or terminal signage"
       ],
       "status": "locked",
       "bytes_kb": {
-        "work-03-airport-480.webp": 49.7,
-        "work-03-airport-800.webp": 107.8
+        "work-03-airport-480.webp": 32.3,
+        "work-03-airport-800.webp": 64.1
       }
     },
     {
