@@ -78,6 +78,7 @@
   "ds_state_hover": "Hover",
   "ds_state_focus": "Focus",
   "ds_cta_role_media": "Photo card overlay",
+  "ds_cta_media_sample": "Inspect case",
   "ds_cta_role_flat": "Flat surface card",
   "ds_cta_role_footer": "Closing footer CTA",
   "ds_cta_role_status": "Passive status badge",
