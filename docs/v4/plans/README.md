@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.8.3 · Standardized Index Chassis (`nav[data-idx]`) & `SR-8` spec across `7` live index pages (`Partial #89`) | [`Plan-v183-IndexChassisSpec.md`](Plan-v183-IndexChassisSpec.md) |
 | v1.8.2 · Full-site AI Lab `og:image` rollout across all `11` deployed subpages (`#86`) | [`Plan-v182-OgImagesRollout.md`](Plan-v182-OgImagesRollout.md) |
 | v1.8.1 · Lean `48`-cell regression matrix & streamlined PR CI | [`Plan-ci-LeanRegressMatrix.md`](Plan-ci-LeanRegressMatrix.md) |
 | v1.8.1 · Main Spanish polish, AccreditaPass video & live Services wiring | [`Plan-v181-MainServicesPolish.md`](Plan-v181-MainServicesPolish.md) |

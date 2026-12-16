@@ -274,161 +274,11 @@ html[data-theme="light"] .pagehero--service {
   color: var(--color-text-muted);
 }
 
-/* ---- Sticky Conversion Funnel Bar (Desktop scrollspy pills + Mobile 0px select + Pinned CTA-D) ---- */
-.srv-funnel-sentinel {
-  height: 1px;
-  pointer-events: none;
-}
-.srv-funnel {
-  position: sticky;
-  top: var(--nav-height);
-  z-index: 60;
-  background: rgba(var(--ground), 0.94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--color-border-faint);
-  border-bottom: 1px solid var(--color-border-soft);
-  transition: transform 350ms var(--ease-standard), opacity 250ms var(--ease-standard);
-}
-html.srv-nav-off .srv-funnel.is-stuck {
-  transform: translateY(calc(-1 * var(--nav-height)));
-}
-.srv-funnel.is-done {
-  opacity: 0;
-  transform: translateY(-100%) !important;
-  pointer-events: none;
-  visibility: hidden;
-}
-.srv-funnel__inner {
-  max-width: var(--max-content-width);
-  margin: 0 auto;
-  padding: 0.55rem var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-.srv-funnel__steps {
-  display: none;
-}
-.srv-funnel__picker {
-  flex: 1 1 auto;
-  min-width: 0;
-  position: relative;
-}
-.srv-funnel__picker::after {
-  content: "";
-  position: absolute;
-  right: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid var(--color-text-muted);
-  pointer-events: none;
-}
-.srv-funnel__select {
-  appearance: none;
-  -webkit-appearance: none;
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.55rem 2.2rem 0.55rem 0.9rem;
-  border-radius: 0;
-  border: 1px solid var(--border-hairline);
-  background: var(--surface-raised);
-  color: var(--color-brand-white);
-  font-family: var(--font-primary);
-  font-size: 0.84rem;
-  font-weight: var(--fw-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: pointer;
-}
-.srv-funnel__select:focus-visible {
-  outline: 2px solid var(--color-brand-purple);
-  outline-offset: 2px;
-}
-.srv-funnel__cta {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-@media (min-width: 768px) {
-  .srv-funnel__picker {
-    display: none;
-  }
-  .srv-funnel__steps {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .srv-funnel__step {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    min-height: 44px;
-    padding: 0.45rem 0.85rem;
-    border-radius: 9999px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    font-size: 0.78rem;
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.04em;
-    color: var(--color-text-muted);
-    transition: background-color var(--duration-ui) var(--ease-standard),
-                color var(--duration-ui) var(--ease-standard),
-                border-color var(--duration-ui) var(--ease-standard);
-  }
-  .srv-funnel__n {
-    font-size: 0.7rem;
-    font-weight: var(--fw-bold);
-    color: var(--color-purple-light);
-    font-variant-numeric: tabular-nums;
-  }
-  .srv-funnel__step:hover,
-  .srv-funnel__step:focus-visible {
-    color: var(--color-brand-white);
-    background: rgba(var(--ink), 0.05);
-    border-color: var(--srv-card-border);
-  }
-  .srv-funnel__step[aria-current="true"] {
-    color: var(--color-brand-white);
-    background: var(--srv-purple-soft);
-    border-color: var(--srv-purple-line);
-  }
-  .srv-funnel__step:focus-visible {
-    outline: 2px solid var(--color-brand-purple);
-    outline-offset: 2px;
-  }
-}
-.srv-funnel__progress {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: var(--color-border-faint);
-  position: relative;
-  overflow: hidden;
-}
-.srv-funnel__progress i {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: var(--color-brand-purple);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
 /* ---- Shared Section Frame, Typography & Work Brief 03 Minimal Reveals ---- */
 .srv-section,
 html[data-theme="light"] .srv-section.section--alt {
   overflow-x: clip;
   border-top: 1px solid var(--color-border-faint);
-  scroll-margin-top: calc(var(--nav-height) + 4.25rem);
 }
 .srv-section .section__headline {
   font-weight: var(--fw-semibold);
@@ -1367,7 +1217,6 @@ html[data-theme="light"] .srv-close-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .srv-funnel,
   .srv-hero__card,
   .srv-kpi,
   .srv-reveal__btn,

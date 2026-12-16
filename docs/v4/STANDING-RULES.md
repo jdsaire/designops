@@ -127,3 +127,21 @@ Every desktop/tablet (`>768`) navbar overlay panel (`.nav__menu` in [`assets/css
 **Why.** Double container-plus-card padding produced dead outer margins around the icon grid, and translucent purple card washes read as unfocused rectangular blurs on both dark and light panels. Crisp hairline cells paired with an elevated surface step and high-contrast category chip preserve sharp architectural geometry across themes and govern all future `>768` navbar overlays.
 
 **How to apply.** Keep `.nav__menu` outer padding at `0` and `border-radius` at `0` in `shared/dropdown.css`, keep `.ds-hover` in `design-system.css` aligned with `.nav__card:hover`, and verify computed geometry and tag-chip colors in `tools/regress.mjs`.
+
+---
+
+## SR-8 · Page index chassis (`nav[data-idx]`)
+
+**In force from:** v1.8.3 (Index Chassis standardization), 16 Dec 2026.
+
+Every page that carries an in-page section index (Work Briefs, Services tracks, Design System, and all future index-bearing pages) must consume the single shared engine ([`assets/css/shared/brief-index.css`](../../assets/css/shared/brief-index.css) and [`assets/js/core/brief-index.js`](../../assets/js/core/brief-index.js)) on a **full-width horizontal sticky top bar** (`top: var(--nav-height)`, `z-index: 60`) at every breakpoint—retiring page-scoped side columns (`<aside>`) and duplicate funnel bars:
+
+- **`>=768px` (`D-A` + `T-1`):** `0px` `1px` `--border-hairline` stacked architectural cells (`NN ·` over `UPPERCASE` label, `>=12px` computed label font floor, `--surface-sunken` resting fill, `--surface-raised` + `2px` left `--color-brand-purple` rule on hover/focus, and `3px` left `--color-brand-purple` rule + purple gradient wash when current). On narrow tablets (`768–1023px`) when `N > 6`, cells preserve `minmax(7.1rem, 1fr)` inside a horizontal scroll-snap rail with a dynamic right-edge fade cue (`.has-overflow:not(.at-scroll-end)`).
+- **`<768px` (`M-C`):** full-bleed constant-height sticky bar (`width: 100%`, zero horizontal gutter leaks), `<div class="idx__field">` (`display: block`) with a right-inside downward caret, `min-height: 44px` `0px` `<select>` carrying a `3px` left `--color-brand-purple` accent and Sentence-case `"NN · Label"` options, compact `<=420px` CTA proportions, `.idx-eb` hidden accessibly as `.sr-only`, and **zero** duplicate secondary scroll-progress bars (relying solely on the global `3px` `#progressFill`).
+- **Optional trailing `CTA-D` slot (`.idx--has-cta` + `.idx__cta`):** allowed on conversion-funnel pages with `N <= 5` index entries; `>=768px` cells stretch across the full available track up to a `0.875rem` gap before the focal `9999px` capsule (`0` dead middle space).
+- **Lifecycle:** Entry `0` renders pre-lit (`aria-current="true"`) above the fold; an auto-inserted `0px` flow sentinel (`[data-idx-sentinel]`) drives `.is-stuck` and navbar-hide mirroring (`html.idx-nav-off`); `--idx-h` sets `html.has-idx` `scroll-padding-top`; and `[data-idx-end]` (or `[data-brief-end]`) folds `.idx.is-done` smoothly before closing bands or `<footer>`.
+
+**Why.** Independent page variants produced a broken left-floating mobile caret on Work Briefs, non-sticky `<768px` scrolling and `388px` `scroll-padding-top` on Design System, `9px` micro-text at `768–1199px`, `1.02:1` invisible resting cell boxes, and `9999px` pill tabs competing with `CTA-D` actions on Services. Standardizing one responsive architectural chassis prevents future drift and preserves visual consistency across upcoming brief and service releases.
+
+**How to apply.** Use `<nav class="idx" data-idx>` (plus `.idx--has-cta` when a trailing focal CTA is present) with `<div class="idx__field">` and `[data-idx-end]`, keep `--idx-*` and `--surface-*` tokens compatible with Work Briefs' inline `:root` subset, and verify sticky positioning, `>=12px` type floor, `44px` targets, full-bleed mobile geometry, and `0` duplicate progress bars in `tools/regress.mjs`.
+

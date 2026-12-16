@@ -1,33 +1,14 @@
-/* pages/design-system/design-system.css — the design system page's own layout (v1.2.0; SY51-Q7, V120-Q11…Q18). Layout
+/* pages/design-system/design-system.css — the design system page's own layout (v1.8.3; SR-6, SR-7, SR-8). Layout
    only: every specimen is the shipped component with its own stylesheet (shared/cta.css, shared/dropdown.css,
    shared/legal.css, shared/display.css, shared/brief-index.css), and every colour, weight and size here is a site
-   token. One page-scoped variant of the briefs' index: from 768 it stands as a side column instead of a row. Values
-   never wrap (V120-Q17): a token and its value always sit on one line. */
+   token. Full-width layout under the unified horizontal sticky index bar (SR-8). Values never wrap (V120-Q17). */
 
-/* ---- The opening owns its screen; the docs start below it, after a rule ---- */
+/* ---- The opening owns its screen; the docs sit full-width below the sticky index bar ---- */
 .pagehero--ds { padding-bottom: clamp(4rem, 10vw, 9rem); }
-.ds-docs { max-width: var(--max-content-width); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0; border-top: 1px solid var(--color-border-faint); }
-/* The index's eyebrow names the landmark for screen readers only; on screen the index speaks for itself (V120-Q22). */
-.ds-docs .idx-eb { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* Phones: the index is the briefs' select bar, edge to edge like on the briefs, with air before section 01. */
-@media (max-width: 767px) {
-  .ds-docs { padding-top: 0; }
-  .ds-side { margin: 0 calc(-1 * var(--gutter)) clamp(3rem, 10vw, 4rem); }
-  .ds-docs .idx__in { padding: 0 var(--gutter); }
-}
-/* From 768: a sticky side column. */
-@media (min-width: 768px) {
-  .ds-docs { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--col-gap); }
-  .ds-docs .idx__in { padding: 0; }
-  .ds-docs .idx { position: sticky; top: calc(var(--nav-height) + 1.5rem); background: none; border: 0;
-    -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ds-docs .idx__list { display: flex; flex-direction: column; gap: 2px; padding: 0; }
-  .ds-docs .idx__list a { min-height: 44px; }
-}
-@media (min-width: 1024px) { .ds-docs { grid-template-columns: 15rem minmax(0, 1fr); } }
+.ds-docs { max-width: var(--max-content-width); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0; }
 
 /* ---- Sections: eyebrow, hero title, lede, specimens ---- */
-.ds-sec { padding: 0 0 clamp(4rem, 8vw, 8rem); scroll-margin-top: calc(var(--nav-height) + 4rem); }
+.ds-sec { padding: 0 0 clamp(4rem, 8vw, 8rem); }
 .ds-sec + .ds-sec { padding-top: clamp(4rem, 8vw, 8rem); border-top: 1px solid var(--color-border-faint); }
 .ds-head { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
 .ds-head .section__eyebrow { margin-bottom: clamp(1.25rem, 2vw, 2rem); }
@@ -300,6 +281,90 @@ html .capsule-cta.capsule-cta--media.ds-is-focus {
   fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
 }
 .ds-cta-specs { margin-top: 0.5rem; margin-bottom: 1.5rem; }
+
+/* ---- 05 Index Chassis Specimen (SR-8, v1.8.3) ---- */
+.ds-idx-grid { margin-bottom: 1.5rem; }
+.ds-idx-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+  min-width: 0; padding: 1.35rem; border: 1px solid var(--color-border-soft);
+  background: rgba(var(--ink), 0.02);
+}
+.ds-idx-card .ds-label { margin: 0; }
+.ds-idx-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--color-text-dim); word-break: break-word;
+}
+.ds-idx-demo {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px; background: var(--border-hairline); border: 1px solid var(--border-hairline);
+}
+.ds-idx-demo > li { min-width: 0; }
+.ds-idx-demo a {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 0.14rem; height: 100%; min-height: 52px; padding: 0.55rem 0.75rem;
+  border-radius: 0; text-decoration: none;
+  color: var(--color-text-muted); background: var(--surface-sunken);
+  box-shadow: inset 2px 0 0 transparent;
+  transition: color var(--duration-ui) var(--ease-standard),
+              background-color var(--duration-ui) var(--ease-standard),
+              box-shadow var(--duration-ui) var(--ease-standard);
+}
+.ds-idx-demo .idx__n {
+  font-size: max(11px, 0.66rem); font-weight: var(--fw-bold);
+  letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+.ds-idx-demo .idx__t {
+  display: block; max-width: 100%;
+  font-size: max(12px, 0.74rem); font-weight: var(--fw-medium);
+  letter-spacing: 0.06em; line-height: 1.25; text-transform: uppercase;
+}
+.ds-idx-demo .ds-idx-tag {
+  display: block; margin-top: 0.12rem;
+  font-size: 0.6rem; font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-dim);
+}
+.ds-idx-demo a:hover,
+.ds-idx-demo a.ds-idx-is-hover,
+.ds-idx-demo a.ds-idx-is-focus {
+  color: var(--color-brand-white); font-weight: var(--fw-bold);
+  background: var(--surface-raised); box-shadow: inset 2px 0 0 var(--color-brand-purple);
+}
+.ds-idx-demo a.ds-idx-is-current {
+  color: var(--color-brand-white); font-weight: var(--fw-bold);
+  background: linear-gradient(90deg, rgba(161, 0, 255, 0.22) 0%, rgba(161, 0, 255, 0.06) 100%), var(--surface-raised);
+  box-shadow: inset 3px 0 0 var(--color-brand-purple);
+}
+html[data-theme="light"] .ds-idx-demo a.ds-idx-is-current {
+  background: linear-gradient(90deg, rgba(161, 0, 255, 0.12) 0%, rgba(161, 0, 255, 0.03) 100%), var(--color-brand-black);
+}
+.ds-idx-demo a:hover .idx__n,
+.ds-idx-demo a.ds-idx-is-hover .idx__n,
+.ds-idx-demo a.ds-idx-is-focus .idx__n,
+.ds-idx-demo a.ds-idx-is-current .idx__n { color: var(--color-purple-light); }
+.ds-idx-demo a.ds-idx-is-focus { outline: 2px solid var(--color-brand-purple); outline-offset: -2px; }
+
+.ds-idx-mob-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
+  padding: 0.6rem 0.75rem; background: var(--surface-sunken); border: 1px solid var(--border-hairline);
+}
+.ds-idx-mob-bar .idx__field { display: block; position: relative; flex: 1 1 auto; min-width: 0; }
+.ds-idx-mob-bar .idx__field::after {
+  content: ""; position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 6px solid var(--color-text-muted); pointer-events: none;
+}
+.ds-idx-mob-bar .idx__select {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; min-height: 44px;
+  border-radius: 0; cursor: pointer; font-family: var(--font-primary);
+  font-size: 0.86rem; font-weight: var(--fw-semibold); color: var(--color-brand-white);
+  background: var(--surface-raised); border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-brand-purple); padding: 0.5rem 2rem 0.5rem 0.75rem;
+  text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+}
+.ds-idx-mob-bar .capsule-cta--focal { flex: 0 0 auto; min-height: 44px; padding: 0 0.8rem 0 0.92rem; font-size: 0.86rem; }
+.ds-idx-specs { margin-top: 0.5rem; margin-bottom: 1.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .ds-brand-modal *,

@@ -911,6 +911,8 @@ async function main() {
                 ctaRoleCards: document.querySelectorAll('.ds-cta-grid .ds-cta-card').length,
                 ctaSpecsCount: document.querySelectorAll('.ds-cta-specs li').length,
                 dsExtDemoCount: document.querySelectorAll('.ds-cta-grid .ds-ext-demo').length,
+                dsIdxCards: document.querySelectorAll('.ds-idx-grid .ds-idx-card').length,
+                dsIdxSpecs: document.querySelectorAll('.ds-idx-specs li').length,
               };
             });
             if (!dsCheck.hasBrand) cellErrors.push('design-system missing #ds-brand');
@@ -929,12 +931,21 @@ async function main() {
             if (dsCheck.ctaRoleCards !== 6 || dsCheck.ctaSpecsCount !== 4 || dsCheck.dsExtDemoCount !== 1) {
               cellErrors.push(`design-system #ds-cta-roles specimen mismatch: ${JSON.stringify(dsCheck)}`);
             }
+            if (dsCheck.dsIdxCards !== 2 || dsCheck.dsIdxSpecs !== 5) {
+              cellErrors.push(`design-system #ds-idx-chassis specimen mismatch: ${JSON.stringify(dsCheck)}`);
+            }
             if ((screenshots === 'modals' || screenshots === 'all') && mode.width >= 1024) {
               await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v171-ds-brand-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-type').screenshot({ path: path.join(outDir, `v171-ds-type-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-color .ds-head').screenshot({ path: path.join(outDir, `v171-ds-color-head-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-icons').screenshot({ path: path.join(outDir, `v171-ds-icons-${mode.width}-${mode.theme}.png`) });
               await page.locator('#ds-atomic').screenshot({ path: path.join(outDir, `v171-ds-atomic-${mode.width}-${mode.theme}.png`) });
+              await page.evaluate(() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                window.dispatchEvent(new Event('scroll'));
+              });
+              await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+              await page.waitForTimeout(150);
             }
           }
 
@@ -1014,16 +1025,16 @@ async function main() {
               const sections = [`#${pfx}-hero`, `#${pfx}-pain`, `#${pfx}-model`, `#${pfx}-proof`, `#${pfx}-faq`, `#${pfx}-cta`]
                 .filter((sel) => Boolean(document.querySelector(sel))).length;
               const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
-              const focalHero = document.querySelector(`#${pfx}-hero a.capsule-cta--focal`);
-              const focalFunnel = document.querySelector('nav[data-srv-funnel] a.capsule-cta--focal');
-              const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
-              const focalClose = document.querySelector(`#${pfx}-cta a.capsule-cta--focal`);
-              const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
-              const smallVisible = [];
-              if (width < 768) {
-                document.querySelectorAll(
-                  'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q',
-                ).forEach((el) => {
+                const focalHero = document.querySelector(`#${pfx}-hero a.capsule-cta--focal`);
+                const focalFunnel = document.querySelector('nav[data-idx].idx--has-cta a.capsule-cta--focal.idx__cta');
+                const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
+                const focalClose = document.querySelector(`#${pfx}-cta a.capsule-cta--focal`);
+                const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
+                const smallVisible = [];
+                if (width < 768) {
+                  document.querySelectorAll(
+                    'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .idx__select, main .srv-story__tab, main .srv-icon-btn, main .srv-relay-node, main .srv-proof-dot, main summary.srv-reveal__btn, main summary.srv-faq__q',
+                  ).forEach((el) => {
                   if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
                   const r = el.getBoundingClientRect();
                   if (r.width < 43.5 || r.height < 43.5) {
@@ -1109,9 +1120,9 @@ async function main() {
                 heroKpis: document.querySelectorAll(`#${pfx}-hero .srv-kpi`).length,
                 heroCard: Boolean(document.querySelector(`#${pfx}-hero .srv-hero__card`)),
                 noBridgeSolid: !document.querySelector(`#${pfx}-hero .bridge__heading`),
-                funnelBar: Boolean(document.querySelector('nav[data-srv-funnel]')),
-                funnelSteps: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__step').length,
-                funnelOpts: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__select option').length,
+                funnelBar: Boolean(document.querySelector('nav[data-idx].idx--has-cta')),
+                funnelSteps: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__list a').length,
+                funnelOpts: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__select option').length,
                 storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
                 storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
                 storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
@@ -1344,9 +1355,13 @@ async function main() {
                 await page.locator(`#${pfx}-model .srv-relay`).screenshot({ path: path.join(outDir, `${srvTrack.shotPrefix}-relay-${mode.name}.png`) });
                 await page.locator(`#${pfx}-proof .srv-proof-reel`).screenshot({ path: path.join(outDir, `${srvTrack.shotPrefix}-proof-${mode.name}.png`) });
                 await page.locator(`#${pfx}-cta .srv-close-card`).screenshot({ path: path.join(outDir, `${srvTrack.shotPrefix}-close-${mode.name}.png`) });
-                await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-                await page.waitForTimeout(150);
               }
+              await page.evaluate(() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                window.dispatchEvent(new Event('scroll'));
+              });
+              await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+              await page.waitForTimeout(150);
             }
           }
 
@@ -1374,6 +1389,81 @@ async function main() {
             }, mode.width);
             if (briefCheck.setCount < 2 || briefCheck.dlCount < 3 || briefCheck.radii.some((r) => r < 999) || briefCheck.smallVisible.length) {
               cellErrors.push(`${route} brief CTA-D check failed: ${JSON.stringify(briefCheck)}`);
+            }
+          }
+
+          // Standardized Page Index Chassis checks (SR-8 across all 7 index routes)
+          if (
+            route === '/design-system/' ||
+            route.startsWith('/services/') ||
+            route.startsWith('/work/')
+          ) {
+            const idxCheck = await page.evaluate((w) => {
+              const idx = document.querySelector('nav[data-idx]');
+              if (!idx) return { hasIdx: false };
+              const dupBars = document.querySelectorAll('.idx__line, .srv-funnel__progress').length;
+              const spt = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || '0');
+              const links = [...idx.querySelectorAll('.idx__list a')];
+              const firstActive = links[0]?.getAttribute('aria-current') === 'true';
+              const linkCheck = w >= 768 ? links.map((a) => {
+                const cs = getComputedStyle(a);
+                const t = a.querySelector('.idx__t');
+                const tcs = t ? getComputedStyle(t) : null;
+                const r = a.getBoundingClientRect();
+                return {
+                  rad: parseFloat(cs.borderRadius || '0'),
+                  h: r.height,
+                  fs: tcs ? parseFloat(tcs.fontSize || '0') : 0,
+                  tt: tcs ? tcs.textTransform : '',
+                };
+              }) : [];
+              const field = idx.querySelector('.idx__field');
+              const sel = idx.querySelector('.idx__select');
+              const ir = idx.getBoundingClientRect();
+              const sr = sel ? sel.getBoundingClientRect() : null;
+              const scs = sel ? getComputedStyle(sel) : null;
+              const mobOk = w < 768 ? {
+                fullBleed: Math.abs(ir.left) <= 0.5 && Math.abs(ir.width - window.innerWidth) <= 1.5,
+                fieldBlock: field ? getComputedStyle(field).display === 'block' : false,
+                selH: sr ? sr.height : 0,
+                selLeftW: scs ? scs.borderLeftWidth : '',
+              } : null;
+
+              window.scrollTo({ top: 1400, behavior: 'instant' });
+              window.dispatchEvent(new Event('scroll'));
+              const stuckRect = idx.getBoundingClientRect();
+              const stickyOk = stuckRect.bottom > 0 && stuckRect.top < 140;
+              window.scrollTo({ top: 0, behavior: 'instant' });
+              window.dispatchEvent(new Event('scroll'));
+
+              return {
+                hasIdx: true,
+                dupBars,
+                spt,
+                firstActive,
+                stickyOk,
+                linkCheck,
+                mobOk,
+              };
+            }, mode.width);
+            await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+
+            if (!idxCheck.hasIdx) {
+              cellErrors.push(`${route} missing nav[data-idx]`);
+            } else {
+              if (idxCheck.dupBars !== 0) cellErrors.push(`${route} duplicate index progress bars=${idxCheck.dupBars}`);
+              if (idxCheck.spt < 90 || idxCheck.spt > 185) cellErrors.push(`${route} scroll-padding-top out of range: ${idxCheck.spt}`);
+              if (!idxCheck.firstActive) cellErrors.push(`${route} index item 0 not pre-lit on load`);
+              if (!idxCheck.stickyOk) cellErrors.push(`${route} index failed sticky persistence at scrollY=1400`);
+              if (mode.width >= 768) {
+                const badLinks = idxCheck.linkCheck.filter((l) => l.rad !== 0 || l.h < 43.5 || l.fs < 11.9 || l.tt !== 'uppercase');
+                if (badLinks.length) cellErrors.push(`${route} >=768px SR-8 cell check failed: ${JSON.stringify(badLinks[0])}`);
+              } else {
+                const m = idxCheck.mobOk;
+                if (!m || !m.fullBleed || !m.fieldBlock || m.selH < 43.5 || m.selLeftW !== '3px') {
+                  cellErrors.push(`${route} <768px SR-8 picker check failed: ${JSON.stringify(m)}`);
+                }
+              }
             }
           }
 

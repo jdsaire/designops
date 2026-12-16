@@ -4,4 +4,4 @@ The Design System page's own layout. Its opening is Contact's; its specimens use
 
 | File | Who it's for |
 |---|---|
-| [`design-system.css`](design-system.css) | Anyone changing how the page lays out: the side index from 768 (a page-scoped variant of the briefs' index), the single-word purple-blocked section heads (`SR-6`), Brand & Logo specimen cards, the swatches, ladder and type scale, the dark-vs-light table, the 40 px prism icon grid, `.ds-hover` Molecule alignment (`SR-7`), and where each specimen sits |
+| [`design-system.css`](design-system.css) | Anyone changing how the page lays out: full-width container under the **SR-8** sticky index bar, single-word purple-blocked section heads (`SR-6`), Brand & Logo specimen cards, the swatches, ladder and type scale, the dark-vs-light table, the 40 px prism icon grid, `#ds-cta-roles` & `#ds-idx-chassis` specimens, `.ds-hover` Molecule alignment (`SR-7`), and where each specimen sits |
