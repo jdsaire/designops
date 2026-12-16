@@ -19,45 +19,59 @@ function init() {
 
   syncCardMotionUI();
 
-  /* ── 1b. Card 01 Video Preview Controller (Viewport Autoplay · Reduced-Motion Safe) ── */
-  const videoCard = document.querySelector('.work-masonry-card--video');
-  const videoEl = videoCard ? videoCard.querySelector('[data-card-video]') : null;
-  const videoBtn = videoCard ? videoCard.querySelector('[data-card-video-toggle]') : null;
-  let videoPauseLabel = 'Pause AccreditaPass preview video';
-  let videoPlayLabel = 'Play AccreditaPass preview video';
-  let userPausedVideo = reducedMotion;
-  let videoPlaying = false;
-  let videoInView = false;
+  /* ── 1b. Work Card Video Preview Controllers (Desktop Hover/Focus · Mobile Autoplay · Reduced-Motion Safe) ── */
+  const hoverDesktopMq = window.matchMedia
+    ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)')
+    : null;
+  const isHoverDesktop = () => Boolean(hoverDesktopMq && hoverDesktopMq.matches);
 
-  function syncVideoBtn() {
-    if (!videoBtn) return;
-    videoBtn.setAttribute('aria-pressed', String(!videoPlaying));
-    videoBtn.setAttribute('aria-label', videoPlaying ? videoPauseLabel : videoPlayLabel);
-  }
+  const videoCards = Array.from(document.querySelectorAll('.work-masonry-card--video'));
+  const videoControllers = [];
 
-  function ensureVideoSrc() {
-    if (!videoEl || videoEl.getAttribute('src') || !videoEl.dataset.videoSrc) return;
-    videoEl.src = videoEl.dataset.videoSrc;
-    videoEl.load();
-  }
-
-  function startVideo() {
+  videoCards.forEach((videoCard) => {
+    const videoEl = videoCard.querySelector('[data-card-video]');
+    const videoBtn = videoCard.querySelector('[data-card-video-toggle]');
     if (!videoEl) return;
-    ensureVideoSrc();
-    videoEl.muted = true;
-    const p = videoEl.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-  }
 
-  function stopVideo() {
-    if (!videoEl) return;
-    videoEl.pause();
-    videoPlaying = false;
-    syncVideoBtn();
-  }
+    const pauseKey = (videoBtn && videoBtn.dataset.i18nPause) || 'card_video_pause';
+    const playKey = (videoBtn && videoBtn.dataset.i18nPlay) || 'card_video_play';
+    let videoPauseLabel = (videoBtn && videoBtn.getAttribute('aria-label')) || 'Pause preview video';
+    let videoPlayLabel = 'Play preview video';
+    let userPausedVideo = reducedMotion;
+    let userPlayedVideo = false;
+    let videoPlaying = false;
+    let videoInView = false;
+    let isHovered = false;
+    let isFocused = false;
 
-  if (videoCard && videoEl) {
+    function syncVideoBtn() {
+      if (!videoBtn) return;
+      videoBtn.setAttribute('aria-pressed', String(!videoPlaying));
+      videoBtn.setAttribute('aria-label', videoPlaying ? videoPauseLabel : videoPlayLabel);
+    }
+
+    function ensureVideoSrc() {
+      if (videoEl.getAttribute('src') || !videoEl.dataset.videoSrc) return;
+      videoEl.src = videoEl.dataset.videoSrc;
+      videoEl.load();
+    }
+
+    function startVideo() {
+      ensureVideoSrc();
+      videoEl.muted = true;
+      const p = videoEl.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+
+    function stopVideo() {
+      videoEl.pause();
+      videoPlaying = false;
+      videoCard.classList.remove('is-video-active');
+      syncVideoBtn();
+    }
+
     syncVideoBtn();
+
     videoEl.addEventListener('playing', () => {
       videoPlaying = true;
       videoCard.classList.add('is-video-active');
@@ -65,7 +79,26 @@ function init() {
     });
     videoEl.addEventListener('pause', () => {
       videoPlaying = false;
+      videoCard.classList.remove('is-video-active');
       syncVideoBtn();
+    });
+
+    videoCard.addEventListener('mouseenter', () => {
+      isHovered = true;
+      if (isHoverDesktop() && !reducedMotion && !userPausedVideo) startVideo();
+    });
+    videoCard.addEventListener('mouseleave', () => {
+      isHovered = false;
+      if (isHoverDesktop() && !isFocused && !userPlayedVideo) stopVideo();
+    });
+    videoCard.addEventListener('focusin', () => {
+      isFocused = true;
+      if (isHoverDesktop() && !reducedMotion && !userPausedVideo) startVideo();
+    });
+    videoCard.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && videoCard.contains(e.relatedTarget)) return;
+      isFocused = false;
+      if (isHoverDesktop() && !isHovered && !userPlayedVideo) stopVideo();
     });
 
     if ('IntersectionObserver' in window) {
@@ -84,8 +117,12 @@ function init() {
         (entries) => {
           entries.forEach((entry) => {
             videoInView = entry.isIntersecting;
-            if (videoInView && !reducedMotion && !userPausedVideo) startVideo();
-            else if (!videoInView) stopVideo();
+            if (!videoInView) {
+              userPlayedVideo = false;
+              stopVideo();
+            } else if (!isHoverDesktop() && !reducedMotion && !userPausedVideo) {
+              startVideo();
+            }
           });
         },
         { threshold: 0.25 }
@@ -99,24 +136,32 @@ function init() {
         e.stopPropagation();
         if (videoPlaying) {
           userPausedVideo = true;
+          userPlayedVideo = false;
           stopVideo();
         } else {
           userPausedVideo = false;
+          userPlayedVideo = true;
           startVideo();
         }
       });
     }
-  }
+
+    videoControllers.push({
+      updateLabels(dict) {
+        if (dict[pauseKey]) videoPauseLabel = dict[pauseKey];
+        if (dict[playKey]) videoPlayLabel = dict[playKey];
+        syncVideoBtn();
+      }
+    });
+  });
 
   document.addEventListener('i18n:changed', (e) => {
     const dict = e && e.detail && e.detail.dict;
     if (!dict) return;
     if (dict.card_motion_pause) pauseLabel = dict.card_motion_pause;
     if (dict.card_motion_play) playLabel = dict.card_motion_play;
-    if (dict.card_video_pause) videoPauseLabel = dict.card_video_pause;
-    if (dict.card_video_play) videoPlayLabel = dict.card_video_play;
     syncCardMotionUI();
-    syncVideoBtn();
+    videoControllers.forEach((ctrl) => ctrl.updateLabels(dict));
   });
 
   cardMotionButtons.forEach((btn) => {
