@@ -7,6 +7,7 @@ import { init as initNavChrome }                from '../../core/navchrome.js';
 import { init as initLegal }                    from '../../core/legal.js';
 import { init as initDecoration }               from '../../core/decoration.js';
 import { init as initSlogan }                   from '../about/slogan.js';
+import { init as initFunnel }                   from './funnel.js';
 
 const pageBase = document.documentElement.dataset.i18nPage;
 if (pageBase) setPage(pageBase);
@@ -19,4 +20,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initLegal({ swapLang });
   initSlogan();
   initDecoration();
+  initFunnel();
 });

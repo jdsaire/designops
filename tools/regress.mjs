@@ -781,13 +781,17 @@ async function main() {
             const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
             const sections = ['#fde-hero', '#fde-pain', '#fde-model', '#fde-proof', '#fde-faq', '#fde-cta']
               .filter((sel) => Boolean(document.querySelector(sel))).length;
-            const ctas = [...document.querySelectorAll('main a.capsule-cta')];
+            const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
             const focalHero = document.querySelector('#fde-hero a.capsule-cta--focal');
+            const focalFunnel = document.querySelector('nav[data-srv-funnel] a.capsule-cta--focal');
+            const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
             const focalClose = document.querySelector('#fde-cta a.capsule-cta--focal');
             const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
             const smallVisible = [];
             if (width < 768) {
-              document.querySelectorAll('main a.capsule-cta, main button.capsule-cta, main summary.srv-faq__q').forEach((el) => {
+              document.querySelectorAll(
+                'main a.capsule-cta, main button.capsule-cta, main .srv-kpi, main .srv-funnel__select, main .srv-story__tab, main .srv-icon-btn, main .srv-story__card, main .srv-relay__node, main .srv-disclosure__btn, main .srv-boundary-card__sum, main .srv-card-more__btn, main summary.srv-faq__q, main .srv-recruiter-cue__link',
+              ).forEach((el) => {
                 if (getComputedStyle(el).display === 'none' || el.getClientRects().length === 0) return;
                 const r = el.getBoundingClientRect();
                 if (r.width < 43.5 || r.height < 43.5) {
@@ -827,16 +831,34 @@ async function main() {
               headOk: title === exp.title && metaDesc === exp.desc && ogDesc === exp.ogDesc &&
                 title.length <= 60 && metaDesc.length <= 160 && ogDesc.length <= 160,
               sections,
+              heroKpis: document.querySelectorAll('#fde-hero .srv-kpi').length,
+              heroCard: Boolean(document.querySelector('#fde-hero .srv-hero__card')),
+              noBridgeSolid: !document.querySelector('#fde-hero .bridge__heading'),
+              funnelBar: Boolean(document.querySelector('nav[data-srv-funnel]')),
+              funnelSteps: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__step').length,
+              funnelOpts: document.querySelectorAll('nav[data-srv-funnel] .srv-funnel__select option').length,
+              storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
+              storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
+              storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
+              storyCards: document.querySelectorAll('[data-srv-story] [data-story-card]').length,
+              relayTabs: document.querySelectorAll('[data-srv-relay] [data-relay-tab]').length,
+              relayPanels: document.querySelectorAll('[data-srv-relay] [data-relay-panel]').length,
+              proofNums: document.querySelectorAll('#fde-proof .srv-proof-card__num').length,
+              credPills: document.querySelectorAll('#fde-proof .srv-cred-bar .srv-pill').length,
+              faqTopics: document.querySelectorAll('#fde-faq .srv-faq__topic').length,
+              trustChips: document.querySelectorAll('#fde-cta .srv-close-card .srv-trust-chip').length,
               ctaCount: ctas.length,
               radiiOk: radii.every((r) => r >= 999),
               focalOk: focalHero?.getAttribute('href')?.endsWith('contact/?service=fde') &&
+                focalFunnel?.getAttribute('href')?.endsWith('contact/?service=fde') &&
+                focalMid?.getAttribute('href')?.endsWith('contact/?service=fde') &&
                 focalClose?.getAttribute('href')?.endsWith('contact/?service=fde'),
               smallVisible,
               ldErr,
               ldTypes,
               faqCount: domFaq.length,
               ldFaqCount: ldFaq.length,
-              firstOpen: domFaq[0]?.open === true && domFaq.slice(1).every((x) => x.open === false),
+              allFaqClosed: domFaq.every((x) => x.open === false),
               faqSyncOk,
             };
           }, { lang: mode.lang, width: mode.width, exp: expFde });
@@ -844,8 +866,20 @@ async function main() {
           if (fdeCheck.ogImg !== 'https://jdsaire.com/assets/img/og/og-01-main.png?v=2') cellErrors.push(`FDE og:image mismatch: ${fdeCheck.ogImg}`);
           if (fdeCheck.canonical !== 'https://jdsaire.com/services/forward-deployed-engineer/') cellErrors.push(`FDE canonical mismatch: ${fdeCheck.canonical}`);
           if (fdeCheck.sections !== 6) cellErrors.push(`FDE section count ${fdeCheck.sections} !== 6`);
-          if (fdeCheck.ctaCount < 8 || !fdeCheck.radiiOk || !fdeCheck.focalOk || fdeCheck.smallVisible.length) {
-            cellErrors.push(`FDE CTA-D check failed: ${JSON.stringify(fdeCheck)}`);
+          if (fdeCheck.heroKpis !== 3 || !fdeCheck.heroCard || !fdeCheck.noBridgeSolid) {
+            cellErrors.push(`FDE hero funnel structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (!fdeCheck.funnelBar || fdeCheck.funnelSteps !== 4 || fdeCheck.funnelOpts !== 4) {
+            cellErrors.push(`FDE sticky funnel bar invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (fdeCheck.storyTabs !== 3 || fdeCheck.storyVisuals !== 3 || fdeCheck.storyPanels !== 3 || fdeCheck.storyCards !== 3) {
+            cellErrors.push(`FDE storyboard structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (fdeCheck.relayTabs !== 4 || fdeCheck.relayPanels !== 4 || fdeCheck.proofNums !== 4 || fdeCheck.credPills !== 6 || fdeCheck.trustChips !== 3) {
+            cellErrors.push(`FDE relay/proof/close structure invalid: ${JSON.stringify(fdeCheck)}`);
+          }
+          if (fdeCheck.ctaCount < 12 || !fdeCheck.radiiOk || !fdeCheck.focalOk || fdeCheck.smallVisible.length) {
+            cellErrors.push(`FDE CTA-D/touch-target check failed: ${JSON.stringify(fdeCheck)}`);
           }
           const reqTypes = ['Person', 'WebSite', 'BreadcrumbList', 'Service', 'WebPage', 'FAQPage'];
           const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog'];
@@ -856,19 +890,59 @@ async function main() {
           ) {
             cellErrors.push(`FDE JSON-LD check failed: ${JSON.stringify({ err: fdeCheck.ldErr, types: fdeCheck.ldTypes })}`);
           }
-          if (fdeCheck.faqCount !== 5 || fdeCheck.ldFaqCount !== 5 || !fdeCheck.firstOpen || !fdeCheck.faqSyncOk) {
+          if (fdeCheck.faqCount !== 5 || fdeCheck.faqTopics !== 5 || fdeCheck.ldFaqCount !== 5 || !fdeCheck.allFaqClosed || !fdeCheck.faqSyncOk) {
             cellErrors.push(`FDE FAQ / GEO sync failed: ${JSON.stringify(fdeCheck)}`);
           }
-          await page.click('#fde-faq .srv-faq__item:nth-of-type(2) summary.srv-faq__q');
-          const secondOpened = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[1]?.open === true);
-          await page.click('#fde-faq .srv-faq__item:nth-of-type(2) summary.srv-faq__q');
-          const secondClosed = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[1]?.open === false);
-          if (!secondOpened || !secondClosed) {
-            cellErrors.push(`FDE <details> FAQ toggle failed: opened=${secondOpened} closed=${secondClosed}`);
+
+          // Interactive Storyboard progression & reset
+          await page.click('[data-srv-story] [data-story-tab="1"]');
+          await page.click('[data-srv-story] [data-story-tab="2"]');
+          const storySwitched = await page.evaluate(() => (
+            document.querySelector('[data-srv-story] [data-story-tab="2"]')?.getAttribute('aria-selected') === 'true' &&
+            document.querySelector('[data-srv-story] [data-story-panel="2"]')?.classList.contains('is-active') &&
+            document.querySelector('[data-srv-story] [data-story-visual="2"]')?.classList.contains('is-active')
+          ));
+          await page.click('[data-srv-story] [data-story-card="0"]');
+          if (!storySwitched) cellErrors.push('FDE Storyboard interactive tab switch failed');
+
+          // Interactive 4-stage Relay & Boundary toggle
+          await page.click('[data-srv-relay] [data-relay-tab="2"]');
+          await page.click('[data-srv-relay] [data-relay-panel="2"] [data-relay-next]');
+          const relaySwitched = await page.evaluate(() => (
+            document.querySelector('[data-srv-relay] [data-relay-tab="3"]')?.getAttribute('aria-selected') === 'true' &&
+            document.querySelector('[data-srv-relay] [data-relay-panel="3"]')?.classList.contains('is-active')
+          ));
+          await page.click('[data-srv-relay] [data-relay-tab="0"]');
+          await page.click('#fde-model .srv-boundary-card:first-of-type summary');
+          const boundaryOpen = await page.evaluate(() => document.querySelector('#fde-model .srv-boundary-card:first-of-type')?.open === true);
+          await page.click('#fde-model .srv-boundary-card:first-of-type summary');
+          if (!relaySwitched || !boundaryOpen) cellErrors.push(`FDE Relay or boundary toggle failed: relay=${relaySwitched} boundary=${boundaryOpen}`);
+
+          // Proof disclosure toggle
+          await page.click('#fde-proof .srv-proof-card:first-of-type .srv-card-more__btn');
+          const proofMoreOpen = await page.evaluate(() => document.querySelector('#fde-proof .srv-proof-card:first-of-type .srv-card-more')?.open === true);
+          await page.click('#fde-proof .srv-proof-card:first-of-type .srv-card-more__btn');
+          if (!proofMoreOpen) cellErrors.push('FDE proof <details> disclosure toggle failed');
+
+          // Collapsed FAQ toggle on item 1
+          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
+          const firstOpened = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === true);
+          await page.click('#fde-faq .srv-faq__item:first-of-type summary.srv-faq__q');
+          const firstClosed = await page.evaluate(() => document.querySelectorAll('#fde-faq .srv-faq__item')[0]?.open === false);
+          if (!firstOpened || !firstClosed) {
+            cellErrors.push(`FDE <details> FAQ toggle failed: opened=${firstOpened} closed=${firstClosed}`);
           }
+
+          if (screenshots === 'all') {
+            await page.locator('#fde-pain .srv-story').screenshot({ path: path.join(outDir, `fde-storyboard-${mode.name}.png`) });
+            await page.locator('#fde-model .srv-relay').screenshot({ path: path.join(outDir, `fde-relay-${mode.name}.png`) });
+            await page.locator('#fde-proof .srv-proof-grid').screenshot({ path: path.join(outDir, `fde-proof-${mode.name}.png`) });
+            await page.locator('#fde-cta .srv-close-card').screenshot({ path: path.join(outDir, `fde-close-${mode.name}.png`) });
+          }
+
           await page.evaluate(() => {
             if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: 'instant' });
           });
           await page.mouse.move(0, 0);
           await page.waitForTimeout(220);
