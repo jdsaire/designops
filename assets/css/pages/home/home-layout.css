@@ -403,8 +403,7 @@ html[data-theme="light"] .secondary-card {
 }
 
 .secondary-card__media--portrait .secondary-card__img {
-  object-position: 50% 8%;
-  filter: grayscale(1) contrast(1.10) brightness(0.92);
+  object-position: 50% 20%;
 }
 
 .secondary-card:hover .secondary-card__img,
@@ -614,8 +613,7 @@ html[data-theme="light"] .secondary-card__meta {
     background: radial-gradient(circle at 50% 28%, #281B3A 0%, #14121C 58%, #000000 100%);
   }
   #bridge-positioning .bridge__image {
-    object-position: 50% 6%;
-    filter: grayscale(1) contrast(1.08) brightness(0.92);
+    object-position: 50% 18%;
   }
   #bridge-positioning .bridge__overlay {
     background: linear-gradient(
