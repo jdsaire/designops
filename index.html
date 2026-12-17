@@ -80,25 +80,25 @@
   <link rel="modulepreload" href="assets/js/pages/home/navcue.js">
   <link rel="modulepreload" href="assets/js/core/defer-images.js">
   <script data-p="assets/i18n/es.json i18n/main.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/base/fonts.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/base/tokens.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/base/reset.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/progress.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/nav.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/dropdown.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/cta.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/pages/home/hero.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/pages/home/navcue.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/pages/home/work.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/section-extras.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/editorial.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/footer.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/legal.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/decoration.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/bridge.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/ticker.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/shared/designops-variant.css?v=1.8.5">
-  <link rel="stylesheet" href="assets/css/pages/home/home-layout.css?v=1.8.5">
+  <link rel="stylesheet" href="assets/css/base/fonts.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/base/tokens.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/base/reset.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/progress.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/nav.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/dropdown.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/cta.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/pages/home/hero.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/pages/home/navcue.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/pages/home/work.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/section-extras.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/editorial.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/footer.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/legal.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/decoration.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/bridge.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/ticker.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/shared/designops-variant.css?v=1.8.6">
+  <link rel="stylesheet" href="assets/css/pages/home/home-layout.css?v=1.8.6">
 </head>
 <body>
 
@@ -322,13 +322,28 @@
         <h2 class="section__headline" id="work-heading" data-i18n="work_heading">Applied AI Case Studies</h2>
       </div>
 
+      <div class="work-filter" data-work-filter>
+        <div class="work-filter__select">
+          <div class="work-filter__wrap">
+            <select class="work-filter__control" id="workStatusFilter" aria-label="Filter by status" data-i18n-aria="work_filter_label" data-work-filter-select>
+              <option value="all" data-i18n="work_filter_all">All</option>
+              <option value="completed" data-i18n="work_filter_completed">Completed</option>
+              <option value="coming-soon" data-i18n="work_filter_upcoming">Coming soon</option>
+            </select>
+          </div>
+        </div>
+        <div class="work-filter__countrow">
+          <p class="work-filter__count" role="status" aria-live="polite" data-work-filter-count data-key="work_filter_count">6 of 6</p>
+        </div>
+      </div>
+
       <ol class="masonry-stagger" role="list">
 
         <!-- CARD 1 -->
-        <li class="work-masonry-card work-masonry-card--video" data-work-card>
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-01-sports-800.webp?v=1.8.5" data-srcset="assets/img/work/work-01-sports-480.webp?v=1.8.5 480w, assets/img/work/work-01-sports-800.webp?v=1.8.5 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Twilight stadium roof canopy and floodlights glowing over an empty emerald football pitch beneath a deep violet-indigo sky." data-i18n-alt="home_work_c1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-01-sports.mp4?v=1.8.5" muted loop playsinline preload="none" poster="assets/img/work/work-01-sports-800.webp?v=1.8.5" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-01-sports-800.webp?v=1.8.6" data-srcset="assets/img/work/work-01-sports-480.webp?v=1.8.6 480w, assets/img/work/work-01-sports-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Twilight stadium roof canopy and floodlights glowing over an empty emerald football pitch beneath a deep violet-indigo sky." data-i18n-alt="home_work_c1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-01-sports.mp4?v=1.8.6" muted loop playsinline preload="none" poster="assets/img/work/work-01-sports-800.webp?v=1.8.6" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -347,10 +362,10 @@
         </li>
 
         <!-- CARD 2 -->
-        <li class="work-masonry-card work-masonry-card--video" data-work-card>
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-02-banking-800.webp?v=1.8.5" data-srcset="assets/img/work/work-02-banking-480.webp?v=1.8.5 480w, assets/img/work/work-02-banking-800.webp?v=1.8.5 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Customer holding a smartphone over a wooden produce market stall with avocados, granadillas, and a dark QR stand under a warm hanging bulb." data-i18n-alt="home_work_c2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-02-banking.mp4?v=1.8.5" muted loop playsinline preload="none" poster="assets/img/work/work-02-banking-800.webp?v=1.8.5" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-02-banking-800.webp?v=1.8.6" data-srcset="assets/img/work/work-02-banking-480.webp?v=1.8.6 480w, assets/img/work/work-02-banking-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Customer holding a smartphone over a wooden produce market stall with avocados, granadillas, and a dark QR stand under a warm hanging bulb." data-i18n-alt="home_work_c2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-02-banking.mp4?v=1.8.6" muted loop playsinline preload="none" poster="assets/img/work/work-02-banking-800.webp?v=1.8.6" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -369,10 +384,10 @@
         </li>
 
         <!-- CARD 3 -->
-        <li class="work-masonry-card work-masonry-card--video" data-work-card>
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-03-airport-800.webp?v=1.8.5" data-srcset="assets/img/work/work-03-airport-480.webp?v=1.8.5 480w, assets/img/work/work-03-airport-800.webp?v=1.8.5 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Travelers with rolling luggage queuing at illuminated automated biometric airport gates beneath a dark terminal ceiling." data-i18n-alt="home_work_c3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-03-airport.mp4?v=1.8.5" muted loop playsinline preload="none" poster="assets/img/work/work-03-airport-800.webp?v=1.8.5" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-03-airport-800.webp?v=1.8.6" data-srcset="assets/img/work/work-03-airport-480.webp?v=1.8.6 480w, assets/img/work/work-03-airport-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Travelers with rolling luggage queuing at illuminated automated biometric airport gates beneath a dark terminal ceiling." data-i18n-alt="home_work_c3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-03-airport.mp4?v=1.8.6" muted loop playsinline preload="none" poster="assets/img/work/work-03-airport-800.webp?v=1.8.6" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -391,7 +406,7 @@
         </li>
 
         <!-- CARD 4 -->
-        <li class="work-masonry-card work-masonry-card--ambient" data-work-card>
+        <li class="work-masonry-card" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
             <img data-src="assets/img/work/work-04-software-800.webp" data-srcset="assets/img/work/work-04-software-480.webp 480w, assets/img/work/work-04-software-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="1280" height="720" alt="Studio workstation in daylight with brushed aluminum caliper, grid specimen plates, and matte black display." data-i18n-alt="home_work_c4_img_alt" class="work-masonry-card__img work-masonry-card__img--brief04" loading="lazy" decoding="async">
           </div>
@@ -403,16 +418,12 @@
           <div class="work-masonry-card__bottom">
             <div class="work-masonry-card__foot">
               <a href="work/portfolio-evolution/" class="capsule-cta capsule-cta--media" aria-label="Inspect Portfolio brief" data-i18n-aria="home_work_c4_cta"><span class="capsule-cta__label" data-i18n="home_work_c4_cta">Inspect Portfolio brief</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
-              <button class="card-pause-btn" type="button" data-card-motion-toggle aria-pressed="false" aria-label="Pause ambient card motion" data-i18n-aria="card_motion_pause">
-                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
-                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
-              </button>
             </div>
           </div>
         </li>
 
         <!-- CARD 5 — ACTIVE LAB BUILD -->
-        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card>
+        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card data-status="coming-soon">
           <div class="work-masonry-card__media" aria-hidden="true">
             <img data-src="assets/img/work/work-05-culinary-800.webp" data-srcset="assets/img/work/work-05-culinary-480.webp 480w, assets/img/work/work-05-culinary-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Contemporary cellar tasting counter with crystal glassware, oak barrel, and open sommelier ledger under warm spotlight." data-i18n-alt="home_work_c5_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
@@ -430,7 +441,7 @@
         </li>
 
         <!-- CARD 6 — ACTIVE LAB BUILD -->
-        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card>
+        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card data-status="coming-soon">
           <div class="work-masonry-card__media" aria-hidden="true">
             <img data-src="assets/img/work/work-06-sharing-800.webp" data-srcset="assets/img/work/work-06-sharing-480.webp 480w, assets/img/work/work-06-sharing-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Warm natural wood community sharing shelf with ceramic bowls, folded linen, and twine-tied parcel." data-i18n-alt="home_work_c6_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
@@ -479,9 +490,9 @@
       </div>
 
       <ol class="masonry-stagger masonry-stagger--services" role="list">
-        <li class="work-masonry-card work-masonry-card--service work-masonry-card--ambient">
+        <li class="work-masonry-card work-masonry-card--service">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-01-fde-800.webp" data-srcset="assets/img/services/srv-01-fde-480.webp 480w, assets/img/services/srv-01-fde-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Two engineers collaborating around an oak worktable inside a twilight glass studio overlooking city lights." data-i18n-alt="svc_s1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/services/srv-01-fde-800.webp?v=1.8.6" data-srcset="assets/img/services/srv-01-fde-480.webp?v=1.8.6 480w, assets/img/services/srv-01-fde-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1072" alt="Dual-monitor oak studio workstation with UI wireframe flows and code repository views beside an open notebook in a modern wood-slat office." data-i18n-alt="svc_s1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -491,17 +502,13 @@
           <div class="work-masonry-card__bottom">
             <div class="work-masonry-card__foot">
               <a href="services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/" class="capsule-cta capsule-cta--media" aria-label="Explore FDE profile" data-i18n-aria="svc_s1_cta_page"><span class="capsule-cta__label" data-i18n="svc_s1_cta_page">Explore FDE profile</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
-              <button class="card-pause-btn" type="button" data-card-motion-toggle aria-pressed="false" aria-label="Pause ambient card motion" data-i18n-aria="card_motion_pause">
-                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
-                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
-              </button>
             </div>
           </div>
         </li>
 
         <li class="work-masonry-card work-masonry-card--service">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-02-educator-800.webp" data-srcset="assets/img/services/srv-02-educator-480.webp 480w, assets/img/services/srv-02-educator-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Ribbed oak university lecture amphitheater with golden diagonal daylight beams over tiered seating and lectern." data-i18n-alt="svc_s2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/services/srv-02-educator-800.webp?v=1.8.6" data-srcset="assets/img/services/srv-02-educator-480.webp?v=1.8.6 480w, assets/img/services/srv-02-educator-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="University computer lab classroom with rows of desktop monitors displaying UI wireframes and a projected flow diagram at the front." data-i18n-alt="svc_s2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -515,9 +522,10 @@
           </div>
         </li>
 
-        <li class="work-masonry-card work-masonry-card--service">
+        <li class="work-masonry-card work-masonry-card--service work-masonry-card--video">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-03-webarch-800.webp" data-srcset="assets/img/services/srv-03-webarch-480.webp 480w, assets/img/services/srv-03-webarch-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Founder walnut studio desk overlooking golden-hour city skyline with dark laptop, stoneware mug, and sketchbook." data-i18n-alt="svc_s3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/services/srv-03-webarch-800.webp?v=1.8.6" data-srcset="assets/img/services/srv-03-webarch-480.webp?v=1.8.6 480w, assets/img/services/srv-03-webarch-800.webp?v=1.8.6 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Isometric dark laptop with floating syntax and UI wireframe panels above an illuminated grid alongside two smartphones displaying dark-mode dashboards." data-i18n-alt="svc_s3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/srv-03-webarch.mp4?v=1.8.6" muted loop playsinline preload="none" poster="assets/img/services/srv-03-webarch-800.webp?v=1.8.6" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -527,6 +535,10 @@
           <div class="work-masonry-card__bottom">
             <div class="work-masonry-card__foot">
               <div class="cta-status" role="status"><span class="cta-status__dot" aria-hidden="true"></span><span data-i18n="svc_s3_status">Coming soon</span></div>
+              <button class="card-pause-btn" type="button" data-card-video-toggle data-i18n-pause="svc_s3_video_pause" data-i18n-play="svc_s3_video_play" aria-pressed="false" aria-label="Pause AI Web Architect preview video" data-i18n-aria="svc_s3_video_pause">
+                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+              </button>
             </div>
           </div>
         </li>
@@ -569,9 +581,14 @@
           </div>
         </li>
 
-        <li class="secondary-card">
+        <li class="secondary-card secondary-card--video">
           <div class="secondary-card__media">
-            <img data-src="assets/img/secondary/sec-history-800.webp" width="800" height="600" alt="Lima coastal cliffs and sunlit skyline above the Pacific ocean at golden-to-blue twilight." data-i18n-alt="sec_r2_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/secondary/sec-history-800.webp?v=1.8.6" width="800" height="600" alt="Figure holding a briefcase facing an illuminated circular portal mechanism." data-i18n-alt="sec_r2_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <video class="secondary-card__video" data-card-video data-video-src="assets/media/sec-history.mp4?v=1.8.6" muted loop playsinline preload="none" poster="assets/img/secondary/sec-history-800.webp?v=1.8.6" aria-hidden="true"></video>
+            <button class="card-pause-btn secondary-card__pause-btn" type="button" data-card-video-toggle data-i18n-pause="sec_r2_video_pause" data-i18n-play="sec_r2_video_play" aria-pressed="false" aria-label="Pause History preview video" data-i18n-aria="sec_r2_video_pause">
+              <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+              <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+            </button>
           </div>
           <div class="secondary-card__body">
             <span class="secondary-card__meta" data-i18n="sec_r2_cat">HISTORY</span>
@@ -584,7 +601,7 @@
 
         <li class="secondary-card">
           <div class="secondary-card__media">
-            <img data-src="assets/img/secondary/sec-designsystem-800.webp" width="800" height="600" alt="Black, white, and vivid violet physical color plaques beside an optical glass prism on architectural stone." data-i18n-alt="sec_r3_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/secondary/sec-designsystem-800.webp?v=1.8.6" width="800" height="500" alt="Black, white, and vivid violet color plaques beside a refracting optical prism on dark slate stone." data-i18n-alt="sec_r3_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
           </div>
           <div class="secondary-card__body">
             <span class="secondary-card__meta" data-i18n="sec_r3_cat">DESIGN SYSTEM</span>
@@ -747,7 +764,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.5</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.6</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -814,7 +831,7 @@
 
 
   <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
-  <script type="module" src="assets/js/main.js?v=1.8.5"></script>
+  <script type="module" src="assets/js/main.js?v=1.8.6"></script>
 </body>
 </html>
 

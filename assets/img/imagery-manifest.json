@@ -194,18 +194,19 @@
       "source": {
         "aspect_ratio": "3:4",
         "width": 800,
-        "height": 1067
+        "height": 1072
       },
       "alt_key": "svc_s1_img_alt",
-      "description": "Two engineers collaborating around an oak worktable inside a twilight glass studio overlooking city lights.",
-      "replaces": "main-batch-1 cap-01-build posters",
+      "description": "Dual-monitor oak studio workstation with UI wireframe flows and code repository views beside an open notebook in a modern wood-slat office.",
+      "replaces": "main-batch-2 srv-01-fde twilight studio posters (v1.8.6)",
       "fence": [
-        "no client company logos"
+        "no client company logos",
+        "no readable proprietary names"
       ],
       "status": "locked",
       "bytes_kb": {
-        "srv-01-fde-480.webp": 32.5,
-        "srv-01-fde-800.webp": 62.1
+        "srv-01-fde-480.webp": 31.8,
+        "srv-01-fde-800.webp": 66.4
       }
     },
     {
@@ -223,15 +224,15 @@
         "height": 1067
       },
       "alt_key": "svc_s2_img_alt",
-      "description": "Ribbed oak university lecture amphitheater with golden diagonal daylight beams over tiered seating and lectern.",
-      "replaces": "main-batch-1 cap-02-train posters",
+      "description": "University computer lab classroom with rows of desktop monitors displaying UI wireframes and a projected flow diagram at the front.",
+      "replaces": "main-batch-2 srv-02-educator amphitheater posters (v1.8.6)",
       "fence": [
         "no university emblems or signage"
       ],
       "status": "locked",
       "bytes_kb": {
-        "srv-02-educator-480.webp": 42.4,
-        "srv-02-educator-800.webp": 88.1
+        "srv-02-educator-480.webp": 51.6,
+        "srv-02-educator-800.webp": 113.8
       }
     },
     {
@@ -249,17 +250,18 @@
         "height": 1067
       },
       "alt_key": "svc_s3_img_alt",
-      "description": "Founder walnut studio desk overlooking golden-hour city skyline with dark laptop, stoneware mug, and sketchbook.",
-      "replaces": "main-batch-1 cap-03-align posters",
+      "description": "Isometric dark laptop with floating syntax and UI wireframe panels above an illuminated grid alongside two smartphones displaying dark-mode dashboards.",
+      "replaces": "main-batch-2 srv-03-webarch desk posters (v1.8.6)",
       "fence": [
-        "no speed claim"
+        "no speed claim",
+        "no third-party marks"
       ],
       "status": "locked",
       "bytes_kb": {
-        "srv-03-webarch-480.webp": 33.2,
-        "srv-03-webarch-800.webp": 74.0
+        "srv-03-webarch-480.webp": 36.7,
+        "srv-03-webarch-800.webp": 72.2
       }
     }
   ],
-  "round": "main-batch-2"
+  "round": "main-batch-3"
 }
