@@ -9,7 +9,7 @@ One line each, no elaboration. Reviewed once, per the Execution Roadmap's Rule 1
 - Old Wave 1 Figma-export debt retired as a hard blocker; only the slice evidencing Brief 03 remains, as an optional principal task.
 - /work/limafly-app route slot retired pending a new slug decision at Gate G1 (see Execution_Roadmap_v2_0.md §8).
 - Execution_Roadmap_v2_0.md supersedes v1.0 as of this commit; v1.0 retained in docs/ as history, not deleted.
-- **Partial visual/video rollout (`v1.8.5`, Issue `#82`):** Main `#work` Cards `01–03` (`AccreditaPass`, `Trust & Verify`, `TUUA Transfer`) now carry curated WebP thumbnails + silent `720×1280` H.264 `+faststart` preview videos (desktop hover/focus playback, mobile viewport autoplay, `44×44` pause/play toggle, `prefers-reduced-motion` guard, `?v=1.8.5` cache-bust). Pending next media batches: Main `#work` Cards `04–06` (`Portfolio`, `Connoisseur`, `GiftLink`) and `#services` Cards `01–03`.
+- **Visual/video rollout (`v1.8.5` + `v1.8.6`, Issue `#82`):** Main `#work` Cards `01–03` (`v1.8.5`), `#services` Cards `01–03`, and `#about` Secondary `History` + `Design System` (`v1.8.6`) now carry curated WebP thumbnails; `work-01..03`, `srv-03-webarch`, and `sec-history` carry silent H.264 `+faststart` preview loops with `44×44` pause/play toggles (cards without hover video hide pause/play buttons), plus mobile-only `<768px` `#work` status filter. Remaining video-only queue: `#work` Cards `04–06` (`Portfolio`, `Connoisseur`, `GiftLink`).
 
 ## Stale ES keys — Wave 6 Sonnet translation pass (never hand-write Spanish)
 

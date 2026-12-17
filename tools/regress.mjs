@@ -1659,6 +1659,29 @@ async function main() {
                   }
                 });
               }
+              const staticPauseButtons = document.querySelectorAll(
+                '#work .work-masonry-card:not(.work-masonry-card--video) .card-pause-btn, #services .work-masonry-card--service:not(.work-masonry-card--video) .card-pause-btn, #about .secondary-card:not(.secondary-card--video) .card-pause-btn',
+              ).length;
+              const videoCardsMeta = [...document.querySelectorAll('[data-card-video]')].map((v) => {
+                const card = v.closest('.work-masonry-card, .secondary-card');
+                const btn = card ? card.querySelector('[data-card-video-toggle]') : null;
+                const br = btn ? btn.getBoundingClientRect() : null;
+                return {
+                  src: v.dataset.videoSrc || '',
+                  muted: v.muted,
+                  hasBtn: Boolean(btn),
+                  btnW: br ? br.width : 0,
+                  btnH: br ? br.height : 0,
+                };
+              });
+              const filterEl = document.querySelector('[data-work-filter]');
+              const filterSel = document.querySelector('[data-work-filter-select]');
+              const filterCount = document.querySelector('[data-work-filter-count]');
+              const filterDisp = filterEl ? getComputedStyle(filterEl).display : 'none';
+              const filterSelRect = filterSel ? filterSel.getBoundingClientRect() : null;
+              const filterSelLeftW = filterSel ? getComputedStyle(filterSel).borderLeftWidth : '';
+              const visibleWorkCards = [...document.querySelectorAll('#work [data-work-card]')].filter((c) => !c.hidden).length;
+
               return {
                 workCount: document.querySelectorAll('#work .work-masonry-card').length,
                 svcCount: document.querySelectorAll('#services .work-masonry-card--service').length,
@@ -1692,6 +1715,13 @@ async function main() {
                 })(),
                 heroAnimsRunning,
                 deLaCheck,
+                staticPauseButtons,
+                videoCardsMeta,
+                filterDisp,
+                filterSelH: filterSelRect ? filterSelRect.height : 0,
+                filterSelLeftW,
+                filterCountText: filterCount ? filterCount.textContent.trim() : '',
+                visibleWorkCards,
               };
             }, mode.width);
 
@@ -1712,9 +1742,16 @@ async function main() {
               cellErrors.push(`Main #work H3 font/weight mismatch: ${homeCheck.cardH3Font} w${homeCheck.cardH3Weight}`);
             }
             if (homeCheck.workCount !== 6) cellErrors.push(`Main #work card count ${homeCheck.workCount} !== 6`);
+            if (homeCheck.visibleWorkCards !== 6) cellErrors.push(`Main #work initial visible count ${homeCheck.visibleWorkCards} !== 6`);
             if (homeCheck.svcCount !== 3) cellErrors.push(`Main #services card count ${homeCheck.svcCount} !== 3`);
             if (homeCheck.statusCount < 2) cellErrors.push(`Main .cta-status count ${homeCheck.statusCount} < 2`);
             if (homeCheck.capsuleCount < 9) cellErrors.push(`Main .capsule-cta count ${homeCheck.capsuleCount} < 9`);
+            if (homeCheck.staticPauseButtons !== 0) cellErrors.push(`Static cards exposed ${homeCheck.staticPauseButtons} pause-play button(s)`);
+            if (homeCheck.videoCardsMeta.length !== 5) cellErrors.push(`Expected 5 video cards, got ${homeCheck.videoCardsMeta.length}`);
+            for (const vm of homeCheck.videoCardsMeta) {
+              if (!vm.muted) cellErrors.push(`Video ${vm.src} not muted`);
+              if (!vm.hasBtn) cellErrors.push(`Video ${vm.src} missing pause-play button`);
+            }
             if (homeCheck.pauseW < 43.5 || homeCheck.pauseH < 43.5) {
               cellErrors.push(`Hero pause button <44px: ${homeCheck.pauseW.toFixed(1)}x${homeCheck.pauseH.toFixed(1)}`);
             }
@@ -1729,6 +1766,7 @@ async function main() {
               }
             }
             if (mode.width >= 768) {
+              if (homeCheck.filterDisp !== 'none') cellErrors.push(`Desktop #work filter unexpectedly visible (display=${homeCheck.filterDisp})`);
               if (homeCheck.secCount !== 3) cellErrors.push(`Desktop #about card count ${homeCheck.secCount} !== 3`);
               if (homeCheck.aboutDisp === 'none') cellErrors.push('Desktop #about unexpectedly hidden');
               if (homeCheck.bridgeDisp !== 'none') cellErrors.push(`Desktop #bridge-positioning not hidden (display=${homeCheck.bridgeDisp})`);
@@ -1741,7 +1779,20 @@ async function main() {
               if (homeCheck.heroAnimsRunning < 4) {
                 cellErrors.push(`Desktop Hero running animations ${homeCheck.heroAnimsRunning} < 4`);
               }
+              for (const vm of homeCheck.videoCardsMeta) {
+                if (vm.btnW < 43.5 || vm.btnH < 43.5) {
+                  cellErrors.push(`Desktop video pause button <44px (${vm.src}): ${vm.btnW.toFixed(1)}x${vm.btnH.toFixed(1)}`);
+                }
+              }
             } else {
+              if (homeCheck.filterDisp === 'none') cellErrors.push('Mobile #work filter unexpectedly hidden');
+              if (homeCheck.filterSelH < 43.5 || homeCheck.filterSelLeftW !== '3px') {
+                cellErrors.push(`Mobile #work filter control style check failed: h=${homeCheck.filterSelH}, bl=${homeCheck.filterSelLeftW}`);
+              }
+              const expCount = mode.lang === 'ES' ? '6 de 6' : '6 of 6';
+              if (homeCheck.filterCountText !== expCount) {
+                cellErrors.push(`Mobile #work filter count "${homeCheck.filterCountText}" !== "${expCount}"`);
+              }
               if (homeCheck.aboutDisp !== 'none') cellErrors.push(`Mobile #about not hidden (display=${homeCheck.aboutDisp})`);
               if (homeCheck.bridgeDisp === 'none') cellErrors.push('Mobile #bridge-positioning unexpectedly hidden');
               if (homeCheck.auraDisp !== 'none' || homeCheck.beamsDisp !== 'none') {
@@ -1756,6 +1807,21 @@ async function main() {
               if (homeCheck.workDots !== 6) cellErrors.push(`Mobile #work dot count ${homeCheck.workDots} !== 6`);
               if (homeCheck.srvDots !== 3) cellErrors.push(`Mobile #services dot count ${homeCheck.srvDots} !== 3`);
               if (homeCheck.smallTargets.length) cellErrors.push(`Mobile targets <44px: ${homeCheck.smallTargets.join(', ')}`);
+            }
+
+            if (isPrimaryMobile) {
+              for (const [val, expCards] of [['completed', 4], ['coming-soon', 2], ['all', 6]]) {
+                await page.selectOption('[data-work-filter-select]', val);
+                const fState = await page.evaluate(() => {
+                  const cards = [...document.querySelectorAll('#work [data-work-card]')].filter((c) => !c.hidden).length;
+                  const dots = [...document.querySelectorAll('#work .work-dots .carousel-dot')].filter((d) => !d.hidden).length;
+                  const count = document.querySelector('[data-work-filter-count]')?.textContent?.trim() || '';
+                  return { cards, dots, count };
+                });
+                if (fState.cards !== expCards || fState.dots !== expCards || !fState.count.startsWith(`${expCards} `)) {
+                  cellErrors.push(`Mobile #work filter "${val}" failed: ${JSON.stringify(fState)}`);
+                }
+              }
             }
 
             if (isPrimaryDesktop || isPrimaryMobile) {

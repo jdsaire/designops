@@ -1,32 +1,17 @@
-/* home/work.js — Main masonry ambient motion controls and mobile swipe carousels (v1.7.0) */
+/* home/work.js — Card silent video previews, mobile <768px status filter, and mobile swipe carousels (v1.8.6) */
 function init() {
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ── 1. Masonry Card Ambient Pause/Play Toggle (44x44 overlay button) ── */
-  const cardMotionButtons = Array.from(document.querySelectorAll('[data-card-motion-toggle]'));
-  const cardsWithAmbient = Array.from(document.querySelectorAll('.work-masonry-card--ambient'));
-  let cardsPaused = reducedMotion;
-  let pauseLabel = 'Pause ambient card motion';
-  let playLabel = 'Play ambient card motion';
-
-  function syncCardMotionUI() {
-    cardsWithAmbient.forEach((c) => c.classList.toggle('is-motion-paused', cardsPaused));
-    cardMotionButtons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(cardsPaused));
-      btn.setAttribute('aria-label', cardsPaused ? playLabel : pauseLabel);
-    });
-  }
-
-  syncCardMotionUI();
-
-  /* ── 1b. Work Card Video Preview Controllers (Desktop Hover/Focus · Mobile Autoplay · Reduced-Motion Safe) ── */
   const hoverDesktopMq = window.matchMedia
     ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)')
     : null;
+  const mobileMq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
   const isHoverDesktop = () => Boolean(hoverDesktopMq && hoverDesktopMq.matches);
+  const isMobile = () => Boolean(mobileMq && mobileMq.matches);
 
-  const videoCards = Array.from(document.querySelectorAll('.work-masonry-card--video'));
+  /* ── 1. Card Video Preview Controllers (Desktop Hover/Focus · Mobile Autoplay · Strictly Muted · Reduced-Motion Safe) ── */
+  const videoCards = Array.from(document.querySelectorAll('.work-masonry-card--video, .secondary-card--video'));
   const videoControllers = [];
+  const videoStopByCard = new Map();
 
   videoCards.forEach((videoCard) => {
     const videoEl = videoCard.querySelector('[data-card-video]');
@@ -44,6 +29,10 @@ function init() {
     let isHovered = false;
     let isFocused = false;
 
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.volume = 0;
+
     function syncVideoBtn() {
       if (!videoBtn) return;
       videoBtn.setAttribute('aria-pressed', String(!videoPlaying));
@@ -57,8 +46,11 @@ function init() {
     }
 
     function startVideo() {
+      if (videoCard.hidden || getComputedStyle(videoCard).display === 'none') return;
       ensureVideoSrc();
       videoEl.muted = true;
+      videoEl.defaultMuted = true;
+      videoEl.volume = 0;
       const p = videoEl.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
@@ -70,6 +62,7 @@ function init() {
       syncVideoBtn();
     }
 
+    videoStopByCard.set(videoCard, stopVideo);
     syncVideoBtn();
 
     videoEl.addEventListener('playing', () => {
@@ -117,7 +110,7 @@ function init() {
         (entries) => {
           entries.forEach((entry) => {
             videoInView = entry.isIntersecting;
-            if (!videoInView) {
+            if (!videoInView || videoCard.hidden) {
               userPlayedVideo = false;
               stopVideo();
             } else if (!isHoverDesktop() && !reducedMotion && !userPausedVideo) {
@@ -155,38 +148,21 @@ function init() {
     });
   });
 
-  document.addEventListener('i18n:changed', (e) => {
-    const dict = e && e.detail && e.detail.dict;
-    if (!dict) return;
-    if (dict.card_motion_pause) pauseLabel = dict.card_motion_pause;
-    if (dict.card_motion_play) playLabel = dict.card_motion_play;
-    syncCardMotionUI();
-    videoControllers.forEach((ctrl) => ctrl.updateLabels(dict));
-  });
-
-  cardMotionButtons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      cardsPaused = !cardsPaused;
-      syncCardMotionUI();
-    });
-  });
-
   /* ── 2. Mobile Horizontal Swipe Carousels + Pagination Dot Sync (#work 6 + #services 3) ── */
   function wireCarousel(trackSelector, dotsSelector) {
     const track = document.querySelector(trackSelector);
     const dotsWrap = document.querySelector(dotsSelector);
-    if (!track || !dotsWrap) return;
+    if (!track || !dotsWrap) return () => {};
     const cards = Array.from(track.children);
     const dots = Array.from(dotsWrap.querySelectorAll('.carousel-dot'));
-    if (!cards.length || !dots.length) return;
+    if (!cards.length || !dots.length) return () => {};
 
     function syncActiveDot() {
       const trackCenter = track.scrollLeft + track.clientWidth / 2;
-      let bestIdx = 0;
+      let bestIdx = -1;
       let bestDist = Infinity;
       cards.forEach((card, idx) => {
+        if (card.hidden) return;
         const cardCenter = card.offsetLeft + card.offsetWidth / 2;
         const dist = Math.abs(cardCenter - trackCenter);
         if (dist < bestDist) {
@@ -195,7 +171,7 @@ function init() {
         }
       });
       dots.forEach((dot, idx) => {
-        const active = idx === bestIdx;
+        const active = idx === bestIdx && !cards[idx].hidden;
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-selected', String(active));
       });
@@ -214,7 +190,7 @@ function init() {
     dots.forEach((dot, idx) => {
       dot.addEventListener('click', () => {
         const card = cards[idx];
-        if (!card) return;
+        if (!card || card.hidden) return;
         const leftTarget = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
         track.scrollTo({
           left: Math.max(0, leftTarget),
@@ -227,10 +203,67 @@ function init() {
         });
       });
     });
+
+    return syncActiveDot;
   }
 
-  wireCarousel('#work .masonry-stagger', '#work .work-dots');
+  const syncWorkDots = wireCarousel('#work .masonry-stagger', '#work .work-dots');
   wireCarousel('#services .masonry-stagger--services', '#services .srv-dots');
+
+  /* ── 3. Exclusive <768px Work Organism Status Filter (inherits /history/ .tl pattern) ── */
+  const workTrack = document.querySelector('#work .masonry-stagger');
+  const workCards = workTrack ? Array.from(workTrack.querySelectorAll('[data-work-card]')) : [];
+  const workDots = Array.from(document.querySelectorAll('#work .work-dots .carousel-dot'));
+  const filterSelect = document.querySelector('[data-work-filter-select]');
+  const filterCountEl = document.querySelector('[data-work-filter-count]');
+  let currentDict = null;
+
+  function renderFilterCount() {
+    if (!filterCountEl) return;
+    const total = workCards.length;
+    const visible = workCards.filter((card) => !card.hidden).length;
+    const tmpl = (currentDict && currentDict.work_filter_count) || '{n} of {total}';
+    filterCountEl.textContent = tmpl.replace('{n}', String(visible)).replace('{total}', String(total));
+  }
+
+  function applyWorkFilter(resetScroll) {
+    if (!workCards.length) return;
+    const selected = (filterSelect && filterSelect.value) || 'all';
+    const effective = isMobile() ? selected : 'all';
+
+    workCards.forEach((card, idx) => {
+      const shouldHide = effective !== 'all' && card.dataset.status !== effective;
+      card.hidden = shouldHide;
+      if (shouldHide) {
+        const stopFn = videoStopByCard.get(card);
+        if (stopFn) stopFn();
+      }
+      if (workDots[idx]) workDots[idx].hidden = shouldHide;
+    });
+
+    renderFilterCount();
+
+    if (resetScroll && workTrack) {
+      workTrack.scrollTo({ left: 0, behavior: 'instant' });
+    }
+    syncWorkDots();
+  }
+
+  if (filterSelect) {
+    filterSelect.addEventListener('change', () => applyWorkFilter(true));
+  }
+  if (mobileMq && typeof mobileMq.addEventListener === 'function') {
+    mobileMq.addEventListener('change', () => applyWorkFilter(true));
+  }
+  applyWorkFilter(false);
+
+  document.addEventListener('i18n:changed', (e) => {
+    const dict = e && e.detail && e.detail.dict;
+    if (!dict) return;
+    currentDict = dict;
+    renderFilterCount();
+    videoControllers.forEach((ctrl) => ctrl.updateLabels(dict));
+  });
 }
 
 export { init };

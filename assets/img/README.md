@@ -8,8 +8,8 @@ The site's shared images. Each subfolder holds one kind; the files are images on
 | [`badges/`](badges/) | The credential badges on About (WebP, 72 px tall, twice their largest display size; v1.1.1) |
 | [`bridge-positioning/`](bridge-positioning/) | The portrait on Main, in three sizes and two formats |
 | [`work/`](work/) | Main's work-card posters (`work-0N-*-{480,800}.webp`, raster, from `main-batch-2`) and the line art the briefs' Keep exploring slides use (`*.svg`) |
-| [`services/`](services/) | Main's service card posters (`srv-0N-*-{480,800}.webp`, raster, from `main-batch-2`) |
-| [`secondary/`](secondary/) | Main's desktop secondary section editorial visuals (`sec-{history,designsystem}-800.webp`, WebP, `v1.7.0`) |
+| [`services/`](services/) | Main's service card posters (`srv-0N-*-{480,800}.webp`, raster, refreshed in `main-batch-3`, `v1.8.6`) |
+| [`secondary/`](secondary/) | Main's desktop secondary section editorial visuals (`sec-{history,designsystem}-800.webp`, WebP, refreshed in `v1.8.6`) |
 | [`imagery-manifest.json`](imagery-manifest.json) | Every raster image in `work/` and `services/`: its round, budget, alt key, and status |
 | [`og/`](og/) | The `12` link-preview cards declared as `og:image` and `twitter:image` (`og-01-main.png` through `og-12-service-educator.png`, `?v=2`). All `12` cards ship at `1200 × 630` lossless RGB PNG strictly under `180 KB` (`94–122 KB`) in the electric-purple AI Lab style for WhatsApp, LinkedIn, Slack, and X (`og-01-main.png` shipped in `v1.5.3`; `og-02-history.png` through `og-12-service-educator.png` rolled out in `v1.8.2`, retiring `og-02-about.png`; `og-13-service-web-architect.png` queued with PR `#109`). Approved as rendered and shipped byte for byte; never re-encoded or edited without a new approval |
 | [`bridge1_onboarding.svg`](bridge1_onboarding.svg) | The bridge artwork that `resume-portrait.webp` is rendered from; no page shows it directly |
