@@ -4,6 +4,9 @@
 
 ## Brief and plan
 
+<!-- Plain text only (never wrap closing keywords in backticks; repeat Closes per issue).
+     Examples: Closes #77 | Closes #78, Closes #79 | Partial #79 (Phase 1) | None (reason)
+     Helper: python3 tools/pr_issues.py --create --closes 77 --title "..." -->
 - Issue: Closes #
 - Target SemVer: `v`
 - Brief:
