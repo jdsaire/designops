@@ -2036,6 +2036,30 @@ async function main() {
             if (totalNetBytes > totalNetCap) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);
             }
+            if (route === '/work/accreditapass/') {
+              const b01 = await page.evaluate(() => ({
+                act3Svgs: document.querySelectorAll('#act3 img[src$=".svg"]').length,
+                act3Tags: document.querySelectorAll('#act3 .dl__tag').length,
+                act3Note: document.querySelectorAll('#act3 .imagery-note[data-i18n="ui_ai_imagery_note"]').length,
+                hasSpecimen: document.querySelectorAll('#act3 .ui-specimen img.ui-specimen__img').length,
+                hasStoryDash: document.querySelectorAll('#act6 .hlr.hlr--story.hlr--3').length,
+                faqItems: document.querySelectorAll('#act7 .brief-faq details.brief-faq__item').length,
+                proofCells: document.querySelectorAll('.hero .proofstrip__item').length,
+                hasSimNotice: document.querySelectorAll('.hero .sim-notice').length,
+              }));
+              if (
+                b01.act3Svgs !== 0 ||
+                b01.act3Tags !== 0 ||
+                b01.act3Note !== 1 ||
+                b01.hasSpecimen !== 1 ||
+                b01.hasStoryDash !== 1 ||
+                b01.faqItems !== 3 ||
+                b01.proofCells !== 4 ||
+                b01.hasSimNotice !== 1
+              ) {
+                cellErrors.push(`${route} brief 01 structure check failed: ${JSON.stringify(b01)}`);
+              }
+            }
           }
 
           // Standardized Page Index Chassis checks (SR-8 across all 8 index routes)
