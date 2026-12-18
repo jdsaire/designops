@@ -268,8 +268,20 @@ function loadDicts() {
     const en = dictBase === 'i18n/main' ? main.EN : readJson(`${dictBase}.en.json`);
     const es = dictBase === 'i18n/main' ? main.ES : readJson(`${dictBase}.es.json`);
     pageHeads[route] = {
-      EN: { title: en.page_title, desc: en.page_description, ogDesc: en.og_description },
-      ES: { title: es.page_title, desc: es.page_description, ogDesc: es.og_description },
+      EN: {
+        title: en.page_title,
+        desc: en.page_description,
+        ogDesc: en.og_description,
+        heroTitle: en.hero_title || '',
+        heroDeck: en.hero_deck || en.hero_lede || '',
+      },
+      ES: {
+        title: es.page_title,
+        desc: es.page_description,
+        ogDesc: es.og_description,
+        heroTitle: es.hero_title || '',
+        heroDeck: es.hero_deck || es.hero_lede || '',
+      },
     };
   }
   return { chrome, main, serviceTracks, pageHeads };
@@ -478,6 +490,19 @@ async function main() {
           const cellErrors = [];
           let isClosing = false;
           attachPageListeners(page, cellErrors, () => isClosing);
+          const briefNetBytes = new Map();
+          const pendingNetBodies = [];
+          if (route.startsWith('/work/')) {
+            page.on('response', (res) => {
+              if (!res.url().startsWith(baseUrl) || res.status() >= 400) return;
+              pendingNetBodies.push(
+                res.body().then((buf) => {
+                  const u = new URL(res.url());
+                  briefNetBytes.set(u.pathname, buf.length);
+                }).catch(() => {}),
+              );
+            });
+          }
 
           await gotoReady(page, `${baseUrl}${route}`, mode, cellErrors);
           if (route === '/') {
@@ -1442,7 +1467,7 @@ async function main() {
 
           // Work briefs
           if (route.startsWith('/work/')) {
-            const briefCheck = await page.evaluate(({ w, routePath, chromeDict }) => {
+            const briefCheck = await page.evaluate(({ w, routePath, chromeDict, exp }) => {
               const setCtas = [...document.querySelectorAll('.ctaset .capsule-cta')];
               const dlCtas = [...document.querySelectorAll('.dl__cta.capsule-cta')];
               const smallVisible = [];
@@ -1493,6 +1518,72 @@ async function main() {
                 if (!label || label !== expLabel) moreErrors.push(`card${cardNum} cta mismatch: "${label}" !== "${expLabel}"`);
                 if (!aria || aria !== expAria) moreErrors.push(`card${cardNum} aria mismatch: "${aria}" !== "${expAria}"`);
               }
+              const h1Text = document.querySelector('h1.hero__h1')?.textContent?.trim() || '';
+              const deckText = document.querySelector('.hero__deck')?.textContent?.trim() || '';
+              const heroTokens = {
+                accreditapass: ['AccreditaPass'],
+                'trust-verify-brief': ['Trust & Verify'],
+                airport: ['TUUA Transfer'],
+                'portfolio-evolution': ['Portfolio Evolution', 'jdsaire.com'],
+              };
+              const combinedHero = `${h1Text} ${deckText}`;
+              const reqTokens = heroTokens[selfSlug] || [];
+              const heroClarityOk = Boolean(
+                exp &&
+                h1Text === exp.heroTitle &&
+                deckText === exp.heroDeck &&
+                reqTokens.every((tok) => combinedHero.includes(tok)) &&
+                (selfSlug !== 'trust-verify-brief' || !combinedHero.includes('Yape Trust & Verify')),
+              );
+
+              let ldErr = '';
+              let ldGraphOk = false;
+              let ldBanned = [];
+              try {
+                const parsed = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || '{}');
+                const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
+                const collectTypes = (node, out) => {
+                  if (!node || typeof node !== 'object') return;
+                  if (Array.isArray(node)) {
+                    node.forEach((item) => collectTypes(item, out));
+                    return;
+                  }
+                  const t = node['@type'];
+                  if (typeof t === 'string') out.push(t);
+                  else if (Array.isArray(t)) t.forEach((x) => { if (typeof x === 'string') out.push(x); });
+                  Object.values(node).forEach((v) => collectTypes(v, out));
+                };
+                const typeSet = [];
+                collectTypes(parsed, typeSet);
+                const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog', 'FAQPage'];
+                ldBanned = banTypes.filter((t) => typeSet.includes(t));
+                const person = graph.find((n) => n['@type'] === 'Person' && n['@id'] === 'https://jdsaire.com/#person');
+                const website = graph.find((n) => n['@type'] === 'WebSite' && n['@id'] === 'https://jdsaire.com/#website');
+                const breadcrumb = graph.find((n) => n['@type'] === 'BreadcrumbList' && n['@id'] === `https://jdsaire.com/work/${selfSlug}/#breadcrumb`);
+                const article = graph.find((n) => n['@type'] === 'Article' && n['@id'] === `https://jdsaire.com/work/${selfSlug}/#article`);
+                ldGraphOk = Boolean(
+                  parsed['@context'] === 'https://schema.org' &&
+                  person &&
+                  website &&
+                  breadcrumb &&
+                  article &&
+                  article.author?.['@id'] === 'https://jdsaire.com/#person' &&
+                  article.publisher?.['@id'] === 'https://jdsaire.com/#person' &&
+                  article.isPartOf?.['@id'] === 'https://jdsaire.com/#website' &&
+                  article.datePublished &&
+                  article.dateModified &&
+                  article.about &&
+                  Array.isArray(article.mentions) &&
+                  article.mentions.length > 0,
+                );
+              } catch (e) {
+                ldErr = String(e);
+              }
+
+              const imgPaths = [...new Set(
+                [...document.querySelectorAll('img[src]')].map((img) => new URL(img.getAttribute('src'), location.href).pathname),
+              )];
+
               return {
                 setCount: setCtas.length,
                 dlCount: dlCtas.length,
@@ -1501,8 +1592,15 @@ async function main() {
                 moreCount: moreSlides.length,
                 selfLinks,
                 moreErrors,
+                heroClarityOk,
+                h1Text,
+                deckText,
+                ldErr,
+                ldGraphOk,
+                ldBanned,
+                imgPaths,
               };
-            }, { w: mode.width, routePath: route, chromeDict: chrome });
+            }, { w: mode.width, routePath: route, chromeDict: chrome, exp: expHead });
             if (
               briefCheck.setCount < 2 ||
               briefCheck.dlCount < 3 ||
@@ -1513,6 +1611,36 @@ async function main() {
               briefCheck.moreErrors.length
             ) {
               cellErrors.push(`${route} brief CTA-D/cross-brief check failed: ${JSON.stringify(briefCheck)}`);
+            }
+            if (!briefCheck.heroClarityOk) {
+              cellErrors.push(`${route} brief hero clarity mismatch (${mode.lang}): ${JSON.stringify({ h1: briefCheck.h1Text, deck: briefCheck.deckText })}`);
+            }
+            if (briefCheck.ldErr || !briefCheck.ldGraphOk || briefCheck.ldBanned.length) {
+              cellErrors.push(`${route} brief JSON-LD @graph check failed: ${JSON.stringify({ err: briefCheck.ldErr, ok: briefCheck.ldGraphOk, banned: briefCheck.ldBanned })}`);
+            }
+            await Promise.allSettled(pendingNetBodies);
+            for (const imgPath of briefCheck.imgPaths) {
+              if (!briefNetBytes.has(imgPath)) {
+                const res = await fetch(`${baseUrl}${imgPath}`);
+                if (res.status !== 200) {
+                  cellErrors.push(`${route} brief img fetch HTTP ${res.status}: ${imgPath}`);
+                } else {
+                  const buf = Buffer.from(await res.arrayBuffer());
+                  briefNetBytes.set(imgPath, buf.length);
+                }
+              }
+              const imgBytes = briefNetBytes.get(imgPath) || 0;
+              if (imgBytes <= 0 || imgBytes > 122880) {
+                cellErrors.push(`${route} brief img byte budget exceeded (${imgBytes} B > 122880 B): ${imgPath}`);
+              }
+            }
+            const totalImgBytes = briefCheck.imgPaths.reduce((acc, p) => acc + (briefNetBytes.get(p) || 0), 0);
+            if (totalImgBytes > 163840) {
+              cellErrors.push(`${route} brief total img budget exceeded: ${totalImgBytes} B > 163840 B`);
+            }
+            const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
+            if (totalNetBytes > 573440) {
+              cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > 573440 B`);
             }
           }
 
