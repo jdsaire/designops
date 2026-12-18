@@ -535,6 +535,90 @@
         "more-04-software-480.webp": 12.9,
         "more-04-software-800.webp": 32.7
       }
+    },
+    {
+      "id": "b02-s1-stall",
+      "organism": "brief02.act03.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/trust-verify/b02-s1-stall-480.webp",
+        "assets/img/briefs/trust-verify/b02-s1-stall-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s1_alt",
+      "description": "Merchant hands holding a dark smartphone showing a thin emerald frosted-glass check glow beside two kraft shopping bags, an unbranded matte stand, and dark ceramic vessels on a walnut counter.",
+      "replaces": "work/trust-verify-brief/img/act3-01-stall.svg",
+      "fence": [
+        "no readable text",
+        "no bank branding or logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b02-s1-stall-480.webp": 19.8,
+        "b02-s1-stall-800.webp": 41.8
+      }
+    },
+    {
+      "id": "b02-s2-mismatch",
+      "organism": "brief02.act03.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/trust-verify/b02-s2-mismatch-480.webp",
+        "assets/img/briefs/trust-verify/b02-s2-mismatch-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s2_alt",
+      "description": "Two matte black unbranded smartphones resting on dark slate concrete displaying abstract amber and violet geometric discrepancy lines under directional studio lighting.",
+      "replaces": "work/trust-verify-brief/img/act3-02-mismatch.svg",
+      "fence": [
+        "no readable text",
+        "no bank branding or logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b02-s2-mismatch-480.webp": 14.0,
+        "b02-s2-mismatch-800.webp": 35.8
+      }
+    },
+    {
+      "id": "b02-s3-queue",
+      "organism": "brief02.act03.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/trust-verify/b02-s3-queue-480.webp",
+        "assets/img/briefs/trust-verify/b02-s3-queue-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s3_alt",
+      "description": "Merchant hand hovering over a dark smartphone showing an abstract blank keypad grid with zero digits on a walnut checkout counter, with a defocused queue bokeh behind.",
+      "replaces": "work/trust-verify-brief/img/act3-03-queue.svg",
+      "fence": [
+        "no readable text",
+        "no bank branding or logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b02-s3-queue-480.webp": 13.9,
+        "b02-s3-queue-800.webp": 28.9
+      }
     }
   ],
   "round": "briefs-more-v1110"
