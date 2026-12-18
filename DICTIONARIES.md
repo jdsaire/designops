@@ -4,7 +4,7 @@ Every word the site shows comes from an English and a Spanish dictionary, one pa
 
 | Level | Serves | English | Spanish | Keys EN | Keys ES |
 |---|---|---|---|---|---|
-| Global | Every page: navigation and its menus, the footer with its sitemap and legal row, the four legal overlays with the privacy policy, the carousel buttons, the forms' consent line, the imagery caption, cross-brief card CTAs/alts, and the shared Contact and dashboard labels | [`assets/i18n/en.json`](assets/i18n/en.json) | [`assets/i18n/es.json`](assets/i18n/es.json) | 121 | 121 |
+| Global | Every page: navigation and its menus, the footer with its sitemap and legal row, the four legal overlays with the privacy policy, the carousel buttons, the forms' consent line, the imagery caption, cross-brief card CTAs/alts, and the shared Contact and dashboard labels | [`assets/i18n/en.json`](assets/i18n/en.json) | [`assets/i18n/es.json`](assets/i18n/es.json) | 120 | 120 |
 | Regional | The four briefs: shared interface labels | [`assets/i18n/briefs/briefs-ui.en.json`](assets/i18n/briefs/briefs-ui.en.json) | [`assets/i18n/briefs/briefs-ui.es.json`](assets/i18n/briefs/briefs-ui.es.json) | 32 | 32 |
 | Regional | The four briefs: tags | [`assets/i18n/briefs/tags.en.json`](assets/i18n/briefs/tags.en.json) | [`assets/i18n/briefs/tags.es.json`](assets/i18n/briefs/tags.es.json) | 17 | 17 |
 | Regional | The stakeholder network: Brief 03 (Act 02) and the Design System page | [`assets/i18n/briefs/net.en.json`](assets/i18n/briefs/net.en.json) | [`assets/i18n/briefs/net.es.json`](assets/i18n/briefs/net.es.json) | 64 | 64 |
@@ -19,8 +19,8 @@ Every word the site shows comes from an English and a Spanish dictionary, one pa
 | Local | Brief 01 · AccreditaPass | [`work/accreditapass/i18n/accreditapass.en.json`](work/accreditapass/i18n/accreditapass.en.json) | [`work/accreditapass/i18n/accreditapass.es.json`](work/accreditapass/i18n/accreditapass.es.json) | 186 | 186 |
 | Local | Brief 02 · Trust & Verify | [`work/trust-verify-brief/i18n/yape-trust-verify.en.json`](work/trust-verify-brief/i18n/yape-trust-verify.en.json) | [`work/trust-verify-brief/i18n/yape-trust-verify.es.json`](work/trust-verify-brief/i18n/yape-trust-verify.es.json) | 248 | 248 |
 | Local | Brief 03 · TUUA Transfer | [`work/airport/i18n/airport.en.json`](work/airport/i18n/airport.en.json) | [`work/airport/i18n/airport.es.json`](work/airport/i18n/airport.es.json) | 251 | 251 |
-| Local | Brief 04 · Portfolio | [`work/portfolio-evolution/i18n/designops.en.json`](work/portfolio-evolution/i18n/designops.en.json) | [`work/portfolio-evolution/i18n/designops.es.json`](work/portfolio-evolution/i18n/designops.es.json) | 163 | 163 |
-| | **Total** | | | **1,974** | **1,974** |
+| Local | Brief 04 · Portfolio | [`work/portfolio-evolution/i18n/designops.en.json`](work/portfolio-evolution/i18n/designops.en.json) | [`work/portfolio-evolution/i18n/designops.es.json`](work/portfolio-evolution/i18n/designops.es.json) | 234 | 234 |
+| | **Total** | | | **2,044** | **2,044** |
 
 Main, History, Résumé, Contact, the Feedback page and the Services pages load the global pair and their own; the Design System page loads the global pair, the network pair and its own; each brief loads the global pair, the two regional pairs (Brief 03 also the network pair) and its own. Within a pair the keys follow the order in which the page uses them, so a dictionary reads top to bottom like its page; `python3 tools/order.py --strict` reads 0 on every page: the seven from PR #42, Feedback (the report page) since PR #45, Résumé since PR #46, the Design System page since v1.2.0.
 
