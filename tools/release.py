@@ -50,7 +50,7 @@ ALL_CANONICAL_HTML = ROOT_ES_PAGES + EN_MIRROR_PAGES
 SEMVER_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 FOOTER_VER_RE = re.compile(r'<span class="footer__version">([^<]+)</span>')
 ASSET_VER_RE = re.compile(r'(?:href|src)="[^"]*?\.(?:css|js)\?v=(\d+\.\d+\.\d+)"')
-BADGE_RE = re.compile(r"Release-v(\d+\.\d+\.\d+)")
+BADGE_RE = re.compile(r"\[!\[Release:\s*v(\d+\.\d+\.\d+)\]\(https://img\.shields\.io/badge/Release-v(\d+\.\d+\.\d+)")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
 
@@ -297,9 +297,13 @@ def run_check() -> int:
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     badge_m = BADGE_RE.search(readme_text)
     if not badge_m:
-        failures.append("README.md: missing Release-vX.Y.Z badge")
-    elif f"v{badge_m.group(1)}" != canonical_ver:
-        failures.append(f"README.md: Release badge v{badge_m.group(1)} != {canonical_ver}")
+        failures.append("README.md: missing Release badge [![Release: vX.Y.Z](...Release-vX.Y.Z...)]")
+    else:
+        alt_ver, url_ver = f"v{badge_m.group(1)}", f"v{badge_m.group(2)}"
+        if alt_ver != canonical_ver or url_ver != canonical_ver:
+            failures.append(
+                f"README.md: Release badge alt={alt_ver} url={url_ver} != {canonical_ver}"
+            )
 
     if f"| {canonical_ver} |" not in readme_text:
         failures.append(f"README.md: Section 7 Latest Changes missing row for {canonical_ver}")
@@ -329,6 +333,7 @@ def run_bump(new_ver: str) -> int:
         return 1
     bare_ver = new_ver.lstrip("v")
     old_ver = read_canonical_version()
+    is_minor_or_major = parsed[2] == 0
 
     updated: list[str] = []
     for rel in ROOT_ES_PAGES:
@@ -345,29 +350,45 @@ def run_bump(new_ver: str) -> int:
         VERSION_MANIFEST.write_text(manifest_text, encoding="utf-8")
         updated.append("assets/version.json")
 
-    readme_path = ROOT / "README.md"
-    readme_orig = readme_path.read_text(encoding="utf-8")
-    readme_new = BADGE_RE.sub(f"Release-{new_ver}", readme_orig)
-    readme_new = readme_new.replace(f"(`{old_ver}`)", f"(`{new_ver}`)")
-    readme_new = readme_new.replace(f"| `{old_ver} · Active` |", f"| `{new_ver} · Active` |")
-    if readme_new != readme_orig:
-        readme_path.write_text(readme_new, encoding="utf-8")
-        updated.append("README.md")
-
     res = subprocess.run([sys.executable, str(ROOT / "tools/locales.py"), "--write"], cwd=ROOT, check=False)
     if res.returncode != 0:
         return res.returncode
+
+    readme_res = subprocess.run(
+        [sys.executable, str(ROOT / "tools/readme.py"), "--sync", "--only-minor"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if readme_res.returncode != 0:
+        if readme_res.stdout:
+            sys.stdout.write(readme_res.stdout)
+        if readme_res.stderr:
+            sys.stderr.write(readme_res.stderr)
+        return readme_res.returncode
+    try:
+        readme_info = json.loads(readme_res.stdout.strip().splitlines()[-1])
+        if readme_info.get("written"):
+            updated.append("README.md")
+    except (json.JSONDecodeError, IndexError):
+        pass
+
+    next_steps = [
+        f"Update CHANGELOG.md row and README.md Section 7 for {new_ver}",
+        "Archive Plan and Completion Report under docs/v4/ and run python3 tools/release.py --check && python3 tools/readme.py --check",
+    ]
+    if is_minor_or_major:
+        next_steps.append("If Main/hero UI changed, run: python3 tools/readme.py --screenshots")
 
     print(
         json.dumps(
             {
                 "bumped_from": old_ver,
                 "bumped_to": new_ver,
+                "readme_mode": "full" if is_minor_or_major else "patch-only",
                 "updated_files": len(updated) + len(EN_MIRROR_PAGES) + len(ES_REDIRECT_STUBS),
-                "next": [
-                    f"Update CHANGELOG.md row and README.md Section 7 for {new_ver}",
-                    "Archive Plan and Completion Report under docs/v4/ and run python3 tools/release.py --check",
-                ],
+                "next": next_steps,
             }
         )
     )
