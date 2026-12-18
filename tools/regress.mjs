@@ -1928,6 +1928,61 @@ async function main() {
             if (totalNetBytes > 573440) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > 573440 B`);
             }
+            if (route === '/work/airport/') {
+              const b03Check = await page.evaluate(() => {
+                const act3Imgs = [...document.querySelectorAll('#act3 .dl__slide img.dl__img')];
+                const act3Ok = act3Imgs.length === 5 && act3Imgs.every((img) => {
+                  const src = img.getAttribute('src') || '';
+                  return (
+                    /assets\/img\/briefs\/airport\/b03-s[1-5]-[a-z]+-800\.webp$/.test(src) &&
+                    img.getAttribute('width') === '800' &&
+                    img.getAttribute('height') === '533'
+                  );
+                });
+                const act3Tags = document.querySelectorAll('#act3 .dl__tag').length;
+                const imageryNotes = document.querySelectorAll('.imagery-note[data-i18n="ui_ai_imagery_note"]').length;
+                const proofCount = document.querySelectorAll('.proofstrip .proofstrip__item').length;
+                const dashItems = document.querySelectorAll('#act5 .hlr--story.hlr--3 .hl__item').length;
+                const faqItems = [...document.querySelectorAll('#act6 .brief-faq .brief-faq__item')];
+                const faqAllClosed = faqItems.length === 3 && faqItems.every((d) => !d.hasAttribute('open'));
+                const hasCmpTbl = Boolean(document.querySelector('#act6 table.cmp-tbl'));
+                const convFocal = document.querySelector('#act6 .brief-conv a.capsule-cta--focal')?.getAttribute('href') || '';
+                const convSec = [...document.querySelectorAll('#act6 .brief-conv a.capsule-cta:not(.capsule-cta--focal)')]
+                  .map((a) => a.getAttribute('href') || '');
+                const audioCount = document.querySelectorAll('audio').length;
+                const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') || '';
+                return {
+                  act3Ok,
+                  act3Tags,
+                  imageryNotes,
+                  proofCount,
+                  dashItems,
+                  faqCount: faqItems.length,
+                  faqAllClosed,
+                  hasCmpTbl,
+                  convFocalOk: convFocal.includes('services/forward-deployed-engineer/'),
+                  convSecOk: convSec.some((h) => h.includes('resume/')),
+                  audioCount,
+                  hasMediaSrc: /media-src/i.test(csp),
+                };
+              });
+              if (
+                !b03Check.act3Ok ||
+                b03Check.act3Tags !== 0 ||
+                b03Check.imageryNotes !== 2 ||
+                b03Check.proofCount !== 4 ||
+                b03Check.dashItems !== 3 ||
+                b03Check.faqCount !== 3 ||
+                !b03Check.faqAllClosed ||
+                !b03Check.hasCmpTbl ||
+                !b03Check.convFocalOk ||
+                !b03Check.convSecOk ||
+                b03Check.audioCount !== 0 ||
+                b03Check.hasMediaSrc
+              ) {
+                cellErrors.push(`${route} Brief 03 airport checks failed: ${JSON.stringify(b03Check)}`);
+              }
+            }
           }
 
           // Standardized Page Index Chassis checks (SR-8 across all 8 index routes)
