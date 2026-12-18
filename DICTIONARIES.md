@@ -28,9 +28,9 @@ Main, History, Résumé, Contact, the Feedback page and the Services pages load 
 
 ```sh
 python3 tools/parity.py
-python3 tools/locale_es.py --check
+python3 tools/locales.py --check
 ```
 
-It ends with `failures: 0` when both languages carry the same keys in the same order, every key the markup uses exists, and every markup fallback equals its English value. [`tools/locale_es.py`](tools/locale_es.py) also compiles all `12` static [`es/`](es/README.md) pages directly from the `*.es.json` pairs with `0` drift. The tools are described in [`tools/`](tools/README.md); the engine that loads the pairs at runtime is [`assets/js/core/i18n.js`](assets/js/core/i18n.js).
+It ends with `failures: 0` when both languages carry the same keys in the same order, every key the markup uses exists, and every markup fallback matches Spanish on root (`/`) pages and English on `/en/` mirrors. [`tools/locales.py`](tools/locales.py) compiles all `12` static [`en/`](en/README.md) pages (`en/**/index.html`) directly from the Spanish root templates and `*.en.json` pairs, plus the `12` [`es/`](es/README.md) redirect stubs, with `0` drift. The tools are described in [`tools/`](tools/README.md); the engine that loads the pairs at runtime is [`assets/js/core/i18n.js`](assets/js/core/i18n.js).
 
 When a change adds, renames or retires a key, it updates the counts above in the same pull request (SR-4).

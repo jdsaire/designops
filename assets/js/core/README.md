@@ -4,8 +4,8 @@ The modules every page runs. Two of them, `i18n.js` and `paths.js`, decide where
 
 | File | Who it's for |
 |---|---|
-| [`i18n.js`](i18n.js) | Anyone changing how a language loads or switches: it merges shared chrome, regional brief layers (via `setPage([...])`), and the page's own dictionary across all `12` canonical pages, swapping text, HTML, `alt`, `aria-label`, `<title>`, and `data-i18n-content` `<meta>` tags |
-| [`paths.js`](paths.js) | Anyone adding a page: the one place that knows how deep each page sits below the root |
+| [`i18n.js`](i18n.js) | Anyone changing how a language loads or switches: it merges shared chrome, regional brief layers (via `setPage([...])`), and the page's own dictionary across all `12` canonical routes (`/` ES and `/en/` EN), swapping text, HTML, `alt`, `aria-label`, `<title>`, and `data-i18n-content` `<meta>` tags, and checks [`../../version.json`](../../version.json) (`cache: 'no-store'`) post-load to refresh stale browser HTML caches once (`sessionStorage`-guarded) after deploys |
+| [`paths.js`](paths.js) | Anyone adding a page: the one place that knows how deep each page sits below the root (`rootPrefix`) and within the active language tree (`localePrefix`: `/` ES at depths `0`–`2`, `/en/` EN at depths `1`–`3`) |
 | [`theme.js`](theme.js) | Anyone changing the dark and light themes |
 | [`legal.js`](legal.js) | Anyone changing the site's overlays (terms, license, privacy policy, privacy choices), the "clear my saved preferences" action, or a sentence whose words link or open an overlay |
 | [`navchrome.js`](navchrome.js) | Anyone changing the navigation's behaviour: the Work menu, the phone menu, the bar on scroll |
