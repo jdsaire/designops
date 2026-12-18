@@ -23,7 +23,7 @@ Each change starts as a written brief and becomes a plan, approved before any fi
 
 | File | Who it's for |
 |---|---|
-| [`STANDING-RULES.md`](v4/STANDING-RULES.md) | Anyone making a change: rules that outlive the run that introduced them, SR-1 to SR-4, each with its reason |
+| [`STANDING-RULES.md`](v4/STANDING-RULES.md) | Anyone making a change: rules that outlive the run that introduced them, SR-1 to SR-8, each with its reason |
 
 ## History
 
