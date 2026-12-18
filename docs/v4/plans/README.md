@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.8.7 · Brief hero product+function clarity, asset byte budgets & `@graph` `Article` schema (`#65`, `#67`) | [`Plan-v187-BriefHeroClarityBudgets.md`](Plan-v187-BriefHeroClarityBudgets.md) |
 | v1.8.6 · Services/Secondary thumbnails, silent hover videos, pause-button rule & `<768px` Work filter | [`Plan-v186-ThumbnailsWorkFilter.md`](Plan-v186-ThumbnailsWorkFilter.md) |
 | v1.8.5 · Main Work Cards 02–03 thumbnails, preview videos & `?v=1.8.5` cache bust (`Partial #82`) | [`Plan-v185-WorkCardsMedia.md`](Plan-v185-WorkCardsMedia.md) |
 | v1.8.4 · Full-site bilingual head metadata, brief i18n unification & descriptive cross-brief cards (`#63`, `#64`, `#66`) | [`Plan-v184-BilingualHeadCrossBriefs.md`](Plan-v184-BilingualHeadCrossBriefs.md) |

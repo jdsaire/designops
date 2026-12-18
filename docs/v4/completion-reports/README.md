@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.8.7 · Brief hero product+function clarity, asset byte budgets & `@graph` `Article` schema (`#65`, `#67`) | [`v187-brief-hero-clarity-budgets-completion-report.md`](v187-brief-hero-clarity-budgets-completion-report.md) |
 | v1.8.6 · Services/Secondary thumbnails, silent hover videos, pause-button rule & `<768px` Work filter | [`v186-thumbnails-work-filter-completion-report.md`](v186-thumbnails-work-filter-completion-report.md) |
 | v1.8.5 · Main Work Cards 02–03 thumbnails, preview videos & `?v=1.8.5` cache bust (`Partial #82`) | [`v185-work-cards-media-completion-report.md`](v185-work-cards-media-completion-report.md) |
 | v1.8.4 · Full-site bilingual head metadata, brief i18n unification & descriptive cross-brief cards (`#63`, `#64`, `#66`) | [`v184-bilingual-head-cross-briefs-completion-report.md`](v184-bilingual-head-cross-briefs-completion-report.md) |

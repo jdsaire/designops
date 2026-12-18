@@ -9,7 +9,7 @@
     "docs/v4/STANDING-RULES.md#sr-5",
     "assets/img/README.md"
   ],
-  "scope": "tools/imagery.py checks the rasters under assets/img/work and assets/img/services. The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges are outside this manifest and its check (SR-5 Scope).",
+  "scope": "tools/imagery.py checks the SR-5 editorial rasters under assets/img/work and assets/img/services against this manifest, and separately audits brief-local captures and storyboards under work/*/img/ against explicit byte and dimension budgets (<= 120 KiB per brief raster, <= 12 KiB per brief SVG, <= 160 KiB total brief images, <= 360 KiB HTML-referenced brief assets). The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges sit outside this manifest (SR-5 Scope).",
   "budgets": {
     "format": "image/webp",
     "variants_px": [

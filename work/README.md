@@ -20,4 +20,4 @@ GitHub Pages serves static files only, with no server-side redirect, so a brief 
 | [`front-end-evolution/`](front-end-evolution/index.html) | `portfolio-evolution/` (Brief 04) | PR #26 (amendment F6-a) |
 | [`yape-trust-verify-brief/`](yape-trust-verify-brief/index.html) | `trust-verify-brief/` (Brief 02) | PR #44 |
 
-A brief sits two levels below the root on purpose: the shared paths resolve from that depth ([`../docs/v3/IA-CONVENTION.md`](../docs/v3/IA-CONVENTION.md)).
+A brief sits two levels below the root on purpose: the shared paths resolve from that depth ([`../docs/v3/IA-CONVENTION.md`](../docs/v3/IA-CONVENTION.md)). Brief-local images under `work/*/img/` and page transfers obey `#67` byte budgets enforced by [`../tools/imagery.py`](../tools/imagery.py) (`<= 120 KiB` raster with stripped EXIF and exact `width`/`height` attributes, `<= 12 KiB` SVG, `<= 160 KiB` brief images, `<= 360 KiB` HTML-referenced assets) and [`../tools/regress.mjs`](../tools/regress.mjs) (`<= 560 KiB` same-origin Chromium transfer).
