@@ -262,13 +262,7 @@ html[data-theme="light"] .tl .jr-mark--platform[data-mark="github"] .jr-mark__im
    nothing blank sits between the artwork and the edge of the badge area. The
    box shrink-wraps each mark at one shared height, which keeps the row
    rhythm even while the widths differ - and keeps the Beta Gamma Sigma
-   ribbon uncropped, which F11 section F11-d requires.
-
-   This retires the uniform plate that SPEC-AboutJourney section 4 and
-   SPEC-Badges section 3.1(b) specified. Principal's direction at Gate G4.
-   The files themselves are trimmed to their own content box; no mark is
-   recoloured, and the white inside the Microsoft frame's rounded corners is
-   the issuer's own artwork and stays. */
+   ribbon uncropped, which F11 section F11-d requires. */
 .tl .jr-plate {
   display: inline-flex;
   align-items: center;
@@ -280,5 +274,699 @@ html[data-theme="light"] .tl .jr-mark--platform[data-mark="github"] .jr-mark__im
   object-fit: contain;
 }
 
-/* ---- Pre-Lab's four figures: four across from 1024, two by two from 768 (brief-charts.css sets three) ---- */
-/* .hlr--4: shared/dashboard.css (PR43-Q30) */
+/* ============================================================
+   v1.9.0 HISTORY ARCHITECTURE — Dual/Portal Heroes, Desktop 2-Tier
+   Visual Spine (>=768px), Locked Mobile (<768px) Parity, Derivation Hub
+   ============================================================ */
+
+/* Arc flow below sticky SR-8 index bar */
+.arc { padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.arc > .section__inner > .org:first-child { margin-top: 0; }
+html.has-idx .org { scroll-margin-top: 0; }
+.arc .dl__media { background: #050505; }
+.arc .imagery-note { margin-top: 1rem; }
+
+/* Opening Hero 1 (#lab, Main ambient grammar + 0px HERO-3 purple rail) */
+.arc-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.arc-hero--lab {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--color-brand-black);
+  padding: var(--nav-height) 0 clamp(4.75rem, 8vw, 6rem);
+}
+.arc-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.arc-hero__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 46% at 50% -6%, rgba(161, 0, 255, 0.22) 0%, rgba(88, 0, 148, 0.08) 46%, transparent 74%),
+    linear-gradient(to right, rgba(var(--ink), 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--ink), 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 4.5rem 4.5rem, 4.5rem 4.5rem;
+}
+html[data-theme="light"] .arc-hero--lab .arc-hero__gradient {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% -6%, rgba(140, 0, 217, 0.09) 0%, rgba(140, 0, 217, 0.025) 46%, transparent 74%),
+    linear-gradient(to right, rgba(var(--ink), 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--ink), 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 4.5rem 4.5rem, 4.5rem 4.5rem;
+}
+.arc-hero__aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 64% 46% at 50% -4%, rgba(190, 64, 255, 0.24) 0%, rgba(120, 0, 210, 0.08) 48%, transparent 74%);
+  opacity: 0.45;
+  transform: scale3d(0.97, 0.95, 1);
+  transform-origin: 50% 0%;
+  will-change: opacity, transform;
+  animation: arc-aura-breathe 9s ease-in-out infinite;
+}
+html[data-theme="light"] .arc-hero--lab .arc-hero__aura {
+  background: radial-gradient(ellipse 64% 46% at 50% -4%, rgba(140, 0, 217, 0.11) 0%, rgba(140, 0, 217, 0.03) 48%, transparent 74%);
+}
+@keyframes arc-aura-breathe {
+  0%, 100% { opacity: 0.35; transform: scale3d(0.96, 0.94, 1); }
+  50% { opacity: 0.92; transform: scale3d(1.04, 1.05, 1); }
+}
+.arc-hero__beams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.arc-hero__beam {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.arc-hero__beam--h1,
+.arc-hero__beam--h2 {
+  left: 0;
+  height: 1px;
+  width: 15rem;
+  background: linear-gradient(90deg, transparent 0%, rgba(194, 163, 255, 0.55) 45%, rgba(255, 255, 255, 0.78) 55%, transparent 100%);
+}
+.arc-hero__beam--h1 { top: 9rem; animation: arc-beam-x 10.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite; }
+.arc-hero__beam--h2 { top: 22.5rem; animation: arc-beam-x 13.5s cubic-bezier(0.4, 0, 0.2, 1) 5.2s infinite; }
+.arc-hero__beam--v1,
+.arc-hero__beam--v2 {
+  top: 0;
+  width: 1px;
+  height: 13rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(194, 163, 255, 0.48) 45%, rgba(255, 255, 255, 0.7) 55%, transparent 100%);
+}
+.arc-hero__beam--v1 { left: 18rem; animation: arc-beam-y 11.5s cubic-bezier(0.4, 0, 0.2, 1) 2.4s infinite; }
+.arc-hero__beam--v2 { left: 63rem; animation: arc-beam-y 14.5s cubic-bezier(0.4, 0, 0.2, 1) 7.6s infinite; }
+html[data-theme="light"] .arc-hero--lab .arc-hero__beam--h1,
+html[data-theme="light"] .arc-hero--lab .arc-hero__beam--h2 {
+  background: linear-gradient(90deg, transparent 0%, rgba(140, 0, 217, 0.35) 50%, rgba(161, 0, 255, 0.55) 60%, transparent 100%);
+}
+html[data-theme="light"] .arc-hero--lab .arc-hero__beam--v1,
+html[data-theme="light"] .arc-hero--lab .arc-hero__beam--v2 {
+  background: linear-gradient(180deg, transparent 0%, rgba(140, 0, 217, 0.32) 50%, rgba(161, 0, 255, 0.5) 60%, transparent 100%);
+}
+@keyframes arc-beam-x {
+  0%, 10% { opacity: 0; transform: translate3d(-18rem, 0, 0); }
+  24% { opacity: 0.65; }
+  62% { opacity: 0.48; }
+  78%, 100% { opacity: 0; transform: translate3d(105vw, 0, 0); }
+}
+@keyframes arc-beam-y {
+  0%, 12% { opacity: 0; transform: translate3d(0, -15rem, 0); }
+  28% { opacity: 0.58; }
+  64% { opacity: 0.42; }
+  80%, 100% { opacity: 0; transform: translate3d(0, 105vh, 0); }
+}
+.arc-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 78% 64% at 32% 52%, rgba(var(--ground), 0.62) 0%, transparent 74%),
+    linear-gradient(180deg, transparent 0%, rgba(var(--ground), 0.14) 60%, rgba(var(--ground), 0.65) 100%);
+}
+
+/* Unified Portal Hero (#pre-lab over sec-history.mp4 — dark editorial invariant in both themes) */
+.arc-hero--portal {
+  min-height: clamp(32rem, 76svh, 46rem);
+  background: #050505;
+  color: #FFFFFF;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: clamp(4.5rem, 9vw, 6.5rem) 0 clamp(4.75rem, 8vw, 6rem);
+}
+.arc-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.62;
+  pointer-events: none;
+}
+.arc-hero__scrim--portal {
+  background:
+    linear-gradient(96deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.72) 52%, rgba(16, 4, 28, 0.42) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, transparent 25%, rgba(5, 5, 5, 0.78) 100%);
+}
+html[data-theme="light"] .arc-hero--portal,
+html[data-theme="light"] .arc-hero--portal .ah,
+html[data-theme="light"] .arc-hero--portal .ah-label {
+  color: #FFFFFF;
+}
+html[data-theme="light"] .arc-hero--portal .ah-label::before {
+  background: var(--color-brand-purple);
+}
+
+.arc-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.arc-hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+/* 0px HERO-3 purple rail subline (overrides legacy 8px bridge highlight only inside .arc-hero) */
+.arc-hero .ah-sub {
+  margin: clamp(1.35rem, 2.5vw, 2rem) 0 0;
+  max-width: min(52rem, 56ch);
+  text-wrap: balance;
+}
+.arc-hero .arc-hero__rail {
+  display: inline-block;
+  font-family: var(--font-primary);
+  font-weight: var(--fw-medium);
+  font-size: clamp(1.0625rem, 1.7vw, 1.48rem);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+  color: var(--color-brand-white);
+  background-color: rgba(var(--ground), 0.54);
+  padding: 0.28rem 0.78rem 0.28rem 0.95rem;
+  border-left: 3px solid var(--color-brand-purple);
+  border-radius: 0;
+}
+.arc-hero--portal .arc-hero__rail,
+html[data-theme="light"] .arc-hero--portal .arc-hero__rail {
+  color: #FFFFFF;
+  background-color: rgba(5, 5, 5, 0.74);
+  border-left: 3px solid var(--color-brand-purple);
+}
+
+/* Hero Scroll Cue & Accessible 44x44 Pause/Play Buttons */
+.arc-hero__cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.15rem;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 1rem;
+  font-size: 0.7rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text-muted);
+}
+.arc-hero__cue::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.6px solid var(--color-brand-purple);
+  border-bottom: 1.6px solid var(--color-brand-purple);
+  transform: translate3d(0, 0, 0) rotate(45deg);
+  animation: arc-cue-nudge 2.6s ease-in-out infinite;
+}
+.arc-hero__cue:hover,
+.arc-hero__cue:focus-visible { color: var(--color-brand-white); }
+.arc-hero__cue:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+@keyframes arc-cue-nudge {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(45deg); }
+  50% { transform: translate3d(0, 5px, 0) rotate(45deg); }
+}
+
+.arc-hero__pause {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.15rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 16, 22, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 200ms var(--ease-standard), border-color 200ms var(--ease-standard);
+}
+.arc-hero__pause:hover,
+.arc-hero__pause:focus-visible {
+  background: rgba(161, 0, 255, 0.22);
+  border-color: var(--color-brand-purple);
+}
+.arc-hero__pause:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+.arc-hero__pause svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+}
+.arc-hero__pause-play { display: none; }
+.arc-hero__pause[aria-pressed="true"] .arc-hero__pause-pause { display: none; }
+.arc-hero__pause[aria-pressed="true"] .arc-hero__pause-play { display: block; }
+html[data-theme="light"] .arc-hero--lab .arc-hero__pause {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(10, 10, 18, 0.18);
+  color: #0A0A0A;
+}
+html[data-theme="light"] .arc-hero--lab .arc-hero__pause:hover,
+html[data-theme="light"] .arc-hero--lab .arc-hero__pause:focus-visible {
+  background: rgba(140, 0, 217, 0.12);
+  border-color: var(--color-brand-purple);
+  color: #0A0A0A;
+}
+
+.arc-hero.is-motion-paused .arc-hero__aura,
+.arc-hero.is-motion-paused .arc-hero__beam,
+.arc-hero.is-offscreen .arc-hero__aura,
+.arc-hero.is-offscreen .arc-hero__beam {
+  animation: none !important;
+  opacity: 0 !important;
+}
+.arc-hero.is-motion-paused .ah-label::before,
+.arc-hero.is-offscreen .ah-label::before {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.arc-hero.is-motion-paused .arc-hero__cue::after,
+.arc-hero.is-offscreen .arc-hero__cue::after {
+  animation: none !important;
+  transform: rotate(45deg) !important;
+}
+
+/* Mobile safeguards for hero + timeline items (<768px keeps locked vertical spine) */
+.tl .jr-chips,
+.tl .jr-prism { display: none; }
+.tl .jr-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+}
+.tl .jr-metric {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.5rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 767px) {
+  .arc-hero__aura,
+  .arc-hero__beams { display: none; }
+  .arc-hero--portal { min-height: clamp(26rem, 68svh, 34rem); }
+}
+
+/* ============================================================
+   EVOLVED DIRECTION B (>=768px): Full-Width 1324px 2-Tier Visual Spine
+   ============================================================ */
+@media (min-width: 768px) {
+  .tl .jr-controls {
+    max-width: none;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+    padding: 0.85rem 1.1rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-hairline);
+  }
+  .tl .jr-select { display: none; }
+  .tl .jr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tl .jr-chip {
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-height: 38px;
+    padding: 0.45rem 0.9rem;
+    background: var(--surface-sunken);
+    color: var(--color-text-muted);
+    border: 1px solid var(--border-hairline);
+    cursor: pointer;
+    transition: background-color var(--duration-ui) var(--ease-standard),
+                color var(--duration-ui) var(--ease-standard),
+                border-color var(--duration-ui) var(--ease-standard);
+  }
+  .tl .jr-chip:hover,
+  .tl .jr-chip:focus-visible {
+    background: var(--surface-raised);
+    color: var(--color-brand-white);
+    border-color: var(--color-brand-purple);
+  }
+  .tl .jr-chip:focus-visible {
+    outline: 2px solid var(--color-brand-purple);
+    outline-offset: 2px;
+  }
+  .tl .jr-chip.is-active {
+    background: var(--color-brand-purple);
+    border-color: var(--color-brand-purple);
+    color: #FFFFFF;
+  }
+  .tl .jr-countrow { margin-top: 0; }
+
+  .tl .jr-track {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+  .tl .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-left: 0;
+  }
+  .tl .timeline::before,
+  .tl .jr-fill,
+  .tl .jr-item .timeline__marker {
+    display: none;
+  }
+  .tl .timeline__item {
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Unclip and upscale institution marks & platform marks on desktop */
+  .tl .jr-mark { --s: 3.25rem; }
+  .tl .jr-mark[data-mark="hunt"],
+  .tl .jr-mark[data-mark="lap"],
+  .tl .jr-mark[data-mark="hec"] { --s: 3.75rem; }
+  .tl .jr-mark--platform { height: 2rem; }
+  .tl .jr-mark--platform .jr-mark__img { height: 2rem; max-width: 2rem; }
+  .tl .jr-mark--platform[data-mark="figma"] .jr-mark__img { max-width: 1.45rem; }
+  .tl .jr-prism {
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+  }
+  .tl .jr-visuals {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Tier 1: Work & Build Full-Width Split Feature Cards */
+  .tl .jr-item[data-class="work"],
+  .tl .jr-item[data-class="build"] {
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-card);
+    transition: border-color var(--duration-ui) var(--ease-standard);
+  }
+  .tl .jr-item[data-class="work"]:hover,
+  .tl .jr-item[data-class="build"]:hover,
+  .tl .jr-item.is-jump-highlight {
+    border-color: var(--color-brand-purple);
+  }
+  .tl .jr-item[data-sort="99999999"] {
+    border-left: 3px solid var(--color-brand-purple);
+  }
+  .tl .jr-item[data-class="work"] > .timeline__content,
+  .tl .jr-item[data-class="build"] > .timeline__content {
+    display: grid;
+    grid-template-columns: minmax(14rem, 17.5rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+  }
+  .tl .jr-item[data-class="work"] .jr-meta,
+  .tl .jr-item[data-class="build"] .jr-meta {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9rem;
+    height: auto;
+    margin: 0;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+    background: var(--surface-sunken);
+    border-right: 1px solid var(--border-hairline);
+  }
+  .tl .jr-item[data-class="work"] .jr-period,
+  .tl .jr-item[data-class="build"] .jr-period {
+    font-weight: var(--fw-bold);
+    color: var(--color-brand-white);
+    font-size: 0.875rem;
+    white-space: normal;
+  }
+  .tl .jr-item[data-class="work"] .timeline__toggle,
+  .tl .jr-item[data-class="build"] .timeline__toggle,
+  .tl .jr-cluster > .jr-item .timeline__toggle {
+    grid-column: 2;
+    cursor: default;
+    min-height: 0;
+    padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2.2vw, 1.75rem) 0.5rem;
+    pointer-events: none;
+  }
+  .tl .timeline__title::after { display: none; }
+  .tl .jr-item[data-class="work"] .timeline__title,
+  .tl .jr-item[data-class="build"] .timeline__title {
+    font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+    line-height: 1.2;
+    color: var(--color-brand-white);
+  }
+  .tl .jr-sub { font-size: 0.8125rem; }
+  .tl .jr-item[data-class="work"] .timeline__panel,
+  .tl .jr-item[data-class="build"] .timeline__panel {
+    grid-column: 2;
+    display: block !important;
+    max-height: none !important;
+    padding: 0 clamp(1.25rem, 2.2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem);
+  }
+  .tl .jr-item[data-class="work"] .timeline__body,
+  .tl .jr-item[data-class="build"] .timeline__body {
+    max-width: 62ch;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+  }
+  .tl .jr-item[data-class="work"] .jr-links,
+  .tl .jr-item[data-class="build"] .jr-links {
+    margin-top: 1rem;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  /* Tier 2: Consecutive Credential & Formation Visual Badge Grids (1px hairline cards) */
+  .tl .jr-cluster {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    gap: 1px;
+    background: var(--border-hairline);
+    border: 1px solid var(--border-hairline);
+  }
+  .tl .jr-cluster[hidden] { display: none; }
+  .tl .jr-cluster > .jr-item {
+    background: var(--surface-card);
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .tl .jr-cluster > .jr-item > .timeline__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.65rem;
+  }
+  .tl .jr-cluster > .jr-item .jr-meta {
+    height: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.25rem;
+  }
+  .tl .jr-cluster > .jr-item .jr-plate__img {
+    height: 3.5rem;
+    max-width: 6.75rem;
+  }
+  .tl .jr-cluster > .jr-item .timeline__toggle {
+    padding: 0;
+  }
+  .tl .jr-cluster > .jr-item .timeline__title {
+    font-size: 1.04rem;
+    line-height: 1.28;
+  }
+  .tl .jr-cluster > .jr-item .timeline__panel {
+    display: block !important;
+    max-height: none !important;
+    padding: 0;
+    margin-top: auto;
+  }
+  .tl .jr-cluster > .jr-item .timeline__body {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Solo Tier 2 Ribbon when isolated between two Tier 1 cards */
+  .tl .jr-cluster--solo {
+    grid-template-columns: 1fr;
+  }
+  .tl .jr-cluster--solo > .jr-item > .timeline__content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .tl .jr-cluster--solo > .jr-item .jr-meta {
+    margin-bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .tl .jr-cluster--solo > .jr-item .timeline__panel {
+    margin-top: 0;
+    max-width: 34ch;
+  }
+  .tl .jr-cluster--solo > .jr-item .jr-links {
+    margin-top: 0.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tl .jr-item[data-class="work"] > .timeline__content,
+  .tl .jr-item[data-class="build"] > .timeline__content {
+    grid-template-columns: minmax(16rem, 19.5rem) minmax(0, 1fr);
+  }
+  .tl .jr-cluster[data-cols="3"],
+  .tl .jr-cluster[data-cols="5"],
+  .tl .jr-cluster[data-cols="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Closing Strategic Derivation Hub (#history-next, below [data-idx-end]) */
+.hist-next {
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 7vw, 6rem);
+}
+.hist-next__head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+.hist-next__head .section__eyebrow {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+.hist-next__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+@media (min-width: 768px) {
+  .hist-next__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .hist-next__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.hist-next__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  background: var(--surface-card);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--duration-ui) var(--ease-standard),
+              box-shadow var(--duration-ui) var(--ease-standard);
+}
+.hist-next__card:hover,
+.hist-next__card:focus-visible {
+  background: var(--surface-raised);
+  box-shadow: inset 0 2px 0 var(--color-brand-purple);
+}
+.hist-next__card:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: -2px;
+}
+.hist-next__tag {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+}
+.hist-next__title {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--color-brand-white);
+}
+.hist-next__desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-weight: var(--fw-light);
+  color: var(--color-text-muted);
+}
+.hist-next__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-hero__aura,
+  .arc-hero__beam,
+  .arc-hero__cue::after {
+    animation: none !important;
+  }
+  .arc-hero__aura,
+  .arc-hero__beam {
+    opacity: 0 !important;
+  }
+  .arc-hero__pause,
+  .tl .jr-chip,
+  .tl .jr-item,
+  .hist-next__card {
+    transition: none;
+  }
+}

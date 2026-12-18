@@ -87,7 +87,8 @@
   .dl__slide:not(.is-on){opacity:1;}
   .dl__label{color:var(--color-brand-purple);}
   .dl__body{color:var(--color-brand-white);}
-  .dl__cta{display:none;}   /* phones: the slides stand alone; the brief's CTA sits below the carousel */
+  .dl__cta{display:inline-flex; margin-top:1.1rem; min-height:44px; align-self:flex-start;}
+  .dl:has(+ .ctaset) .dl__cta{display:none;}   /* Act 03 keeps its single CTA row directly below the carousel */
   .dl__ctrl{justify-content:flex-end; padding-right:0;}
   .dl__nav{border-color:var(--color-border-soft);}
   [data-dl-num] .dl__track{counter-reset:dl-slide;}

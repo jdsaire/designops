@@ -9,7 +9,7 @@
     "docs/v4/STANDING-RULES.md#sr-5",
     "assets/img/README.md"
   ],
-  "scope": "tools/imagery.py checks the SR-5 editorial rasters under assets/img/work and assets/img/services against this manifest, and separately audits brief-local captures and storyboards under work/*/img/ against explicit byte and dimension budgets (<= 120 KiB per brief raster, <= 12 KiB per brief SVG, <= 160 KiB total brief images, <= 360 KiB HTML-referenced brief assets). The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges sit outside this manifest (SR-5 Scope).",
+  "scope": "tools/imagery.py checks the SR-5 editorial rasters under assets/img/work, assets/img/services, and assets/img/history against this manifest, and separately audits brief-local captures and storyboards under work/*/img/ against explicit byte and dimension budgets (<= 120 KiB per brief raster, <= 12 KiB per brief SVG, <= 160 KiB total brief images, <= 360 KiB HTML-referenced brief assets). The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges sit outside this manifest (SR-5 Scope).",
   "budgets": {
     "format": "image/webp",
     "variants_px": [
@@ -261,7 +261,169 @@
         "srv-03-webarch-480.webp": 36.7,
         "srv-03-webarch-800.webp": 72.2
       }
+    },
+    {
+      "id": "hist-lab-01-desk",
+      "organism": "history.lab.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-lab-01-desk-480.webp",
+        "assets/img/history/hist-lab-01-desk-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_lab_s1_alt",
+      "description": "Minimalist walnut and charcoal engineering desk overlooking dusk ocean cliffs in Lima, open laptop displaying dark wireframe planes, architectural flow notebook, ceramic espresso cup, and subtle violet lamp wash.",
+      "replaces": "history/img/lab-s1-desk.svg",
+      "fence": [
+        "no readable words",
+        "no third-party logos"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-lab-01-desk-480.webp": 19.2,
+        "hist-lab-01-desk-800.webp": 40.3
+      }
+    },
+    {
+      "id": "hist-lab-02-review",
+      "organism": "history.lab.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-lab-02-review-480.webp",
+        "assets/img/history/hist-lab-02-review-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_lab_s2_alt",
+      "description": "Oak and matte aluminum engineering workstation showing dark-mode UI wireframes and defocused code structure blocks with subtle violet inspection accents, optical lens, and metallic caliper.",
+      "replaces": "history/img/lab-s2-review.svg",
+      "fence": [
+        "no legible code text",
+        "no third-party logos"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-lab-02-review-480.webp": 24.0,
+        "hist-lab-02-review-800.webp": 53.7
+      }
+    },
+    {
+      "id": "hist-lab-03-corporate",
+      "organism": "history.lab.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-lab-03-corporate-480.webp",
+        "assets/img/history/hist-lab-03-corporate-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_lab_s3_alt",
+      "description": "Empty high-floor twilight executive glass boardroom with matte-slate table and violet linear ceiling lighting overlooking modern financial-district towers.",
+      "replaces": "history/img/lab-s3-room.svg",
+      "fence": [
+        "no company names or signage",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-lab-03-corporate-480.webp": 25.8,
+        "hist-lab-03-corporate-800.webp": 63.0
+      }
+    },
+    {
+      "id": "hist-pre-01-tarmac",
+      "organism": "history.prelab.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-pre-01-tarmac-480.webp",
+        "assets/img/history/hist-pre-01-tarmac-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_pre_s1_alt",
+      "description": "Dark airport terminal oak briefing table with project documents and tablet displaying abstract violet and green state rectangles overlooking wet dusk tarmac jetways.",
+      "replaces": "history/img/pre-s1-tarmac.svg",
+      "fence": [
+        "no airline liveries",
+        "no airport signage"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-pre-01-tarmac-480.webp": 23.6,
+        "hist-pre-01-tarmac-800.webp": 52.6
+      }
+    },
+    {
+      "id": "hist-pre-02-operations",
+      "organism": "history.prelab.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-pre-02-operations-480.webp",
+        "assets/img/history/hist-pre-02-operations-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_pre_s2_alt",
+      "description": "Twilight architectural vista linking stainless steel natural-gas liquefaction piping and catwalk geometry in the foreground toward a distant airport control tower and illuminated runway.",
+      "replaces": "history/img/pre-s2-office.svg",
+      "fence": [
+        "no corporate wordmarks",
+        "no readable signs"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-pre-02-operations-480.webp": 29.9,
+        "hist-pre-02-operations-800.webp": 77.1
+      }
+    },
+    {
+      "id": "hist-pre-03-classroom",
+      "organism": "history.prelab.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/history/hist-pre-03-classroom-480.webp",
+        "assets/img/history/hist-pre-03-classroom-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "about_pre_s3_alt",
+      "description": "Contemporary graduate university amphitheater viewed from stepped dark walnut student rows toward a wide projection screen displaying abstract web, mobile, and flowchart wireframes.",
+      "replaces": "history/img/pre-s3-classroom.svg",
+      "fence": [
+        "no university emblems",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "hist-pre-03-classroom-480.webp": 30.4,
+        "hist-pre-03-classroom-800.webp": 68.0
+      }
     }
   ],
-  "round": "main-batch-3"
+  "round": "history-v190"
 }

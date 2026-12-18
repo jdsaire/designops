@@ -6,7 +6,7 @@
   <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
        allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
        positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
   <title data-i18n="page_title">History · Juan Diego Saire | Independent Product Lab</title>
   <meta name="description" data-i18n-content="page_description" content="Inside Juan Diego Saire's independent product lab in Lima: how an AI Product &amp; Experience Engineer turns written scopes and UX into tested builds.">
   <link rel="canonical" href="https://jdsaire.com/history/">
@@ -32,6 +32,76 @@
   <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-02-history.png?v=2">
   <meta name="twitter:image:alt" content="JD·SAIRE AI Lab · History: Lab open, builds go live. AI Product &amp; Experience Engineer.">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://jdsaire.com/#person",
+        "name": "Juan Diego Saire",
+        "jobTitle": "AI Product & Experience Engineer",
+        "url": "https://jdsaire.com/",
+        "sameAs": [
+          "https://linkedin.com/in/jdsaire/",
+          "https://github.com/jdsaire"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lima",
+          "addressCountry": "PE"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://jdsaire.com/#website",
+        "name": "Juan Diego Saire · AI Lab",
+        "url": "https://jdsaire.com/",
+        "publisher": {
+          "@id": "https://jdsaire.com/#person"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://jdsaire.com/history/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jdsaire.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "History",
+            "item": "https://jdsaire.com/history/"
+          }
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://jdsaire.com/history/#webpage",
+        "url": "https://jdsaire.com/history/",
+        "name": "History · Juan Diego Saire | Independent Product Lab",
+        "description": "Inside Juan Diego Saire's independent product lab in Lima: how an AI Product & Experience Engineer turns written scopes and UX into tested builds.",
+        "isPartOf": {
+          "@id": "https://jdsaire.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://jdsaire.com/history/#breadcrumb"
+        },
+        "about": {
+          "@id": "https://jdsaire.com/#person"
+        },
+        "mainEntity": {
+          "@id": "https://jdsaire.com/#person"
+        }
+      }
+    ]
+  }
+  </script>
+
   <script>try{if(localStorage.getItem('jds-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('deco-armed');</script>
   <link rel="preload" href="../assets/fonts/archivo/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="../assets/js/core/i18n.js">
@@ -40,33 +110,35 @@
   <link rel="modulepreload" href="../assets/js/core/progress.js">
   <link rel="modulepreload" href="../assets/js/core/navchrome.js">
   <link rel="modulepreload" href="../assets/js/core/legal.js">
+  <link rel="modulepreload" href="../assets/js/core/brief-index.js">
   <link rel="modulepreload" href="../assets/js/pages/about/evolution.js">
   <link rel="modulepreload" href="../assets/js/core/decoration.js">
   <link rel="modulepreload" href="../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../assets/js/pages/about/slogan.js">
   <script data-p="../assets/i18n/es.json i18n/history.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/bridge.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/carousel.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/carousel-phone.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/brief-charts.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/dashboard.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/pages/about/evolution.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.8.7">
-  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.8.7">
+  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/bridge.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/carousel.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/carousel-phone.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/brief-charts.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/dashboard.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/brief-index.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/pages/about/evolution.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.9.0">
+  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.9.0">
 </head>
 <body>
 
@@ -226,48 +298,97 @@
   <main id="main">
 
   <!-- ============================================================
-       BRIDGE 1 — Onboarding · bilingual portrait + Canva-highlight heading
-       Relocated from Main (S10C); opens the About page.
-       Anchor: #bridge1-onboarding
+       ARC 01 · LAB HERO — Full-bleed viewport stage (#lab)
+       Main-parity ambient light grid, aura, 4 beams + 0px HERO-3 rail.
        ============================================================ -->
+  <section class="arc-hero arc-hero--lab" id="lab" aria-labelledby="lab-h">
+    <div class="arc-hero__bg" aria-hidden="true">
+      <div class="arc-hero__gradient"></div>
+      <div class="arc-hero__aura"></div>
+      <div class="arc-hero__beams">
+        <span class="arc-hero__beam arc-hero__beam--h1"></span>
+        <span class="arc-hero__beam arc-hero__beam--h2"></span>
+        <span class="arc-hero__beam arc-hero__beam--v1"></span>
+        <span class="arc-hero__beam arc-hero__beam--v2"></span>
+      </div>
+      <div class="arc-hero__scrim"></div>
+    </div>
+    <div class="section__inner arc-hero__inner">
+      <div class="arc-hero__stage">
+        <p class="ah-label" data-i18n="about_lab_h_date">Since Oct 2025</p>
+        <h1 class="ah" id="lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n1">LAB</span> <em class="ah__hook" data-i18n="about_lab_h_k1">OPEN.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n2">BUILDS</span> <em class="ah__hook" data-i18n="about_lab_h_k2">GO LIVE.</em></span></h1>
+        <p class="ah-sub"><span class="arc-hero__rail" data-i18n="about_arc_lab_h">An independent product lab built in public: UX architecture, live prototypes, and verified software.</span></p>
+      </div>
+    </div>
+    <a class="arc-hero__cue" href="#lab-manifesto">
+      <span data-i18n="about_hero_cue">Enter the portal</span>
+    </a>
+    <button class="arc-hero__pause" id="labHeroPause" type="button" aria-pressed="false"
+            aria-label="Pause background motion" data-i18n-aria="about_hero_motion_pause"
+            data-i18n-pause="about_hero_motion_pause" data-i18n-play="about_hero_motion_play">
+      <svg class="arc-hero__pause-pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>
+      <svg class="arc-hero__pause-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19"/></svg>
+    </button>
+  </section>
 
   <!-- ============================================================
-       ARC 01 · LAB — anchor #lab (PR43B-Q2): manifesto carousel, milestones, figures (chassis B v2, PR43B-Q15).
-       Copy: ABOUT-COPY-LOCK-v1_0, injected (PR42-Q41).
+       SR-8 STICKY INDEX CHASSIS — 6 section waypoints across both eras
+       Folds away at <hr class="arc-end" data-idx-end> above #history-next.
        ============================================================ -->
-  <section class="section arc arc--lab" id="lab" aria-labelledby="lab-h">
+  <div class="idx-eb">
+    <div class="section__eyebrow">
+      <span class="section__eyebrow-bar" aria-hidden="true"></span>
+      <span class="section__eyebrow-text" id="idxL" data-i18n="about_idx_eb">TABLE OF CONTENTS</span>
+    </div>
+  </div>
+  <nav class="idx" data-idx aria-labelledby="idxL">
+    <div class="idx__in">
+      <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
+      <ol class="idx__list" id="idxList">
+        <li><a href="#lab-manifesto"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="about_idx_1">Lab manifesto</span></a></li>
+        <li><a href="#lab-timeline"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="about_idx_2">Lab milestones</span></a></li>
+        <li><a href="#lab-figures"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="about_idx_3">Lab dashboard</span></a></li>
+        <li><a href="#pre-lab"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="about_idx_4">Portal &amp; legacy</span></a></li>
+        <li><a href="#pre-lab-timeline"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="about_idx_5">Pre-Lab milestones</span></a></li>
+        <li><a href="#pre-lab-figures"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="about_idx_6">Pre-Lab dashboard</span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARC 01 · LAB BODY (#lab-arc)
+       ============================================================ -->
+  <section class="section arc arc--lab" id="lab-arc" aria-labelledby="lab-m-v">
     <div class="section__inner">
-      <p class="ah-label" data-i18n="about_lab_h_date">Since Oct 2025</p>
-      <h1 class="ah" id="lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n1">LAB</span> <em class="ah__hook" data-i18n="about_lab_h_k1">OPEN.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_lab_h_n2">BUILDS</span> <em class="ah__hook" data-i18n="about_lab_h_k2">GO LIVE.</em></span></h1>
-      <p class="ah-sub"><span class="bridge__heading" data-i18n="about_arc_lab_h">Welcome to my R&amp;D Lab.</span></p>
       <div class="org" id="lab-manifesto">
         <div class="org__head">
           <div class="section__eyebrow">
             <span class="section__eyebrow-bar" aria-hidden="true"></span>
             <p class="section__eyebrow-text" data-i18n="about_lab_m_eb">THE MANIFESTO</p>
           </div>
-          <h3 class="org__verdict" data-i18n="about_lab_m_verdict" id="lab-m-v">Real software – zero noise.</h3>
+          <h2 class="org__verdict" data-i18n="about_lab_m_verdict" id="lab-m-v">Real software – zero noise.</h2>
           <p class="section__lede" data-i18n="about_lab_m_lede">How the lab works and where it goes.</p>
         </div>
           <div class="dl" data-dl="lab">
             <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="lab-m-v" tabindex="0">
               <ol class="dl__track">
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s1-desk.svg" alt="Workspace desk with a notebook, coffee, and an open laptop in Lima." data-i18n-alt="about_lab_s1_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-lab-01-desk-800.webp" srcset="../assets/img/history/hist-lab-01-desk-480.webp 480w, ../assets/img/history/hist-lab-01-desk-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Minimalist dark studio desk with a laptop showing UI wireframes, a physical notebook, and warm architectural lighting." data-i18n-alt="about_lab_s1_alt" width="800" height="533" loading="eager" decoding="async"></div>
                 <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s1_l">My operation</p><h3 class="dl__title" data-i18n="about_lab_s1_t">An independent product lab</h3><p class="dl__body" data-i18n="about_lab_s1_x">I work on my own, designing, coding, and publishing complete web solutions with a rigorous standard of execution.</p><a class="dl__cta capsule-cta" href="#lab-timeline"><span class="capsule-cta__label" data-i18n="about_lab_s1_cta">Explore builds</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s2-review.svg" alt="A written prompt guides an AI that drafts code changes; a review lens approves them." data-i18n-alt="about_lab_s2_alt" width="768" height="512" loading="lazy" decoding="async"></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-lab-02-review-800.webp" srcset="../assets/img/history/hist-lab-02-review-480.webp 480w, ../assets/img/history/hist-lab-02-review-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Dark editorial close-up of structured specification documents beside dual monitors showing tested code diffs and verification checks." data-i18n-alt="about_lab_s2_alt" width="800" height="533" loading="lazy" decoding="async"></div>
                 <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s2_l">My method</p><h3 class="dl__title" data-i18n="about_lab_s2_t">AI direction and code review</h3><p class="dl__body" data-i18n="about_lab_s2_x">I direct each build's architecture, audit generated code, and fine-tune the exact lines needed for delivery.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="about_lab_s2_cta">View code on GitHub</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/lab-s3-room.svg" alt="A rising path of blocks leads from a laptop to corporate towers." data-i18n-alt="about_lab_s3_alt" width="768" height="512" loading="lazy" decoding="async"></div>
-                <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s3_l">My next chapter</p><h3 class="dl__title" data-i18n="about_lab_s3_t">Back to the corporate league</h3><p class="dl__body" data-i18n="about_lab_s3_x">I bring built and tested methods to Product, AI, or New Business leadership teams tackling ambitious targets.</p><a class="dl__cta capsule-cta" href="../contact/?service=fde"><span class="capsule-cta__label" data-i18n="about_lab_s3_cta">Start a conversation</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-lab-03-corporate-800.webp" srcset="../assets/img/history/hist-lab-03-corporate-480.webp 480w, ../assets/img/history/hist-lab-03-corporate-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Architectural walkway leading from an evening engineering studio into illuminated financial-district skyscrapers." data-i18n-alt="about_lab_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_lab_s3_l">My next chapter</p><h3 class="dl__title" data-i18n="about_lab_s3_t">Back to the corporate league</h3><p class="dl__body" data-i18n="about_lab_s3_x">I bring built and tested methods to Product, AI, or New Business leadership teams tackling ambitious targets.</p><a class="dl__cta capsule-cta" href="../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><span class="capsule-cta__label" data-i18n="about_lab_s3_cta">Explore FDE practice</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               </ol>
             </div>
             <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
           </div>
+          <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuals made with AI. They illustrate each build and service context, not final production screens.</p>
       </div>
       <div class="org" id="lab-timeline">
         <div class="org__head">
@@ -275,11 +396,12 @@
             <span class="section__eyebrow-bar" aria-hidden="true"></span>
             <p class="section__eyebrow-text" data-i18n="about_lab_t_eb">THE MILESTONES</p>
           </div>
-          <h3 class="org__verdict" data-i18n="about_lab_t_verdict" id="lab-t-v">New testament.</h3>
+          <h2 class="org__verdict" data-i18n="about_lab_t_verdict" id="lab-t-v">New testament.</h2>
           <p class="section__lede" data-i18n="about_lab_t_lede">My digital footprint.</p>
         </div>
           <div class="tl" data-tl>
-            <div class="jr-controls" hidden>
+            <div class="jr-controls">
+              <div class="jr-chips" role="group" aria-label="Filter by category" data-i18n-aria="about_jr_filter_group_label"></div>
               <div class="jr-select">
                 <label class="jr-select__label" for="lab-filter" data-i18n="about_jr_filter_group_label">Filter by category</label>
                 <div class="jr-select__wrap">
@@ -291,7 +413,7 @@
                 </div>
               </div>
               <div class="jr-countrow">
-                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">12 of 12</p>
+                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">15 of 15</p>
               </div>
             </div>
             <div class="jr-track">
@@ -309,7 +431,7 @@
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-1">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_mck_title">McKinsey.org Forward Program</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_mck_title">McKinsey.org Forward Program</h3>
                 <p class="jr-sub" data-i18n="about_jr_mck_meta">McKinsey.org</p>
               </span>
             </button>
@@ -333,7 +455,7 @@
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-2">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_gai_title">Google AI Professional Cert.</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_gai_title">Google AI Professional Cert.</h3>
                 <p class="jr-sub" data-i18n="about_jr_gai_meta">Coursera</p>
               </span>
             </button>
@@ -357,7 +479,7 @@
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-3">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_gux_title">Google UX Design Professional Cert. (v.3)</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_gux_title">Google UX Design Professional Cert. (v.3)</h3>
                 <p class="jr-sub" data-i18n="about_jr_gux_meta">Coursera</p>
               </span>
             </button>
@@ -381,12 +503,17 @@
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-4">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_single_title">Single-page portfolio (v1)</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_single_title">Single-page portfolio (v1)</h3>
                 <p class="jr-sub" data-i18n="about_jr_single_meta">Archived · two repositories</p>
               </span>
             </button>
             <div class="timeline__panel" id="lab-tl-4">
               <p class="timeline__body" data-i18n="about_jr_single_body">Vanilla HTML/CSS/JS, token-based visual system, bilingual i18n, WCAG AA. 32 active build-days across a 71-day window and 52 pull requests.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_single_m1">32 active days</li>
+                <li class="jr-metric" data-i18n="about_jr_single_m2">52 PRs merged</li>
+                <li class="jr-metric" data-i18n="about_jr_single_m3">WCAG AA · EN/ES</li>
+              </ul>
               <p class="jr-links">
               <span class="jr-link jr-link--archived">jdsaire/jdigital</span>
               <span class="jr-link jr-link--archived">jdsaire/legacy-desops</span>
@@ -400,21 +527,34 @@
             <div class="jr-meta">
               <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
               <span class="jr-period" data-i18n="about_jr_tv_period">Jul 2026</span>
-              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
-                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
-                width="32" height="32" loading="lazy" decoding="async"></span>
+              <div class="jr-visuals">
+                <svg class="jr-prism prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg>
+                <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                  alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                  width="32" height="32" loading="lazy" decoding="async"></span>
+              </div>
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-5">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_tv_title">Trust &amp; Verify App — Payments</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_tv_title">Trust &amp; Verify App — Payments</h3>
                 <p class="jr-sub" data-i18n="about_jr_tv_meta">Live · repository</p>
               </span>
             </button>
             <div class="timeline__panel" id="lab-tl-5">
-              <p class="timeline__body" data-i18n="about_jr_tv_body">React and TypeScript build with simulated data to verify payments. Secure keypad, double-click prevention, 45/45 tests in 6 fraud cases, 5 CI checks.</p>
-              <p class="jr-links">
-              <a class="jr-link" href="https://github.com/jdsaire/trust-verify" target="_blank" rel="noopener noreferrer">jdsaire/trust-verify</a>
-              </p>
+              <p class="timeline__body" data-i18n="about_jr_tv_body">React and TypeScript build with simulated data to verify payments. Hardened keypad, double-click prevention, 45/45 scenarios across 6 fraud cases, 52 Vitest checks, 5 CI gates.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_tv_m1">React + TypeScript</li>
+                <li class="jr-metric" data-i18n="about_jr_tv_m2">45/45 fraud cases</li>
+                <li class="jr-metric" data-i18n="about_jr_tv_m3">52 Vitest · 5 CI</li>
+              </ul>
+              <div class="jr-links">
+                <a class="capsule-cta capsule-cta--focal" href="../work/trust-verify-brief/" data-nav-work="trust-verify-brief/">
+                  <span class="capsule-cta__label" data-i18n="about_jr_cta_brief">Read case brief</span>
+                  <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+                </a>
+                <a class="jr-link" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer" data-i18n="about_jr_cta_demo">Live app</a>
+                <a class="jr-link" href="https://github.com/jdsaire/trust-verify" target="_blank" rel="noopener noreferrer">jdsaire/trust-verify</a>
+              </div>
             </div>
           </div>
         </li>
@@ -544,22 +684,34 @@
             <div class="jr-meta">
               <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
               <span class="jr-period" data-i18n="about_jr_accredita_period">Jul 2026 – 30 Aug 2026</span>
-              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
-                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
-                width="32" height="32" loading="lazy" decoding="async"></span>
+              <div class="jr-visuals">
+                <svg class="jr-prism prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/></svg>
+                <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                  alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                  width="32" height="32" loading="lazy" decoding="async"></span>
+              </div>
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-11">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_accredita_title">AccreditaPass App — 2026 World Cup</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_accredita_title">AccreditaPass App — 2026 World Cup</h3>
                 <p class="jr-sub" data-i18n="about_jr_accredita_meta">Live · repository</p>
               </span>
             </button>
             <div class="timeline__panel" id="lab-tl-11">
-              <p class="timeline__body" data-i18n="about_jr_accredita_body">Press-accreditation companion (2026 World Cup, simulated data). Blazor on .NET 10, optional Web API, 512 front-end and 33 back-end automated tests.</p>
-              <p class="jr-links">
-              <a class="jr-link" href="https://github.com/jdsaire/accreditapass" target="_blank" rel="noopener noreferrer">jdsaire/accreditapass</a>
-              <a class="jr-link" href="https://jdsaire.github.io/accreditapass/" target="_blank" rel="noopener noreferrer">jdsaire.github.io/accreditapass</a>
-              </p>
+              <p class="timeline__body" data-i18n="about_jr_accredita_body">Press-accreditation companion (2026 World Cup, simulated data). Blazor on .NET 10, optional Web API, SignalR updates, 512 front-end and 33 back-end tests.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_accredita_m1">.NET 10 · Blazor</li>
+                <li class="jr-metric" data-i18n="about_jr_accredita_m2">545 xUnit / bUnit</li>
+                <li class="jr-metric" data-i18n="about_jr_accredita_m3">16 runs · 206 commits</li>
+              </ul>
+              <div class="jr-links">
+                <a class="capsule-cta capsule-cta--focal" href="../work/accreditapass/" data-nav-work="accreditapass/">
+                  <span class="capsule-cta__label" data-i18n="about_jr_cta_brief">Read case brief</span>
+                  <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+                </a>
+                <a class="jr-link" href="https://jdsaire.github.io/accreditapass/" target="_blank" rel="noopener noreferrer" data-i18n="about_jr_cta_demo">Live app</a>
+                <a class="jr-link" href="https://github.com/jdsaire/accreditapass" target="_blank" rel="noopener noreferrer">jdsaire/accreditapass</a>
+              </div>
             </div>
           </div>
         </li>
@@ -569,20 +721,119 @@
             <div class="jr-meta">
               <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
               <span class="jr-period" data-i18n="about_jr_apex_period">Present</span>
-              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
-                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
-                width="32" height="32" loading="lazy" decoding="async"></span>
+              <div class="jr-visuals">
+                <svg class="jr-prism prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg>
+                <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                  alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                  width="32" height="32" loading="lazy" decoding="async"></span>
+              </div>
             </div>
             <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-12">
               <span class="jr-head">
-                <h4 class="timeline__title" data-i18n="about_jr_apex_title">Multi-page portfolio (v2)</h4>
+                <h3 class="timeline__title" data-i18n="about_jr_apex_title">Multi-page portfolio (v2)</h3>
                 <p class="jr-sub" data-i18n="about_jr_apex_meta">Live · repository</p>
               </span>
             </button>
             <div class="timeline__panel" id="lab-tl-12">
-              <p class="timeline__body" data-i18n="about_jr_apex_body">This site – developed and governed end-to-end.</p>
+              <p class="timeline__body" data-i18n="about_jr_apex_body">This site – architected and governed end-to-end in native HTML, CSS, and JS with bilingual parity and automated Chromium CI gates.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_apex_m1">HTML · CSS · ES6</li>
+                <li class="jr-metric" data-i18n="about_jr_apex_m2">48-cell Chromium CI</li>
+                <li class="jr-metric" data-i18n="about_jr_apex_m3">Tokens + SR-8 · EN/ES</li>
+              </ul>
+              <div class="jr-links">
+                <a class="capsule-cta capsule-cta--focal" href="../work/portfolio-evolution/" data-nav-work="portfolio-evolution/">
+                  <span class="capsule-cta__label" data-i18n="about_jr_cta_brief">Read case brief</span>
+                  <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+                </a>
+                <a class="capsule-cta" href="../design-system/" data-nav-page="design-system/">
+                  <span class="capsule-cta__label" data-i18n="about_jr_cta_ds">Inspect Design System</span>
+                  <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+                </a>
+                <a class="jr-link" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">jdsaire/designops</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20261210" data-ord="13">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_giftlink_period">Dec 2026</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-13">
+              <span class="jr-head">
+                <h3 class="timeline__title" data-i18n="about_jr_giftlink_title">GiftLink — Full-Stack JS Capstone (Stage 1)</h3>
+                <p class="jr-sub" data-i18n="about_jr_giftlink_meta">Coursework foundation · repository</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-13">
+              <p class="timeline__body" data-i18n="about_jr_giftlink_body">Node 26, Express 5, MongoDB, JWT authentication, and AFINN sentiment service built in Stage 1 on synthetic data with 34 automated node --test checks.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_giftlink_m1">Node 26 · Express 5</li>
+                <li class="jr-metric" data-i18n="about_jr_giftlink_m2">MongoDB · JWT · AFINN</li>
+                <li class="jr-metric" data-i18n="about_jr_giftlink_m3">34 node --test</li>
+              </ul>
+              <div class="jr-links">
+                <a class="jr-link" href="https://github.com/jdsaire/ibm_fsjs_c11_giftlink" target="_blank" rel="noopener noreferrer">jdsaire/ibm_fsjs_c11_giftlink</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="build" data-sort="20261125" data-ord="14">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_build">Build</span>
+              <span class="jr-period" data-i18n="about_jr_safevault_period">Nov 2026</span>
+              <span class="jr-mark jr-mark--platform" data-mark="github"><img class="jr-mark__img" src="../assets/img/logos/github-mark.svg"
+                alt="GitHub" data-i18n-alt="about_jr_mark_github_alt"
+                width="32" height="32" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-14">
+              <span class="jr-head">
+                <h3 class="timeline__title" data-i18n="about_jr_safevault_title">SafeVault — Role-Based Access Foundation</h3>
+                <p class="jr-sub" data-i18n="about_jr_safevault_meta">Coursework foundation · live prototype</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-14">
+              <p class="timeline__body" data-i18n="about_jr_safevault_body">ASP.NET Core 8.0 and SQLite backend prototype exercising RBAC authorization, BCrypt password hashing, and parameterized queries validated by 28 NUnit checks.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_safevault_m1">ASP.NET Core 8 · SQLite</li>
+                <li class="jr-metric" data-i18n="about_jr_safevault_m2">RBAC + BCrypt</li>
+                <li class="jr-metric" data-i18n="about_jr_safevault_m3">28 NUnit assertions</li>
+              </ul>
+              <div class="jr-links">
+                <a class="jr-link" href="https://jdsaire.github.io/fullstack_c8_safevault/" target="_blank" rel="noopener noreferrer" data-i18n="about_jr_cta_demo">Live app</a>
+                <a class="jr-link" href="https://github.com/jdsaire/fullstack_c8_safevault" target="_blank" rel="noopener noreferrer">jdsaire/fullstack_c8_safevault</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="timeline__item jr-item" data-class="credential" data-sort="20261115" data-ord="15">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <div class="timeline__content">
+            <div class="jr-meta">
+              <span class="jr-class" data-i18n="about_jr_class_credential">Credential</span>
+              <span class="jr-period" data-i18n="about_jr_msfs_period">Nov 2026</span>
+              <span class="jr-plate"><img class="jr-plate__img" src="../assets/img/badges/microsoft-fullstack.webp"
+                alt="Microsoft Full-Stack Developer Professional Certificate" data-i18n-alt="about_jr_cred_msfs_alt"
+                width="160" height="160" loading="lazy" decoding="async"></span>
+            </div>
+            <button class="timeline__toggle" type="button" aria-expanded="false" aria-controls="lab-tl-15">
+              <span class="jr-head">
+                <h3 class="timeline__title" data-i18n="about_jr_msfs_title">Microsoft Full-Stack Developer Professional Cert.</h3>
+                <p class="jr-sub" data-i18n="about_jr_msfs_meta">Coursera · EP66P88T06RA</p>
+              </span>
+            </button>
+            <div class="timeline__panel" id="lab-tl-15">
               <p class="jr-links">
-              <a class="jr-link" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">jdsaire/designops</a>
+              <a class="jr-link" href="https://www.coursera.org/account/accomplishments/professional-cert/EP66P88T06RA" target="_blank" rel="noopener noreferrer"
+              data-i18n="about_jr_link_credential" data-i18n-aria="about_jr_msfs_title" aria-label="Microsoft Full-Stack Developer Professional Cert.">View the credential</a>
               </p>
             </div>
           </div>
@@ -598,32 +849,87 @@
             <span class="section__eyebrow-bar" aria-hidden="true"></span>
             <p class="section__eyebrow-text" data-i18n="about_lab_f_eb">THE DASHBOARD</p>
           </div>
-          <h3 class="org__verdict" data-i18n="about_lab_f_verdict" id="lab-f-v">The lab in numbers.</h3>
-          <p class="section__lede" data-i18n="about_lab_f_lede">Proof against frauds.</p>
+          <h2 class="org__verdict" data-i18n="about_lab_f_verdict" id="lab-f-v">The lab in numbers.</h2>
+          <p class="section__lede" data-i18n="about_lab_f_lede">Auditable shipping velocity.</p>
         </div>
-          <div class="hlr hlr--3">
+          <div class="hlr hlr--3 hlr--story">
             <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">The figures</span><ul class="hl__list">
-              <li class="hl__item"><span class="hl__n">3</span><span class="viz"><span class="viz__big">3</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f1_l">Live builds</span><span class="hl__x" data-i18n="about_lab_f1_x">Each build is ready for live interaction.</span></span></li>
-              <li class="hl__item"><span class="hl__n">3</span><span class="viz"><span class="viz__big">3</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f2_l">Tech stacks</span><span class="hl__x" data-i18n="about_lab_f2_x">A distinct tech stack for each build.</span></span></li>
-              <li class="hl__item"><span class="hl__n">1</span><span class="viz"><span class="viz__big">1</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f3_l">Year of applied AI</span><span class="hl__x" data-i18n="about_lab_f3_x">Building with AI since October 2025.</span></span></li>
+              <li class="hl__item">
+                <span class="hl__n">5</span>
+                <span class="viz">
+                  <span class="viz__big">5</span>
+                  <span class="viz__pills" role="group" aria-label="Jump to build in timeline" data-i18n-aria="about_lab_f1_pills_aria">
+                    <button class="viz__pill" type="button" data-tl-jump="lab-tl-12">Portfolio v2</button>
+                    <button class="viz__pill" type="button" data-tl-jump="lab-tl-13">GiftLink S1</button>
+                    <button class="viz__pill" type="button" data-tl-jump="lab-tl-14">SafeVault</button>
+                    <button class="viz__pill" type="button" data-tl-jump="lab-tl-11">AccreditaPass</button>
+                    <button class="viz__pill" type="button" data-tl-jump="lab-tl-5">Trust &amp; Verify</button>
+                  </span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f1_l">Public builds</span><span class="hl__x" data-i18n="about_lab_f1_x">Live web systems and backend foundations shipped with public repos.</span></span>
+              </li>
+              <li class="hl__item">
+                <span class="hl__n">659+</span>
+                <span class="viz viz--split">
+                  <span class="viz__big">659+</span>
+                  <span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:545"></span><span class="viz__seg viz__seg--1" style="flex-grow:52"></span><span class="viz__seg viz__seg--2" style="flex-grow:34"></span><span class="viz__seg viz__seg--3" style="flex-grow:28"></span></span>
+                  <span class="viz__legend">
+                    <span class="viz__key viz__key--0"><b>545</b> AccreditaPass</span>
+                    <span class="viz__key viz__key--1"><b>52</b> Trust &amp; Verify</span>
+                    <span class="viz__key viz__key--2"><b>34</b> GiftLink</span>
+                    <span class="viz__key viz__key--3"><b>28</b> SafeVault</span>
+                  </span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f2_l">Verified test assertions</span><span class="hl__x" data-i18n="about_lab_f2_x">xUnit/bUnit, Vitest, Node, NUnit, plus 48 Chromium CI checks on this site.</span></span>
+              </li>
+              <li class="hl__item">
+                <span class="hl__n">1,781 vs 175</span>
+                <span class="viz viz--vs">
+                  <span class="viz__big">1,781<span class="viz__of"> vs 175</span></span>
+                  <span class="viz__rows">
+                    <span class="viz__row"><span class="viz__tag" data-i18n="about_lab_f3_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">1,781</span></span>
+                    <span class="viz__row"><span class="viz__tag" data-i18n="about_lab_f3_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:9.8%"></span></span><span class="viz__val">175</span></span>
+                  </span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_lab_f3_l">Bilingual dictionary keys</span><span class="hl__x" data-i18n="about_lab_f3_x">EN/ES copy strings under automated parity verification across the architecture.</span></span>
+              </li>
             </ul></div>
             <div class="hlr__baton"><span data-i18n="ui_dash_means">What it means</span></div>
-            <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="about_lab_ins1"><strong>Technical range without boilerplate.</strong> Each build adopted a tailored architecture to solve specific issues.</p><p class="ins" data-i18n-html="about_lab_ins2"><strong>Technical transparency.</strong> Source repositories and deployments are public so audits are possible.</p></div>
+            <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="about_lab_ins1"><strong>Technical range without boilerplate.</strong> Each build chose the architecture that fit the problem: Blazor/.NET 10, React/TS, Node/Express, or native web standards.</p><p class="ins" data-i18n-html="about_lab_ins2"><strong>Verifiable execution.</strong> Source repositories, automated assertions, and live deployments remain public so any engineering team can inspect every claim.</p></div>
           </div>
       </div>
-      <!-- the rule between the arcs (a divider only: the index stays) (PR43-Q18; the briefs' closing rule, shared/brief-index.css) -->
-      <div class="arc-th" role="separator" aria-labelledby="arc-th-t"><span class="arc-th__t" id="arc-th-t" data-i18n="about_threshold">The threshold</span><span class="arc-th__end" aria-hidden="true"></span></div>
     </div>
   </section>
 
   <!-- ============================================================
-       ARC 02 · PRE-LAB — anchor #pre-lab (PR43B-Q23)
+       ERA 02 · UNIFIED TIME-PORTAL HERO (#pre-lab over sec-history.mp4)
        ============================================================ -->
-  <section class="section arc arc--pre-lab" id="pre-lab" aria-labelledby="pre-lab-h">
+  <section class="arc-hero arc-hero--portal" id="pre-lab" aria-labelledby="pre-lab-h">
+    <video class="arc-hero__video" id="portalVideo" autoplay muted loop playsinline preload="metadata"
+           poster="../assets/img/secondary/sec-history-800.webp" aria-hidden="true">
+      <source src="../assets/media/sec-history.mp4" type="video/mp4">
+    </video>
+    <div class="arc-hero__scrim arc-hero__scrim--portal" aria-hidden="true"></div>
+    <div class="section__inner arc-hero__inner">
+      <div class="arc-hero__stage">
+        <p class="ah-label" data-i18n="about_pre_h_date">Oct 2025 · The Threshold · Up to 2025</p>
+        <h2 class="ah" id="pre-lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n1">RIGOR</span> <em class="ah__hook" data-i18n="about_pre_h_k1">EARNED.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n2">IMPACT</span> <em class="ah__hook" data-i18n="about_pre_h_k2">MEASURED.</em></span></h2>
+        <p class="ah-sub"><span class="arc-hero__rail" data-i18n="about_arc_pre_h">Before the AI Lab: heavy industry, international airport operations, and six years in university classrooms.</span></p>
+      </div>
+    </div>
+    <button class="arc-hero__pause" id="portalPause" type="button" aria-pressed="false"
+            aria-label="Pause time portal video" data-i18n-aria="about_portal_video_pause"
+            data-i18n-pause="about_portal_video_pause" data-i18n-play="about_portal_video_play">
+      <svg class="arc-hero__pause-pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>
+      <svg class="arc-hero__pause-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19"/></svg>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       ERA 02 · PRE-LAB BODY (#pre-lab-arc)
+       ============================================================ -->
+  <section class="section arc arc--pre-lab" id="pre-lab-arc" aria-labelledby="pre-lab-m-v">
     <div class="section__inner">
-      <p class="ah-label" data-i18n="about_pre_h_date">Up to 2025</p>
-      <h2 class="ah" id="pre-lab-h"><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n1">RIGOR</span> <em class="ah__hook" data-i18n="about_pre_h_k1">EARNED.</em></span><span class="ah__line"><span class="ah__noun" data-i18n="about_pre_h_n2">IMPACT</span> <em class="ah__hook" data-i18n="about_pre_h_k2">MEASURED.</em></span></h2>
-      <p class="ah-sub"><span class="bridge__heading" data-i18n="about_arc_pre_h">The Pre-Lab era.</span></p>
       <div class="org" id="pre-lab-manifesto">
         <div class="org__head">
           <div class="section__eyebrow">
@@ -637,21 +943,22 @@
             <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="pre-lab-m-v" tabindex="0">
               <ol class="dl__track">
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s1-tarmac.svg" alt="Technical closeout meeting by windows overlooking the airport tarmac." data-i18n-alt="about_pre_s1_alt" width="768" height="512" loading="lazy" decoding="async"></div>
-                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s1_l">The peak</p><h3 class="dl__title" data-i18n="about_pre_s1_t">Payment mockup for the new terminal</h3><p class="dl__body" data-i18n="about_pre_s1_x">I designed and evaluated the passenger fee experience, concluding my technical role upon handoff to airport IT.</p><a class="dl__cta capsule-cta" href="../work/airport/"><span class="capsule-cta__label" data-i18n="about_pre_s1_cta">Explore project</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-pre-01-tarmac-800.webp" srcset="../assets/img/history/hist-pre-01-tarmac-480.webp 480w, ../assets/img/history/hist-pre-01-tarmac-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Evening view inside a modern glass airport terminal looking onto the illuminated apron and aircraft jetway." data-i18n-alt="about_pre_s1_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s1_l">The peak</p><h4 class="dl__title" data-i18n="about_pre_s1_t">Payment mockup for the new terminal</h4><p class="dl__body" data-i18n="about_pre_s1_x">I designed and evaluated the passenger fee experience, concluding my technical role upon handoff to airport IT.</p><a class="dl__cta capsule-cta" href="../work/airport/" data-nav-work="airport/"><span class="capsule-cta__label" data-i18n="about_pre_s1_cta">Explore project</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s2-office.svg" alt="A natural-gas plant and an airport control tower, joined by one line." data-i18n-alt="about_pre_s2_alt" width="768" height="512" loading="lazy" decoding="async"></div>
-                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s2_l">The industries</p><h3 class="dl__title" data-i18n="about_pre_s2_t">Operations in critical assets</h3><p class="dl__body" data-i18n="about_pre_s2_x">Experience in projects at natural-gas plant, and the design of an airport payment channel sized for 4 million+ passengers a year.</p><a class="dl__cta capsule-cta" href="#pre-lab-figures"><span class="capsule-cta__label" data-i18n="about_pre_s2_cta">See the dashboard</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-pre-02-operations-800.webp" srcset="../assets/img/history/hist-pre-02-operations-480.webp 480w, ../assets/img/history/hist-pre-02-operations-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Dual-domain engineering scene juxtaposing industrial LNG infrastructure at dusk with high-throughput terminal signage." data-i18n-alt="about_pre_s2_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s2_l">The industries</p><h4 class="dl__title" data-i18n="about_pre_s2_t">Operations in critical assets</h4><p class="dl__body" data-i18n="about_pre_s2_x">Experience in projects at a natural-gas plant, and the design of an airport payment channel sized for 4 million+ passengers a year.</p><a class="dl__cta capsule-cta" href="#pre-lab-figures"><span class="capsule-cta__label" data-i18n="about_pre_s2_cta">See the dashboard</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-                <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/pre-s3-classroom.svg" alt="A lecturer among students; a screen projects a web page, an app and code." data-i18n-alt="about_pre_s3_alt" width="768" height="512" loading="lazy" decoding="async"></div>
-                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s3_l">The classroom</p><h3 class="dl__title" data-i18n="about_pre_s3_t">Six years in university classrooms</h3><p class="dl__body" data-i18n="about_pre_s3_x">After my MBA, I lectured at two Peruvian universities, in person and remotely.</p><a class="dl__cta capsule-cta" href="../contact/?service=educator"><span class="capsule-cta__label" data-i18n="about_pre_s3_cta">Invite me to teach</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+                <div class="dl__media"><img class="dl__img" src="../assets/img/history/hist-pre-03-classroom-800.webp" srcset="../assets/img/history/hist-pre-03-classroom-480.webp 480w, ../assets/img/history/hist-pre-03-classroom-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="University seminar room in dark studio lighting with an instructor discussing structured systems and UX sketches with students." data-i18n-alt="about_pre_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+                <div class="dl__content"><p class="dl__label" data-i18n="about_pre_s3_l">The classroom</p><h4 class="dl__title" data-i18n="about_pre_s3_t">Six years in university classrooms</h4><p class="dl__body" data-i18n="about_pre_s3_x">After my MBA, I lectured at two Peruvian universities, in person and remotely.</p><a class="dl__cta capsule-cta" href="../services/ai-educator/" data-nav-page="services/ai-educator/"><span class="capsule-cta__label" data-i18n="about_pre_s3_cta">Explore Educator practice</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
               </li>
               </ol>
             </div>
             <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
           </div>
+          <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuals made with AI. They illustrate each build and service context, not final production screens.</p>
       </div>
       <div class="org" id="pre-lab-timeline">
         <div class="org__head">
@@ -664,6 +971,7 @@
         </div>
           <div class="tl" data-tl>
             <div class="jr-controls">
+              <div class="jr-chips" role="group" aria-label="Filter by category" data-i18n-aria="about_jr_filter_group_label"></div>
               <div class="jr-select">
                 <label class="jr-select__label" for="pre-filter" data-i18n="about_jr_filter_group_label">Filter by category</label>
                 <div class="jr-select__wrap">
@@ -677,7 +985,7 @@
                 </div>
               </div>
               <div class="jr-countrow">
-                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">13 of 13</p>
+                <p class="jr-count tl__count" role="status" aria-live="polite" data-key="about_jr_count">12 of 12</p>
               </div>
             </div>
             <div class="jr-track">
@@ -722,6 +1030,10 @@
             </button>
             <div class="timeline__panel" id="pre-tl-2">
               <p class="timeline__body" data-i18n="about_jr_hunt_body">Quality control across 35 projects at South America's first natural-gas liquefaction plant.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_hunt_m1">35 plant projects</li>
+                <li class="jr-metric" data-i18n="about_jr_hunt_m2">QA · Contracts</li>
+              </ul>
             </div>
           </div>
         </li>
@@ -806,6 +1118,10 @@
             </button>
             <div class="timeline__panel" id="pre-tl-6">
               <p class="timeline__body" data-i18n="about_jr_esan_lec_body">Calculus I, Creative Processes and other courses to 1,200+ undergraduate students and military cadets.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_esan_lec_m1">1,200+ students</li>
+                <li class="jr-metric" data-i18n="about_jr_esan_lec_m2">6 years · in-person &amp; remote</li>
+              </ul>
             </div>
           </div>
         </li>
@@ -848,6 +1164,10 @@
             </button>
             <div class="timeline__panel" id="pre-tl-8">
               <p class="timeline__body" data-i18n="about_jr_utec_body">Guided 29 teams across 11 sections and 3 levels of UX projects, fostering Community of Practice environments.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_utec_m1">29 UX teams</li>
+                <li class="jr-metric" data-i18n="about_jr_utec_m2">11 sections · 3 levels</li>
+              </ul>
             </div>
           </div>
         </li>
@@ -914,8 +1234,12 @@
             </button>
             <div class="timeline__panel" id="pre-tl-11">
               <p class="timeline__body" data-i18n="about_jr_limafly_body">High-fidelity passenger journey prototype built on a design system with visual tokens and variants.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_limafly_m1">Figma Design System</li>
+                <li class="jr-metric" data-i18n="about_jr_limafly_m2">Tokens &amp; variants</li>
+              </ul>
               <p class="jr-links">
-              <a class="jr-link" href="https://www.figma.com/proto/eKUnb9I5927kDrdXbYrFCJ/LimaFly-Mockup?node-id=3210-4511&amp;starting-point-node-id=3358%3A1824&amp;page-id=2949%3A3524" target="_blank" rel="noopener noreferrer">Figma prototype</a>
+              <a class="jr-link" href="https://www.figma.com/proto/eKUnb9I5927kDrdXbYrFCJ/LimaFly-Mockup?node-id=3210-4511&amp;starting-point-node-id=3358%3A1824&amp;page-id=2949%3A3524" target="_blank" rel="noopener noreferrer" data-i18n="about_jr_limafly_cta">Figma prototype</a>
               </p>
             </div>
           </div>
@@ -938,6 +1262,17 @@
             </button>
             <div class="timeline__panel" id="pre-tl-12">
               <p class="timeline__body" data-i18n="about_jr_lap_body">EVM tracking across 12 innovation projects, 3 agile workshops, and the TUUA mockup I designed for airport IT.</p>
+              <ul class="jr-metrics">
+                <li class="jr-metric" data-i18n="about_jr_lap_m1">12 EVM projects</li>
+                <li class="jr-metric" data-i18n="about_jr_lap_m2">3 workshops · 3.88/4</li>
+                <li class="jr-metric" data-i18n="about_jr_lap_m3">130K+/mo TUUA flow</li>
+              </ul>
+              <div class="jr-links">
+                <a class="capsule-cta capsule-cta--focal" href="../work/airport/" data-nav-work="airport/">
+                  <span class="capsule-cta__label" data-i18n="about_jr_cta_brief">Read case brief</span>
+                  <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+                </a>
+              </div>
             </div>
           </div>
         </li>
@@ -979,22 +1314,132 @@
           <h3 class="org__verdict" data-i18n="about_pre_f_verdict" id="pre-lab-f-v">Rigor and reach.</h3>
           <p class="section__lede" data-i18n="about_pre_f_lede">Proof from industry.</p>
         </div>
-          <div class="hlr hlr--4">
+          <div class="hlr hlr--4 hlr--story">
             <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">The figures</span><ul class="hl__list">
-              <li class="hl__item"><span class="hl__n">130,000+</span><span class="viz"><span class="viz__big">130,000+</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f1_l">Passengers a month</span><span class="hl__x" data-i18n="about_pre_f1_x">International transfer passengers pay it on airport IT's platform.</span></span></li>
-              <li class="hl__item"><span class="hl__n">3.88/4</span><span class="viz"><span class="viz__big">3.88<span class="viz__of"> / 4</span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f2_l">70 colleagues</span><span class="hl__x" data-i18n="about_pre_f2_x">Rating across 3 agile workshops facilitated at Lima Airport.</span></span></li>
-              <li class="hl__item"><span class="hl__n">1,200+</span><span class="viz"><span class="viz__big">1,200+</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f3_l">Students taught</span><span class="hl__x" data-i18n="about_pre_f3_x">In person and remote, at ESAN.</span></span></li>
-              <li class="hl__item"><span class="hl__n">29</span><span class="viz"><span class="viz__big">29</span></span><span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f4_l">UX teams guided</span><span class="hl__x" data-i18n="about_pre_f4_x">Design and evaluation projects guided at UTEC.</span></span></li>
+              <li class="hl__item">
+                <span class="hl__n">130,000+</span>
+                <span class="viz viz--vs">
+                  <span class="viz__big">130,000+</span>
+                  <span class="viz__rows">
+                    <span class="viz__row"><span class="viz__tag" data-i18n="about_pre_f1_row1">MO</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:68.0%"></span></span><span class="viz__val">130K+</span></span>
+                    <span class="viz__row"><span class="viz__tag" data-i18n="about_pre_f1_row2">YR</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:100.0%"></span></span><span class="viz__val">4M+</span></span>
+                  </span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f1_l">Passengers a month</span><span class="hl__x" data-i18n="about_pre_f1_x">International transfer fee flow sized for 4M+/yr and delivered by airport IT.</span></span>
+              </li>
+              <li class="hl__item">
+                <span class="hl__n">3.88/4</span>
+                <span class="viz">
+                  <span class="viz__big">3.88<span class="viz__of"> / 4</span></span>
+                  <span class="viz__meter" aria-hidden="true"><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--partial"></span></span>
+                  <span class="viz__span-meta"><span data-i18n="about_pre_f2_meta_l">3 agile workshops</span><span data-i18n="about_pre_f2_meta_r">97% score</span></span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f2_l">70 colleagues</span><span class="hl__x" data-i18n="about_pre_f2_x">Rating across 3 agile workshops facilitated at Lima Airport.</span></span>
+              </li>
+              <li class="hl__item">
+                <span class="hl__n">1,200+</span>
+                <span class="viz">
+                  <span class="viz__big">1,200+</span>
+                  <span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:1"></span></span>
+                  <span class="viz__span-meta"><span>2018</span><span data-i18n="about_pre_f3_span">6 yrs · ESAN</span><span>2024</span></span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f3_l">Students taught</span><span class="hl__x" data-i18n="about_pre_f3_x">In person and remote, at ESAN University.</span></span>
+              </li>
+              <li class="hl__item">
+                <span class="hl__n">29</span>
+                <span class="viz">
+                  <span class="viz__big">29</span>
+                  <span class="viz__matrix" aria-hidden="true"><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span><span class="viz__cell viz__cell--dim"></span></span>
+                  <span class="viz__span-meta"><span data-i18n="about_pre_f4_meta_l">11 sections</span><span data-i18n="about_pre_f4_meta_r">3 levels · UTEC</span></span>
+                </span>
+                <span class="hl__tx"><span class="hl__l" data-i18n="about_pre_f4_l">UX teams guided</span><span class="hl__x" data-i18n="about_pre_f4_x">Design and evaluation projects guided at UTEC.</span></span>
+              </li>
             </ul></div>
             <div class="hlr__baton"><span data-i18n="ui_dash_means">What it means</span></div>
             <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="about_pre_ins1"><strong>Hands-on experience before code.</strong> Early career years instilled operational rigor in heavy industry and airport operations.</p><p class="ins" data-i18n-html="about_pre_ins2"><strong>Teaching structured the method.</strong> Lecturing design and processes formed the conceptual clarity to guide technical teams.</p></div>
           </div>
       </div>
-      <!-- the closing rule: past it the index folds away before Contact (PR43-Q18; the briefs' closing rule, shared/brief-index.css) -->
-      <hr class="arc-end">
+      <!-- the closing rule: past it the index folds away above #history-next (SR-8, shared/brief-index.css) -->
+      <hr class="arc-end" data-idx-end>
     </div>
   </section>
 
+  <!-- ============================================================
+       CLOSING DERIVATION HUB (#history-next)
+       Connects superfans from History to live Work Briefs, Services, Résumé, and Design System.
+       ============================================================ -->
+  <section class="section hist-next" id="history-next" aria-labelledby="hist-next-h">
+    <div class="section__inner">
+      <div class="hist-next__head">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-bar" aria-hidden="true"></span>
+          <p class="section__eyebrow-text" data-i18n="about_next_eb">NEXT DESTINATIONS</p>
+        </div>
+        <h2 class="section__headline" id="hist-next-h" data-i18n="about_next_h">Continue across the architecture.</h2>
+        <p class="section__lede" data-i18n="about_next_lede">Every era above leads to an auditable case study or an active practice track.</p>
+      </div>
+      <div class="hist-next__grid">
+        <a class="hist-next__card" href="../work/accreditapass/" data-nav-work="accreditapass/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c1_tag">Work Brief 01 · Sports</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c1_t">AccreditaPass</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c1_x">Blazor/.NET 10 accreditation app with SignalR updates and 545 xUnit/bUnit tests.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_card_cta">Open brief</span>
+        </a>
+        <a class="hist-next__card" href="../work/trust-verify-brief/" data-nav-work="trust-verify-brief/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c2_tag">Work Brief 02 · Banking</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c2_t">Trust &amp; Verify</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c2_x">React/TS payment verification prototype tested across 45 fraud scenarios.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_card_cta">Open brief</span>
+        </a>
+        <a class="hist-next__card" href="../work/airport/" data-nav-work="airport/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c3_tag">Work Brief 03 · Airport</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c3_t">TUUA Transfer</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c3_x">Lima Airport transfer-fee flow serving 130,000+ passengers monthly after IT handoff.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_card_cta">Open brief</span>
+        </a>
+        <a class="hist-next__card" href="../work/portfolio-evolution/" data-nav-work="portfolio-evolution/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c4_tag">Work Brief 04 · Web Architecture</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c4_t">Portfolio System</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c4_x">From v1 to a governed multi-page system backed by 48-cell Chromium CI.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_card_cta">Open brief</span>
+        </a>
+        <a class="hist-next__card" href="../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c5_tag">Practice 01 · Companies</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c5_t">Forward Deployed Engineer</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c5_x">Embedded full-time delivery turning written specs and UX into tested software.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_service_cta">Explore track</span>
+        </a>
+        <a class="hist-next__card" href="../services/ai-educator/" data-nav-page="services/ai-educator/">
+          <div>
+            <span class="hist-next__tag" data-i18n="about_next_c6_tag">Practice 02 · Universities</span>
+            <h3 class="hist-next__title" data-i18n="about_next_c6_t">AI Educator</h3>
+            <p class="hist-next__desc" data-i18n="about_next_c6_x">Course design, executive workshops, and spec-driven teaching grounded in 6+ yrs lecturing.</p>
+          </div>
+          <span class="jr-link" data-i18n="about_next_service_cta">Explore track</span>
+        </a>
+      </div>
+      <div class="hist-next__foot">
+        <a class="capsule-cta capsule-cta--focal" href="../resume/" data-nav-page="resume/">
+          <span class="capsule-cta__label" data-i18n="about_next_cta_resume">Inspect full résumé</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+        <a class="capsule-cta" href="../design-system/" data-nav-page="design-system/">
+          <span class="capsule-cta__label" data-i18n="about_next_cta_ds">Browse design system</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   </main>
 
@@ -1058,7 +1503,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.8.7</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.9.0</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -1124,6 +1569,6 @@
 </div>
 
   <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
-  <script type="module" src="../assets/js/pages/about/main.js?v=1.8.7"></script>
+  <script type="module" src="../assets/js/pages/about/main.js?v=1.9.0"></script>
 </body>
 </html>
