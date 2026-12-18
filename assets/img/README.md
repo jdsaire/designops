@@ -16,7 +16,7 @@ The site's shared images. Each subfolder holds one kind; the files are images on
 | [`resume-portrait.webp`](resume-portrait.webp) | Résumé's bridge portrait: `bridge1_onboarding.svg` rendered at its own 1068 × 1600 with transparency, WebP q80 (v1.1.1) |
 | [`ai-lab-favicon.svg`](ai-lab-favicon.svg), [`ai-lab-mark.svg`](ai-lab-mark.svg) | Sharp purple-gradient AI Lab tile favicon (used by `<link rel="icon">` on all 10 pages and source for root [`favicon.ico`](../../favicon.ico)) and standalone faceted purple prism beaker mark (inline across navbar lockups and Contact/Feedback confirmation modals); retired `jd-monogram-{dark,light}.svg` in v1.5.2 |
 
-A brief's own images live in its `work/<brief>/img/` folder.
+A brief's own images live in its `work/<brief>/img/` folder and obey `#67` byte and dimension budgets (`<= 120 KiB` raster with stripped EXIF and exact `width`/`height` match, `<= 12 KiB` SVG, `<= 160 KiB` total brief images, `<= 360 KiB` HTML-referenced assets), verified alongside `SR-5` by [`../../tools/imagery.py`](../../tools/imagery.py).
 
 ## Raster images
 
