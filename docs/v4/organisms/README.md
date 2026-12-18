@@ -1,0 +1,5 @@
+# Organisms (v4)
+
+Shared UI organism specifications introduced from `v1.9.0` onward, continuing [`../../v3/organisms/README.md`](../../v3/organisms/README.md).
+
+- [`dashboard-organism.spec.md`](dashboard-organism.spec.md) — Clean Editorial Infographic Boards (`.hlr--story` / `.hlr--3` / `.hlr--4`): desktop `>=768px` structural encodings vs mobile `<768px` typographic numerals, backed by [`../../../assets/css/shared/dashboard.css`](../../../assets/css/shared/dashboard.css) and [`../../../assets/css/shared/brief-charts.css`](../../../assets/css/shared/brief-charts.css).

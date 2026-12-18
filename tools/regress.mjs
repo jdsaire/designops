@@ -1738,7 +1738,25 @@ async function main() {
                 if (!alt || alt !== expAlt) moreErrors.push(`card${cardNum} img alt mismatch: "${alt}" !== "${expAlt}"`);
                 if (!label || label !== expLabel) moreErrors.push(`card${cardNum} cta mismatch: "${label}" !== "${expLabel}"`);
                 if (!aria || aria !== expAria) moreErrors.push(`card${cardNum} aria mismatch: "${aria}" !== "${expAria}"`);
+                const srcAttr = img?.getAttribute('src') || '';
+                const srcsetAttr = img?.getAttribute('srcset') || '';
+                const wAttr = img?.getAttribute('width') || '';
+                const hAttr = img?.getAttribute('height') || '';
+                if (!/^(\.\.\/)+assets\/img\/work\/more-0[1-4]-[a-z]+-800\.webp$/.test(srcAttr)) {
+                  moreErrors.push(`card${cardNum} src not 3:2 more WebP: "${srcAttr}"`);
+                }
+                if (!/-480\.webp\s+480w/.test(srcsetAttr) || !/-800\.webp\s+800w/.test(srcsetAttr)) {
+                  moreErrors.push(`card${cardNum} srcset missing 480w/800w variants: "${srcsetAttr}"`);
+                }
+                if (wAttr !== '800' || hAttr !== '533') {
+                  moreErrors.push(`card${cardNum} dims mismatch: ${wAttr}x${hAttr}`);
+                }
               }
+              const moreLegacyTags = document.querySelectorAll('.brief-more .dl__tag').length;
+              const moreImageryNotes = document.querySelectorAll('.brief-more .imagery-note[data-i18n="ui_ai_imagery_note"]').length;
+              if (moreLegacyTags !== 0) moreErrors.push(`legacy .dl__tag count in .brief-more: ${moreLegacyTags}`);
+              if (moreImageryNotes !== 1) moreErrors.push(`.imagery-note count in .brief-more: ${moreImageryNotes}`);
+
               const h1Text = document.querySelector('h1.hero__h1')?.textContent?.trim() || '';
               const deckText = document.querySelector('.hero__deck')?.textContent?.trim() || '';
               const heroTokens = {
@@ -1757,9 +1775,12 @@ async function main() {
                 (selfSlug !== 'trust-verify-brief' || !combinedHero.includes('Yape Trust & Verify')),
               );
 
+              const normTxt = (s) => (s || '').replace(/\s+/g, ' ').trim();
               let ldErr = '';
               let ldGraphOk = false;
               let ldBanned = [];
+              let faqCheckOk = true;
+              let faqCheckErr = '';
               try {
                 const parsed = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || '{}');
                 const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
@@ -1776,8 +1797,37 @@ async function main() {
                 };
                 const typeSet = [];
                 collectTypes(parsed, typeSet);
-                const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog', 'FAQPage'];
+                const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog'];
                 ldBanned = banTypes.filter((t) => typeSet.includes(t));
+                const faqNodes = graph.filter((n) => n['@type'] === 'FAQPage');
+                const allFaqTypeCount = typeSet.filter((t) => t === 'FAQPage').length;
+                if (allFaqTypeCount > 0) {
+                  const visibleFaqItems = [...document.querySelectorAll('.brief-faq details')].filter((el) => {
+                    if (el.closest('[hidden]')) return false;
+                    const cs = getComputedStyle(el);
+                    return cs.display !== 'none' && cs.visibility !== 'hidden';
+                  });
+                  const faqNode = faqNodes[0];
+                  const ldFaq = Array.isArray(faqNode?.mainEntity) ? faqNode.mainEntity : [];
+                  const domFaq = visibleFaqItems.map((d) => {
+                    const qEl = d.querySelector('.brief-faq__q-text') || d.querySelector('summary');
+                    const aEl = d.querySelector('.brief-faq__a');
+                    const aText = aEl
+                      ? normTxt(aEl.textContent)
+                      : normTxt([...d.children].filter((c) => c.tagName !== 'SUMMARY').map((c) => c.textContent).join(' '));
+                    return { q: normTxt(qEl?.textContent), a: aText };
+                  });
+                  if (
+                    allFaqTypeCount !== 1 ||
+                    faqNodes.length !== 1 ||
+                    domFaq.length === 0 ||
+                    ldFaq.length !== domFaq.length ||
+                    !ldFaq.every((q, idx) => normTxt(q.name) === domFaq[idx]?.q && normTxt(q.acceptedAnswer?.text) === domFaq[idx]?.a)
+                  ) {
+                    faqCheckOk = false;
+                    faqCheckErr = `FAQPage mismatch: types=${allFaqTypeCount} nodes=${faqNodes.length} ld=${ldFaq.length} dom=${domFaq.length}`;
+                  }
+                }
                 const localePfx = lang === 'EN' ? '/en' : '';
                 const expLang = lang === 'ES' ? 'es' : 'en';
                 const person = graph.find((n) => n['@type'] === 'Person' && n['@id'] === 'https://jdsaire.com/#person');
@@ -1807,6 +1857,11 @@ async function main() {
               const imgPaths = [...new Set(
                 [...document.querySelectorAll('img[src]')].map((img) => new URL(img.getAttribute('src'), location.href).pathname),
               )];
+              const criticalImgPaths = [...new Set(
+                [...document.querySelectorAll('img[src]')]
+                  .filter((img) => img.getAttribute('loading') !== 'lazy')
+                  .map((img) => new URL(img.getAttribute('src'), location.href).pathname),
+              )];
 
               return {
                 setCount: setCtas.length,
@@ -1822,7 +1877,10 @@ async function main() {
                 ldErr,
                 ldGraphOk,
                 ldBanned,
+                faqCheckOk,
+                faqCheckErr,
                 imgPaths,
+                criticalImgPaths,
               };
             }, { w: mode.width, routePath: route, chromeDict: chrome, exp: expHead, lang: mode.lang });
             if (
@@ -1839,28 +1897,32 @@ async function main() {
             if (!briefCheck.heroClarityOk) {
               cellErrors.push(`${route} brief hero clarity mismatch (${mode.lang}): ${JSON.stringify({ h1: briefCheck.h1Text, deck: briefCheck.deckText })}`);
             }
-            if (briefCheck.ldErr || !briefCheck.ldGraphOk || briefCheck.ldBanned.length) {
-              cellErrors.push(`${route} brief JSON-LD @graph check failed: ${JSON.stringify({ err: briefCheck.ldErr, ok: briefCheck.ldGraphOk, banned: briefCheck.ldBanned })}`);
+            if (briefCheck.ldErr || !briefCheck.ldGraphOk || briefCheck.ldBanned.length || !briefCheck.faqCheckOk) {
+              cellErrors.push(`${route} brief JSON-LD @graph check failed: ${JSON.stringify({ err: briefCheck.ldErr, ok: briefCheck.ldGraphOk, banned: briefCheck.ldBanned, faqOk: briefCheck.faqCheckOk, faqErr: briefCheck.faqCheckErr })}`);
             }
             await Promise.allSettled(pendingNetBodies);
+            // Keep per-file image byte verification separate from briefNetBytes so lazy carousel images
+            // fetched out-of-band do not inflate the initial-load transfer budget check.
+            const fetchedImgBytes = new Map(briefNetBytes);
             for (const imgPath of briefCheck.imgPaths) {
-              if (!briefNetBytes.has(imgPath)) {
+              if (!fetchedImgBytes.has(imgPath)) {
                 const res = await fetch(`${baseUrl}${imgPath}`);
                 if (res.status !== 200) {
                   cellErrors.push(`${route} brief img fetch HTTP ${res.status}: ${imgPath}`);
                 } else {
                   const buf = Buffer.from(await res.arrayBuffer());
-                  briefNetBytes.set(imgPath, buf.length);
+                  fetchedImgBytes.set(imgPath, buf.length);
                 }
               }
-              const imgBytes = briefNetBytes.get(imgPath) || 0;
-              if (imgBytes <= 0 || imgBytes > 122880) {
-                cellErrors.push(`${route} brief img byte budget exceeded (${imgBytes} B > 122880 B): ${imgPath}`);
+              const imgBytes = fetchedImgBytes.get(imgPath) || 0;
+              const fileCap = /-480\.webp$/i.test(imgPath) ? 61440 : 122880;
+              if (imgBytes <= 0 || imgBytes > fileCap) {
+                cellErrors.push(`${route} brief img byte budget exceeded (${imgBytes} B > ${fileCap} B): ${imgPath}`);
               }
             }
-            const totalImgBytes = briefCheck.imgPaths.reduce((acc, p) => acc + (briefNetBytes.get(p) || 0), 0);
-            if (totalImgBytes > 163840) {
-              cellErrors.push(`${route} brief total img budget exceeded: ${totalImgBytes} B > 163840 B`);
+            const criticalImgBytes = briefCheck.criticalImgPaths.reduce((acc, p) => acc + (fetchedImgBytes.get(p) || 0), 0);
+            if (criticalImgBytes > 163840) {
+              cellErrors.push(`${route} brief critical non-lazy img budget exceeded: ${criticalImgBytes} B > 163840 B`);
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
             if (totalNetBytes > 573440) {

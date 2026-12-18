@@ -80,24 +80,31 @@ def raster_size(path):
     return None
 
 
+SR5_DIRS = ('assets/img/work', 'assets/img/services', 'assets/img/history', 'assets/img/briefs')
 m = json.load(open(MAN, encoding='utf-8'))
 budget = m['budgets']
 listed = {f for a in m['assets'] for f in a['files']}
-for d in ('assets/img/work', 'assets/img/services', 'assets/img/history'):
-    for f in sorted(os.listdir(d)):
-        p = f'{d}/{f}'
-        if re.search(r'\.(webp|png|jpe?g|avif)$', f) and p not in listed:
-            fail.append(f'not in manifest: {p}')
+for d in SR5_DIRS:
+    if not os.path.isdir(d):
+        continue
+    for walk_root, _, files in os.walk(d):
+        for f in sorted(files):
+            p = os.path.join(walk_root, f).replace(os.sep, '/')
+            if re.search(r'\.(webp|png|jpe?g|avif)$', f, re.I) and p not in listed:
+                fail.append(f'not in manifest: {p}')
 for p in sorted(listed):
     if not os.path.exists(p):
         fail.append(f'missing: {p}'); continue
+    raw = open(p, 'rb').read()
     size = webp_size(p)
     if not size:
         fail.append(f'not a WebP: {p}'); continue
+    if b'Exif\x00\x00' in raw:
+        fail.append(f'unstripped EXIF metadata: {p}')
     w = int(re.search(r'-(\d+)\.webp$', p).group(1))
     if size[0] != w:
         fail.append(f'width {size[0]} != {w}: {p}')
-    kb = os.path.getsize(p) / 1024
+    kb = len(raw) / 1024
     cap = budget.get(f'max_kb_{w}')
     if cap is not None and kb > cap:
         fail.append(f'{kb:.1f} KB over the {cap} KB budget: {p}')
@@ -111,8 +118,10 @@ for page in PAGES:
             fail.append(f'{page} shows a listed image without {key}')
 
 brief_files = 0
-max_brief_img_kb = 0.0
-max_brief_assets_kb = 0.0
+max_crit_img_kb = 0.0
+max_crit_assets_kb = 0.0
+max_total_img_kb = 0.0
+max_total_assets_kb = 0.0
 for b in BRIEFS:
     html_path = f'{b}/index.html'
     html = open(html_path, encoding='utf-8').read()
@@ -154,24 +163,42 @@ for b in BRIEFS:
     for page_dir, page_html_path in ((b, html_path), (f'en/{b}', f'en/{b}/index.html')):
         page_html = open(page_html_path, encoding='utf-8').read()
         refs = set()
-        for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"', page_html):
+        lazy_imgs = set()
+        eager_imgs = set()
+        for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*>', page_html):
             tag_txt = m_ref.group(0)
             if 'rel="canonical"' in tag_txt or 'rel="alternate"' in tag_txt:
                 continue
-            u = m_ref.group(1).split('?')[0]
+            attr_m = re.search(r'\b(?:href|src)="([^"]+)"', tag_txt)
+            if not attr_m:
+                continue
+            u = attr_m.group(1).split('?')[0]
             if u.startswith(('http://', 'https://', '#', 'mailto:')):
                 continue
             full = os.path.normpath(os.path.join(page_dir, u))
-            if os.path.isfile(full):
-                refs.add(full)
-        img_kb = sum(os.path.getsize(r) for r in refs if r.lower().endswith(('.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif'))) / 1024
-        asset_kb = sum(os.path.getsize(r) for r in refs) / 1024
-        max_brief_img_kb = max(max_brief_img_kb, img_kb)
-        max_brief_assets_kb = max(max_brief_assets_kb, asset_kb)
-        if img_kb > MAX_BRIEF_IMG_TOTAL_KB:
-            fail.append(f'{page_html_path}: {img_kb:.1f} KiB images exceed {MAX_BRIEF_IMG_TOTAL_KB} KiB brief cap')
-        if asset_kb > MAX_BRIEF_ASSET_TOTAL_KB:
-            fail.append(f'{page_html_path}: {asset_kb:.1f} KiB HTML-referenced assets exceed {MAX_BRIEF_ASSET_TOTAL_KB} KiB brief cap')
+            if not os.path.isfile(full):
+                continue
+            refs.add(full)
+            if tag_txt.startswith('<img'):
+                if re.search(r'\bloading="lazy"', tag_txt):
+                    lazy_imgs.add(full)
+                else:
+                    eager_imgs.add(full)
+        img_refs = {r for r in refs if r.lower().endswith(('.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif'))}
+        crit_img_refs = {r for r in img_refs if r in eager_imgs or r not in lazy_imgs}
+        crit_asset_refs = {r for r in refs if r not in (lazy_imgs - eager_imgs)}
+        total_img_kb = sum(os.path.getsize(r) for r in img_refs) / 1024
+        total_asset_kb = sum(os.path.getsize(r) for r in refs) / 1024
+        crit_img_kb = sum(os.path.getsize(r) for r in crit_img_refs) / 1024
+        crit_asset_kb = sum(os.path.getsize(r) for r in crit_asset_refs) / 1024
+        max_total_img_kb = max(max_total_img_kb, total_img_kb)
+        max_total_assets_kb = max(max_total_assets_kb, total_asset_kb)
+        max_crit_img_kb = max(max_crit_img_kb, crit_img_kb)
+        max_crit_assets_kb = max(max_crit_assets_kb, crit_asset_kb)
+        if crit_img_kb > MAX_BRIEF_IMG_TOTAL_KB:
+            fail.append(f'{page_html_path}: {crit_img_kb:.1f} KiB critical non-lazy images exceed {MAX_BRIEF_IMG_TOTAL_KB} KiB cap')
+        if crit_asset_kb > MAX_BRIEF_ASSET_TOTAL_KB:
+            fail.append(f'{page_html_path}: {crit_asset_kb:.1f} KiB critical non-lazy assets exceed {MAX_BRIEF_ASSET_TOTAL_KB} KiB cap')
 
 for f in fail:
     print('  ' + f)
@@ -180,8 +207,10 @@ print(json.dumps({
     'pages_using': pages_using,
     'label_key': key,
     'brief_files': brief_files,
-    'brief_max_img_kb': round(max_brief_img_kb, 1),
-    'brief_max_assets_kb': round(max_brief_assets_kb, 1),
+    'brief_max_crit_img_kb': round(max_crit_img_kb, 1),
+    'brief_max_crit_assets_kb': round(max_crit_assets_kb, 1),
+    'brief_max_total_img_kb': round(max_total_img_kb, 1),
+    'brief_max_total_assets_kb': round(max_total_assets_kb, 1),
 }))
 print(f'failures: {len(fail)}')
 sys.exit(1 if fail else 0)
