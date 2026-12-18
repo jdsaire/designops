@@ -912,16 +912,19 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     </div>
     <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
-    <figure class="ui-specimen">
+    <figure class="ui-specimen ui-specimen--tablet">
       <div class="ui-specimen__media">
-        <picture>
-          <source media="(max-width: 767px)" srcset="img/ui-preview-mobile.webp" width="390" height="844">
-          <img class="ui-specimen__img" src="img/ui-preview-desktop.webp" alt="Interfaz funcional de AccreditaPass en Blazor WebAssembly con navegación lateral, aviso de datos simulados, acceso al calendario de partidos y pie de JD·SAIRE AI LAB." data-i18n-alt="sol_ui_alt" width="1440" height="900" loading="lazy" decoding="async">
-        </picture>
+        <div class="ui-specimen__frame">
+          <span class="ui-specimen__cam" aria-hidden="true"></span>
+          <picture>
+            <source media="(max-width: 767px)" data-locale-media srcset="img/ui-preview-mobile-es.webp" width="390" height="920">
+            <img class="ui-specimen__img" data-locale-media src="img/ui-preview-desktop-es.webp" alt="Vista de Partidos de AccreditaPass en modo claro filtrada por Grupo H, con buscador, tres filtros desplegables y tarjetas interactivas incluyendo Arabia Saudí - Uruguay y España - Cabo Verde." data-i18n-alt="sol_ui_alt" width="1180" height="703" loading="lazy" decoding="async">
+          </picture>
+        </div>
       </div>
       <figcaption class="ui-specimen__cap">
         <span class="ui-specimen__badge" data-i18n="sol_ui_badge">Captura de interfaz simulada</span>
-        <span data-i18n-html="sol_ui_cap"><strong>Captura del cliente desplegado (v1.0.1).</strong> La pantalla inicial en Blazor WebAssembly declara los datos simulados desde el primer vistazo y abre directamente el calendario público de 104 partidos.</span>
+        <span data-i18n-html="sol_ui_cap"><strong>Vista interactiva de Partidos (Grupo H · v1.0.1).</strong> El calendario público de 104 partidos permite buscar por selección, estadio o ciudad y filtrar por grupo, estado y disponibilidad antes de abrir cada detalle.</span>
       </figcaption>
     </figure>
     <div class="ctaset">

@@ -6,7 +6,7 @@ Brief 01 · AccreditaPass, a simulated World Cup 2026 press-accreditation compan
 |---|---|
 | [`index.html`](index.html) | Spanish canonical source template: Editorial Brief Hero (`.sim-notice`, 4-metric `.proofstrip`), Act 03 WebP carousel + `.ui-specimen`, localized Gantt (`scheduleOrganism()`), Act 06 `.hlr--story.hlr--3`, Act 07 `.brief-faq` (1:1 `FAQPage` JSON-LD) and `.brief-conv`, neutral `#disclosure` |
 | [`i18n/`](i18n/) | Bilingual EN/ES dictionaries (`186` keys each, strict render order) layered on top of [`../../assets/i18n/briefs/`](../../assets/i18n/briefs/) |
-| [`img/`](img/) | Local simulated UI captures (`ui-preview-desktop.webp`, `ui-preview-mobile.webp`, both `<= 60 KiB`, EXIF-free) |
+| [`img/`](img/) | Localized Light-mode Group H Matches captures (`ui-preview-desktop-{es,en}.webp` `1180×703`, `ui-preview-mobile-{es,en}.webp` `390×920`, EXIF-free, tablet bezel on `>=768px`, frameless on mobile) |
 
 The three Act 03 storyboard photographs live under [`../../assets/img/briefs/accreditapass/`](../../assets/img/briefs/accreditapass/) (`b01-s1-hotel`, `b01-s2-train`, `b01-s3-bracket`, `480w`/`800w` `3:2` WebP pairs governed by `SR-5` in [`../../assets/img/imagery-manifest.json`](../../assets/img/imagery-manifest.json)). The retired `act3-01..03.svg` placeholders were removed in `#77`.
 

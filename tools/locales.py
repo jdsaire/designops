@@ -444,16 +444,21 @@ class PassB(HTMLParser):
                 cv_href = self.lang_dict["resume_cv_href"]
                 set_attr("href", ("../" + cv_href) if self.rebase_from_root else cv_href)
             elif self.rebase_from_root:
+                is_locale_media = "data-locale-media" in d
                 for attr_name in ("href", "src", "poster", "data-src", "data-video-src"):
                     val = d.get(attr_name)
                     if val is not None:
                         rebased = rebase_asset_url(val, self.route)
+                        if is_locale_media and "-es.webp" in rebased:
+                            rebased = rebased.replace("-es.webp", "-en.webp")
                         if rebased != val:
                             set_attr(attr_name, rebased)
                 for attr_name in ("srcset", "data-srcset"):
                     val = d.get(attr_name)
                     if val is not None:
                         rebased = rebase_srcset(val, self.route)
+                        if is_locale_media and "-es.webp" in rebased:
+                            rebased = rebased.replace("-es.webp", "-en.webp")
                         if rebased != val:
                             set_attr(attr_name, rebased)
 

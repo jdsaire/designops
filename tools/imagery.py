@@ -126,6 +126,10 @@ for b in BRIEFS:
     html_path = f'{b}/index.html'
     html = open(html_path, encoding='utf-8').read()
     img_dir = f'{b}/img'
+    en_html_path = f'en/{b}/index.html'
+    en_html = open(en_html_path, encoding='utf-8').read() if os.path.exists(en_html_path) else ''
+    both_html = html + '\n' + en_html
+
     for f in sorted(os.listdir(img_dir)):
         if f.startswith('.') or f == 'README.md':
             continue
@@ -133,7 +137,7 @@ for b in BRIEFS:
         p = f'{img_dir}/{f}'
         raw = open(p, 'rb').read()
         kb = len(raw) / 1024
-        if f'img/{f}' not in html:
+        if f'img/{f}' not in both_html:
             fail.append(f'orphan brief image: {p}')
         if f.lower().endswith('.svg'):
             if kb > MAX_BRIEF_SVG_KB:
@@ -147,7 +151,8 @@ for b in BRIEFS:
             if not dims:
                 fail.append(f'unreadable brief raster dimensions: {p}')
             else:
-                tag_m = re.search(r'<img\b[^>]*\bsrc="img/' + re.escape(f) + r'"[^>]*>', html)
+                img_ref_re = r'(?:\.\./)*' + re.escape(b) + r'/img/' + re.escape(f) + r'|img/' + re.escape(f)
+                tag_m = re.search(r'<img\b[^>]*\bsrc="(?:' + img_ref_re + r')"[^>]*>', both_html)
                 if tag_m:
                     tag = tag_m.group(0)
                     wm = re.search(r'\bwidth="(\d+)"', tag)
@@ -158,7 +163,7 @@ for b in BRIEFS:
                     if not am or not am.group(1).strip():
                         fail.append(f'brief img missing alt: {p}')
                 else:
-                    src_m = re.search(r'<source\b[^>]*\bsrcset="img/' + re.escape(f) + r'"[^>]*>', html)
+                    src_m = re.search(r'<source\b[^>]*\bsrcset="(?:' + img_ref_re + r')"[^>]*>', both_html)
                     if not src_m:
                         fail.append(f'missing <img>/<source> tag for {p}')
                     else:
