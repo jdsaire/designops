@@ -10,6 +10,8 @@
    repeat visit, live switch) points the frame, the sheet and the links at the reader's language, so one PDF
    loads per language. The listener is registered before the engine's init(), so the first event cannot be
    missed. Without script, the Open the PDF link in the markup stays. */
+import { rootPrefix } from '../../core/paths.js';
+
 var FRAGMENT = '#navpanes=0&view=FitH';
 var BASE = new URL('../../../vendor/pdfjs/', import.meta.url).href;
 var wide = window.matchMedia('(min-width: 768px)');
@@ -67,7 +69,8 @@ function init() {
   }
   function apply() {
     if (!dict) return;
-    var href = dict['resume_cv_href'];
+    var rawHref = dict['resume_cv_href'] || '';
+    var href = rawHref.replace(/^(?:\.\.\/)+/, rootPrefix);
     links.forEach(function (a) {
       a.setAttribute('href', href);
       if (a.hasAttribute('data-cv-download')) a.setAttribute('download', href.split('/').pop().split('?')[0]);

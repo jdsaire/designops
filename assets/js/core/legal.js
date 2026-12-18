@@ -28,7 +28,9 @@ function clearSaved(swapLang) {
   sweep(localStorage, k => LOCAL_PREFIXES.some(p => k.indexOf(p) === 0));
   sweep(sessionStorage, k => SESSION_KEYS.indexOf(k) !== -1 || SESSION_PREFIXES.some(p => k.indexOf(p) === 0));
   resetTheme();
-  if (typeof swapLang === 'function') swapLang('ES');
+  const docLang = document.documentElement.getAttribute('data-lang') === 'ES' ? 'ES' : 'EN';
+  if (typeof swapLang === 'function') swapLang(docLang);
+  try { localStorage.removeItem('jds-lang'); } catch (e) {}
 }
 
 /* A sentence with linked words, from two keys (PR #45; PR45-Q8): data-i18n-link="<sentence key>|<link key>" and

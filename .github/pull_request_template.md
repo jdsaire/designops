@@ -24,6 +24,7 @@
 | Parity (`python3 tools/parity.py`) | |
 | Links (`python3 tools/links.py`) | |
 | Read time (SR-3, where copy or a width's content changed) | |
+| Release & footer (`python3 tools/release.py --check`; auto-tags on merge via `.github/workflows/release.yml`) | |
 
 ## Documentation (SR-4)
 

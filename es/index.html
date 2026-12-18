@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="ES" data-nav-context="home" data-nav-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
+       allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
+       positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Zh6i4QjOk3L4vwixoh+s6M63lRyWcuWytPnhcoq42bo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+  <title data-i18n="page_title">Juan Diego Saire · AI Lab | De la marca al código</title>
+  <meta name="description" data-i18n-content="page_description" content="AI Product &amp; Experience Engineer en Lima. Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del alcance escrito al código probado.">
+  <link rel="canonical" href="https://jdsaire.com/es/">
+  <link rel="alternate" hreflang="en" href="https://jdsaire.com/">
+  <link rel="alternate" hreflang="es" href="https://jdsaire.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://jdsaire.com/">
+  <meta property="og:url" content="https://jdsaire.com/es/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/ai-lab-favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JD·SAIRE AI Lab">
+  <meta property="og:title" data-i18n-content="page_title" content="Juan Diego Saire · AI Lab | De la marca al código">
+  <meta property="og:description" data-i18n-content="og_description" content="Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del alcance escrito al código probado.">
+  <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-01-main.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JD·SAIRE AI Lab — From Brand to Code. AI Product &amp; Experience Engineer.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n-content="page_title" content="Juan Diego Saire · AI Lab | De la marca al código">
+  <meta name="twitter:description" data-i18n-content="og_description" content="Despliegue de IA en campo, docencia universitaria y plataformas web GEO, del alcance escrito al código probado.">
+  <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-01-main.png?v=2">
+  <meta name="twitter:image:alt" content="JD·SAIRE AI Lab — From Brand to Code. AI Product &amp; Experience Engineer.">
+  <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://jdsaire.com/#person",
+        "name": "Juan Diego Saire",
+        "jobTitle": "AI Product & Experience Engineer",
+        "url": "https://jdsaire.com/",
+        "sameAs": [
+          "https://linkedin.com/in/jdsaire/",
+          "https://github.com/jdsaire"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lima",
+          "addressCountry": "PE"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://jdsaire.com/#website",
+        "name": "Juan Diego Saire · AI Lab",
+        "url": "https://jdsaire.com/",
+        "publisher": {
+          "@id": "https://jdsaire.com/#person"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jds-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('deco-armed');</script>
+  <link rel="preload" href="../assets/fonts/archivo/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/core/i18n.js">
+  <link rel="modulepreload" href="../assets/js/core/paths.js">
+  <link rel="modulepreload" href="../assets/js/core/theme.js">
+  <link rel="modulepreload" href="../assets/js/core/progress.js">
+  <link rel="modulepreload" href="../assets/js/core/navchrome.js">
+  <link rel="modulepreload" href="../assets/js/core/legal.js">
+  <link rel="modulepreload" href="../assets/js/pages/home/hero.js">
+  <link rel="modulepreload" href="../assets/js/pages/home/work.js">
+  <link rel="modulepreload" href="../assets/js/pages/home/ticker.js">
+  <link rel="modulepreload" href="../assets/js/core/decoration.js">
+  <link rel="modulepreload" href="../assets/js/pages/home/navcue.js">
+  <link rel="modulepreload" href="../assets/js/core/defer-images.js">
+  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/pages/home/hero.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/pages/home/navcue.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/pages/home/work.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/bridge.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/ticker.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.10.0">
+  <link rel="stylesheet" href="../assets/css/pages/home/home-layout.css?v=1.10.0">
+</head>
+<body>
+
+  <!-- Scroll progress (P-5) — shared chrome, grows L→R, reverses on upscroll -->
+  <div class="progress" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
+
+  <!-- ============================================================
+       NAVBAR — v9 · EN/ES bilingual
+       i18n: data-i18n attribute maps to COPY object key
+       ============================================================ -->
+  <header class="nav" id="navbar">
+    <svg class="nav__defs" aria-hidden="true" focusable="false"><defs><linearGradient id="jds-pl" x1="8" y1="6" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="jds-pr" x1="32" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs></svg>
+    <nav class="nav__inner" role="navigation" aria-label="Primary">
+
+      <button class="nav__hamburger" id="hamburger" type="button" aria-label="Abrir menú" data-i18n-aria="nav_menu_open" aria-expanded="false" aria-controls="navOverlay">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__brand">
+        <a href="#top" data-nav-link="#top" class="nav__logo" aria-label="Juan Diego Saire — AI Lab. Home.">
+          <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="nm-l" x1="12" y1="8" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="nm-r" x1="32" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs><path class="mark__spark mark__spark--1" d="M28 4 Q28.8 9.2 34 10 Q28.8 10.8 28 16 Q27.2 10.8 22 10 Q27.2 9.2 28 4 Z"/><path class="mark__spark mark__spark--2" d="M36 2 Q36.9 7.8 43 8.8 Q36.9 9.8 36 15.6 Q35.1 9.8 29 8.8 Q35.1 7.8 36 2 Z"/><path class="mark__spark mark__spark--3" d="M31 6 Q31.6 10 35.6 10.6 Q31.6 11.2 31 15.2 Q30.4 11.2 26.4 10.6 Q30.4 10 31 6 Z"/><rect class="mark__rim" x="20" y="6" width="24" height="6"/><polygon points="24,12 32,12 32,58 8,58 8,51 24,24" fill="url(#nm-l)"/><polygon points="32,12 40,12 40,24 56,51 56,58 32,58" fill="url(#nm-r)"/><polygon points="24,24 32,12 32,28 14,53" fill="#FFFFFF" fill-opacity="0.18"/><path class="mark__core" d="M32 28 Q33.2 39 44 40.5 Q33.2 42 32 53 Q30.8 42 20 40.5 Q30.8 39 32 28 Z" fill="#FFFFFF"/></svg>
+          <span class="nav__wordmark">JD·SAIRE <small data-i18n="chrome_wordmark_sub">AI Lab</small></span>
+        </a>
+      </div>
+
+      <!-- CENTER nav links -->
+      <div class="nav__center">
+        <div class="nav__dropdown">
+          <button class="nav__link nav__work-trigger" id="workTrigger" type="button"
+                  aria-expanded="false" aria-controls="workMenu">
+            <span data-i18n="nav_briefs">Casos</span>
+            <span class="nav__work-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav__menu nav__menu--briefs" id="workMenu" role="menu" aria-label="Casos" data-i18n-aria="nav_briefs" hidden>
+            <a class="nav__card" role="menuitem" href="work/accreditapass/" data-nav-work="accreditapass/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span class="nav__card-name">AccreditaPass</span><span class="nav__card-tag" data-i18n="nav_tag_1">Deportes</span></a>
+            <a class="nav__card" role="menuitem" href="work/trust-verify-brief/" data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span class="nav__card-name">Trust &amp; Verify</span><span class="nav__card-tag" data-i18n="nav_tag_2">Banca</span></a>
+            <a class="nav__card" role="menuitem" href="work/airport/" data-nav-work="airport/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span class="nav__card-name">TUUA Transfer</span><span class="nav__card-tag" data-i18n="nav_tag_3">Aeropuerto</span></a>
+            <a class="nav__card" role="menuitem" href="work/portfolio-evolution/" data-nav-work="portfolio-evolution/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span class="nav__card-name">Portfolio</span><span class="nav__card-tag" data-i18n="nav_tag_4">Arquitectura web</span></a>
+          </div>
+        </div>
+        <div class="nav__dropdown">
+          <button class="nav__link nav__services-trigger" id="servicesTrigger" type="button"
+                  aria-expanded="false" aria-controls="servicesMenu">
+            <span data-i18n="nav_services">Servicios</span>
+            <span class="nav__services-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav__menu nav__menu--services" id="servicesMenu" role="menu" aria-label="Servicios" data-i18n-aria="nav_services" hidden>
+            <a class="nav__card" role="menuitem" href="services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-fde__cube"><polygon class="p-rim" points="32,7 52,18 32,29 12,18"/><polygon points="12,18 32,29 32,53 12,42" fill="url(#jds-pl)"/><polygon points="32,29 52,18 52,42 32,53" fill="url(#jds-pr)"/><polygon points="12,18 32,29 32,40 12,29" fill="#FFFFFF" fill-opacity="0.18"/></g><polygon class="p-part" points="22,34 29,38 22,42" fill="#FFFFFF"/><rect class="p-part" x="34" y="38" width="11" height="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path class="p-part ico-fde__spark" d="M32 12 Q32.6 17.2 38 18 Q32.6 18.8 32 24 Q31.4 18.8 26 18 Q31.4 17.2 32 12 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_1_name">Empresas</span><span class="nav__card-tag" data-i18n="nav_svc_1_tag">FDE</span></a>
+            <a class="nav__card" role="menuitem" href="services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_2_name">Universidades</span><span class="nav__card-tag" data-i18n="nav_svc_2_tag">Docencia</span></a>
+          </div>
+        </div>
+        <div class="nav__dropdown">
+          <button class="nav__link nav__about-trigger" id="aboutTrigger" type="button"
+                  aria-expanded="false" aria-controls="aboutMenu">
+            <span data-i18n="nav_about">Perfil</span>
+            <span class="nav__about-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav__menu nav__menu--about" id="aboutMenu" role="menu" aria-label="Perfil" data-i18n-aria="nav_about" hidden>
+            <a class="nav__card" role="menuitem" href="resume/" data-nav-page="resume/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span class="nav__card-name" data-i18n="nav_resume">CV</span><span class="nav__card-tag" data-i18n="nav_about_res_tag">Credenciales</span></a>
+            <a class="nav__card" role="menuitem" href="history/" data-nav-page="history/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_evolution">Historia</span><span class="nav__card-tag" data-i18n="nav_about_hist_tag">2016–2026</span></a>
+            <a class="nav__card" role="menuitem" href="design-system/" data-nav-page="design-system/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 C16 7 6 18.8 6 33 C6 47.2 16.5 57 32 57 Z" fill="url(#jds-pl)"/><path d="M32 7 C48.5 7 58 17.2 58 29.8 C58 36.8 53.2 40.5 47.2 40.5 L43.2 40.5 C39.4 40.5 37.8 43 37.8 46.2 C37.8 48.2 38.8 49.8 39.8 51.2 C41 52.8 40.8 55 38.8 56.2 C37 57 34.6 57 32 57 Z" fill="url(#jds-pr)"/><path d="M32 7 C16 7 6 18.8 6 33 L32 28 Z" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-rim-stroke" d="M15.5 14 C20.5 10 26.2 8.4 32 8.4 C38 8.4 43.8 10.2 48.5 14" fill="none" stroke-width="3" stroke-linecap="square"/><circle class="p-part ico-pal__d1" cx="16.8" cy="35" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d2" cx="21.8" cy="21.5" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d3" cx="35.5" cy="18" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d4" cx="47.2" cy="26.5" r="4.5" fill="#FFFFFF"/><path d="M25.5 43.5 Q26.1 47.5 30 48 Q26.1 48.5 25.5 52.5 Q24.9 48.5 21 48 Q24.9 47.5 25.5 43.5 Z" fill="#FFFFFF" fill-opacity="0.92"/></svg><span class="nav__card-name" data-i18n="nav_design_system">Design System</span><span class="nav__card-tag" data-i18n="nav_about_ds_tag">Tokens</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT utility -->
+      <div class="nav__utility">
+        <div class="nav__util">
+          <button class="nav__util-btn" id="themeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="themeMenu" aria-label="Tema" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="themeMenu" role="group" aria-label="Tema" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="themeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Tema oscuro" data-i18n-aria="theme_dark_name" title="Oscuro" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Oscuro</span></button>
+            <button class="nav__theme-opt nav__util-row" id="themeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Tema claro" data-i18n-aria="theme_light_name" title="Claro" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Claro</span></button>
+          </div>
+        </div>
+        <div class="nav__util">
+          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Idioma" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="langPanel" role="group" aria-label="Idioma" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__lang-option nav__util-row nav__lang-option--active" href="./" hreflang="es" lang="es" data-lang="ES" aria-current="page">ES</a>
+            <a class="nav__lang-option nav__util-row" href="../" hreflang="en" lang="en" data-lang="EN">EN</a>
+          </div>
+        </div>
+        <a class="nav__contact" href="contact/" data-nav-page="contact/"><span data-i18n="nav_cta">Contacto</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="nav__overlay" id="navOverlay" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+
+    <div class="nav__overlay-header">
+      <a href="#top" data-nav-link="#top" class="nav__overlay-logo" aria-label="Juan Diego Saire — AI Lab. Home.">
+        <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="om-l" x1="12" y1="8" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="om-r" x1="32" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs><path class="mark__spark mark__spark--1" d="M28 4 Q28.8 9.2 34 10 Q28.8 10.8 28 16 Q27.2 10.8 22 10 Q27.2 9.2 28 4 Z"/><path class="mark__spark mark__spark--2" d="M36 2 Q36.9 7.8 43 8.8 Q36.9 9.8 36 15.6 Q35.1 9.8 29 8.8 Q35.1 7.8 36 2 Z"/><path class="mark__spark mark__spark--3" d="M31 6 Q31.6 10 35.6 10.6 Q31.6 11.2 31 15.2 Q30.4 11.2 26.4 10.6 Q30.4 10 31 6 Z"/><rect class="mark__rim" x="20" y="6" width="24" height="6"/><polygon points="24,12 32,12 32,58 8,58 8,51 24,24" fill="url(#om-l)"/><polygon points="32,12 40,12 40,24 56,51 56,58 32,58" fill="url(#om-r)"/><polygon points="24,24 32,12 32,28 14,53" fill="#FFFFFF" fill-opacity="0.18"/><path class="mark__core" d="M32 28 Q33.2 39 44 40.5 Q33.2 42 32 53 Q30.8 42 20 40.5 Q30.8 39 32 28 Z" fill="#FFFFFF"/></svg>
+        <span class="nav__wordmark">JD·SAIRE <small data-i18n="chrome_wordmark_sub">AI Lab</small></span>
+      </a>
+      <button class="nav__overlay-close" id="overlayClose" aria-label="Cerrar menú" data-i18n-aria="nav_menu_close">&#215;</button>
+    </div>
+
+    <nav class="nav__overlay-links" aria-label="Mobile navigation">
+      <div class="nav__drawer-pages">
+        <div class="nav__overlay-group">
+          <button class="nav__overlay-link nav__overlay-work-trigger" id="overlayWorkTrigger" type="button"
+                  aria-expanded="false" aria-controls="overlayWorkMenu">
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-grid__t1"><polygon points="8,8 29,8 29,29 8,29" fill="url(#jds-pl)"/><polygon points="8,8 29,8 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path d="M18.5 12 Q19.1 17.5 24.5 18.5 Q19.1 19.5 18.5 25 Q17.9 19.5 12.5 18.5 Q17.9 17.5 18.5 12 Z" fill="#FFFFFF"/></g><g class="p-part ico-grid__t2"><polygon points="35,8 56,8 56,29 35,29" fill="url(#jds-pr)"/><rect class="p-rim" x="35" y="8" width="21" height="4"/></g><g class="p-part ico-grid__t3"><polygon points="8,35 29,35 29,56 8,56" fill="url(#jds-pr)"/><polygon points="8,35 29,35 8,56" fill="#FFFFFF" fill-opacity="0.12"/></g><g class="p-part ico-grid__t4"><polygon points="35,35 56,35 56,56 35,56" fill="url(#jds-pl)"/></g></svg><span data-i18n="nav_briefs">Casos</span></span>
+          </button>
+          <div class="nav__overlay-submenu" id="overlayWorkMenu" role="menu" aria-label="Work" hidden>
+            <a class="nav__overlay-subitem" role="menuitem" href="work/accreditapass/"      data-nav-work="accreditapass/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span data-i18n="nav_card1_label">ACCREDITAPASS · DEPORTES</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="work/trust-verify-brief/"          data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span data-i18n="nav_card2_label">TRUST &amp; VERIFY · BANCA</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="work/airport/"             data-nav-work="airport/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span data-i18n="nav_card3_label">TUUA TRANSFER · AEROPUERTO</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="work/portfolio-evolution/" data-nav-work="portfolio-evolution/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_card4_label">PORTAFOLIO · ARQUITECTURA WEB</span></a>
+          </div>
+        </div>
+        <div class="nav__overlay-group">
+          <button class="nav__overlay-link nav__overlay-services-trigger" id="overlayServicesTrigger" type="button"
+                  aria-expanded="false" aria-controls="overlayServicesMenu">
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon class="p-rim" points="32,6 56,19 32,32 8,19"/><polygon points="8,19 32,32 32,58 8,45" fill="url(#jds-pl)"/><polygon points="32,32 56,19 56,45 32,58" fill="url(#jds-pr)"/><polygon points="8,19 32,32 32,42 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path class="p-part ico-srv__spark" d="M32 13 Q32.7 18.2 38 19 Q32.7 19.8 32 25 Q31.3 19.8 26 19 Q31.3 18.2 32 13 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_services">Servicios</span></span>
+          </button>
+          <div class="nav__overlay-submenu" id="overlayServicesMenu" role="menu" aria-label="Services" hidden>
+            <a class="nav__overlay-subitem" role="menuitem" href="services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-fde__cube"><polygon class="p-rim" points="32,7 52,18 32,29 12,18"/><polygon points="12,18 32,29 32,53 12,42" fill="url(#jds-pl)"/><polygon points="32,29 52,18 52,42 32,53" fill="url(#jds-pr)"/><polygon points="12,18 32,29 32,40 12,29" fill="#FFFFFF" fill-opacity="0.18"/></g><polygon class="p-part" points="22,34 29,38 22,42" fill="#FFFFFF"/><rect class="p-part" x="34" y="38" width="11" height="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path class="p-part ico-fde__spark" d="M32 12 Q32.6 17.2 38 18 Q32.6 18.8 32 24 Q31.4 18.8 26 18 Q31.4 17.2 32 12 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_svc1_label">FORWARD DEPLOYED ENGINEER</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_svc2_label">DOCENTE EN IA</span></a>
+          </div>
+        </div>
+        <div class="nav__overlay-group">
+          <button class="nav__overlay-link nav__overlay-about-trigger" id="overlayAboutTrigger" type="button"
+                  aria-expanded="false" aria-controls="overlayAboutMenu">
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,6 56,32 32,58 32,6" fill="url(#jds-pr)"/><polygon points="32,6 8,32 32,58 32,6" fill="url(#jds-pl)"/><polygon points="32,6 8,32 32,32" fill="#FFFFFF" fill-opacity="0.18"/><polygon class="p-rim" points="32,6 41,15 32,19 23,15"/><path class="p-part ico-about__core" d="M32 21 Q33.2 30.8 43 32 Q33.2 33.2 32 43 Q30.8 33.2 21 32 Q30.8 30.8 32 21 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_about">Perfil</span></span>
+          </button>
+          <div class="nav__overlay-submenu" id="overlayAboutMenu" role="menu" aria-label="Profile" hidden>
+            <a class="nav__overlay-subitem" role="menuitem" href="resume/" data-nav-page="resume/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span data-i18n="nav_resume">CV</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="history/" data-nav-page="history/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_evolution">Historia</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="design-system/" data-nav-page="design-system/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 C16 7 6 18.8 6 33 C6 47.2 16.5 57 32 57 Z" fill="url(#jds-pl)"/><path d="M32 7 C48.5 7 58 17.2 58 29.8 C58 36.8 53.2 40.5 47.2 40.5 L43.2 40.5 C39.4 40.5 37.8 43 37.8 46.2 C37.8 48.2 38.8 49.8 39.8 51.2 C41 52.8 40.8 55 38.8 56.2 C37 57 34.6 57 32 57 Z" fill="url(#jds-pr)"/><path d="M32 7 C16 7 6 18.8 6 33 L32 28 Z" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-rim-stroke" d="M15.5 14 C20.5 10 26.2 8.4 32 8.4 C38 8.4 43.8 10.2 48.5 14" fill="none" stroke-width="3" stroke-linecap="square"/><circle class="p-part ico-pal__d1" cx="16.8" cy="35" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d2" cx="21.8" cy="21.5" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d3" cx="35.5" cy="18" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d4" cx="47.2" cy="26.5" r="4.5" fill="#FFFFFF"/><path d="M25.5 43.5 Q26.1 47.5 30 48 Q26.1 48.5 25.5 52.5 Q24.9 48.5 21 48 Q24.9 47.5 25.5 43.5 Z" fill="#FFFFFF" fill-opacity="0.92"/></svg><span data-i18n="nav_design_system">Design System</span></a>
+          </div>
+        </div>
+        <a href="contact/"      data-nav-page="contact/"      class="nav__overlay-link">
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-mail__spark" d="M32 4 Q32.8 8.8 37.5 9.5 Q32.8 10.2 32 15 Q31.2 10.2 26.5 9.5 Q31.2 8.8 32 4 Z"/><polygon points="6,16 32,16 32,52 6,52" fill="url(#jds-pl)"/><polygon points="32,16 58,16 58,52 32,52" fill="url(#jds-pr)"/><polygon class="p-rim" points="6,16 58,16 32,37"/><polyline points="8,18 32,37 56,18" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/><path class="p-part ico-mail__core" d="M32 29 Q33 36 40 37 Q33 38 32 45 Q31 38 24 37 Q31 36 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_cta">Contacto</span></span>
+        </a>
+      </div>
+      <div class="nav__drawer-foot">
+        <a class="nav__drawer-feedback" href="feedback/" data-nav-page="feedback/" data-i18n="nav_send_feedback">Enviar feedback</a>
+        <div class="nav__drawer-utils">
+        <div class="nav__util nav__util--up">
+          <button class="nav__util-btn" id="overlayThemeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayThemeMenu" aria-label="Tema" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayThemeMenu" role="group" aria-label="Tema" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Tema oscuro" data-i18n-aria="theme_dark_name" title="Oscuro" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Oscuro</span></button>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Tema claro" data-i18n-aria="theme_light_name" title="Claro" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Claro</span></button>
+          </div>
+        </div>
+        <div class="nav__util nav__util--up">
+          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Idioma" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayLang" role="group" aria-label="Idioma" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" href="./" hreflang="es" lang="es" data-lang="ES" aria-current="page">ES</a>
+            <a class="nav__overlay-lang-option nav__util-row" href="../" hreflang="en" lang="en" data-lang="EN">EN</a>
+          </div>
+        </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+
+
+  <main id="main">
+
+  <!-- ============================================================
+       HERO — v10 · EN/ES bilingual
+       ============================================================ -->
+  <section class="hero" id="top" aria-label="Introduction">
+
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__gradient"></div>
+      <div class="hero__aura"></div>
+      <div class="hero__beams">
+        <span class="hero__beam hero__beam--h1"></span>
+        <span class="hero__beam hero__beam--h2"></span>
+        <span class="hero__beam hero__beam--v1"></span>
+        <span class="hero__beam hero__beam--v2"></span>
+      </div>
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__inner">
+
+      <div class="hero__stage">
+
+        <div class="hero__attr">
+          <p class="hero__attribution hero__attribution--name" data-i18n="hero_attribution_name">Juan Diego Saire</p>
+          <span class="hero__sep" aria-hidden="true">·</span>
+          <p class="hero__attribution hero__attribution--title" data-i18n="hero_attribution_title">AI Product &amp; Experience Engineer</p>
+        </div>
+
+        <h1 class="hero__h1">
+          <span class="hero__h1-line hero__l1"><span class="hero__pair"><span class="hero__w hero__w--fn" data-i18n="hero_d1_w1">DE</span><span class="hero__w hero__w--fn hero__w--adj" data-i18n="hero_d1_w2">LA</span></span><span class="hero__w hero__w--noun" data-i18n="hero_d1_w3">MARCA</span> <span class="hero__w hero__w--fn" data-i18n="hero_d1_w4">AL</span> <em class="hero__w hero__hook hero__w--brk" data-i18n="hero_d1_w5">CÓDIGO.</em></span>
+          <span class="hero__h1-line hero__l2"><span class="hero__pair"><span class="hero__w hero__w--fn" data-i18n="hero_d2_w1"></span> <span class="hero__w hero__w--fn hero__w--adj" data-i18n="hero_d2_w2">PARA</span></span> <span class="hero__w hero__w--noun" data-i18n="hero_d2_w3">LÍDERES</span> <span class="hero__w hero__w--fn" data-i18n="hero_d2_w4">QUE</span> <em class="hero__w hero__hook hero__w--brk" data-i18n="hero_d2_w5">DECIDEN.</em></span>
+        </h1>
+
+        <p class="hero__sub"><span class="bridge__heading hero__sub-hl" data-i18n-html="hero_sub">Construyo webs y apps confiables con IA bajo mi método probado para <em>forward thinkers</em>.</span></p>
+
+      </div>
+    </div>
+
+    <a class="hero__cue" href="#work" data-i18n="hero_scroll_cue">Deslice para explorar</a>
+    <button class="card-pause-btn hero__pause-btn" type="button" data-hero-motion-toggle aria-pressed="false" aria-label="Pausar animación ambiental de portada" data-i18n-aria="hero_motion_pause">
+      <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+      <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       WORK — 6-card 4:5 Staggered Masonry (4 Briefs + 2 Active Lab Builds)
+       Anchor: #work
+       ============================================================ -->
+  <section class="section section--work" id="work" aria-labelledby="work-heading">
+    <div class="section__inner">
+
+      <div class="work__header work__header--centered">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-bar" aria-hidden="true"></span>
+          <p class="section__eyebrow-text" data-i18n="work_eyebrow">CASOS</p>
+        </div>
+        <h2 class="section__headline" id="work-heading" data-i18n="work_heading">Casos de IA aplicada</h2>
+      </div>
+
+      <div class="work-filter" data-work-filter>
+        <div class="work-filter__select">
+          <div class="work-filter__wrap">
+            <select class="work-filter__control" id="workStatusFilter" aria-label="Estado de los casos" data-i18n-aria="work_filter_label" data-work-filter-select>
+              <option value="all" data-i18n="work_filter_all">Todos</option>
+              <option value="completed" data-i18n="work_filter_completed">Finalizados</option>
+              <option value="coming-soon" data-i18n="work_filter_upcoming">Próximamente</option>
+            </select>
+          </div>
+        </div>
+        <div class="work-filter__countrow">
+          <p class="work-filter__count" role="status" aria-live="polite" data-work-filter-count data-key="work_filter_count">6 of 6</p>
+        </div>
+      </div>
+
+      <ol class="masonry-stagger" role="list">
+
+        <!-- CARD 1 -->
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-01-sports-800.webp?v=1.10.0" data-srcset="../assets/img/work/work-01-sports-480.webp?v=1.10.0 480w, ../assets/img/work/work-01-sports-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Techo de estadio iluminado al anochecer sobre cancha verde vacía bajo un cielo azul violeta profundo." data-i18n-alt="home_work_c1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="../assets/media/work-01-sports.mp4?v=1.10.0" muted loop playsinline preload="none" poster="../assets/img/work/work-01-sports-800.webp?v=1.10.0" aria-hidden="true"></video>
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c1_label">01 · DEPORTES</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c1_title">Conozca su acceso de prensa en 16 estadios antes de llegar</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="work/accreditapass/" class="capsule-cta capsule-cta--media" aria-label="Ver AccreditaPass" data-i18n-aria="home_work_c1_cta"><span class="capsule-cta__label" data-i18n="home_work_c1_cta">Ver AccreditaPass</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+              <button class="card-pause-btn" type="button" data-card-video-toggle data-i18n-pause="card_video_pause" data-i18n-play="card_video_play" aria-pressed="false" aria-label="Pausar video de AccreditaPass" data-i18n-aria="card_video_pause">
+                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <!-- CARD 2 -->
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-02-banking-800.webp?v=1.10.0" data-srcset="../assets/img/work/work-02-banking-480.webp?v=1.10.0 480w, ../assets/img/work/work-02-banking-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Comprador sosteniendo un smartphone frente a un puesto de mercado con paltas, granadillas y un parante oscuro bajo un foco cálido." data-i18n-alt="home_work_c2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="../assets/media/work-02-banking.mp4?v=1.10.0" muted loop playsinline preload="none" poster="../assets/img/work/work-02-banking-800.webp?v=1.10.0" aria-hidden="true"></video>
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c2_label">02 · BANCA</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c2_title">Compruebe en el acto si una captura de pago móvil es genuina</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="work/trust-verify-brief/" class="capsule-cta capsule-cta--media" aria-label="Ver Trust &amp; Verify" data-i18n-aria="home_work_c2_cta"><span class="capsule-cta__label" data-i18n="home_work_c2_cta">Ver Trust &amp; Verify</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+              <button class="card-pause-btn" type="button" data-card-video-toggle data-i18n-pause="card_video_c2_pause" data-i18n-play="card_video_c2_play" aria-pressed="false" aria-label="Pausar video de Trust &amp; Verify" data-i18n-aria="card_video_c2_pause">
+                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <!-- CARD 3 -->
+        <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-03-airport-800.webp?v=1.10.0" data-srcset="../assets/img/work/work-03-airport-480.webp?v=1.10.0 480w, ../assets/img/work/work-03-airport-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Pasajeros con equipaje en fila frente a puertas automáticas iluminadas de embarque en un aeropuerto bajo un techo oscuro." data-i18n-alt="home_work_c3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="../assets/media/work-03-airport.mp4?v=1.10.0" muted loop playsinline preload="none" poster="../assets/img/work/work-03-airport-800.webp?v=1.10.0" aria-hidden="true"></video>
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c3_label">03 · AEROPUERTO</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c3_title">Guíe a pasajeros internacionales en el pago de la tarifa aeroportuaria</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="work/airport/" class="capsule-cta capsule-cta--media" aria-label="Ver TUUA Transfer" data-i18n-aria="home_work_c3_cta"><span class="capsule-cta__label" data-i18n="home_work_c3_cta">Ver TUUA Transfer</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+              <button class="card-pause-btn" type="button" data-card-video-toggle data-i18n-pause="card_video_c3_pause" data-i18n-play="card_video_c3_play" aria-pressed="false" aria-label="Pausar video de TUUA Transfer" data-i18n-aria="card_video_c3_pause">
+                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <!-- CARD 4 -->
+        <li class="work-masonry-card" data-work-card data-status="completed">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-04-software-800.webp" data-srcset="../assets/img/work/work-04-software-480.webp 480w, ../assets/img/work/work-04-software-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="1280" height="720" alt="Estación de diseño y software con luz natural, calibrador metálico, placas de retícula y monitor negro mate." data-i18n-alt="home_work_c4_img_alt" class="work-masonry-card__img work-masonry-card__img--brief04" loading="lazy" decoding="async">
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c4_label">04 · ARQUITECTURA WEB</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c4_title">Conozca cómo diseñé y construí esta web de inicio a fin</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="work/portfolio-evolution/" class="capsule-cta capsule-cta--media" aria-label="Ver brief del portafolio" data-i18n-aria="home_work_c4_cta"><span class="capsule-cta__label" data-i18n="home_work_c4_cta">Ver brief del portafolio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+
+        <!-- CARD 5 — ACTIVE LAB BUILD -->
+        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card data-status="coming-soon">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-05-culinary-800.webp" data-srcset="../assets/img/work/work-05-culinary-480.webp 480w, ../assets/img/work/work-05-culinary-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Mesa de cata en cava contemporánea con copas de cristal, barrica de roble y libro de sommelier bajo luz cálida." data-i18n-alt="home_work_c5_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c5_label">05 · GASTRONOMÍA</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c5_title">Mi primer agente en exploración: de sus gustos al maridaje ideal</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <p class="work-masonry-card__note" data-i18n="home_work_c5_note">En desarrollo con Python, RAG multimodal, roles de recomendación y MCP.</p>
+            <div class="work-masonry-card__foot">
+              <div class="cta-status" role="status"><span class="cta-status__dot" aria-hidden="true"></span><span data-i18n="home_work_c5_status">Próximamente</span></div>
+            </div>
+          </div>
+        </li>
+
+        <!-- CARD 6 — ACTIVE LAB BUILD -->
+        <li class="work-masonry-card work-masonry-card--upcoming" data-work-card data-status="coming-soon">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/work/work-06-sharing-800.webp" data-srcset="../assets/img/work/work-06-sharing-480.webp 480w, ../assets/img/work/work-06-sharing-800.webp 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Estantería comunitaria de madera cálida con cerámica, lino doblado y paquete de regalo atado con cuerda." data-i18n-alt="home_work_c6_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="work-masonry-card__cat" data-i18n="home_work_c6_label">06 · ECONOMÍA CIRCULAR</span>
+            <h3 class="work-masonry-card__title" data-i18n="home_work_c6_title">Dele una segunda vida verificada a bienes del hogar en su zona</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <p class="work-masonry-card__note" data-i18n="home_work_c6_note">Construcción full-stack activa con APIs REST, autenticación de miembros y análisis de reseñas.</p>
+            <div class="work-masonry-card__foot">
+              <div class="cta-status" role="status"><span class="cta-status__dot" aria-hidden="true"></span><span data-i18n="home_work_c6_status">Próximamente</span></div>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+
+      <div class="carousel-dots work-dots" role="tablist" aria-label="Case studies carousel pagination">
+        <button class="carousel-dot is-active" type="button" aria-label="Case study 1 of 6" aria-selected="true"></button>
+        <button class="carousel-dot" type="button" aria-label="Case study 2 of 6" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" aria-label="Case study 3 of 6" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" aria-label="Case study 4 of 6" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" aria-label="Case study 5 of 6" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" aria-label="Case study 6 of 6" aria-selected="false"></button>
+      </div>
+
+      <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES — 3-Card Triad (Companies / Universities / Founders)
+       Anchor: #services  (legacy alias #capabilities retained)
+       ============================================================ -->
+  <section class="section section--services-grid" id="services" aria-labelledby="services-heading">
+    <span id="capabilities" aria-hidden="true"></span>
+    <div class="section__inner">
+      <div class="work__header work__header--centered">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-bar" aria-hidden="true"></span>
+          <p class="section__eyebrow-text" data-i18n="services_eyebrow">SERVICIOS</p>
+        </div>
+        <h2 class="section__headline" id="services-heading" data-i18n="services_headline">Tres formas de trabajar juntos.</h2>
+      </div>
+
+      <ol class="masonry-stagger masonry-stagger--services" role="list">
+        <li class="work-masonry-card work-masonry-card--service">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/services/srv-01-fde-800.webp?v=1.10.0" data-srcset="../assets/img/services/srv-01-fde-480.webp?v=1.10.0 480w, ../assets/img/services/srv-01-fde-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1072" alt="Estación de trabajo en roble con dos monitores mostrando flujos UX y repositorios de código junto a una libreta en oficina moderna." data-i18n-alt="svc_s1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="srv-card__role-chip" data-i18n="svc_s1_role">Forward Deployed Engineer</span>
+            <h3 class="work-masonry-card__title" data-i18n="svc_s1_title">IA probada en laboratorio, integrada en su equipo.</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/" class="capsule-cta capsule-cta--media" aria-label="Ver perfil FDE" data-i18n-aria="svc_s1_cta_page"><span class="capsule-cta__label" data-i18n="svc_s1_cta_page">Ver perfil FDE</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-masonry-card work-masonry-card--service">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/services/srv-02-educator-800.webp?v=1.10.0" data-srcset="../assets/img/services/srv-02-educator-480.webp?v=1.10.0 480w, ../assets/img/services/srv-02-educator-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Laboratorio universitario de cómputo con filas de monitores mostrando prototipos UI y un diagrama proyectado al frente." data-i18n-alt="svc_s2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="srv-card__role-chip" data-i18n="svc_s2_role">Docente en IA</span>
+            <h3 class="work-masonry-card__title" data-i18n="svc_s2_title">Forme a la próxima generación en el stack de IA 2030.</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <a href="services/ai-educator/" data-nav-page="services/ai-educator/" class="capsule-cta capsule-cta--media" aria-label="Ver propuesta docente" data-i18n-aria="svc_s2_cta_page"><span class="capsule-cta__label" data-i18n="svc_s2_cta_page">Ver propuesta docente</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-masonry-card work-masonry-card--service work-masonry-card--video">
+          <div class="work-masonry-card__media" aria-hidden="true">
+            <img data-src="../assets/img/services/srv-03-webarch-800.webp?v=1.10.0" data-srcset="../assets/img/services/srv-03-webarch-480.webp?v=1.10.0 480w, ../assets/img/services/srv-03-webarch-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Laptop oscura isométrica con paneles flotantes de código y diseño sobre retícula luminosa junto a dos smartphones con tableros oscuros." data-i18n-alt="svc_s3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="../assets/media/srv-03-webarch.mp4?v=1.10.0" muted loop playsinline preload="none" poster="../assets/img/services/srv-03-webarch-800.webp?v=1.10.0" aria-hidden="true"></video>
+          </div>
+          <div class="work-masonry-card__scrim" aria-hidden="true"></div>
+          <div class="work-masonry-card__top">
+            <span class="srv-card__role-chip" data-i18n="svc_s3_role">Arquitecto Web con IA</span>
+            <h3 class="work-masonry-card__title" data-i18n="svc_s3_title">Una plataforma GEO de alto nivel, de la marca al código probado.</h3>
+          </div>
+          <div class="work-masonry-card__bottom">
+            <div class="work-masonry-card__foot">
+              <div class="cta-status" role="status"><span class="cta-status__dot" aria-hidden="true"></span><span data-i18n="svc_s3_status">Próximamente</span></div>
+              <button class="card-pause-btn" type="button" data-card-video-toggle data-i18n-pause="svc_s3_video_pause" data-i18n-play="svc_s3_video_play" aria-pressed="false" aria-label="Pausar video de Arquitecto Web con IA" data-i18n-aria="svc_s3_video_pause">
+                <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="carousel-dots srv-dots" role="tablist" aria-label="Services carousel pagination">
+        <button class="carousel-dot is-active" type="button" aria-label="Service 1 of 3" aria-selected="true"></button>
+        <button class="carousel-dot" type="button" aria-label="Service 2 of 3" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" aria-label="Service 3 of 3" aria-selected="false"></button>
+      </div>
+
+      <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT (DESKTOP >=768px) — 3-Card Secondary Pages Strip
+       ============================================================ -->
+  <section class="section section--secondary-desktop" id="about" aria-labelledby="editorial-heading">
+    <div class="section__inner">
+      <div class="editorial-head">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-bar" aria-hidden="true"></span>
+          <p class="section__eyebrow-text" data-i18n="home_about_eyebrow">ACERCA DE</p>
+        </div>
+        <h2 class="section__headline" id="editorial-heading" data-i18n="editorial_headline">Credenciales, sistema y trayectoria</h2>
+      </div>
+
+      <ul class="secondary-3grid" role="list">
+        <li class="secondary-card">
+          <div class="secondary-card__media secondary-card__media--portrait">
+            <img data-src="../assets/img/bridge-positioning/portrait-900.webp?v=2" data-srcset="../assets/img/bridge-positioning/portrait-600.webp?v=2 600w, ../assets/img/bridge-positioning/portrait-900.webp?v=2 900w, ../assets/img/bridge-positioning/portrait-1200.webp?v=2 1200w" sizes="(min-width:1024px) 30vw, 45vw" width="900" height="675" alt="Retrato de Juan Diego Saire sonriendo con camisa blanca de cuello en una oficina de estudio moderna." data-i18n-alt="bridge_image_alt" class="secondary-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="secondary-card__body">
+            <span class="secondary-card__meta" data-i18n="sec_r1_cat">CV</span>
+            <h3 class="secondary-card__title" data-i18n="sec_r1_title">Cuestionar. Verificar. Anticipar. El verdadero trabajo cuando la IA programa.</h3>
+            <div class="secondary-card__foot">
+              <a href="resume/" data-nav-page="resume/" class="capsule-cta" aria-label="Ver CV" data-i18n-aria="sec_r1_cta"><span class="capsule-cta__label" data-i18n="sec_r1_cta">Ver CV</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="secondary-card secondary-card--video">
+          <div class="secondary-card__media">
+            <img data-src="../assets/img/secondary/sec-history-800.webp?v=1.10.0" width="800" height="600" alt="Persona sosteniendo un maletín frente a un portal circular luminoso." data-i18n-alt="sec_r2_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <video class="secondary-card__video" data-card-video data-video-src="../assets/media/sec-history.mp4?v=1.10.0" muted loop playsinline preload="none" poster="../assets/img/secondary/sec-history-800.webp?v=1.10.0" aria-hidden="true"></video>
+            <button class="card-pause-btn secondary-card__pause-btn" type="button" data-card-video-toggle data-i18n-pause="sec_r2_video_pause" data-i18n-play="sec_r2_video_play" aria-pressed="false" aria-label="Pausar video de Historia" data-i18n-aria="sec_r2_video_pause">
+              <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+              <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <div class="secondary-card__body">
+            <span class="secondary-card__meta" data-i18n="sec_r2_cat">HISTORIA</span>
+            <h3 class="secondary-card__title" data-i18n="sec_r2_title">Diez años uniendo analítica comercial, diseño visual y código probado.</h3>
+            <div class="secondary-card__foot">
+              <a href="history/" data-nav-page="history/" class="capsule-cta" aria-label="Explorar historia" data-i18n-aria="sec_r2_cta"><span class="capsule-cta__label" data-i18n="sec_r2_cta">Explorar historia</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="secondary-card">
+          <div class="secondary-card__media">
+            <img data-src="../assets/img/secondary/sec-designsystem-800.webp?v=1.10.0" width="800" height="500" alt="Placas en negro, blanco y violeta junto a un prisma óptico refractando luz sobre piedra oscura." data-i18n-alt="sec_r3_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+          </div>
+          <div class="secondary-card__body">
+            <span class="secondary-card__meta" data-i18n="sec_r3_cat">DESIGN SYSTEM</span>
+            <h3 class="secondary-card__title" data-i18n="sec_r3_title">Arquitectura viva de tokens: tipografía, contraste claro/oscuro y movimiento.</h3>
+            <div class="secondary-card__foot">
+              <a href="design-system/" data-nav-page="design-system/" class="capsule-cta" aria-label="Abrir Design System" data-i18n-aria="sec_r3_cta"><span class="capsule-cta__label" data-i18n="sec_r3_cta">Abrir Design System</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BRIDGE (MOBILE <=767px) — Full-Bleed Portrait Bridge (-> Résumé)
+       ============================================================ -->
+  <section class="bridge bridge--positioning" id="bridge-positioning" aria-labelledby="bridge-positioning-heading">
+    <div class="bridge__media">
+      <picture>
+        <source type="image/avif" srcset="../assets/img/bridge-positioning/portrait-600.avif?v=2 600w, ../assets/img/bridge-positioning/portrait-900.avif?v=2 900w, ../assets/img/bridge-positioning/portrait-1200.avif?v=2 1200w" sizes="100vw">
+        <source type="image/webp" srcset="../assets/img/bridge-positioning/portrait-600.webp?v=2 600w, ../assets/img/bridge-positioning/portrait-900.webp?v=2 900w, ../assets/img/bridge-positioning/portrait-1200.webp?v=2 1200w" sizes="100vw">
+        <img class="bridge__image" src="../assets/img/bridge-positioning/portrait-900.webp?v=2" alt="Retrato de Juan Diego Saire sonriendo con camisa blanca de cuello en una oficina de estudio moderna." data-i18n-alt="bridge_image_alt" loading="lazy" decoding="async" width="900" height="675">
+      </picture>
+      <div class="bridge__overlay" aria-hidden="true"></div>
+    </div>
+
+    <div class="bridge__content">
+      <span class="bridge__rule" aria-hidden="true"></span>
+      <div class="bridge__heading-wrapper">
+        <h2 class="bridge__heading" id="bridge-positioning-heading"><span data-i18n="bridge_heading">Cuestionar. Verificar. Anticipar. El verdadero trabajo cuando la IA programa.</span></h2>
+      </div>
+      <a class="capsule-cta capsule-cta--media" href="resume/" data-nav-page="resume/" aria-label="Ver CV" data-i18n-aria="home_hero_cta">
+        <span class="capsule-cta__label" data-i18n="home_hero_cta">Ver CV</span>
+        <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BACKING — Institutional Credential Tickers (historical alias #evolution)
+       ============================================================ -->
+  <section class="section section--backing" id="backing" aria-labelledby="backing-heading">
+    <span id="evolution" aria-hidden="true"></span>
+    <div class="section__inner">
+      <div class="backing-head">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-bar" aria-hidden="true"></span>
+          <p class="section__eyebrow-text" data-i18n="backing_eyebrow">RESPALDO</p>
+        </div>
+        <h2 class="section__headline" id="backing-heading" data-i18n="backing_headline">Respaldo académico y corporativo</h2>
+      </div>
+    </div>
+
+    <div class="ticker__lanes">
+      <div class="ticker__band ticker__band--lane1" role="img" aria-label="Academic and institutional credentials">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <img data-src="../assets/img/logos/1__esan-bw.png" alt="Universidad ESAN" data-i18n-alt="home_about_ticker_esan_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/2__centrum-bw.png" alt="CENTRUM PUCP Business School" data-i18n-alt="home_about_ticker_centrum_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/3__uvic-bw.png" alt="University of Victoria" data-i18n-alt="home_about_ticker_uvic_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/4__um-bw.png" alt="Maastricht University" data-i18n-alt="home_about_ticker_um_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/5__bgs-bw.png" alt="Beta Gamma Sigma" data-i18n-alt="home_about_ticker_bgs_alt" class="ticker__logo">
+          </div>
+        </div>
+      </div>
+      <div class="ticker__band ticker__band--lane2" role="img" aria-label="Industry and applied execution credentials">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <img data-src="../assets/img/logos/6__hunt-bw.png" alt="Hunt LNG Operating Company" data-i18n-alt="home_about_ticker_hunt_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/7__lap-bw.png" alt="Lima Airport Partners" data-i18n-alt="home_about_ticker_lap_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/8__hec-bw.png" alt="HEC Montréal" data-i18n-alt="home_about_ticker_hec_alt" class="ticker__logo">
+            <img data-src="../assets/img/logos/9__utec-bw.png" alt="UTEC University of Engineering and Technology" data-i18n-alt="home_about_ticker_utec_alt" class="ticker__logo">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="backing-history-wrap">
+      <a href="history/" data-nav-page="history/" class="capsule-cta" aria-label="Explorar historia" data-i18n-aria="backing_history_cta">
+        <span class="capsule-cta__label" data-i18n="backing_history_cta">Explorar historia</span>
+        <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER — v4 · EN/ES bilingual
+       Copy locked: footer-en.json + footer-es.json
+       ============================================================ -->
+  <footer class="footer" id="contact" role="contentinfo">
+    <div class="footer__inner">
+
+      <div class="footer__grid">
+        <div class="footer__content">
+
+          <div class="footer__close">
+            <span class="section__eyebrow-bar footer__bar" aria-hidden="true"></span>
+            <p class="footer__tagline"><span class="footer__line"><span data-i18n="footer_l1_pre">Conceptos </span><span class="footer__em" data-i18n="footer_l1_em">probados</span><span data-i18n="footer_l1_post">.</span></span><span class="footer__line purple"><span data-i18n="footer_l2_pre">Presupuestos </span><span class="footer__em" data-i18n="footer_l2_em">blindados</span><span data-i18n="footer_l2_post">.</span></span></p>
+          </div>
+          <a class="footer__cta" href="contact/" data-nav-page="contact/">
+            <span data-i18n="chrome_nav_cta">Iniciar conversación</span>
+            <span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+          </a>
+          <div class="footer__links">
+            <a href="mailto:jd@jdsaire.com" class="footer__link">
+              <svg class="footer__icon footer__icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 12 13l8.5-6.5"/><path d="M3 5.5h18v13H3z"/></svg>
+              <span>jd@jdsaire.com</span>
+            </a>
+            <a href="https://linkedin.com/in/jdsaire/" target="_blank" rel="noopener noreferrer" class="footer__link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="footer__linkedin-icon" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.852 0-2.136 1.445-2.136 2.939v5.667H9.354V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" fill="currentColor"/></svg>
+              <span data-i18n="footer_linkedin_short">LinkedIn</span>
+            </a>
+            <a href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer" class="footer__link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="footer__icon" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.575.106.785-.25.785-.556 0-.274-.01-1-.015-1.965-3.195.695-3.87-1.54-3.87-1.54-.523-1.33-1.276-1.684-1.276-1.684-1.043-.713.08-.699.08-.699 1.153.081 1.76 1.184 1.76 1.184 1.025 1.757 2.69 1.25 3.345.955.104-.742.4-1.25.728-1.538-2.55-.29-5.234-1.275-5.234-5.673 0-1.253.448-2.278 1.183-3.081-.119-.29-.513-1.458.112-3.04 0 0 .965-.309 3.16 1.177a10.98 10.98 0 0 1 2.877-.387c.976.004 1.96.132 2.877.387 2.194-1.486 3.157-1.177 3.157-1.177.627 1.582.233 2.75.114 3.04.737.803 1.182 1.828 1.182 3.081 0 4.409-2.688 5.38-5.246 5.665.412.355.78 1.056.78 2.128 0 1.537-.014 2.776-.014 3.154 0 .309.207.668.79.555C20.713 21.386 24 17.077 24 12 24 5.73 18.77.5 12 .5Z" fill="currentColor"/></svg>
+              <span data-i18n="footer_github_short">GitHub</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <nav class="footer__map" aria-label="Mapa del sitio" data-i18n-aria="footer_map_name">
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_briefs">Casos</p>
+          <a class="footer__map-link" href="work/accreditapass/" data-nav-work="accreditapass/">AccreditaPass</a>
+          <a class="footer__map-link" href="work/trust-verify-brief/" data-nav-work="trust-verify-brief/">Trust &amp; Verify</a>
+          <a class="footer__map-link" href="work/airport/" data-nav-work="airport/">TUUA Transfer</a>
+          <a class="footer__map-link" href="work/portfolio-evolution/" data-nav-work="portfolio-evolution/">Portfolio</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_services">Servicios</p>
+          <a class="footer__map-link" href="services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/" data-i18n="footer_svc_fde">Forward Deployed Engineer</a>
+          <a class="footer__map-link" href="services/ai-educator/" data-nav-page="services/ai-educator/" data-i18n="footer_svc_edu">Docente en IA</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_profile">Perfil</p>
+          <a class="footer__map-link" href="resume/" data-nav-page="resume/" data-i18n="nav_resume">CV</a>
+          <a class="footer__map-link" href="history/" data-nav-page="history/" data-i18n="nav_evolution">Historia</a>
+          <a class="footer__map-link" href="design-system/" data-nav-page="design-system/"><span data-i18n="nav_design_system">Design System</span></a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-head" data-i18n="footer_col_forms">Formularios</p>
+          <a class="footer__map-link" href="contact/" data-nav-page="contact/" data-i18n="nav_cta">Contacto</a>
+          <a class="footer__map-link" href="feedback/" data-nav-page="feedback/" data-i18n="nav_feedback">Feedback</a>
+        </div>
+      </nav>
+
+      <div class="footer__strip">
+        <div class="footer__meta legal">
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.10.0</span></span>
+          <ul class="legal__links">
+            <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span data-i18n="legal_privacy">Política de privacidad</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalChoices" aria-haspopup="dialog"><span data-i18n="legal_choices">Preferencias de privacidad</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+<!-- Legal overlays (PR #45, AIE-Q26; PR45-Q18, Q23): the site's one overlay (shared/legal.css), opened from the footer row and
+     from links inside sentences; core/legal.js -->
+<div class="legal-dialog" id="legalTerms" role="dialog" aria-modal="true" aria-labelledby="legalTermsT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalTermsT" data-i18n="terms_title">Términos de uso</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body" data-i18n-list="terms_body"><p>Portafolio personal y espacio de práctica independiente. El contenido no garantiza:</p><ul><li>Funcionamiento continuo ni ausencia de fallas técnicas,</li><li>Asesoría profesional vinculante,</li><li>Resultados al aplicar sus ideas, métodos o código.</li></ul><p>Los enlaces a terceros son solo referencia y no respondo por su contenido. Rigen las leyes del Perú.</p></div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalLicense" role="dialog" aria-modal="true" aria-labelledby="legalLicenseT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalLicenseT" data-i18n="license_title">Licencia</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="license_body">© 2026 Juan Diego Saire. Todos los derechos reservados. El texto, las imágenes, el diseño y el código de este sitio y de su repositorio no pueden copiarse ni reutilizarse sin autorización por escrito. Los nombres y logotipos de terceros en los casos de estudio pertenecen a sus propietarios y aparecen solo para identificarlos.</p></div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalPrivacy" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalPrivacyT" data-i18n="privacy_h1">Política de privacidad</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body">
+      <p class="legal-dialog__meta" data-i18n="privacy_updated">Última actualización: diciembre de 2026</p>
+      <h3 data-i18n="privacy_s1_h">Quién es responsable</h3>
+      <p data-i18n="privacy_s1_x">Este sitio está a cargo de Juan Diego Saire, persona natural en Lima, Perú. Soy el responsable de los datos personales descritos aquí.</p>
+      <h3 data-i18n="privacy_s2_h">Qué recopilan sus formularios</h3>
+      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo y Detalles) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
+      <h3 data-i18n="privacy_s3_h">Para qué</h3>
+      <p data-i18n="privacy_s3_x">Para leer lo que usted envía, responderle y corregir lo que reporte. No uso sus datos para publicidad, boletines ni perfiles, y nunca los vendo.</p>
+      <h3 data-i18n="privacy_s4_h">Quién lo procesa</h3>
+      <p data-i18n="privacy_s4_x">Ambos formularios operan con Web3Forms, un servicio de Web3Creative desde India. Según su Acuerdo de Procesamiento de Datos, Web3Forms almacena los envíos en Amazon Web Services por hasta tres años, y sus filtros de spam (CleanTalk y Akismet) reciben su dirección IP y correo electrónico. Luego, el mensaje llega a mi bandeja de entrada en Google.</p>
+      <h3 data-i18n="privacy_s5_h">Transferencias fuera del Perú</h3>
+      <p data-i18n="privacy_s5_x">Debido a estos proveedores, sus datos se procesan fuera del Perú, incluidos India, Estados Unidos y otras regiones donde operan. Al marcar la casilla de consentimiento en cualquiera de los formularios, usted acepta esta transferencia.</p>
+      <h3 data-i18n="privacy_s6_h">Cuánto tiempo los guardo</h3>
+      <p data-i18n="privacy_s6_x">Guardo lo que usted envía mientras dure nuestra conversación y lo borro de mi bandeja de entrada doce meses después de la última respuesta. La copia en Web3Forms se rige por su propio límite de tres años.</p>
+      <h3 data-i18n="privacy_s7_h">Sus derechos</h3>
+      <p data-i18n-link="privacy_s7_x|privacy_s7_link" data-href="feedback/?reason=privacy">Usted puede pedir el acceso, rectificación, cancelación u oposición al uso de sus datos, conforme a la Ley de Protección de Datos Personales (Ley 29733), mediante una solicitud de privacidad en <a href="feedback/?reason=privacy">la página de reportes</a>. Si mi respuesta no le satisface, puede recurrir a la Autoridad Nacional de Protección de Datos Personales.</p>
+      <h3 data-i18n="privacy_s8_h">Cookies y rastreo</h3>
+      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">Este sitio no instala cookies, no carga rastreadores entre sitios y mide visitas agregadas y sitios de origen mediante Cloudflare Web Analytics, sin usar almacenamiento del navegador ni identificadores personales. Su propio navegador solo guarda su tema, idioma, texto del sitio y el estado del menú. Puede borrarlos desde “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Preferencias de privacidad</button>” al pie de cualquier página.</p>
+      <h3 data-i18n="privacy_s9_h">Cambios</h3>
+      <p data-i18n="privacy_s9_x">Si esta política cambia, la fecha del inicio cambia con ella.</p>
+    </div>
+  </div>
+</div>
+<div class="legal-dialog" id="legalChoices" role="dialog" aria-modal="true" aria-labelledby="legalChoicesT" aria-hidden="true">
+  <div class="legal-dialog__window">
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalChoicesT" data-i18n="choices_title">Preferencias de privacidad</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="choices_body">Cero cookies y cero rastreadores entre sitios. Las visitas se miden de forma agregada sin cookies ni identificadores personales, y en su equipo solo se guarda el tema, el idioma, el texto del sitio y el estado del menú.</p></div>
+    <div class="legal-dialog__actions">
+      <button type="button" class="capsule-cta" data-legal-clear><span class="capsule-cta__label" data-i18n="choices_button">Borrar mis preferencias guardadas</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+      <button type="button" class="capsule-cta" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span class="capsule-cta__label" data-i18n="choices_link">Leer la política de privacidad</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+    </div>
+    <p class="legal-dialog__done" role="status" data-legal-done hidden data-i18n="choices_done">Listo. El sitio volvió a sus valores predeterminados.</p>
+  </div>
+</div>
+
+
+  <script type="module" src="../assets/js/main.js?v=1.10.0"></script>
+</body>
+</html>
+

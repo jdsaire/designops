@@ -14,28 +14,28 @@
    that differs per page — the i18n engine — is injected via opts.swapLang, so
    this module imports neither Home's module engine nor a brief's inline one. */
 
-import { rootPrefix } from './paths.js';
+import { localePrefix } from './paths.js';
 
 function init(opts) {
   opts = opts || {};
   const swapLang = typeof opts.swapLang === 'function' ? opts.swapLang : null;
 
-  /* ── Cross-document href rewrite (idempotent; derives from data-* + depth). ──
-     rootPrefix ('' | '../' | '../../') comes from the page's data-nav-depth,
-     so a page at any depth resolves the same authored intent:
-       data-nav-link  ('#top')            → rootPrefix + value
-       data-nav-page  ('capabilities/')   → rootPrefix + value          (page routes)
-       data-nav-work  ('<slug>/')         → rootPrefix + 'work/' + value (brief routes)
+  /* ── Cross-document href rewrite (idempotent; derives from data-* + locale depth). ──
+     localePrefix ('' | '../' | '../../') comes from paths.js, keeping links inside
+     the active locale (/ for EN, /es/ for ES):
+       data-nav-link  ('#top')            → localePrefix + value
+       data-nav-page  ('history/')        → localePrefix + value          (page routes)
+       data-nav-work  ('<slug>/')         → localePrefix + 'work/' + value (brief routes)
      Each href is recomputed from the immutable data-* attribute, never from
      the current href, so running init() twice yields identical hrefs. */
   document.querySelectorAll('[data-nav-link]').forEach(a => {
-    if (a.tagName === 'A') a.setAttribute('href', rootPrefix + a.getAttribute('data-nav-link'));
+    if (a.tagName === 'A') a.setAttribute('href', localePrefix + a.getAttribute('data-nav-link'));
   });
   document.querySelectorAll('[data-nav-page]').forEach(a => {
-    if (a.tagName === 'A') a.setAttribute('href', rootPrefix + a.getAttribute('data-nav-page'));
+    if (a.tagName === 'A') a.setAttribute('href', localePrefix + a.getAttribute('data-nav-page'));
   });
   document.querySelectorAll('[data-nav-work]').forEach(a => {
-    if (a.tagName === 'A') a.setAttribute('href', rootPrefix + 'work/' + a.getAttribute('data-nav-work'));
+    if (a.tagName === 'A') a.setAttribute('href', localePrefix + 'work/' + a.getAttribute('data-nav-work'));
   });
 
   /* ── Current page, in the mobile overlay (visibility of system status). ──
@@ -119,12 +119,17 @@ function init(opts) {
       const on = b.dataset.lang === lang;
       b.classList.toggle('nav__lang-option--active', on && b.classList.contains('nav__lang-option'));
       b.classList.toggle('nav__overlay-lang-option--active', on && b.classList.contains('nav__overlay-lang-option'));
-      b.setAttribute('aria-selected', String(on));
+      if (b.tagName === 'A') {
+        if (on) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      } else {
+        b.setAttribute('aria-selected', String(on));
+      }
     });
   }
 
-  let curLang = 'ES';
-  try { curLang = localStorage.getItem('jds-lang') || 'ES'; } catch (e) {}
+  const docEl = document.documentElement;
+  let curLang = (docEl.getAttribute('data-lang') === 'ES' || docEl.getAttribute('lang') === 'es') ? 'ES' : 'EN';
 
   let langDisc = null;
   if (langBtn && langPanel && langSel) {
@@ -147,15 +152,33 @@ function init(opts) {
     });
   }
 
+  function onLangOptionClick(e, opt) {
+    const targetLang = opt.dataset.lang;
+    if (!targetLang) return;
+    if (opt.tagName === 'A' && opt.getAttribute('href')) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      try { localStorage.setItem('jds-lang', targetLang); } catch (err) {}
+      closeAllExcept(null);
+      if (langDisc) langDisc.setOpen(false);
+      closeOverlay();
+      if (targetLang === curLang) return;
+      const dest = new URL(opt.getAttribute('href'), location.href);
+      if (location.search && !dest.search) dest.search = location.search;
+      if (location.hash && !dest.hash) dest.hash = location.hash;
+      location.assign(dest.href);
+      return;
+    }
+    setLang(targetLang);
+    if (langDisc) langDisc.setOpen(false);
+  }
+
   if (langPanel) {
     if (langLabel) langLabel.textContent = curLang;
     setLangActive(langPanel, curLang);
     langPanel.addEventListener('click', (e) => e.stopPropagation());
     langPanel.querySelectorAll('.nav__lang-option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        setLang(opt.dataset.lang);
-        if (langDisc) langDisc.setOpen(false);
-      });
+      opt.addEventListener('click', (e) => onLangOptionClick(e, opt));
     });
   }
 
@@ -195,7 +218,7 @@ function init(opts) {
     disc = wireDisclosure(trigger, document.getElementById(trigger.getAttribute('aria-controls')), () => closeAllExcept(disc));
     if (!disc) return;
     disclosures.push(disc);
-    disc.menu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => disc.setOpen(false)));
+    disc.menu.querySelectorAll('button, a').forEach(b => b.addEventListener('click', () => disc.setOpen(false)));
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' && e.key !== 'Esc') return;
@@ -290,7 +313,7 @@ function init(opts) {
       const overlayLangLabel = document.getElementById('overlayLangLabel');
       if (overlayLangLabel) overlayLangLabel.textContent = curLang;
       overlayLang.querySelectorAll('.nav__overlay-lang-option').forEach(opt => {
-        opt.addEventListener('click', () => setLang(opt.dataset.lang));
+        opt.addEventListener('click', (e) => onLangOptionClick(e, opt));
       });
     }
   }
