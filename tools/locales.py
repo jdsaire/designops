@@ -203,19 +203,24 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 node["mainEntity"]["@id"] = f"{page_url}#faq"
         elif ntype == "FAQPage":
             node["@id"] = f"{page_url}#faq"
-            pfx = "fde" if pid == "svc-fde" else "edu"
+            if pid == "svc-fde":
+                q_pfx, a_pfx = "fde_faq_q", "fde_faq_a"
+            elif pid == "svc-edu":
+                q_pfx, a_pfx = "edu_faq_q", "edu_faq_a"
+            else:
+                q_pfx, a_pfx = "faq_q", "faq_a"
             faq_entities = []
-            for idx in range(1, 6):
-                q_key = f"{pfx}_faq_q{idx}"
-                a_key = f"{pfx}_faq_a{idx}"
+            idx = 1
+            while f"{q_pfx}{idx}" in lang_dict and f"{a_pfx}{idx}" in lang_dict:
                 faq_entities.append({
                     "@type": "Question",
-                    "name": strip_tags_plain(lang_dict[q_key]),
+                    "name": strip_tags_plain(lang_dict[f"{q_pfx}{idx}"]),
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": strip_tags_plain(lang_dict[a_key]),
+                        "text": strip_tags_plain(lang_dict[f"{a_pfx}{idx}"]),
                     },
                 })
+                idx += 1
             node["mainEntity"] = faq_entities
 
     dumped = json.dumps(data, ensure_ascii=False, indent=2)

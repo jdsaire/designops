@@ -535,6 +535,93 @@
         "more-04-software-480.webp": 12.9,
         "more-04-software-800.webp": 32.7
       }
+    },
+    {
+      "id": "b01-s1-hotel",
+      "organism": "brief01.act3.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/accreditapass/b01-s1-hotel-480.webp",
+        "assets/img/briefs/accreditapass/b01-s1-hotel-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s1_alt",
+      "description": "Minimalist dark hotel room at night overlooking blurred city lights; one hand holds a matte black smartphone displaying a glowing emerald confirmation ring beside a blank unbranded press lanyard badge on a dark walnut desk with faint violet rim light.",
+      "replaces": "work/accreditapass/img/act3-01-hotel.svg",
+      "fence": [
+        "no readable text",
+        "no third-party logos",
+        "no real rights-holder names",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b01-s1-hotel-480.webp": 12.6,
+        "b01-s1-hotel-800.webp": 28.8
+      }
+    },
+    {
+      "id": "b01-s2-train",
+      "organism": "brief01.act3.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/accreditapass/b01-s2-train-480.webp",
+        "assets/img/briefs/accreditapass/b01-s2-train-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s2_alt",
+      "description": "Twilight interior of a modern commuter train moving past rain-speckled glass toward a violet-lit night stadium horizon; silhouette of one hand holding a dark matte smartphone displaying an abstract glowing violet-and-white directional arrow.",
+      "replaces": "work/accreditapass/img/act3-02-train.svg",
+      "fence": [
+        "no readable text",
+        "no identifiable transit signage",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b01-s2-train-480.webp": 15.0,
+        "b01-s2-train-800.webp": 32.3
+      }
+    },
+    {
+      "id": "b01-s3-bracket",
+      "organism": "brief01.act3.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/accreditapass/b01-s3-bracket-480.webp",
+        "assets/img/briefs/accreditapass/b01-s3-bracket-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s3_alt",
+      "description": "Angled studio still life on dark slate: open matte-black sketchbook displaying abstract white solid and violet dashed conditional bracket lines between blank square nodes beside a blank dark leather passport cover, black aluminum pen, and charcoal luggage tag.",
+      "replaces": "work/accreditapass/img/act3-03-bracket.svg",
+      "fence": [
+        "no readable text",
+        "no flags or emblems",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b01-s3-bracket-480.webp": 11.7,
+        "b01-s3-bracket-800.webp": 39.6
+      }
     }
   ],
   "round": "briefs-more-v1110"

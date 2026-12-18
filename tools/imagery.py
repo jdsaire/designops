@@ -148,9 +148,7 @@ for b in BRIEFS:
                 fail.append(f'unreadable brief raster dimensions: {p}')
             else:
                 tag_m = re.search(r'<img\b[^>]*\bsrc="img/' + re.escape(f) + r'"[^>]*>', html)
-                if not tag_m:
-                    fail.append(f'missing <img> tag for {p}')
-                else:
+                if tag_m:
                     tag = tag_m.group(0)
                     wm = re.search(r'\bwidth="(\d+)"', tag)
                     hm = re.search(r'\bheight="(\d+)"', tag)
@@ -159,6 +157,16 @@ for b in BRIEFS:
                         fail.append(f'brief img dimensions mismatch ({dims[0]}x{dims[1]}): {p}')
                     if not am or not am.group(1).strip():
                         fail.append(f'brief img missing alt: {p}')
+                else:
+                    src_m = re.search(r'<source\b[^>]*\bsrcset="img/' + re.escape(f) + r'"[^>]*>', html)
+                    if not src_m:
+                        fail.append(f'missing <img>/<source> tag for {p}')
+                    else:
+                        tag = src_m.group(0)
+                        wm = re.search(r'\bwidth="(\d+)"', tag)
+                        hm = re.search(r'\bheight="(\d+)"', tag)
+                        if not wm or not hm or int(wm.group(1)) != dims[0] or int(hm.group(1)) != dims[1]:
+                            fail.append(f'brief source dimensions mismatch ({dims[0]}x{dims[1]}): {p}')
 
     for page_dir, page_html_path in ((b, html_path), (f'en/{b}', f'en/{b}/index.html')):
         page_html = open(page_html_path, encoding='utf-8').read()
