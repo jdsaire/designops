@@ -1524,7 +1524,7 @@ async function main() {
                 accreditapass: ['AccreditaPass'],
                 'trust-verify-brief': ['Trust & Verify'],
                 airport: ['TUUA Transfer'],
-                'portfolio-evolution': ['Portfolio Evolution', 'jdsaire.com'],
+                'portfolio-evolution': ['jdsaire.com'],
               };
               const combinedHero = `${h1Text} ${deckText}`;
               const reqTokens = heroTokens[selfSlug] || [];
