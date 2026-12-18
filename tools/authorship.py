@@ -90,38 +90,67 @@ def _base_tree_files(base_ref: str, tree_cache: dict[str, list[str]]) -> list[st
     return tree_cache[base_ref]
 
 
-def _es_mirror_base_phrases(
+_CANONICAL_ROUTES = frozenset({
+    "",
+    "history",
+    "resume",
+    "contact",
+    "feedback",
+    "design-system",
+    "work/accreditapass",
+    "work/trust-verify-brief",
+    "work/airport",
+    "work/portfolio-evolution",
+    "services/forward-deployed-engineer",
+    "services/ai-educator",
+})
+
+
+def _canonical_route_base_phrases(
     current_file: str,
     base_ref: str,
     phrase_cache: dict[str, tuple[str, ...]],
     tree_cache: dict[str, list[str]],
 ) -> tuple[str, ...]:
-    if current_file == "es/index.html":
+    if current_file in ("index.html", "en/index.html"):
         rel_dir = ""
-    elif current_file.startswith("es/") and current_file.endswith("/index.html"):
+    elif current_file.startswith("en/") and current_file.endswith("/index.html"):
         rel_dir = current_file[3:-len("/index.html")]
+    elif current_file.endswith("/index.html"):
+        rel_dir = current_file[:-len("/index.html")]
     else:
+        return ()
+
+    if rel_dir not in _CANONICAL_ROUTES:
         return ()
 
     cache_key = f"{base_ref}:{rel_dir}"
     if cache_key in phrase_cache:
         return phrase_cache[cache_key]
 
-    en_html_path = "index.html" if not rel_dir else f"{rel_dir}/index.html"
-    dict_paths = ["assets/i18n/es.json"]
+    base_html_path = "index.html" if not rel_dir else f"{rel_dir}/index.html"
+    dict_paths = ["assets/i18n/en.json", "assets/i18n/es.json"]
     if not rel_dir:
-        dict_paths.append("i18n/main.es.json")
+        dict_paths.extend(["i18n/main.en.json", "i18n/main.es.json"])
     else:
         prefix = f"{rel_dir}/i18n/"
-        dict_paths.extend(p for p in _base_tree_files(base_ref, tree_cache) if p.startswith(prefix) and p.endswith(".es.json"))
+        dict_paths.extend(
+            p for p in _base_tree_files(base_ref, tree_cache) if p.startswith(prefix) and p.endswith((".en.json", ".es.json"))
+        )
     if rel_dir.startswith("work/"):
         dict_paths.extend([
+            "assets/i18n/briefs/briefs-ui.en.json",
             "assets/i18n/briefs/briefs-ui.es.json",
+            "assets/i18n/briefs/tags.en.json",
             "assets/i18n/briefs/tags.es.json",
+            "assets/i18n/briefs/net.en.json",
             "assets/i18n/briefs/net.es.json",
         ])
     elif rel_dir == "design-system":
-        dict_paths.append("assets/i18n/briefs/net.es.json")
+        dict_paths.extend([
+            "assets/i18n/briefs/net.en.json",
+            "assets/i18n/briefs/net.es.json",
+        ])
 
     phrases: set[str] = set()
     for dpath in dict_paths:
@@ -139,8 +168,8 @@ def _es_mirror_base_phrases(
                     phrases.add(html.escape(val, quote=False))
                     phrases.add(html.escape(val, quote=True))
 
-    en_html = run_git(["show", f"{base_ref}:{en_html_path}"], check=False)
-    for attr_val in re.findall(r'="([^"]+)"', en_html):
+    base_html = run_git(["show", f"{base_ref}:{base_html_path}"], check=False)
+    for attr_val in re.findall(r'="([^"]+)"', base_html):
         if VENDOR_RE.search(attr_val) and not _TRAILER_RE.search(attr_val):
             phrases.add(attr_val)
 
@@ -164,7 +193,7 @@ def check_diff_added_lines(diff_args: list[str], label: str, failures: list[str]
         m = VENDOR_RE.search(content)
         if m:
             scrubbed = content
-            for phrase in _es_mirror_base_phrases(current_file, base_ref, phrase_cache, tree_cache):
+            for phrase in _canonical_route_base_phrases(current_file, base_ref, phrase_cache, tree_cache):
                 if phrase in scrubbed:
                     scrubbed = scrubbed.replace(phrase, "")
             m = VENDOR_RE.search(scrubbed)

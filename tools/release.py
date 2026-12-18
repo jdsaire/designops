@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify, bump, and generate GitHub Release notes for jdsaire/designops.
+"""Verify, bump, verify live deployment, and generate GitHub Release notes for jdsaire/designops.
 
 Standard library only. Source of truth is canonical index.html's
 `<span class="footer__version">vX.Y.Z</span>`.
@@ -8,6 +8,7 @@ Usage from repository root:
   python3 tools/release.py --check
   python3 tools/release.py --version
   python3 tools/release.py --bump vX.Y.Z
+  python3 tools/release.py --verify-live [--base-url https://jdsaire.com] [--timeout 120]
   python3 tools/release.py --title [--since vX.Y.Z]
   python3 tools/release.py --notes [--since vX.Y.Z] [--out FILE]
 """
@@ -18,12 +19,16 @@ import json
 import re
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_BLOB = "https://github.com/jdsaire/designops/blob/main/"
+VERSION_MANIFEST = ROOT / "assets/version.json"
 
-EN_PAGES = [
+ROOT_ES_PAGES = [
     "index.html",
     "history/index.html",
     "resume/index.html",
@@ -38,8 +43,9 @@ EN_PAGES = [
     "services/ai-educator/index.html",
 ]
 
-ES_PAGES = ["es/index.html" if p == "index.html" else f"es/{p}" for p in EN_PAGES]
-ALL_CANONICAL_HTML = EN_PAGES + ES_PAGES
+EN_MIRROR_PAGES = [f"en/{p}" for p in ROOT_ES_PAGES]
+ES_REDIRECT_STUBS = [f"es/{p}" for p in ROOT_ES_PAGES]
+ALL_CANONICAL_HTML = ROOT_ES_PAGES + EN_MIRROR_PAGES
 
 SEMVER_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 FOOTER_VER_RE = re.compile(r'<span class="footer__version">([^<]+)</span>')
@@ -258,6 +264,16 @@ def run_check() -> int:
     if not canonical_tuple:
         failures.append(f"canonical index.html .footer__version invalid: {canonical_ver!r}")
 
+    if not VERSION_MANIFEST.exists():
+        failures.append("missing assets/version.json")
+    else:
+        try:
+            manifest = json.loads(VERSION_MANIFEST.read_text(encoding="utf-8"))
+            if manifest.get("version") != canonical_ver:
+                failures.append(f"assets/version.json version {manifest.get('version')!r} != {canonical_ver!r}")
+        except (json.JSONDecodeError, AttributeError) as exc:
+            failures.append(f"assets/version.json invalid JSON: {exc}")
+
     checked_pages = 0
     for rel in ALL_CANONICAL_HTML:
         path = ROOT / rel
@@ -294,8 +310,8 @@ def run_check() -> int:
 
     summary = {
         "version": canonical_ver,
-        "en_pages": len(EN_PAGES),
-        "es_pages": len(ES_PAGES),
+        "root_es_pages": len(ROOT_ES_PAGES),
+        "en_pages": len(EN_MIRROR_PAGES),
         "checked_pages": checked_pages,
         "failures": len(failures),
     }
@@ -315,7 +331,7 @@ def run_bump(new_ver: str) -> int:
     old_ver = read_canonical_version()
 
     updated: list[str] = []
-    for rel in EN_PAGES:
+    for rel in ROOT_ES_PAGES:
         path = ROOT / rel
         orig = path.read_text(encoding="utf-8")
         text = FOOTER_VER_RE.sub(f'<span class="footer__version">{new_ver}</span>', orig)
@@ -323,6 +339,11 @@ def run_bump(new_ver: str) -> int:
         if text != orig:
             path.write_text(text, encoding="utf-8")
             updated.append(rel)
+
+    manifest_text = json.dumps({"version": new_ver}, indent=2) + "\n"
+    if not VERSION_MANIFEST.exists() or VERSION_MANIFEST.read_text(encoding="utf-8") != manifest_text:
+        VERSION_MANIFEST.write_text(manifest_text, encoding="utf-8")
+        updated.append("assets/version.json")
 
     readme_path = ROOT / "README.md"
     readme_orig = readme_path.read_text(encoding="utf-8")
@@ -333,7 +354,7 @@ def run_bump(new_ver: str) -> int:
         readme_path.write_text(readme_new, encoding="utf-8")
         updated.append("README.md")
 
-    res = subprocess.run([sys.executable, str(ROOT / "tools/locale_es.py"), "--write"], cwd=ROOT, check=False)
+    res = subprocess.run([sys.executable, str(ROOT / "tools/locales.py"), "--write"], cwd=ROOT, check=False)
     if res.returncode != 0:
         return res.returncode
 
@@ -342,7 +363,7 @@ def run_bump(new_ver: str) -> int:
             {
                 "bumped_from": old_ver,
                 "bumped_to": new_ver,
-                "updated_files": len(updated) + len(ES_PAGES),
+                "updated_files": len(updated) + len(EN_MIRROR_PAGES) + len(ES_REDIRECT_STUBS),
                 "next": [
                     f"Update CHANGELOG.md row and README.md Section 7 for {new_ver}",
                     "Archive Plan and Completion Report under docs/v4/ and run python3 tools/release.py --check",
@@ -353,14 +374,121 @@ def run_bump(new_ver: str) -> int:
     return 0
 
 
+def _fetch_nocache(url: str) -> tuple[int, str]:
+    sep = "&" if "?" in url else "?"
+    busted = f"{url}{sep}ts={int(time.time() * 1000)}"
+    req = urllib.request.Request(
+        busted,
+        headers={
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+            "User-Agent": "designops-release-check/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", errors="replace")
+    except urllib.error.URLError as exc:
+        return 0, str(exc.reason)
+
+
+def _route_url(base: str, rel_html: str) -> str:
+    route = "" if rel_html == "index.html" else rel_html[:-len("index.html")]
+    return f"{base}/{route}"
+
+
+def run_verify_live(base_url: str, timeout: int) -> int:
+    canonical_ver = read_canonical_version()
+    base = base_url.rstrip("/")
+    failures: list[str] = []
+
+    deadline = time.monotonic() + max(0, timeout)
+    manifest_ok = False
+    last_manifest = "not queried"
+    while True:
+        status, body = _fetch_nocache(f"{base}/assets/version.json")
+        if status == 200:
+            try:
+                live_ver = json.loads(body).get("version")
+                if live_ver == canonical_ver:
+                    manifest_ok = True
+                    break
+                last_manifest = f"HTTP 200 version={live_ver!r}"
+            except json.JSONDecodeError:
+                last_manifest = "HTTP 200 invalid JSON"
+        else:
+            last_manifest = f"HTTP {status} ({body[:80]})"
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(5)
+
+    verified_urls = 1
+    if not manifest_ok:
+        failures.append(f"{base}/assets/version.json != {canonical_ver!r} after {timeout}s ({last_manifest})")
+
+    for rel in ROOT_ES_PAGES:
+        url = _route_url(base, rel)
+        status, body = _fetch_nocache(url)
+        verified_urls += 1
+        if status != 200:
+            failures.append(f"{url}: HTTP {status} != 200")
+            continue
+        if 'lang="es"' not in body or 'data-lang="ES"' not in body:
+            failures.append(f"{url}: missing Spanish root html lang/data-lang attributes")
+        if f'<span class="footer__version">{canonical_ver}</span>' not in body:
+            failures.append(f"{url}: footer__version != {canonical_ver!r}")
+
+    for rel in EN_MIRROR_PAGES:
+        url = _route_url(base, rel)
+        status, body = _fetch_nocache(url)
+        verified_urls += 1
+        if status != 200:
+            failures.append(f"{url}: HTTP {status} != 200")
+            continue
+        if 'lang="en"' not in body or 'data-lang="EN"' not in body:
+            failures.append(f"{url}: missing English mirror html lang/data-lang attributes")
+        if f'<span class="footer__version">{canonical_ver}</span>' not in body:
+            failures.append(f"{url}: footer__version != {canonical_ver!r}")
+
+    for rel in ES_REDIRECT_STUBS:
+        url = _route_url(base, rel)
+        status, body = _fetch_nocache(url)
+        verified_urls += 1
+        if status != 200:
+            failures.append(f"{url}: HTTP {status} != 200")
+            continue
+        if 'content="noindex, follow"' not in body or "location.replace(" not in body:
+            failures.append(f"{url}: invalid /es/ redirect stub")
+
+    print(
+        json.dumps(
+            {
+                "version": canonical_ver,
+                "base_url": base,
+                "verified_urls": verified_urls,
+                "failures": len(failures),
+            }
+        )
+    )
+    for item in failures:
+        print(f"FAIL: {item}", file=sys.stderr)
+    print(f"failures: {len(failures)}")
+    return 1 if failures else 0
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify, bump, and format release notes for jdsaire/designops.")
+    parser = argparse.ArgumentParser(description="Verify, bump, verify live deployment, and format release notes for jdsaire/designops.")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--check", action="store_true", help="Verify footer__version, cache-bust ?v=, README, and CHANGELOG parity")
+    group.add_argument("--check", action="store_true", help="Verify footer__version, assets/version.json, cache-bust ?v=, README, and CHANGELOG parity")
     group.add_argument("--version", action="store_true", help="Print canonical index.html .footer__version")
-    group.add_argument("--bump", metavar="vX.Y.Z", help="Bump footer__version, CSS/JS ?v=, README badge, and regenerate es/ mirrors")
+    group.add_argument("--bump", metavar="vX.Y.Z", help="Bump footer__version, assets/version.json, CSS/JS ?v=, README badge, and regenerate locales")
+    group.add_argument("--verify-live", action="store_true", help="Poll assets/version.json and verify all live ES, EN, and /es/ stub routes")
     group.add_argument("--title", action="store_true", help="Print suggested GitHub Release title for canonical version")
     group.add_argument("--notes", action="store_true", help="Generate Markdown GitHub Release notes since previous tag")
+    parser.add_argument("--base-url", default="https://jdsaire.com", help="Origin URL for --verify-live (default: https://jdsaire.com)")
+    parser.add_argument("--timeout", type=int, default=120, help="Polling timeout in seconds for --verify-live (default: 120)")
     parser.add_argument("--since", metavar="vX.Y.Z", help="Previous release tag (auto-detected from git tags when omitted)")
     parser.add_argument("--out", metavar="FILE", help="Write release notes to FILE instead of stdout")
     args = parser.parse_args()
@@ -372,6 +500,8 @@ def main() -> int:
         return 0
     if args.bump:
         return run_bump(args.bump)
+    if args.verify_live:
+        return run_verify_live(args.base_url, args.timeout)
 
     target_ver = read_canonical_version()
     rows = parse_changelog_rows()

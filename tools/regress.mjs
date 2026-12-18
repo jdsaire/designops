@@ -504,8 +504,8 @@ async function main() {
             });
           }
 
-          const esRoute = route === '/' ? '/es/' : `/es${route}`;
-          const targetRoute = mode.lang === 'ES' ? esRoute : route;
+          const enRoute = route === '/' ? '/en/' : `/en${route}`;
+          const targetRoute = mode.lang === 'EN' ? enRoute : route;
 
           await gotoReady(page, `${baseUrl}${targetRoute}`, mode, cellErrors);
           if (route === '/') {
@@ -655,8 +655,8 @@ async function main() {
           if (metrics.navStateCount > 0) cellErrors.push(`stale data-nav-state attributes: ${metrics.navStateCount}`);
 
           const expCanonUrl = `https://jdsaire.com${targetRoute}`;
-          const expEnUrl = `https://jdsaire.com${route}`;
-          const expEsUrl = `https://jdsaire.com${esRoute}`;
+          const expEsUrl = `https://jdsaire.com${route}`;
+          const expEnUrl = `https://jdsaire.com${enRoute}`;
           const expOgLocale = mode.lang === 'ES' ? 'es_ES' : 'en_US';
           const expOgLocaleAlt = mode.lang === 'ES' ? 'en_US' : 'es_ES';
           if (metrics.canonicalHref !== expCanonUrl) {
@@ -669,8 +669,8 @@ async function main() {
             cellErrors.push(`og:locale mismatch (${mode.lang}): "${metrics.ogLocale}" / "${metrics.ogLocaleAlt}"`);
           }
           if (
-            metrics.hreflangs.en !== expEnUrl ||
             metrics.hreflangs.es !== expEsUrl ||
+            metrics.hreflangs.en !== expEnUrl ||
             metrics.hreflangs['x-default'] !== expEnUrl
           ) {
             cellErrors.push(`hreflang alternates mismatch (${mode.lang}): ${JSON.stringify(metrics.hreflangs)}`);
@@ -1228,7 +1228,7 @@ async function main() {
                 const types = graph.map((n) => n['@type']);
                 const banned = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog', 'FAQPage'];
                 const profileNode = graph.find((n) => n['@type'] === 'ProfilePage');
-                const expUrl = `https://jdsaire.com/${lang === 'ES' ? 'es/' : ''}history/`;
+                const expUrl = `https://jdsaire.com/${lang === 'EN' ? 'en/' : ''}history/`;
                 const expLang = lang === 'ES' ? 'es' : 'en';
                 ldOk = ld['@context'] === 'https://schema.org' &&
                   types.includes('Person') &&
@@ -1778,7 +1778,7 @@ async function main() {
                 collectTypes(parsed, typeSet);
                 const banTypes = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog', 'FAQPage'];
                 ldBanned = banTypes.filter((t) => typeSet.includes(t));
-                const localePfx = lang === 'ES' ? '/es' : '';
+                const localePfx = lang === 'EN' ? '/en' : '';
                 const expLang = lang === 'ES' ? 'es' : 'en';
                 const person = graph.find((n) => n['@type'] === 'Person' && n['@id'] === 'https://jdsaire.com/#person');
                 const website = graph.find((n) => n['@type'] === 'WebSite' && n['@id'] === 'https://jdsaire.com/#website');
@@ -2319,7 +2319,7 @@ async function main() {
             document.addEventListener('i18n:changed', () => { window.__i18nReady = true; });
           });
           const page = await ctx.newPage();
-          await gotoReady(page, `${baseUrl}${modalRoute}`, { lang: 'EN' }, failures);
+          await gotoReady(page, `${baseUrl}/en${modalRoute}`, { lang: 'EN' }, failures);
 
           const idleSparkAnims = await page.evaluate(() =>
             [...document.querySelectorAll('#successModal .modal-mark .mark__spark')]
@@ -2472,19 +2472,19 @@ async function main() {
         }
         const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
         const expectedLocs = new Set(
-          PAGES.flatMap((r) => [`https://jdsaire.com${r}`, `https://jdsaire.com${r === '/' ? '/es/' : `/es${r}`}`]),
+          PAGES.flatMap((r) => [`https://jdsaire.com${r}`, `https://jdsaire.com${r === '/' ? '/en/' : `/en${r}`}`]),
         );
         const foundLocs = [];
         for (const blk of blocks) {
           const loc = /<loc>([^<]+)<\/loc>/.exec(blk)?.[1]?.trim() || '';
           foundLocs.push(loc);
-          const enSuffix = loc.replace('https://jdsaire.com', '').replace(/^\/es(?=\/)/, '') || '/';
-          const expEn = `https://jdsaire.com${enSuffix}`;
-          const expEs = `https://jdsaire.com${enSuffix === '/' ? '/es/' : `/es${enSuffix}`}`;
+          const esSuffix = loc.replace('https://jdsaire.com', '').replace(/^\/en(?=\/)/, '') || '/';
+          const expEs = `https://jdsaire.com${esSuffix}`;
+          const expEn = `https://jdsaire.com${esSuffix === '/' ? '/en/' : `/en${esSuffix}`}`;
           const links = Object.fromEntries(
             [...blk.matchAll(/<xhtml:link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*\/>/g)].map((m) => [m[1], m[2]]),
           );
-          if (links.en !== expEn || links.es !== expEs || links['x-default'] !== expEn) {
+          if (links.es !== expEs || links.en !== expEn || links['x-default'] !== expEn) {
             failures.push(`sitemap.xml reciprocal hreflang mismatch for ${loc}: ${JSON.stringify(links)}`);
           }
         }
@@ -2503,7 +2503,7 @@ async function main() {
             document.addEventListener('i18n:changed', () => { window.__i18nReady = true; });
           });
           const swPage = await swCtx.newPage();
-          await gotoReady(swPage, `${baseUrl}/contact/?service=fde#contactForm`, { lang: 'EN' }, failures);
+          await gotoReady(swPage, `${baseUrl}/contact/?service=fde#contactForm`, { lang: 'ES' }, failures);
           const prepLangTrigger = async () => {
             await swPage.evaluate(() => {
               document.getElementById('langTrigger')?.focus();
@@ -2521,35 +2521,7 @@ async function main() {
           await swPage.click('#langTrigger');
           await swPage.locator('#langPanel').waitFor({ state: 'visible' });
           await Promise.all([
-            swPage.waitForURL('**/es/contact/?service=fde#contactForm', { timeout: 5000 }),
-            swPage.click('#langPanel a.nav__lang-option[data-lang="ES"]'),
-          ]);
-          await swPage.waitForFunction(
-            () => window.__i18nReady === true && document.documentElement.getAttribute('lang') === 'es',
-            { timeout: 5000 },
-          );
-          const esState = await swPage.evaluate(() => ({
-            lang: document.documentElement.getAttribute('lang'),
-            dataLang: document.documentElement.getAttribute('data-lang'),
-            service: document.getElementById('engagementType')?.value || '',
-            hash: location.hash,
-            stored: localStorage.getItem('jds-lang'),
-          }));
-          if (
-            esState.lang !== 'es' ||
-            esState.dataLang !== 'ES' ||
-            esState.service !== 'fde' ||
-            esState.hash !== '#contactForm' ||
-            esState.stored !== 'ES'
-          ) {
-            failures.push(`desktop switcher EN->ES mismatch: ${JSON.stringify(esState)}`);
-          }
-
-          await prepLangTrigger();
-          await swPage.click('#langTrigger');
-          await swPage.locator('#langPanel').waitFor({ state: 'visible' });
-          await Promise.all([
-            swPage.waitForURL((u) => u.pathname === '/contact/' && u.search === '?service=fde' && u.hash === '#contactForm', { timeout: 5000 }),
+            swPage.waitForURL('**/en/contact/?service=fde#contactForm', { timeout: 5000 }),
             swPage.click('#langPanel a.nav__lang-option[data-lang="EN"]'),
           ]);
           await swPage.waitForFunction(
@@ -2572,6 +2544,34 @@ async function main() {
           ) {
             failures.push(`desktop switcher ES->EN mismatch: ${JSON.stringify(enState)}`);
           }
+
+          await prepLangTrigger();
+          await swPage.click('#langTrigger');
+          await swPage.locator('#langPanel').waitFor({ state: 'visible' });
+          await Promise.all([
+            swPage.waitForURL((u) => u.pathname === '/contact/' && u.search === '?service=fde' && u.hash === '#contactForm', { timeout: 5000 }),
+            swPage.click('#langPanel a.nav__lang-option[data-lang="ES"]'),
+          ]);
+          await swPage.waitForFunction(
+            () => window.__i18nReady === true && document.documentElement.getAttribute('lang') === 'es',
+            { timeout: 5000 },
+          );
+          const esState = await swPage.evaluate(() => ({
+            lang: document.documentElement.getAttribute('lang'),
+            dataLang: document.documentElement.getAttribute('data-lang'),
+            service: document.getElementById('engagementType')?.value || '',
+            hash: location.hash,
+            stored: localStorage.getItem('jds-lang'),
+          }));
+          if (
+            esState.lang !== 'es' ||
+            esState.dataLang !== 'ES' ||
+            esState.service !== 'fde' ||
+            esState.hash !== '#contactForm' ||
+            esState.stored !== 'ES'
+          ) {
+            failures.push(`desktop switcher EN->ES mismatch: ${JSON.stringify(esState)}`);
+          }
           await swCtx.close();
         });
       }
@@ -2585,34 +2585,131 @@ async function main() {
             document.addEventListener('i18n:changed', () => { window.__i18nReady = true; });
           });
           const mobPage = await mobCtx.newPage();
-          await gotoReady(mobPage, `${baseUrl}/work/accreditapass/`, { lang: 'EN' }, failures);
+          await gotoReady(mobPage, `${baseUrl}/work/accreditapass/`, { lang: 'ES' }, failures);
           await mobPage.click('#hamburger');
           await mobPage.waitForSelector('#navOverlay.nav__overlay--open');
           await mobPage.click('#overlayLangTrigger');
           await mobPage.locator('#overlayLang').waitFor({ state: 'visible' });
           await Promise.all([
-            mobPage.waitForURL('**/es/work/accreditapass/', { timeout: 5000 }),
-            mobPage.click('#overlayLang a.nav__overlay-lang-option[data-lang="ES"]'),
+            mobPage.waitForURL('**/en/work/accreditapass/', { timeout: 5000 }),
+            mobPage.click('#overlayLang a.nav__overlay-lang-option[data-lang="EN"]'),
           ]);
           await mobPage.waitForFunction(
-            () => window.__i18nReady === true && document.documentElement.getAttribute('lang') === 'es',
+            () => window.__i18nReady === true && document.documentElement.getAttribute('lang') === 'en',
             { timeout: 5000 },
           );
           const mobState = await mobPage.evaluate(() => ({
             lang: document.documentElement.getAttribute('lang'),
             dataLang: document.documentElement.getAttribute('data-lang'),
             stored: localStorage.getItem('jds-lang'),
-            rtVisible: getComputedStyle(document.querySelector('.read__n .rt--es.rt--m')).display,
+            rtVisible: getComputedStyle(document.querySelector('.read__n .rt--en.rt--m')).display,
           }));
           if (
-            mobState.lang !== 'es' ||
-            mobState.dataLang !== 'ES' ||
-            mobState.stored !== 'ES' ||
+            mobState.lang !== 'en' ||
+            mobState.dataLang !== 'EN' ||
+            mobState.stored !== 'EN' ||
             mobState.rtVisible !== 'inline'
           ) {
-            failures.push(`mobile switcher EN->ES mismatch: ${JSON.stringify(mobState)}`);
+            failures.push(`mobile switcher ES->EN mismatch: ${JSON.stringify(mobState)}`);
           }
           await mobCtx.close();
+        });
+      }
+
+      // 9. /es/ legacy redirect stub preserving query string and hash
+      if (activeRoutes.includes('/contact/')) {
+        tasks.push(async () => {
+          const redirCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+          const redirPage = await redirCtx.newPage();
+          const redirErrs = [];
+          redirPage.on('console', (msg) => {
+            if (msg.type() === 'error' || msg.type() === 'warning') redirErrs.push(`console.${msg.type()}: ${msg.text()}`);
+          });
+          redirPage.on('pageerror', (err) => redirErrs.push(`pageerror: ${err.message}`));
+          redirPage.on('response', (res) => {
+            if (res.status() >= 400) redirErrs.push(`HTTP ${res.status()}: ${res.url()}`);
+          });
+          await Promise.all([
+            redirPage.waitForURL(
+              (u) => u.pathname === '/contact/' && u.search === '?service=fde' && u.hash === '#contactForm',
+              { timeout: 5000 },
+            ),
+            redirPage.goto(`${baseUrl}/es/contact/?service=fde#contactForm`, { waitUntil: 'domcontentloaded' }).catch(() => null),
+          ]);
+          await redirPage.waitForLoadState('load');
+          await redirPage.waitForFunction(
+            () => document.documentElement.getAttribute('lang') === 'es' &&
+              (document.getElementById('engagementType')?.value || '') === 'fde',
+            { timeout: 5000 },
+          );
+          const redirState = await redirPage.evaluate(() => ({
+            lang: document.documentElement.getAttribute('lang'),
+            dataLang: document.documentElement.getAttribute('data-lang'),
+            service: document.getElementById('engagementType')?.value || '',
+            hash: location.hash,
+          }));
+          if (redirErrs.length) {
+            failures.push(`/es/ redirect runtime errors: ${redirErrs.join('; ')}`);
+          }
+          if (
+            redirState.lang !== 'es' ||
+            redirState.dataLang !== 'ES' ||
+            redirState.service !== 'fde' ||
+            redirState.hash !== '#contactForm'
+          ) {
+            failures.push(`/es/ redirect mismatch: ${JSON.stringify(redirState)}`);
+          }
+          await redirCtx.close();
+        });
+      }
+
+      // 10. assets/version.json post-deploy cache auto-sync (single reload, zero loop)
+      if (activeRoutes.includes('/')) {
+        tasks.push(async () => {
+          const syncCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+          let docNavCount = 0;
+          await syncCtx.route('**/assets/version.json*', async (routeReq) => {
+            await routeReq.fulfill({
+              status: 200,
+              contentType: 'application/json',
+              body: JSON.stringify({ version: 'v9.9.9' }),
+            });
+          });
+          const syncPage = await syncCtx.newPage();
+          syncPage.on('framenavigated', (frame) => {
+            if (frame === syncPage.mainFrame()) docNavCount += 1;
+          });
+          const syncErrs = [];
+          syncPage.on('console', (msg) => {
+            if (msg.type() === 'error' || msg.type() === 'warning') syncErrs.push(`console.${msg.type()}: ${msg.text()}`);
+          });
+          syncPage.on('pageerror', (err) => syncErrs.push(`pageerror: ${err.message}`));
+          syncPage.on('response', (res) => {
+            if (res.status() >= 400) syncErrs.push(`HTTP ${res.status()}: ${res.url()}`);
+          });
+          await syncPage.goto(`${baseUrl}/`, { waitUntil: 'load' });
+          await new Promise((resolve, reject) => {
+            if (docNavCount >= 2) { resolve(); return; }
+            const timer = setTimeout(() => reject(new Error('version sync reload timeout')), 5000);
+            const onNav = (frame) => {
+              if (frame === syncPage.mainFrame() && docNavCount >= 2) {
+                clearTimeout(timer);
+                syncPage.off('framenavigated', onNav);
+                resolve();
+              }
+            };
+            syncPage.on('framenavigated', onNav);
+          });
+          await syncPage.waitForLoadState('load');
+          await syncPage.waitForTimeout(700);
+          const guardVal = await syncPage.evaluate(() => sessionStorage.getItem('jds-ver-sync:/'));
+          if (syncErrs.length) {
+            failures.push(`version sync runtime errors: ${syncErrs.join('; ')}`);
+          }
+          if (guardVal !== 'v9.9.9' || docNavCount !== 2) {
+            failures.push(`version sync reload mismatch: navCount=${docNavCount} (expected 2), guard=${guardVal}`);
+          }
+          await syncCtx.close();
         });
       }
     }

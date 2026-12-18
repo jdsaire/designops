@@ -2,8 +2,8 @@
 1. EN/ES parity: same keys, same order, per dictionary pair.
 2. Per page: keys used in markup but absent from the page's dictionary chain (missing),
    local keys that shadow an upper level (shadow).
-3. Markup fallback == EN value, per element: data-i18n (text), data-i18n-html (inner HTML),
-   data-i18n-alt (alt), data-i18n-aria (aria-label).
+3. Markup fallback == ES value on canonical root pages (/) and == EN value on /en/ mirrors,
+   per element: data-i18n (text), data-i18n-html (inner HTML), data-i18n-alt (alt), data-i18n-aria (aria-label).
 Prints a summary and every finding, then `failures: N` (0 = clean; exit code 1 otherwise).
 Optional out.json keeps the findings for a later comparison. Standard library only."""
 import json, os, re, sys, glob, html
@@ -94,40 +94,46 @@ norm_ws = lambda s: re.sub(r'\s+', ' ', s).strip()
 strip_tags = lambda s: re.sub(r'<[^>]+>', '', s)
 
 for pid, (page, upper, local) in PAGES.items():
-    src = open(page, encoding='utf-8').read()
-    sc = Scan(src); sc.feed(src)
-    chain = {}
-    up = {}
-    for f in upper:
-        up.update(load(f.format(lc='en')))
-    loc = {}
-    for f in local:
-        loc.update(load(f.format(lc='en')))
-    chain.update(up); chain.update(loc)
-    for k in sorted(set(up) & set(loc)):
-        find['shadow'].append(f'{pid}: {k}')
-    used = set(k for _, k, _ in sc.items)
-    for k in sorted(used - set(chain)):
-        if "'" in k or '+' in k:
+    targets = ((page, 'es'), (f'en/{page}', 'en'))
+    for target_idx, (html_path, lc) in enumerate(targets):
+        if not os.path.exists(html_path):
+            find['missing'].append(f'{pid} [{lc}]: missing {html_path}')
             continue
-        find['missing'].append(f'{pid}: {k}')
-    seen = set()
-    for attr, k, raw in sc.items:
-        if k not in chain:
-            continue
-        want = chain[k]
-        if attr == 'data-i18n':
-            got = norm_ws(html.unescape(strip_tags(raw))); exp = norm_ws(want)
-        elif attr == 'data-i18n-html':
-            got = norm_ws(raw); exp = norm_ws(want)
-        else:
-            got = norm_ws(html.unescape(raw or '')); exp = norm_ws(want)
-        if got != exp:
-            tag = f'{pid}: {attr}={k}'
-            if tag in seen:
+        src = open(html_path, encoding='utf-8').read()
+        sc = Scan(src); sc.feed(src)
+        chain = {}
+        up = {}
+        for f in upper:
+            up.update(load(f.format(lc=lc)))
+        loc = {}
+        for f in local:
+            loc.update(load(f.format(lc=lc)))
+        chain.update(up); chain.update(loc)
+        if target_idx == 0:
+            for k in sorted(set(up) & set(loc)):
+                find['shadow'].append(f'{pid}: {k}')
+        used = set(k for _, k, _ in sc.items)
+        for k in sorted(used - set(chain)):
+            if "'" in k or '+' in k:
                 continue
-            seen.add(tag)
-            find['fallback'].append({'k': tag, 'markup': got[:90], 'en': exp[:90]})
+            find['missing'].append(f'{pid} [{lc}]: {k}')
+        seen = set()
+        for attr, k, raw in sc.items:
+            if k not in chain:
+                continue
+            want = chain[k]
+            if attr == 'data-i18n':
+                got = norm_ws(html.unescape(strip_tags(raw))); exp = norm_ws(want)
+            elif attr == 'data-i18n-html':
+                got = norm_ws(raw); exp = norm_ws(want)
+            else:
+                got = norm_ws(html.unescape(raw or '')); exp = norm_ws(want)
+            if got != exp:
+                tag = f'{pid} [{lc}]: {attr}={k}'
+                if tag in seen:
+                    continue
+                seen.add(tag)
+                find['fallback'].append({'k': tag, 'markup': got[:90], lc: exp[:90]})
 
 summary = {k: len(v) for k, v in find.items()}
 print(json.dumps(summary))

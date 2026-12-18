@@ -48,7 +48,7 @@ jobs:
           python3 tools/orphans.py
           python3 tools/order.py --strict
           python3 tools/imagery.py
-          python3 tools/locale_es.py --check
+          python3 tools/locales.py --check
           python3 tools/release.py --check
 
       - name: Detect runtime or tooling changes
