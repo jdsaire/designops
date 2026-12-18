@@ -1,6 +1,6 @@
 # Completion report · v1.10.1 · Spanish Canonical Root (`/`), English Mirror (`/en/`) & Post-Deploy Cache Sync
 
-**Branch:** `feat/v1101-es-root-cache-sync` on `f4db75c` · **PR:** pending · **Author:** jdsaire · **Issues:** — · **Merge:** Draft PR awaiting review · **Plan:** [`Plan-v1101-EsRootCacheSync.md`](../plans/Plan-v1101-EsRootCacheSync.md)
+**Branch:** `feat/v1101-es-root-cache-sync` on `f4db75c` · **PR:** [`#121`](https://github.com/jdsaire/designops/pull/121) · **Author:** jdsaire · **Issues:** — · **Merge:** `--merge` on CI green · **Plan:** [`Plan-v1101-EsRootCacheSync.md`](../plans/Plan-v1101-EsRootCacheSync.md)
 
 ## What a reader now sees
 
