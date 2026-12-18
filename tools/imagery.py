@@ -13,10 +13,11 @@ import json, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 MAN = 'assets/img/imagery-manifest.json'
-PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
-         'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
-         'work/portfolio-evolution/index.html', 'design-system/index.html',
-         'services/forward-deployed-engineer/index.html', 'services/ai-educator/index.html']
+EN_PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
+            'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
+            'work/portfolio-evolution/index.html', 'design-system/index.html',
+            'services/forward-deployed-engineer/index.html', 'services/ai-educator/index.html']
+PAGES = EN_PAGES + [f'es/{p}' for p in EN_PAGES]
 BRIEFS = ['work/accreditapass', 'work/trust-verify-brief', 'work/airport', 'work/portfolio-evolution']
 MAX_BRIEF_RASTER_KB = 120
 MAX_BRIEF_SVG_KB = 12
@@ -150,24 +151,27 @@ for b in BRIEFS:
                     if not am or not am.group(1).strip():
                         fail.append(f'brief img missing alt: {p}')
 
-    refs = set()
-    for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"', html):
-        if 'rel="canonical"' in m_ref.group(0):
-            continue
-        u = m_ref.group(1).split('?')[0]
-        if u.startswith(('http://', 'https://', '#', 'mailto:')):
-            continue
-        full = os.path.normpath(os.path.join(b, u))
-        if os.path.isfile(full):
-            refs.add(full)
-    img_kb = sum(os.path.getsize(r) for r in refs if r.lower().endswith(('.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif'))) / 1024
-    asset_kb = sum(os.path.getsize(r) for r in refs) / 1024
-    max_brief_img_kb = max(max_brief_img_kb, img_kb)
-    max_brief_assets_kb = max(max_brief_assets_kb, asset_kb)
-    if img_kb > MAX_BRIEF_IMG_TOTAL_KB:
-        fail.append(f'{html_path}: {img_kb:.1f} KiB images exceed {MAX_BRIEF_IMG_TOTAL_KB} KiB brief cap')
-    if asset_kb > MAX_BRIEF_ASSET_TOTAL_KB:
-        fail.append(f'{html_path}: {asset_kb:.1f} KiB HTML-referenced assets exceed {MAX_BRIEF_ASSET_TOTAL_KB} KiB brief cap')
+    for page_dir, page_html_path in ((b, html_path), (f'es/{b}', f'es/{b}/index.html')):
+        page_html = open(page_html_path, encoding='utf-8').read()
+        refs = set()
+        for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"', page_html):
+            tag_txt = m_ref.group(0)
+            if 'rel="canonical"' in tag_txt or 'rel="alternate"' in tag_txt:
+                continue
+            u = m_ref.group(1).split('?')[0]
+            if u.startswith(('http://', 'https://', '#', 'mailto:')):
+                continue
+            full = os.path.normpath(os.path.join(page_dir, u))
+            if os.path.isfile(full):
+                refs.add(full)
+        img_kb = sum(os.path.getsize(r) for r in refs if r.lower().endswith(('.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif'))) / 1024
+        asset_kb = sum(os.path.getsize(r) for r in refs) / 1024
+        max_brief_img_kb = max(max_brief_img_kb, img_kb)
+        max_brief_assets_kb = max(max_brief_assets_kb, asset_kb)
+        if img_kb > MAX_BRIEF_IMG_TOTAL_KB:
+            fail.append(f'{page_html_path}: {img_kb:.1f} KiB images exceed {MAX_BRIEF_IMG_TOTAL_KB} KiB brief cap')
+        if asset_kb > MAX_BRIEF_ASSET_TOTAL_KB:
+            fail.append(f'{page_html_path}: {asset_kb:.1f} KiB HTML-referenced assets exceed {MAX_BRIEF_ASSET_TOTAL_KB} KiB brief cap')
 
 for f in fail:
     print('  ' + f)

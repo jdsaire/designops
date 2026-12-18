@@ -6,10 +6,13 @@
   <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
        allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
        positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nNQszXoZUeUP9p22PbvtHvRJYYdED92dNSxgABbJuBU=' 'sha256-Zh6i4QjOk3L4vwixoh+s6M63lRyWcuWytPnhcoq42bo=' 'sha256-0wLZa9KDZXomjRI0UgSA0vELmVj5paNb9AnVfcmyGtI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Zh6i4QjOk3L4vwixoh+s6M63lRyWcuWytPnhcoq42bo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
   <title data-i18n="page_title">Juan Diego Saire · AI Lab | From Brand to Code</title>
   <meta name="description" data-i18n-content="page_description" content="AI Product &amp; Experience Engineer in Lima. Forward Deployed AI builds, university AI instruction, and GEO-ready web platforms, from spec to tested code.">
   <link rel="canonical" href="https://jdsaire.com/">
+  <link rel="alternate" hreflang="en" href="https://jdsaire.com/">
+  <link rel="alternate" hreflang="es" href="https://jdsaire.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://jdsaire.com/">
   <meta property="og:url" content="https://jdsaire.com/">
   <link rel="icon" type="image/svg+xml" href="assets/img/ai-lab-favicon.svg">
 
@@ -24,6 +27,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JD·SAIRE AI Lab — From Brand to Code. AI Product &amp; Experience Engineer.">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
@@ -79,26 +83,25 @@
   <link rel="modulepreload" href="assets/js/core/decoration.js">
   <link rel="modulepreload" href="assets/js/pages/home/navcue.js">
   <link rel="modulepreload" href="assets/js/core/defer-images.js">
-  <script data-p="assets/i18n/es.json i18n/main.es.json">try{var L=localStorage.getItem('jds-lang')||'ES';if(L!=='EN'){document.currentScript.dataset.p.split(' ').forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);});if(!localStorage.getItem('jds-i18n:'+location.pathname+':'+L)){var s=document.documentElement.style,u=function(){s.removeProperty('visibility');};s.visibility='hidden';document.addEventListener('i18n:changed',function(){requestAnimationFrame(u);},{once:true});setTimeout(u,1500);}}}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/base/fonts.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/base/tokens.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/base/reset.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/progress.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/nav.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/dropdown.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/cta.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/pages/home/hero.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/pages/home/navcue.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/pages/home/work.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/section-extras.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/editorial.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/footer.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/legal.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/decoration.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/bridge.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/ticker.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/shared/designops-variant.css?v=1.9.0">
-  <link rel="stylesheet" href="assets/css/pages/home/home-layout.css?v=1.9.0">
+  <link rel="stylesheet" href="assets/css/base/fonts.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/base/tokens.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/base/reset.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/progress.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/nav.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/dropdown.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/cta.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/pages/home/hero.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/pages/home/navcue.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/pages/home/work.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/section-extras.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/editorial.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/footer.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/legal.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/decoration.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/bridge.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/ticker.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/shared/designops-variant.css?v=1.10.0">
+  <link rel="stylesheet" href="assets/css/pages/home/home-layout.css?v=1.10.0">
 </head>
 <body>
 
@@ -175,10 +178,10 @@
           </div>
         </div>
         <div class="nav__util">
-          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="langPanel" role="listbox" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
-            <button class="nav__lang-option nav__util-row nav__lang-option--active" type="button" role="option" aria-selected="true" data-lang="ES">ES</button>
-            <button class="nav__lang-option nav__util-row" type="button" role="option" aria-selected="false" data-lang="EN">EN</button>
+          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">EN</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="langPanel" role="group" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__lang-option nav__util-row" href="es/" hreflang="es" lang="es" data-lang="ES">ES</a>
+            <a class="nav__lang-option nav__util-row nav__lang-option--active" href="./" hreflang="en" lang="en" aria-current="page" data-lang="EN">EN</a>
           </div>
         </div>
         <a class="nav__contact" href="contact/" data-nav-page="contact/"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
@@ -248,10 +251,10 @@
           </div>
         </div>
         <div class="nav__util nav__util--up">
-          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="overlayLang" role="listbox" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
-            <button class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" type="button" role="option" aria-selected="true" data-lang="ES">ES</button>
-            <button class="nav__overlay-lang-option nav__util-row" type="button" role="option" aria-selected="false" data-lang="EN">EN</button>
+          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">EN</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayLang" role="group" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__overlay-lang-option nav__util-row" href="es/" hreflang="es" lang="es" data-lang="ES">ES</a>
+            <a class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" href="./" hreflang="en" lang="en" aria-current="page" data-lang="EN">EN</a>
           </div>
         </div>
         </div>
@@ -342,8 +345,8 @@
         <!-- CARD 1 -->
         <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-01-sports-800.webp?v=1.9.0" data-srcset="assets/img/work/work-01-sports-480.webp?v=1.9.0 480w, assets/img/work/work-01-sports-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Twilight stadium roof canopy and floodlights glowing over an empty emerald football pitch beneath a deep violet-indigo sky." data-i18n-alt="home_work_c1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-01-sports.mp4?v=1.9.0" muted loop playsinline preload="none" poster="assets/img/work/work-01-sports-800.webp?v=1.9.0" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-01-sports-800.webp?v=1.10.0" data-srcset="assets/img/work/work-01-sports-480.webp?v=1.10.0 480w, assets/img/work/work-01-sports-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Twilight stadium roof canopy and floodlights glowing over an empty emerald football pitch beneath a deep violet-indigo sky." data-i18n-alt="home_work_c1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-01-sports.mp4?v=1.10.0" muted loop playsinline preload="none" poster="assets/img/work/work-01-sports-800.webp?v=1.10.0" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -364,8 +367,8 @@
         <!-- CARD 2 -->
         <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-02-banking-800.webp?v=1.9.0" data-srcset="assets/img/work/work-02-banking-480.webp?v=1.9.0 480w, assets/img/work/work-02-banking-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Customer holding a smartphone over a wooden produce market stall with avocados, granadillas, and a dark QR stand under a warm hanging bulb." data-i18n-alt="home_work_c2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-02-banking.mp4?v=1.9.0" muted loop playsinline preload="none" poster="assets/img/work/work-02-banking-800.webp?v=1.9.0" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-02-banking-800.webp?v=1.10.0" data-srcset="assets/img/work/work-02-banking-480.webp?v=1.10.0 480w, assets/img/work/work-02-banking-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Customer holding a smartphone over a wooden produce market stall with avocados, granadillas, and a dark QR stand under a warm hanging bulb." data-i18n-alt="home_work_c2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-02-banking.mp4?v=1.10.0" muted loop playsinline preload="none" poster="assets/img/work/work-02-banking-800.webp?v=1.10.0" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -386,8 +389,8 @@
         <!-- CARD 3 -->
         <li class="work-masonry-card work-masonry-card--video" data-work-card data-status="completed">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/work/work-03-airport-800.webp?v=1.9.0" data-srcset="assets/img/work/work-03-airport-480.webp?v=1.9.0 480w, assets/img/work/work-03-airport-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Travelers with rolling luggage queuing at illuminated automated biometric airport gates beneath a dark terminal ceiling." data-i18n-alt="home_work_c3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-03-airport.mp4?v=1.9.0" muted loop playsinline preload="none" poster="assets/img/work/work-03-airport-800.webp?v=1.9.0" aria-hidden="true"></video>
+            <img data-src="assets/img/work/work-03-airport-800.webp?v=1.10.0" data-srcset="assets/img/work/work-03-airport-480.webp?v=1.10.0 480w, assets/img/work/work-03-airport-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Travelers with rolling luggage queuing at illuminated automated biometric airport gates beneath a dark terminal ceiling." data-i18n-alt="home_work_c3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/work-03-airport.mp4?v=1.10.0" muted loop playsinline preload="none" poster="assets/img/work/work-03-airport-800.webp?v=1.10.0" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -492,7 +495,7 @@
       <ol class="masonry-stagger masonry-stagger--services" role="list">
         <li class="work-masonry-card work-masonry-card--service">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-01-fde-800.webp?v=1.9.0" data-srcset="assets/img/services/srv-01-fde-480.webp?v=1.9.0 480w, assets/img/services/srv-01-fde-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1072" alt="Dual-monitor oak studio workstation with UI wireframe flows and code repository views beside an open notebook in a modern wood-slat office." data-i18n-alt="svc_s1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/services/srv-01-fde-800.webp?v=1.10.0" data-srcset="assets/img/services/srv-01-fde-480.webp?v=1.10.0 480w, assets/img/services/srv-01-fde-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1072" alt="Dual-monitor oak studio workstation with UI wireframe flows and code repository views beside an open notebook in a modern wood-slat office." data-i18n-alt="svc_s1_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -508,7 +511,7 @@
 
         <li class="work-masonry-card work-masonry-card--service">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-02-educator-800.webp?v=1.9.0" data-srcset="assets/img/services/srv-02-educator-480.webp?v=1.9.0 480w, assets/img/services/srv-02-educator-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="University computer lab classroom with rows of desktop monitors displaying UI wireframes and a projected flow diagram at the front." data-i18n-alt="svc_s2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/services/srv-02-educator-800.webp?v=1.10.0" data-srcset="assets/img/services/srv-02-educator-480.webp?v=1.10.0 480w, assets/img/services/srv-02-educator-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="University computer lab classroom with rows of desktop monitors displaying UI wireframes and a projected flow diagram at the front." data-i18n-alt="svc_s2_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -524,8 +527,8 @@
 
         <li class="work-masonry-card work-masonry-card--service work-masonry-card--video">
           <div class="work-masonry-card__media" aria-hidden="true">
-            <img data-src="assets/img/services/srv-03-webarch-800.webp?v=1.9.0" data-srcset="assets/img/services/srv-03-webarch-480.webp?v=1.9.0 480w, assets/img/services/srv-03-webarch-800.webp?v=1.9.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Isometric dark laptop with floating syntax and UI wireframe panels above an illuminated grid alongside two smartphones displaying dark-mode dashboards." data-i18n-alt="svc_s3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
-            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/srv-03-webarch.mp4?v=1.9.0" muted loop playsinline preload="none" poster="assets/img/services/srv-03-webarch-800.webp?v=1.9.0" aria-hidden="true"></video>
+            <img data-src="assets/img/services/srv-03-webarch-800.webp?v=1.10.0" data-srcset="assets/img/services/srv-03-webarch-480.webp?v=1.10.0 480w, assets/img/services/srv-03-webarch-800.webp?v=1.10.0 800w" sizes="(min-width:1024px) 360px, (min-width:768px) 44vw, 84vw" width="800" height="1067" alt="Isometric dark laptop with floating syntax and UI wireframe panels above an illuminated grid alongside two smartphones displaying dark-mode dashboards." data-i18n-alt="svc_s3_img_alt" class="work-masonry-card__img" loading="lazy" decoding="async">
+            <video class="work-masonry-card__video" data-card-video data-video-src="assets/media/srv-03-webarch.mp4?v=1.10.0" muted loop playsinline preload="none" poster="assets/img/services/srv-03-webarch-800.webp?v=1.10.0" aria-hidden="true"></video>
           </div>
           <div class="work-masonry-card__scrim" aria-hidden="true"></div>
           <div class="work-masonry-card__top">
@@ -583,8 +586,8 @@
 
         <li class="secondary-card secondary-card--video">
           <div class="secondary-card__media">
-            <img data-src="assets/img/secondary/sec-history-800.webp?v=1.9.0" width="800" height="600" alt="Figure holding a briefcase facing an illuminated circular portal mechanism." data-i18n-alt="sec_r2_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
-            <video class="secondary-card__video" data-card-video data-video-src="assets/media/sec-history.mp4?v=1.9.0" muted loop playsinline preload="none" poster="assets/img/secondary/sec-history-800.webp?v=1.9.0" aria-hidden="true"></video>
+            <img data-src="assets/img/secondary/sec-history-800.webp?v=1.10.0" width="800" height="600" alt="Figure holding a briefcase facing an illuminated circular portal mechanism." data-i18n-alt="sec_r2_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <video class="secondary-card__video" data-card-video data-video-src="assets/media/sec-history.mp4?v=1.10.0" muted loop playsinline preload="none" poster="assets/img/secondary/sec-history-800.webp?v=1.10.0" aria-hidden="true"></video>
             <button class="card-pause-btn secondary-card__pause-btn" type="button" data-card-video-toggle data-i18n-pause="sec_r2_video_pause" data-i18n-play="sec_r2_video_play" aria-pressed="false" aria-label="Pause History preview video" data-i18n-aria="sec_r2_video_pause">
               <svg class="card-pause-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
               <svg class="card-pause-btn__play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
@@ -601,7 +604,7 @@
 
         <li class="secondary-card">
           <div class="secondary-card__media">
-            <img data-src="assets/img/secondary/sec-designsystem-800.webp?v=1.9.0" width="800" height="500" alt="Black, white, and vivid violet color plaques beside a refracting optical prism on dark slate stone." data-i18n-alt="sec_r3_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
+            <img data-src="assets/img/secondary/sec-designsystem-800.webp?v=1.10.0" width="800" height="500" alt="Black, white, and vivid violet color plaques beside a refracting optical prism on dark slate stone." data-i18n-alt="sec_r3_img_alt" class="secondary-card__img" loading="lazy" decoding="async">
           </div>
           <div class="secondary-card__body">
             <span class="secondary-card__meta" data-i18n="sec_r3_cat">DESIGN SYSTEM</span>
@@ -764,7 +767,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.9.0</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.10.0</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -830,8 +833,7 @@
 </div>
 
 
-  <script>/* i18n early (PR #35): a repeat visit renders the reader's language from the first layout, so a reload or back/forward restores the scroll position into the layout the reader left. The engines cache each page's merged dictionary; this applies it before any layout and the async load then confirms it. English is the markup itself. */(function(){try{var L=localStorage.getItem('jds-lang')||'ES';if(L==='EN')return;var d=JSON.parse(localStorage.getItem('jds-i18n:'+location.pathname+':'+L)||'null');if(!d)return;var h=document.documentElement,q=function(a,f){var n=document.querySelectorAll('['+a+']');for(var i=0;i<n.length;i++){var k=n[i].getAttribute(a);if(d[k]!==undefined)f(n[i],d[k]);}};h.setAttribute('lang',L==='ES'?'es':'en');h.setAttribute('data-lang',L);q('data-i18n',function(e,v){if(!e.children.length)e.textContent=v;});q('data-i18n-html',function(e,v){e.innerHTML=v;});q('data-i18n-aria',function(e,v){e.setAttribute('aria-label',v);});q('data-i18n-placeholder',function(e,v){e.placeholder=v;});q('data-i18n-alt',function(e,v){e.setAttribute('alt',v);});}catch(e){}})();</script>
-  <script type="module" src="assets/js/main.js?v=1.9.0"></script>
+  <script type="module" src="assets/js/main.js?v=1.10.0"></script>
 </body>
 </html>
 

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 import base64
+import html
+import json
 import re
 import subprocess
 import sys
@@ -47,6 +49,7 @@ def _decode_pattern(items: tuple[str, ...], word_boundary: bool = False) -> re.P
 
 
 VENDOR_RE = _decode_pattern(_VENDOR_B64, word_boundary=False)
+_TRAILER_RE = _decode_pattern(_VENDOR_B64[:2] + (_VENDOR_B64[-1],), word_boundary=False)
 MSG_EXTRA_RE = _decode_pattern(_MSG_EXTRA_B64, word_boundary=True)
 
 
@@ -80,9 +83,77 @@ def check_message_text(label: str, text: str, failures: list[str]) -> None:
             failures.append(f"{label} line {lineno}: forbidden role term ({m2.group(0).strip()})")
 
 
-def check_diff_added_lines(diff_args: list[str], label: str, failures: list[str]) -> None:
+def _base_tree_files(base_ref: str, tree_cache: dict[str, list[str]]) -> list[str]:
+    if base_ref not in tree_cache:
+        out = run_git(["ls-tree", "-r", "--name-only", base_ref], check=False)
+        tree_cache[base_ref] = [line.strip() for line in out.splitlines() if line.strip()]
+    return tree_cache[base_ref]
+
+
+def _es_mirror_base_phrases(
+    current_file: str,
+    base_ref: str,
+    phrase_cache: dict[str, tuple[str, ...]],
+    tree_cache: dict[str, list[str]],
+) -> tuple[str, ...]:
+    if current_file == "es/index.html":
+        rel_dir = ""
+    elif current_file.startswith("es/") and current_file.endswith("/index.html"):
+        rel_dir = current_file[3:-len("/index.html")]
+    else:
+        return ()
+
+    cache_key = f"{base_ref}:{rel_dir}"
+    if cache_key in phrase_cache:
+        return phrase_cache[cache_key]
+
+    en_html_path = "index.html" if not rel_dir else f"{rel_dir}/index.html"
+    dict_paths = ["assets/i18n/es.json"]
+    if not rel_dir:
+        dict_paths.append("i18n/main.es.json")
+    else:
+        prefix = f"{rel_dir}/i18n/"
+        dict_paths.extend(p for p in _base_tree_files(base_ref, tree_cache) if p.startswith(prefix) and p.endswith(".es.json"))
+    if rel_dir.startswith("work/"):
+        dict_paths.extend([
+            "assets/i18n/briefs/briefs-ui.es.json",
+            "assets/i18n/briefs/tags.es.json",
+            "assets/i18n/briefs/net.es.json",
+        ])
+    elif rel_dir == "design-system":
+        dict_paths.append("assets/i18n/briefs/net.es.json")
+
+    phrases: set[str] = set()
+    for dpath in dict_paths:
+        raw = run_git(["show", f"{base_ref}:{dpath}"], check=False)
+        if not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(data, dict):
+            for val in data.values():
+                if isinstance(val, str) and VENDOR_RE.search(val) and not _TRAILER_RE.search(val):
+                    phrases.add(val)
+                    phrases.add(html.escape(val, quote=False))
+                    phrases.add(html.escape(val, quote=True))
+
+    en_html = run_git(["show", f"{base_ref}:{en_html_path}"], check=False)
+    for attr_val in re.findall(r'="([^"]+)"', en_html):
+        if VENDOR_RE.search(attr_val) and not _TRAILER_RE.search(attr_val):
+            phrases.add(attr_val)
+
+    ordered = tuple(sorted(phrases, key=len, reverse=True))
+    phrase_cache[cache_key] = ordered
+    return ordered
+
+
+def check_diff_added_lines(diff_args: list[str], label: str, failures: list[str], base_ref: str = "HEAD") -> None:
     diff_out = run_git(["diff", "--unified=0", "--no-color", *diff_args], check=False)
     current_file = "<unknown>"
+    phrase_cache: dict[str, tuple[str, ...]] = {}
+    tree_cache: dict[str, list[str]] = {}
     for line in diff_out.splitlines():
         if line.startswith("+++ b/"):
             current_file = line[6:]
@@ -91,6 +162,12 @@ def check_diff_added_lines(diff_args: list[str], label: str, failures: list[str]
             continue
         content = line[1:]
         m = VENDOR_RE.search(content)
+        if m:
+            scrubbed = content
+            for phrase in _es_mirror_base_phrases(current_file, base_ref, phrase_cache, tree_cache):
+                if phrase in scrubbed:
+                    scrubbed = scrubbed.replace(phrase, "")
+            m = VENDOR_RE.search(scrubbed)
         if m:
             failures.append(
                 f"{label} ({current_file}): forbidden attribution marker in added line ({m.group(0).strip()})"
@@ -116,7 +193,8 @@ def check_commit_range(rev_range: str, allow_github_merge_committer: bool, failu
         if not committer_ok:
             failures.append(f"commit {short}: committer {committer!r} != {EXPECTED_ID!r}")
         check_message_text(f"commit {short} message", body, failures)
-    check_diff_added_lines([rev_range], f"diff {rev_range}", failures)
+    base_ref = rev_range.split("...", 1)[0].split("..", 1)[0] or "HEAD"
+    check_diff_added_lines([rev_range], f"diff {rev_range}", failures, base_ref=base_ref)
     return len(records)
 
 

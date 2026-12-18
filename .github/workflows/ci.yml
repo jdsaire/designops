@@ -48,6 +48,7 @@ jobs:
           python3 tools/orphans.py
           python3 tools/order.py --strict
           python3 tools/imagery.py
+          python3 tools/locale_es.py --check
 
       - name: Detect runtime or tooling changes
         id: scope
