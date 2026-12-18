@@ -203,19 +203,32 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 node["mainEntity"]["@id"] = f"{page_url}#faq"
         elif ntype == "FAQPage":
             node["@id"] = f"{page_url}#faq"
-            pfx = "fde" if pid == "svc-fde" else "edu"
             faq_entities = []
-            for idx in range(1, 6):
-                q_key = f"{pfx}_faq_q{idx}"
-                a_key = f"{pfx}_faq_a{idx}"
-                faq_entities.append({
-                    "@type": "Question",
-                    "name": strip_tags_plain(lang_dict[q_key]),
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": strip_tags_plain(lang_dict[a_key]),
-                    },
-                })
+            if pid in ("svc-fde", "svc-edu"):
+                pfx = "fde" if pid == "svc-fde" else "edu"
+                for idx in range(1, 6):
+                    q_key = f"{pfx}_faq_q{idx}"
+                    a_key = f"{pfx}_faq_a{idx}"
+                    faq_entities.append({
+                        "@type": "Question",
+                        "name": strip_tags_plain(lang_dict[q_key]),
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": strip_tags_plain(lang_dict[a_key]),
+                        },
+                    })
+            else:
+                idx = 1
+                while f"act6_faq_q{idx}" in lang_dict and f"act6_faq_a{idx}" in lang_dict:
+                    faq_entities.append({
+                        "@type": "Question",
+                        "name": strip_tags_plain(lang_dict[f"act6_faq_q{idx}"]),
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": strip_tags_plain(lang_dict[f"act6_faq_a{idx}"]),
+                        },
+                    })
+                    idx += 1
             node["mainEntity"] = faq_entities
 
     dumped = json.dumps(data, ensure_ascii=False, indent=2)
