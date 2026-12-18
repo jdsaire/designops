@@ -50,6 +50,7 @@ jobs:
           python3 tools/imagery.py
           python3 tools/locales.py --check
           python3 tools/release.py --check
+          python3 tools/readme.py --check
 
       - name: Detect runtime or tooling changes
         id: scope
