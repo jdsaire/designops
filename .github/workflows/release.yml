@@ -1,0 +1,62 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      since_tag:
+        description: 'Optional prior tag to summarize from (auto-detected when blank)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify footer and release parity
+        run: |
+          python3 tools/release.py --check
+          python3 tools/locale_es.py --check
+
+      - name: Publish GitHub Release when version tag is new
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SINCE_INPUT: ${{ inputs.since_tag }}
+        run: |
+          VERSION="$(python3 tools/release.py --version)"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "GitHub Release $VERSION already exists; skipping."
+            exit 0
+          fi
+
+          if [ -n "$SINCE_INPUT" ]; then
+            python3 tools/release.py --notes --since "$SINCE_INPUT" --out /tmp/release-notes.md
+          else
+            python3 tools/release.py --notes --out /tmp/release-notes.md
+          fi
+
+          TITLE="$(python3 tools/release.py --title)"
+          gh release create "$VERSION" \
+            --target "${{ github.sha }}" \
+            --title "$TITLE" \
+            --notes-file /tmp/release-notes.md \
+            --latest
