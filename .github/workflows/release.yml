@@ -35,7 +35,7 @@ jobs:
       - name: Verify footer and release parity
         run: |
           python3 tools/release.py --check
-          python3 tools/locale_es.py --check
+          python3 tools/locales.py --check
 
       - name: Publish GitHub Release when version tag is new
         env:

@@ -3,146 +3,146 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jdsaire.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/"/>
+    <loc>https://jdsaire.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/history/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/history/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/history/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/history/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/history/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/history/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/history/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/history/"/>
+    <loc>https://jdsaire.com/en/history/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/history/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/history/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/resume/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/resume/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/resume/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/resume/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/resume/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/resume/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/resume/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/resume/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/resume/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/resume/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/resume/"/>
+    <loc>https://jdsaire.com/en/resume/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/resume/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/resume/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/resume/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/work/accreditapass/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/accreditapass/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/accreditapass/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/accreditapass/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/accreditapass/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/accreditapass/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/accreditapass/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/work/accreditapass/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/accreditapass/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/accreditapass/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/accreditapass/"/>
+    <loc>https://jdsaire.com/en/work/accreditapass/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/accreditapass/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/accreditapass/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/accreditapass/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/work/trust-verify-brief/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/trust-verify-brief/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/trust-verify-brief/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/trust-verify-brief/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/trust-verify-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/trust-verify-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/trust-verify-brief/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/work/trust-verify-brief/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/trust-verify-brief/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/trust-verify-brief/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/trust-verify-brief/"/>
+    <loc>https://jdsaire.com/en/work/trust-verify-brief/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/trust-verify-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/trust-verify-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/trust-verify-brief/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/work/airport/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/airport/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/airport/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/airport/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/airport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/airport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/airport/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/work/airport/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/airport/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/airport/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/airport/"/>
+    <loc>https://jdsaire.com/en/work/airport/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/airport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/airport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/airport/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/work/portfolio-evolution/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/portfolio-evolution/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/portfolio-evolution/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/portfolio-evolution/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/portfolio-evolution/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/portfolio-evolution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/portfolio-evolution/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/work/portfolio-evolution/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/work/portfolio-evolution/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/portfolio-evolution/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/portfolio-evolution/"/>
+    <loc>https://jdsaire.com/en/work/portfolio-evolution/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/work/portfolio-evolution/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/portfolio-evolution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/portfolio-evolution/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/contact/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/contact/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/contact/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/contact/"/>
+    <loc>https://jdsaire.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/contact/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/feedback/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/feedback/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/feedback/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/feedback/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/feedback/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/feedback/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/feedback/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/feedback/"/>
+    <loc>https://jdsaire.com/en/feedback/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/feedback/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/design-system/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/design-system/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/design-system/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/design-system/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/design-system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/design-system/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/design-system/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/design-system/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/design-system/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/design-system/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/design-system/"/>
+    <loc>https://jdsaire.com/en/design-system/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/design-system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/design-system/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/design-system/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/services/forward-deployed-engineer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/services/forward-deployed-engineer/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/services/forward-deployed-engineer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/services/forward-deployed-engineer/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/services/forward-deployed-engineer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/services/forward-deployed-engineer/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
+    <loc>https://jdsaire.com/en/services/forward-deployed-engineer/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/services/forward-deployed-engineer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/services/forward-deployed-engineer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/services/forward-deployed-engineer/"/>
   </url>
   <url>
     <loc>https://jdsaire.com/services/ai-educator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/services/ai-educator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/services/ai-educator/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/services/ai-educator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/services/ai-educator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/services/ai-educator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/services/ai-educator/"/>
   </url>
   <url>
-    <loc>https://jdsaire.com/es/services/ai-educator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/services/ai-educator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/es/services/ai-educator/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/services/ai-educator/"/>
+    <loc>https://jdsaire.com/en/services/ai-educator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jdsaire.com/services/ai-educator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jdsaire.com/en/services/ai-educator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/services/ai-educator/"/>
   </url>
 </urlset>

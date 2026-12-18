@@ -13,11 +13,11 @@ import json, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 MAN = 'assets/img/imagery-manifest.json'
-EN_PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
-            'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
-            'work/portfolio-evolution/index.html', 'design-system/index.html',
-            'services/forward-deployed-engineer/index.html', 'services/ai-educator/index.html']
-PAGES = EN_PAGES + [f'es/{p}' for p in EN_PAGES]
+ROOT_PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index.html', 'feedback/index.html',
+              'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
+              'work/portfolio-evolution/index.html', 'design-system/index.html',
+              'services/forward-deployed-engineer/index.html', 'services/ai-educator/index.html']
+PAGES = ROOT_PAGES + [f'en/{p}' for p in ROOT_PAGES]
 BRIEFS = ['work/accreditapass', 'work/trust-verify-brief', 'work/airport', 'work/portfolio-evolution']
 MAX_BRIEF_RASTER_KB = 120
 MAX_BRIEF_SVG_KB = 12
@@ -151,7 +151,7 @@ for b in BRIEFS:
                     if not am or not am.group(1).strip():
                         fail.append(f'brief img missing alt: {p}')
 
-    for page_dir, page_html_path in ((b, html_path), (f'es/{b}', f'es/{b}/index.html')):
+    for page_dir, page_html_path in ((b, html_path), (f'en/{b}', f'en/{b}/index.html')):
         page_html = open(page_html_path, encoding='utf-8').read()
         refs = set()
         for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"', page_html):

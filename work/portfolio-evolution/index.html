@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="EN" data-nav-context="brief" data-nav-depth="2">
+<html lang="es" data-lang="ES" data-nav-context="brief" data-nav-depth="2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,27 +7,27 @@
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-D9DkEEOzcny7ig0DAwzU5CBE8A49dmdpS8U2+rd5YZ4=' 'sha256-gLoGs4K6VASXAzT2dy4/u59HrQWFZmz5grL+Zcyrcac=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3rF3ja62MJSyF9kcWtlK00c/UljMOWZZwZEBfMjq9S4='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
-<title data-i18n="page_title">Spec-Driven Bilingual Design System · Juan Diego Saire</title>
-<meta name="description" data-i18n-content="page_description" content="Portfolio Evolution case study: how I architected and govern jdsaire.com end to end in native HTML, CSS, and JS with bilingual parity and Chromium CI.">
+<title data-i18n="page_title">Design System bilingüe en código · Juan Diego Saire</title>
+<meta name="description" data-i18n-content="page_description" content="Caso Portfolio Evolution: cómo diseñé y gobierno jdsaire.com de inicio a fin en HTML, CSS y JS nativos con paridad bilingüe y pruebas en Chromium.">
 <link rel="canonical" href="https://jdsaire.com/work/portfolio-evolution/">
-<link rel="alternate" hreflang="en" href="https://jdsaire.com/work/portfolio-evolution/">
-<link rel="alternate" hreflang="es" href="https://jdsaire.com/es/work/portfolio-evolution/">
-<link rel="alternate" hreflang="x-default" href="https://jdsaire.com/work/portfolio-evolution/">
+<link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/portfolio-evolution/">
+<link rel="alternate" hreflang="es" href="https://jdsaire.com/work/portfolio-evolution/">
+<link rel="alternate" hreflang="x-default" href="https://jdsaire.com/en/work/portfolio-evolution/">
 <meta property="og:url" content="https://jdsaire.com/work/portfolio-evolution/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JD·SAIRE AI Lab">
-<meta property="og:title" data-i18n-content="page_title" content="Spec-Driven Bilingual Design System · Juan Diego Saire">
-<meta property="og:description" data-i18n-content="og_description" content="How I stopped handing off strategy and built jdsaire.com end to end: a native bilingual design system governed by automated CI checks.">
+<meta property="og:title" data-i18n-content="page_title" content="Design System bilingüe en código · Juan Diego Saire">
+<meta property="og:description" data-i18n-content="og_description" content="Cómo pasé de entregar estrategia a construir jdsaire.com de inicio a fin: un sistema de diseño bilingüe gobernado con controles automáticos.">
 <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-07-portfolio-evolution.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JD·SAIRE AI Lab · Work Brief 04: Web Architecture, this web, my web. AI Product &amp; Experience Engineer.">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" data-i18n-content="page_title" content="Spec-Driven Bilingual Design System · Juan Diego Saire">
-<meta name="twitter:description" data-i18n-content="og_description" content="How I stopped handing off strategy and built jdsaire.com end to end: a native bilingual design system governed by automated CI checks.">
+<meta name="twitter:title" data-i18n-content="page_title" content="Design System bilingüe en código · Juan Diego Saire">
+<meta name="twitter:description" data-i18n-content="og_description" content="Cómo pasé de entregar estrategia a construir jdsaire.com de inicio a fin: un sistema de diseño bilingüe gobernado con controles automáticos.">
 <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-07-portfolio-evolution.png?v=2">
 <meta name="twitter:image:alt" content="JD·SAIRE AI Lab · Work Brief 04: Web Architecture, this web, my web. AI Product &amp; Experience Engineer.">
 <script type="application/ld+json">
@@ -66,19 +66,19 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Home",
+          "name": "Inicio",
           "item": "https://jdsaire.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Work",
+          "name": "Casos",
           "item": "https://jdsaire.com/#work"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Portfolio",
+          "name": "Portafolio",
           "item": "https://jdsaire.com/work/portfolio-evolution/"
         }
       ]
@@ -86,13 +86,13 @@
     {
       "@type": "Article",
       "@id": "https://jdsaire.com/work/portfolio-evolution/#article",
-      "headline": "Spec-Driven Bilingual Design System · Juan Diego Saire",
-      "name": "Portfolio Evolution Case Study",
-      "description": "Portfolio Evolution case study: how I architected and govern jdsaire.com end to end in native HTML, CSS, and JS with bilingual parity and Chromium CI.",
+      "headline": "Design System bilingüe en código · Juan Diego Saire",
+      "name": "Caso Portfolio Evolution",
+      "description": "Caso Portfolio Evolution: cómo diseñé y gobierno jdsaire.com de inicio a fin en HTML, CSS y JS nativos con paridad bilingüe y pruebas en Chromium.",
       "url": "https://jdsaire.com/work/portfolio-evolution/",
       "mainEntityOfPage": "https://jdsaire.com/work/portfolio-evolution/",
       "image": "https://jdsaire.com/assets/img/og/og-07-portfolio-evolution.png?v=2",
-      "inLanguage": "en",
+      "inLanguage": "es",
       "datePublished": "2026-09-11",
       "dateModified": "2026-12-17",
       "author": {
@@ -149,22 +149,22 @@
   <link rel="modulepreload" href="../../assets/js/core/theme.js">
   <link rel="modulepreload" href="../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-index.js">
-<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.10.0">
-  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.10.0">
-  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.10.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.10.0">
+<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.10.1">
+  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.10.1">
+  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.10.1">
+<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.10.1">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -531,8 +531,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <svg class="nav__defs" aria-hidden="true" focusable="false"><defs><linearGradient id="jds-pl" x1="8" y1="6" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="jds-pr" x1="32" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs></svg>
     <nav class="nav__inner" role="navigation" aria-label="Primary">
 
-      <button class="nav__hamburger" id="hamburger" type="button"
-              aria-label="Open menu" data-i18n-aria="nav_menu_open" aria-expanded="false" aria-controls="navOverlay">
+      <button class="nav__hamburger" id="hamburger" type="button" aria-label="Abrir menú" data-i18n-aria="nav_menu_open" aria-expanded="false" aria-controls="navOverlay">
         <span></span><span></span><span></span>
       </button>
 
@@ -548,36 +547,36 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <div class="nav__dropdown">
           <button class="nav__link nav__work-trigger" id="workTrigger" type="button"
                   aria-expanded="false" aria-controls="workMenu">
-            <span data-i18n="nav_briefs">Work</span>
+            <span data-i18n="nav_briefs">Casos</span>
             <span class="nav__work-caret" aria-hidden="true"></span>
           </button>
-          <div class="nav__menu nav__menu--briefs" id="workMenu" role="menu" aria-label="Work" data-i18n-aria="nav_briefs" hidden>
-            <a class="nav__card" role="menuitem" href="../../work/accreditapass/" data-nav-work="accreditapass/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span class="nav__card-name">AccreditaPass</span><span class="nav__card-tag" data-i18n="nav_tag_1">Sports</span></a>
-            <a class="nav__card" role="menuitem" href="../../work/trust-verify-brief/" data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span class="nav__card-name">Trust &amp; Verify</span><span class="nav__card-tag" data-i18n="nav_tag_2">Banking</span></a>
-            <a class="nav__card" role="menuitem" href="../../work/airport/" data-nav-work="airport/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span class="nav__card-name">TUUA Transfer</span><span class="nav__card-tag" data-i18n="nav_tag_3">Airport</span></a>
-            <a class="nav__card" role="menuitem" href="../../work/portfolio-evolution/" data-nav-work="portfolio-evolution/" aria-current="page"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span class="nav__card-name">Portfolio</span><span class="nav__card-tag" data-i18n="nav_tag_4">Web Architecture</span></a>
+          <div class="nav__menu nav__menu--briefs" id="workMenu" role="menu" aria-label="Casos" data-i18n-aria="nav_briefs" hidden>
+            <a class="nav__card" role="menuitem" href="../../work/accreditapass/" data-nav-work="accreditapass/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span class="nav__card-name">AccreditaPass</span><span class="nav__card-tag" data-i18n="nav_tag_1">Deportes</span></a>
+            <a class="nav__card" role="menuitem" href="../../work/trust-verify-brief/" data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span class="nav__card-name">Trust &amp; Verify</span><span class="nav__card-tag" data-i18n="nav_tag_2">Banca</span></a>
+            <a class="nav__card" role="menuitem" href="../../work/airport/" data-nav-work="airport/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span class="nav__card-name">TUUA Transfer</span><span class="nav__card-tag" data-i18n="nav_tag_3">Aeropuerto</span></a>
+            <a class="nav__card" role="menuitem" href="../../work/portfolio-evolution/" data-nav-work="portfolio-evolution/" aria-current="page"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span class="nav__card-name">Portfolio</span><span class="nav__card-tag" data-i18n="nav_tag_4">Arquitectura web</span></a>
           </div>
         </div>
         <div class="nav__dropdown">
           <button class="nav__link nav__services-trigger" id="servicesTrigger" type="button"
                   aria-expanded="false" aria-controls="servicesMenu">
-            <span data-i18n="nav_services">Services</span>
+            <span data-i18n="nav_services">Servicios</span>
             <span class="nav__services-caret" aria-hidden="true"></span>
           </button>
-          <div class="nav__menu nav__menu--services" id="servicesMenu" role="menu" aria-label="Services" data-i18n-aria="nav_services" hidden>
-            <a class="nav__card" role="menuitem" href="../../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-fde__cube"><polygon class="p-rim" points="32,7 52,18 32,29 12,18"/><polygon points="12,18 32,29 32,53 12,42" fill="url(#jds-pl)"/><polygon points="32,29 52,18 52,42 32,53" fill="url(#jds-pr)"/><polygon points="12,18 32,29 32,40 12,29" fill="#FFFFFF" fill-opacity="0.18"/></g><polygon class="p-part" points="22,34 29,38 22,42" fill="#FFFFFF"/><rect class="p-part" x="34" y="38" width="11" height="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path class="p-part ico-fde__spark" d="M32 12 Q32.6 17.2 38 18 Q32.6 18.8 32 24 Q31.4 18.8 26 18 Q31.4 17.2 32 12 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_1_name">Companies</span><span class="nav__card-tag" data-i18n="nav_svc_1_tag">FDE</span></a>
-            <a class="nav__card" role="menuitem" href="../../services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_2_name">Universities</span><span class="nav__card-tag" data-i18n="nav_svc_2_tag">Education</span></a>
+          <div class="nav__menu nav__menu--services" id="servicesMenu" role="menu" aria-label="Servicios" data-i18n-aria="nav_services" hidden>
+            <a class="nav__card" role="menuitem" href="../../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-fde__cube"><polygon class="p-rim" points="32,7 52,18 32,29 12,18"/><polygon points="12,18 32,29 32,53 12,42" fill="url(#jds-pl)"/><polygon points="32,29 52,18 52,42 32,53" fill="url(#jds-pr)"/><polygon points="12,18 32,29 32,40 12,29" fill="#FFFFFF" fill-opacity="0.18"/></g><polygon class="p-part" points="22,34 29,38 22,42" fill="#FFFFFF"/><rect class="p-part" x="34" y="38" width="11" height="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path class="p-part ico-fde__spark" d="M32 12 Q32.6 17.2 38 18 Q32.6 18.8 32 24 Q31.4 18.8 26 18 Q31.4 17.2 32 12 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_1_name">Empresas</span><span class="nav__card-tag" data-i18n="nav_svc_1_tag">FDE</span></a>
+            <a class="nav__card" role="menuitem" href="../../services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_svc_2_name">Universidades</span><span class="nav__card-tag" data-i18n="nav_svc_2_tag">Docencia</span></a>
           </div>
         </div>
         <div class="nav__dropdown">
           <button class="nav__link nav__about-trigger" id="aboutTrigger" type="button"
                   aria-expanded="false" aria-controls="aboutMenu">
-            <span data-i18n="nav_about">Profile</span>
+            <span data-i18n="nav_about">Perfil</span>
             <span class="nav__about-caret" aria-hidden="true"></span>
           </button>
-          <div class="nav__menu nav__menu--about" id="aboutMenu" role="menu" aria-label="Profile" data-i18n-aria="nav_about" hidden>
-            <a class="nav__card" role="menuitem" href="../../resume/" data-nav-page="resume/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span class="nav__card-name" data-i18n="nav_resume">Résumé</span><span class="nav__card-tag" data-i18n="nav_about_res_tag">Credentials</span></a>
-            <a class="nav__card" role="menuitem" href="../../history/" data-nav-page="history/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_evolution">History</span><span class="nav__card-tag" data-i18n="nav_about_hist_tag">2016–2026</span></a>
+          <div class="nav__menu nav__menu--about" id="aboutMenu" role="menu" aria-label="Perfil" data-i18n-aria="nav_about" hidden>
+            <a class="nav__card" role="menuitem" href="../../resume/" data-nav-page="resume/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span class="nav__card-name" data-i18n="nav_resume">CV</span><span class="nav__card-tag" data-i18n="nav_about_res_tag">Credenciales</span></a>
+            <a class="nav__card" role="menuitem" href="../../history/" data-nav-page="history/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span class="nav__card-name" data-i18n="nav_evolution">Historia</span><span class="nav__card-tag" data-i18n="nav_about_hist_tag">2016–2026</span></a>
             <a class="nav__card" role="menuitem" href="../../design-system/" data-nav-page="design-system/"><svg class="nav__ov-icon nav__card-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 C16 7 6 18.8 6 33 C6 47.2 16.5 57 32 57 Z" fill="url(#jds-pl)"/><path d="M32 7 C48.5 7 58 17.2 58 29.8 C58 36.8 53.2 40.5 47.2 40.5 L43.2 40.5 C39.4 40.5 37.8 43 37.8 46.2 C37.8 48.2 38.8 49.8 39.8 51.2 C41 52.8 40.8 55 38.8 56.2 C37 57 34.6 57 32 57 Z" fill="url(#jds-pr)"/><path d="M32 7 C16 7 6 18.8 6 33 L32 28 Z" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-rim-stroke" d="M15.5 14 C20.5 10 26.2 8.4 32 8.4 C38 8.4 43.8 10.2 48.5 14" fill="none" stroke-width="3" stroke-linecap="square"/><circle class="p-part ico-pal__d1" cx="16.8" cy="35" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d2" cx="21.8" cy="21.5" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d3" cx="35.5" cy="18" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d4" cx="47.2" cy="26.5" r="4.5" fill="#FFFFFF"/><path d="M25.5 43.5 Q26.1 47.5 30 48 Q26.1 48.5 25.5 52.5 Q24.9 48.5 21 48 Q24.9 47.5 25.5 43.5 Z" fill="#FFFFFF" fill-opacity="0.92"/></svg><span class="nav__card-name" data-i18n="nav_design_system">Design System</span><span class="nav__card-tag" data-i18n="nav_about_ds_tag">Tokens</span></a>
           </div>
         </div>
@@ -586,20 +585,20 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <!-- RIGHT utility -->
       <div class="nav__utility">
         <div class="nav__util">
-          <button class="nav__util-btn" id="themeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="themeMenu" aria-label="Theme" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="themeMenu" role="group" aria-label="Theme" data-i18n-aria="theme_group_name" hidden>
-            <button class="nav__theme-opt nav__util-row" id="themeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Dark theme" data-i18n-aria="theme_dark_name" title="Dark" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Dark</span></button>
-            <button class="nav__theme-opt nav__util-row" id="themeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Light theme" data-i18n-aria="theme_light_name" title="Light" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Light</span></button>
+          <button class="nav__util-btn" id="themeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="themeMenu" aria-label="Tema" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="themeMenu" role="group" aria-label="Tema" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="themeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Tema oscuro" data-i18n-aria="theme_dark_name" title="Oscuro" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Oscuro</span></button>
+            <button class="nav__theme-opt nav__util-row" id="themeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Tema claro" data-i18n-aria="theme_light_name" title="Claro" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Claro</span></button>
           </div>
         </div>
         <div class="nav__util">
-          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">EN</span><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="langPanel" role="group" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
-            <a class="nav__lang-option nav__util-row" href="../../es/work/portfolio-evolution/" hreflang="es" lang="es" data-lang="ES">ES</a>
-            <a class="nav__lang-option nav__util-row nav__lang-option--active" href="./" hreflang="en" lang="en" aria-current="page" data-lang="EN">EN</a>
+          <button class="nav__util-btn" id="langTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="langPanel" aria-label="Idioma" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="langLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="langPanel" role="group" aria-label="Idioma" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__lang-option nav__util-row nav__lang-option--active" href="./" hreflang="es" lang="es" data-lang="ES" aria-current="page">ES</a>
+            <a class="nav__lang-option nav__util-row" href="../../en/work/portfolio-evolution/" hreflang="en" lang="en" data-lang="EN">EN</a>
           </div>
         </div>
-        <a class="nav__contact" href="../../contact/" data-nav-page="contact/"><span data-i18n="nav_cta">Contact</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
+        <a class="nav__contact" href="../../contact/" data-nav-page="contact/"><span data-i18n="nav_cta">Contacto</span><span class="nav__contact-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a>
       </div>
 
     </nav>
@@ -613,7 +612,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="om-l" x1="12" y1="8" x2="36" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DF7FFF"/><stop offset="50%" stop-color="#A100FF"/><stop offset="100%" stop-color="#6F00BF"/></linearGradient><linearGradient id="om-r" x1="32" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B00E8"/><stop offset="100%" stop-color="#42007A"/></linearGradient></defs><path class="mark__spark mark__spark--1" d="M28 4 Q28.8 9.2 34 10 Q28.8 10.8 28 16 Q27.2 10.8 22 10 Q27.2 9.2 28 4 Z"/><path class="mark__spark mark__spark--2" d="M36 2 Q36.9 7.8 43 8.8 Q36.9 9.8 36 15.6 Q35.1 9.8 29 8.8 Q35.1 7.8 36 2 Z"/><path class="mark__spark mark__spark--3" d="M31 6 Q31.6 10 35.6 10.6 Q31.6 11.2 31 15.2 Q30.4 11.2 26.4 10.6 Q30.4 10 31 6 Z"/><rect class="mark__rim" x="20" y="6" width="24" height="6"/><polygon points="24,12 32,12 32,58 8,58 8,51 24,24" fill="url(#om-l)"/><polygon points="32,12 40,12 40,24 56,51 56,58 32,58" fill="url(#om-r)"/><polygon points="24,24 32,12 32,28 14,53" fill="#FFFFFF" fill-opacity="0.18"/><path class="mark__core" d="M32 28 Q33.2 39 44 40.5 Q33.2 42 32 53 Q30.8 42 20 40.5 Q30.8 39 32 28 Z" fill="#FFFFFF"/></svg>
         <span class="nav__wordmark">JD·SAIRE <small data-i18n="chrome_wordmark_sub">AI Lab</small></span>
       </a>
-      <button class="nav__overlay-close" id="overlayClose" aria-label="Close menu" data-i18n-aria="nav_menu_close">&#215;</button>
+      <button class="nav__overlay-close" id="overlayClose" aria-label="Cerrar menú" data-i18n-aria="nav_menu_close">&#215;</button>
     </div>
 
     <nav class="nav__overlay-links" aria-label="Mobile navigation">
@@ -621,55 +620,55 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <div class="nav__overlay-group">
           <button class="nav__overlay-link nav__overlay-work-trigger" id="overlayWorkTrigger" type="button"
                   aria-expanded="false" aria-controls="overlayWorkMenu">
-            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-grid__t1"><polygon points="8,8 29,8 29,29 8,29" fill="url(#jds-pl)"/><polygon points="8,8 29,8 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path d="M18.5 12 Q19.1 17.5 24.5 18.5 Q19.1 19.5 18.5 25 Q17.9 19.5 12.5 18.5 Q17.9 17.5 18.5 12 Z" fill="#FFFFFF"/></g><g class="p-part ico-grid__t2"><polygon points="35,8 56,8 56,29 35,29" fill="url(#jds-pr)"/><rect class="p-rim" x="35" y="8" width="21" height="4"/></g><g class="p-part ico-grid__t3"><polygon points="8,35 29,35 29,56 8,56" fill="url(#jds-pr)"/><polygon points="8,35 29,35 8,56" fill="#FFFFFF" fill-opacity="0.12"/></g><g class="p-part ico-grid__t4"><polygon points="35,35 56,35 56,56 35,56" fill="url(#jds-pl)"/></g></svg><span data-i18n="nav_briefs">Work</span></span>
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-grid__t1"><polygon points="8,8 29,8 29,29 8,29" fill="url(#jds-pl)"/><polygon points="8,8 29,8 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path d="M18.5 12 Q19.1 17.5 24.5 18.5 Q19.1 19.5 18.5 25 Q17.9 19.5 12.5 18.5 Q17.9 17.5 18.5 12 Z" fill="#FFFFFF"/></g><g class="p-part ico-grid__t2"><polygon points="35,8 56,8 56,29 35,29" fill="url(#jds-pr)"/><rect class="p-rim" x="35" y="8" width="21" height="4"/></g><g class="p-part ico-grid__t3"><polygon points="8,35 29,35 29,56 8,56" fill="url(#jds-pr)"/><polygon points="8,35 29,35 8,56" fill="#FFFFFF" fill-opacity="0.12"/></g><g class="p-part ico-grid__t4"><polygon points="35,35 56,35 56,56 35,56" fill="url(#jds-pl)"/></g></svg><span data-i18n="nav_briefs">Casos</span></span>
           </button>
           <div class="nav__overlay-submenu" id="overlayWorkMenu" role="menu" aria-label="Work" hidden>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../work/accreditapass/"      data-nav-work="accreditapass/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span data-i18n="nav_card1_label">ACCREDITAPASS · SPORTS</span></a>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../work/trust-verify-brief/"          data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span data-i18n="nav_card2_label">TRUST &amp; VERIFY · BANKING</span></a>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../work/airport/"             data-nav-work="airport/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span data-i18n="nav_card3_label">TUUA TRANSFER · AIRPORT</span></a>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../work/portfolio-evolution/" data-nav-work="portfolio-evolution/" aria-current="page"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_card4_label">PORTFOLIO · WEB ARCHITECTURE</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../work/accreditapass/"      data-nav-work="accreditapass/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="22" y="6" width="20" height="5"/><rect class="p-rim" x="29" y="11" width="6" height="5"/><polygon points="14,16 32,16 32,58 14,58" fill="url(#jds-pl)"/><polygon points="32,16 50,16 50,58 32,58" fill="url(#jds-pr)"/><polygon points="14,16 32,16 32,31 14,48" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-part ico-badge__core" d="M32 23 Q33 30.8 41 32 Q33 33.2 32 41 Q31 33.2 23 32 Q31 30.8 32 23 Z" fill="#FFFFFF"/><rect x="21" y="47" width="22" height="4" fill="#FFFFFF" fill-opacity="0.92"/><rect class="ico-badge__scan" x="14" y="26" width="36" height="2.5" fill="#FFFFFF" opacity="0"/></svg><span data-i18n="nav_card1_label">ACCREDITAPASS · DEPORTES</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../work/trust-verify-brief/"          data-nav-work="trust-verify-brief/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-shield__spark1" d="M18 4 Q18.7 8.5 23 9.2 Q18.7 9.9 18 14.4 Q17.3 9.9 13 9.2 Q17.3 8.5 18 4 Z"/><path class="p-spark-b ico-shield__spark2" d="M46 4 Q46.7 8.5 51 9.2 Q46.7 9.9 46 14.4 Q45.3 9.9 41 9.2 Q45.3 8.5 46 4 Z"/><polygon class="p-rim" points="32,6 52,14 48,18 32,12 16,18 12,14"/><polygon points="32,11 12,18 12,34 32,58" fill="url(#jds-pl)"/><polygon points="32,11 52,18 52,34 32,58" fill="url(#jds-pr)"/><polygon points="32,11 12,18 12,34 32,29" fill="#FFFFFF" fill-opacity="0.16"/><polygon class="p-part ico-shield__check" points="21,33 25,29 30,34 40,24 44,28 30,42" fill="#FFFFFF"/></svg><span data-i18n="nav_card2_label">TRUST &amp; VERIFY · BANCA</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../work/airport/"             data-nav-work="airport/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-plane__trail1" d="M22 46 Q22.5 49.5 26 50 Q22.5 50.5 22 54 Q21.5 50.5 18 50 Q21.5 49.5 22 46 Z"/><path class="p-spark-b ico-plane__trail2" d="M42 46 Q42.5 49.5 46 50 Q42.5 50.5 42 54 Q41.5 50.5 38 50 Q41.5 49.5 42 46 Z"/><g class="p-part ico-plane__body"><polygon class="p-rim" points="32,5 36,13 28,13"/><polygon points="32,12 28,12 28,25 8,37 8,42 28,36 28,48 21,53 21,57 32,54" fill="url(#jds-pl)"/><polygon points="32,12 36,12 36,25 56,37 56,42 36,36 36,48 43,53 43,57 32,54" fill="url(#jds-pr)"/><polygon points="28,25 8,37 8,40 28,31" fill="#FFFFFF" fill-opacity="0.22"/><path d="M32 19 Q32.9 26 39 27 Q32.9 28 32 35 Q31.1 28 25 27 Q31.1 26 32 19 Z" fill="#FFFFFF"/></g></svg><span data-i18n="nav_card3_label">TUUA TRANSFER · AEROPUERTO</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../work/portfolio-evolution/" data-nav-work="portfolio-evolution/" aria-current="page"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="p-rim" x="6" y="10" width="52" height="8"/><rect x="10" y="12.5" width="3" height="3" fill="#42007A"/><rect x="16" y="12.5" width="3" height="3" fill="#42007A"/><polygon points="6,18 32,18 32,54 6,54" fill="url(#jds-pl)"/><polygon points="32,18 58,18 58,54 32,54" fill="url(#jds-pr)"/><polygon points="6,18 32,18 32,33 6,47" fill="#FFFFFF" fill-opacity="0.15"/><polygon class="p-part ico-code__l" points="23,28 14,36 23,44 26,41 20,36 26,31" fill="#FFFFFF"/><polygon class="p-part ico-code__r" points="41,28 50,36 41,44 38,41 44,36 38,31" fill="#FFFFFF"/><path class="p-part ico-code__spark" d="M32 29 Q32.7 35 38 36 Q32.7 37 32 43 Q31.3 37 26 36 Q31.3 35 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_card4_label">PORTAFOLIO · ARQUITECTURA WEB</span></a>
           </div>
         </div>
         <div class="nav__overlay-group">
           <button class="nav__overlay-link nav__overlay-services-trigger" id="overlayServicesTrigger" type="button"
                   aria-expanded="false" aria-controls="overlayServicesMenu">
-            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon class="p-rim" points="32,6 56,19 32,32 8,19"/><polygon points="8,19 32,32 32,58 8,45" fill="url(#jds-pl)"/><polygon points="32,32 56,19 56,45 32,58" fill="url(#jds-pr)"/><polygon points="8,19 32,32 32,42 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path class="p-part ico-srv__spark" d="M32 13 Q32.7 18.2 38 19 Q32.7 19.8 32 25 Q31.3 19.8 26 19 Q31.3 18.2 32 13 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_services">Services</span></span>
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon class="p-rim" points="32,6 56,19 32,32 8,19"/><polygon points="8,19 32,32 32,58 8,45" fill="url(#jds-pl)"/><polygon points="32,32 56,19 56,45 32,58" fill="url(#jds-pr)"/><polygon points="8,19 32,32 32,42 8,29" fill="#FFFFFF" fill-opacity="0.18"/><path class="p-part ico-srv__spark" d="M32 13 Q32.7 18.2 38 19 Q32.7 19.8 32 25 Q31.3 19.8 26 19 Q31.3 18.2 32 13 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_services">Servicios</span></span>
           </button>
           <div class="nav__overlay-submenu" id="overlayServicesMenu" role="menu" aria-label="Services" hidden>
             <a class="nav__overlay-subitem" role="menuitem" href="../../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-fde__cube"><polygon class="p-rim" points="32,7 52,18 32,29 12,18"/><polygon points="12,18 32,29 32,53 12,42" fill="url(#jds-pl)"/><polygon points="32,29 52,18 52,42 32,53" fill="url(#jds-pr)"/><polygon points="12,18 32,29 32,40 12,29" fill="#FFFFFF" fill-opacity="0.18"/></g><polygon class="p-part" points="22,34 29,38 22,42" fill="#FFFFFF"/><rect class="p-part" x="34" y="38" width="11" height="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path class="p-part ico-fde__spark" d="M32 12 Q32.6 17.2 38 18 Q32.6 18.8 32 24 Q31.4 18.8 26 18 Q31.4 17.2 32 12 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_svc1_label">FORWARD DEPLOYED ENGINEER</span></a>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_svc2_label">AI EDUCATOR</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../services/ai-educator/" data-nav-page="services/ai-educator/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="p-part ico-edu__cap"><polygon class="p-rim" points="32,11 58,24 32,37 6,24"/><polygon points="16,30 32,38 32,52 16,44" fill="url(#jds-pl)"/><polygon points="32,38 48,30 48,44 32,52" fill="url(#jds-pr)"/><polygon points="6,24 32,37 32,31 12,21" fill="#FFFFFF" fill-opacity="0.20"/><rect class="p-rim" x="51" y="26" width="3.5" height="17"/></g><path class="p-part ico-edu__spark" d="M32 17 Q32.7 22.8 38.5 23.5 Q32.7 24.2 32 30 Q31.3 24.2 25.5 23.5 Q31.3 22.8 32 17 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_svc2_label">DOCENTE EN IA</span></a>
           </div>
         </div>
         <div class="nav__overlay-group">
           <button class="nav__overlay-link nav__overlay-about-trigger" id="overlayAboutTrigger" type="button"
                   aria-expanded="false" aria-controls="overlayAboutMenu">
-            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,6 56,32 32,58 32,6" fill="url(#jds-pr)"/><polygon points="32,6 8,32 32,58 32,6" fill="url(#jds-pl)"/><polygon points="32,6 8,32 32,32" fill="#FFFFFF" fill-opacity="0.18"/><polygon class="p-rim" points="32,6 41,15 32,19 23,15"/><path class="p-part ico-about__core" d="M32 21 Q33.2 30.8 43 32 Q33.2 33.2 32 43 Q30.8 33.2 21 32 Q30.8 30.8 32 21 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_about">Profile</span></span>
+            <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,6 56,32 32,58 32,6" fill="url(#jds-pr)"/><polygon points="32,6 8,32 32,58 32,6" fill="url(#jds-pl)"/><polygon points="32,6 8,32 32,32" fill="#FFFFFF" fill-opacity="0.18"/><polygon class="p-rim" points="32,6 41,15 32,19 23,15"/><path class="p-part ico-about__core" d="M32 21 Q33.2 30.8 43 32 Q33.2 33.2 32 43 Q30.8 33.2 21 32 Q30.8 30.8 32 21 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_about">Perfil</span></span>
           </button>
           <div class="nav__overlay-submenu" id="overlayAboutMenu" role="menu" aria-label="Profile" hidden>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../resume/" data-nav-page="resume/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span data-i18n="nav_resume">Résumé</span></a>
-            <a class="nav__overlay-subitem" role="menuitem" href="../../history/" data-nav-page="history/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_evolution">History</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../resume/" data-nav-page="resume/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="12,6 32,6 32,58 12,58" fill="url(#jds-pl)"/><polygon points="32,6 40,6 52,18 52,58 32,58" fill="url(#jds-pr)"/><polygon class="p-rim" points="40,6 52,18 40,18"/><polygon points="12,6 32,6 32,26 12,44" fill="#FFFFFF" fill-opacity="0.16"/><path d="M23 15 Q23.6 20 28.5 20.5 Q23.6 21 23 26 Q22.4 21 17.5 20.5 Q22.4 20 23 15 Z" fill="#FFFFFF"/><rect class="p-part ico-doc__l1" x="19" y="32" width="26" height="4" fill="#FFFFFF"/><rect class="p-part ico-doc__l2" x="19" y="40" width="22" height="4" fill="#FFFFFF" fill-opacity="0.88"/><rect class="p-part ico-doc__l3" x="19" y="48" width="16" height="4" fill="#FFFFFF" fill-opacity="0.72"/></svg><span data-i18n="nav_resume">CV</span></a>
+            <a class="nav__overlay-subitem" role="menuitem" href="../../history/" data-nav-page="history/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ico-clk__arc"><path class="p-rim-stroke" d="M13 22 A24 24 0 1 1 11 40" fill="none" stroke-width="4.2" stroke-linecap="square"/><polygon class="p-rim" points="7,11 19,21 6,25"/></g><path d="M34 15.5 A18.5 18.5 0 0 0 34 52.5 Z" fill="url(#jds-pl)"/><path d="M34 15.5 A18.5 18.5 0 0 1 34 52.5 Z" fill="url(#jds-pr)"/><path d="M34 15.5 A18.5 18.5 0 0 0 16.5 28 L34 34 Z" fill="#FFFFFF" fill-opacity="0.18"/><line x1="34" y1="34" x2="43.5" y2="39.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square"/><line class="ico-clk__hand" x1="34" y1="34" x2="34" y2="20" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="square"/><path d="M34 29.8 L38.2 34 L34 38.2 L29.8 34 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_evolution">Historia</span></a>
             <a class="nav__overlay-subitem" role="menuitem" href="../../design-system/" data-nav-page="design-system/"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 C16 7 6 18.8 6 33 C6 47.2 16.5 57 32 57 Z" fill="url(#jds-pl)"/><path d="M32 7 C48.5 7 58 17.2 58 29.8 C58 36.8 53.2 40.5 47.2 40.5 L43.2 40.5 C39.4 40.5 37.8 43 37.8 46.2 C37.8 48.2 38.8 49.8 39.8 51.2 C41 52.8 40.8 55 38.8 56.2 C37 57 34.6 57 32 57 Z" fill="url(#jds-pr)"/><path d="M32 7 C16 7 6 18.8 6 33 L32 28 Z" fill="#FFFFFF" fill-opacity="0.16"/><path class="p-rim-stroke" d="M15.5 14 C20.5 10 26.2 8.4 32 8.4 C38 8.4 43.8 10.2 48.5 14" fill="none" stroke-width="3" stroke-linecap="square"/><circle class="p-part ico-pal__d1" cx="16.8" cy="35" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d2" cx="21.8" cy="21.5" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d3" cx="35.5" cy="18" r="4.5" fill="#FFFFFF"/><circle class="p-part ico-pal__d4" cx="47.2" cy="26.5" r="4.5" fill="#FFFFFF"/><path d="M25.5 43.5 Q26.1 47.5 30 48 Q26.1 48.5 25.5 52.5 Q24.9 48.5 21 48 Q24.9 47.5 25.5 43.5 Z" fill="#FFFFFF" fill-opacity="0.92"/></svg><span data-i18n="nav_design_system">Design System</span></a>
           </div>
         </div>
         <a href="../../contact/"      data-nav-page="contact/"      class="nav__overlay-link">
-          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-mail__spark" d="M32 4 Q32.8 8.8 37.5 9.5 Q32.8 10.2 32 15 Q31.2 10.2 26.5 9.5 Q31.2 8.8 32 4 Z"/><polygon points="6,16 32,16 32,52 6,52" fill="url(#jds-pl)"/><polygon points="32,16 58,16 58,52 32,52" fill="url(#jds-pr)"/><polygon class="p-rim" points="6,16 58,16 32,37"/><polyline points="8,18 32,37 56,18" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/><path class="p-part ico-mail__core" d="M32 29 Q33 36 40 37 Q33 38 32 45 Q31 38 24 37 Q31 36 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_cta">Contact</span></span>
+          <span class="nav__ov-row"><svg class="nav__ov-icon prism-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="p-spark-a ico-mail__spark" d="M32 4 Q32.8 8.8 37.5 9.5 Q32.8 10.2 32 15 Q31.2 10.2 26.5 9.5 Q31.2 8.8 32 4 Z"/><polygon points="6,16 32,16 32,52 6,52" fill="url(#jds-pl)"/><polygon points="32,16 58,16 58,52 32,52" fill="url(#jds-pr)"/><polygon class="p-rim" points="6,16 58,16 32,37"/><polyline points="8,18 32,37 56,18" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/><path class="p-part ico-mail__core" d="M32 29 Q33 36 40 37 Q33 38 32 45 Q31 38 24 37 Q31 36 32 29 Z" fill="#FFFFFF"/></svg><span data-i18n="nav_cta">Contacto</span></span>
         </a>
       </div>
       <div class="nav__drawer-foot">
-        <a class="nav__drawer-feedback" href="../../feedback/" data-nav-page="feedback/" data-i18n="nav_send_feedback">Send Feedback</a>
+        <a class="nav__drawer-feedback" href="../../feedback/" data-nav-page="feedback/" data-i18n="nav_send_feedback">Enviar feedback</a>
         <div class="nav__drawer-utils">
         <div class="nav__util nav__util--up">
-          <button class="nav__util-btn" id="overlayThemeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayThemeMenu" aria-label="Theme" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="overlayThemeMenu" role="group" aria-label="Theme" data-i18n-aria="theme_group_name" hidden>
-            <button class="nav__theme-opt nav__util-row" id="overlayThemeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Dark theme" data-i18n-aria="theme_dark_name" title="Dark" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Dark</span></button>
-            <button class="nav__theme-opt nav__util-row" id="overlayThemeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Light theme" data-i18n-aria="theme_light_name" title="Light" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Light</span></button>
+          <button class="nav__util-btn" id="overlayThemeTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayThemeMenu" aria-label="Tema" data-i18n-aria="theme_group_name"><svg class="nav__util-icon nav__util-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 13.6A8.4 8.4 0 1 1 10.4 3.8a6.7 6.7 0 0 0 9.8 9.8z"/><path d="M17.2 4.2 Q17.6 6.7 20 7.1 Q17.6 7.5 17.2 10 Q16.8 7.5 14.4 7.1 Q16.8 6.7 17.2 4.2 Z" fill="currentColor" stroke="none"/></svg><svg class="nav__util-icon nav__util-icon--light" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,7.2 15.4,8.6 16.8,12 15.4,15.4 12,16.8 8.6,15.4 7.2,12 8.6,8.6"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayThemeMenu" role="group" aria-label="Tema" data-i18n-aria="theme_group_name" hidden>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeDark" type="button" data-theme-opt="dark" aria-pressed="true" aria-label="Tema oscuro" data-i18n-aria="theme_dark_name" title="Oscuro" data-i18n-title="theme_dark_title"><span data-i18n="theme_dark_title">Oscuro</span></button>
+            <button class="nav__theme-opt nav__util-row" id="overlayThemeLight" type="button" data-theme-opt="light" aria-pressed="false" aria-label="Tema claro" data-i18n-aria="theme_light_name" title="Claro" data-i18n-title="theme_light_title"><span data-i18n="theme_light_title">Claro</span></button>
           </div>
         </div>
         <div class="nav__util nav__util--up">
-          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Language" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">EN</span><span class="nav__util-tri" aria-hidden="true"></span></button>
-          <div class="nav__util-menu" id="overlayLang" role="group" aria-label="Language" data-i18n-aria="lang_group_name" hidden>
-            <a class="nav__overlay-lang-option nav__util-row" href="../../es/work/portfolio-evolution/" hreflang="es" lang="es" data-lang="ES">ES</a>
-            <a class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" href="./" hreflang="en" lang="en" aria-current="page" data-lang="EN">EN</a>
+          <button class="nav__util-btn" id="overlayLangTrigger" type="button" data-nav-menu aria-expanded="false" aria-controls="overlayLang" aria-label="Idioma" data-i18n-aria="lang_group_name"><span class="nav__util-code" id="overlayLangLabel">ES</span><span class="nav__util-tri" aria-hidden="true"></span></button>
+          <div class="nav__util-menu" id="overlayLang" role="group" aria-label="Idioma" data-i18n-aria="lang_group_name" hidden>
+            <a class="nav__overlay-lang-option nav__util-row nav__overlay-lang-option--active" href="./" hreflang="es" lang="es" data-lang="ES" aria-current="page">ES</a>
+            <a class="nav__overlay-lang-option nav__util-row" href="../../en/work/portfolio-evolution/" hreflang="en" lang="en" data-lang="EN">EN</a>
           </div>
         </div>
         </div>
@@ -684,12 +683,12 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Work brief</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">8</span><span class="rt rt--en rt--m">5</span><span class="rt rt--es rt--d">8</span><span class="rt rt--es rt--m">5</span></span> <span data-i18n="ui_read_min">min read</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">8</span><span class="rt rt--en rt--m">5</span><span class="rt rt--es rt--d">8</span><span class="rt rt--es rt--m">5</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
     </div>
-    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">This web. My web.</h1>
-    <p class="hero__deck" data-i18n="hero_lede">I evolved jdsaire.com across three versions, from 2023 templates to a bilingual design system and web platform built with AI.</p>
+    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">Mi propia web.</h1>
+    <p class="hero__deck" data-i18n="hero_lede">Transformé jdsaire.com en tres versiones, de plantillas en 2023 a una plataforma web y Design System bilingüe con IA.</p>
     <div class="kwrow" role="list" aria-label="Case keywords">
-      <span class="kw" role="listitem" data-i18n="tag_web_development">Web Development</span>
+      <span class="kw" role="listitem" data-i18n="tag_web_development">Desarrollo web</span>
       <span class="kw" role="listitem" data-i18n="tag_front_end">Front-end</span>
       <span class="kw" role="listitem" data-i18n="tag_design_systems">Design Systems</span>
       <span class="kw" role="listitem" data-i18n="tag_branding">Branding</span>
@@ -697,21 +696,21 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     </div>
     <div class="rolestrip" aria-label="Role and scope">
       <span data-i18n-html="hero_role1"><b>Roles</b> — Product owner · UX designer · Front-end developer</span>
-      <span data-i18n-html="hero_role2"><b>Duration</b> — Five months · Apr – Sep 2026</span>
-      <span data-i18n-html="hero_role3"><b>Scope</b> — UX strategy → design system → development → operation</span>
+      <span data-i18n-html="hero_role2"><b>Duración</b> — Cinco meses · abr – sep 2026</span>
+      <span data-i18n-html="hero_role3"><b>Alcance</b> — Estrategia UX → design system → desarrollo → operación</span>
     </div>
     <div class="ctaset">
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
-        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span>
+        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
-    <p class="hero__fn" data-i18n="hero_live_note">You are reading the live site right now.</p>
+    <p class="hero__fn" data-i18n="hero_live_note">Usted está leyendo el sitio en vivo ahora mismo.</p>
     <div class="reveal" data-act="hero">
-      <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">The 10 sec version</button>
+      <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Versión de 10 segundos</button>
       <!-- canonical: this copy supersedes work_card1_body upstream (pending designops Fable-5 pass) -->
       <div class="reveal__body reveal__body--poster" id="rv-hero">
-        <p data-i18n="hero_short">AI now drafts résumés and cover letters, so sounding capable has never been cheaper. A senior professional has to show the work instead, and I chose to act on that shift rather than wait for it. This site is the core of my personal brand: a front-end build I designed and built with AI in five months. Scroll on for why it had to exist, how it grew from a single page, how it was built, and the figures behind it.</p>
+        <p data-i18n="hero_short">La IA ya redacta CVs y cartas de presentación: parecer competente nunca fue tan fácil. Un profesional senior debe mostrar su trabajo; por eso actúo ante ese cambio en vez de esperarlo. Esta web es el centro de mi marca personal: un desarrollo front-end que diseñé y construí con IA en cinco meses. Conozca por qué tenía que existir, cómo creció desde una sola página, cómo se construyó y las cifras que dejó.</p>
       </div>
     </div>
   </div>
@@ -721,21 +720,21 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 <div class="idx-eb">
   <div class="section__eyebrow">
     <span class="section__eyebrow-bar"></span>
-    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">TABLE OF CONTENTS</span>
+    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">CONTENIDO</span>
   </div>
 </div>
 <nav class="idx" data-idx aria-labelledby="idxL">
   <div class="idx__in">
     <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
     <ol class="idx__list" id="idxList">
-      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Context</span></a></li>
-      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problem</span></a></li>
-      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="act2_idx">Evolution</span></a></li>
-      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solution</span></a></li>
-      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Architecture</span></a></li>
-      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Schedule</span></a></li>
-      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impact</span></a></li>
-      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflection</span></a></li>
+      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Contexto</span></a></li>
+      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problema</span></a></li>
+      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="act2_idx">Evolución</span></a></li>
+      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solución</span></a></li>
+      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Arquitectura</span></a></li>
+      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Cronograma</span></a></li>
+      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impacto</span></a></li>
+      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflexión</span></a></li>
     </ol>
   </div>
 </nav>
@@ -746,33 +745,33 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act00_context">Act 00 · Context</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act00_context">Acto 00 · Contexto</span>
       </div>
-      <h2 class="verdict" id="v0" data-i18n="act0_verdict">Careers in danger.</h2>
-      <p class="scan" data-i18n="act0_lede">Urgent personal brands.</p>
+      <h2 class="verdict" id="v0" data-i18n="act0_verdict">Carreras en peligro.</h2>
+      <p class="scan" data-i18n="act0_lede">Marcas personales urgentes.</p>
     </div>
 
     <div class="timeline">
-      <div class="timeline__track swipe" tabindex="0" role="group" data-i18n-aria="act0_aria" aria-label="The context, in three shifts">
+      <div class="timeline__track swipe" tabindex="0" role="group" data-i18n-aria="act0_aria" aria-label="El contexto, en tres cambios">
         <article class="card">
-          <p class="catlabel" data-i18n="act0_s1_n">The shift</p>
-          <h3 class="card__t" data-i18n="act0_s1_t">A fifth of jobs in motion</h3>
-          <p class="card__x" data-i18n-html="act0_s1_x">By 2030, <strong>22% of today's jobs will be disrupted</strong>: 170 million created, 92 million displaced, and 39% of core skills changing.</p>
+          <p class="catlabel" data-i18n="act0_s1_n">El cambio</p>
+          <h3 class="card__t" data-i18n="act0_s1_t">1/5 de empleos en movimiento</h3>
+          <p class="card__x" data-i18n-html="act0_s1_x">Al 2030, <strong>22% de empleos actuales afectados</strong>: 170 millones creados, 92 millones desplazados y el 39% de habilidades clave transformadas.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act0_s2_n">The builder gap</p>
-          <h3 class="card__t" data-i18n="act0_s2_t">Designing is no longer enough</h3>
-          <p class="card__x" data-i18n-html="act0_s2_x">In Peru, 84% of tech employers demand AI modeling and app development. <strong>Pure designers now trail profiles who also build.</strong></p>
+          <p class="catlabel" data-i18n="act0_s2_n">La brecha</p>
+          <h3 class="card__t" data-i18n="act0_s2_t">Diseñar ya no basta</h3>
+          <p class="card__x" data-i18n-html="act0_s2_x">En Perú, el 84% de empleadores tech exige modelado de IA y desarrollo de apps. <strong>Ser diseñador puro ya no basta.</strong></p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act0_s3_n">The edge</p>
-          <h3 class="card__t" data-i18n="act0_s3_t">AI beats outdated experience</h3>
-          <p class="card__x" data-i18n-html="act0_s3_x">66% of leaders would not hire someone without AI skills, and <strong>71% would choose a less experienced candidate who has them</strong>.</p>
+          <p class="catlabel" data-i18n="act0_s3_n">La ventaja</p>
+          <h3 class="card__t" data-i18n="act0_s3_t">IA vs experiencia obsoleta</h3>
+          <p class="card__x" data-i18n-html="act0_s3_x">El 66% de los líderes no contrataría a alguien sin habilidades IA, y <strong>el 71% elegiría a un candidato con menos experiencia que sí las tenga</strong>.</p>
         </article>
       </div>
     </div>
 
-    <p class="synthesis" data-i18n="act0_foot">Sources: World Economic Forum, Future of Jobs Report 2025; Experis, Expectativas de Talento Tecnológico (Peru), 2026; Microsoft and LinkedIn, Work Trend Index 2024.</p>
+    <p class="synthesis" data-i18n="act0_foot">Fuentes: World Economic Forum, Future of Jobs Report 2025; Experis, Expectativas de Talento Tecnológico (Perú), 2026; Microsoft y LinkedIn, Work Trend Index 2024.</p>
   </div>
 </section>
 
@@ -782,34 +781,34 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act01_problem">Act 01 · Problem</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act01_problem">Acto 01 · Problema</span>
       </div>
-      <h2 class="verdict" id="v1" data-i18n="act1_verdict">Prove, don't talk.</h2>
-      <p class="scan" data-i18n="act1_lede">Tangible positioning.</p>
+      <h2 class="verdict" id="v1" data-i18n="act1_verdict">Demostrar, no hablar.</h2>
+      <p class="scan" data-i18n="act1_lede">Posicionamiento tangible.</p>
     </div>
 
     <!-- Three cards on the Act 02 ladder; what the reveals held now lives in each body. -->
     <div class="timeline">
-      <div class="timeline__track swipe" tabindex="0" role="group" data-i18n-aria="act1_aria" aria-label="The problem, in three reasons">
+      <div class="timeline__track swipe" tabindex="0" role="group" data-i18n-aria="act1_aria" aria-label="El problema, en tres razones">
         <article class="card">
-          <p class="catlabel" data-i18n="act1_s1_n">The reading</p>
-          <h3 class="card__t" data-i18n="act1_s1_t">Posts list requirements, not voices</h3>
-          <p class="card__x" data-i18n-html="act1_s1_x">Job posts spell out what a candidate must have, never how they think. <strong>Meeting every requirement gets an application read; being understood gets it believed.</strong></p>
+          <p class="catlabel" data-i18n="act1_s1_n">La lectura</p>
+          <h3 class="card__t" data-i18n="act1_s1_t">Requisitos, no raciocinio</h3>
+          <p class="card__x" data-i18n-html="act1_s1_x">Los avisos de empleo publican requisitos que aguantan cualquier CV. <strong>No es hasta la entrevista cuando un líder entiende la forma de pensar de cada candidato.</strong></p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act1_s2_n">The credential</p>
-          <h3 class="card__t" data-i18n="act1_s2_t">Diplomas don't show the build</h3>
-          <p class="card__x" data-i18n-html="act1_s2_x">A work sample predicts performance 3× better than education. <strong>This live page translates my credentials into proof of critical thinking and method.</strong></p>
+          <p class="catlabel" data-i18n="act1_s2_n">La credencial</p>
+          <h3 class="card__t" data-i18n="act1_s2_t">Un diploma no muestra el build</h3>
+          <p class="card__x" data-i18n-html="act1_s2_x">Un portafolio como este predice el desempeño 3× mejor que la formación académica. <strong>Esta web traduce mis credenciales en prueba de método y pensamiento crítico.</strong></p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act1_s3_n">The claim</p>
-          <h3 class="card__t" data-i18n="act1_s3_t">Everyone claims expertise</h3>
-          <p class="card__x" data-i18n-html="act1_s3_x">Three in four hiring teams see AI-written applications; 65% find skills harder to verify. <strong>Only strong portfolios win with serious employers.</strong></p>
+          <p class="catlabel" data-i18n="act1_s3_n">El argumento</p>
+          <h3 class="card__t" data-i18n="act1_s3_t">Ahora todos son expertos</h3>
+          <p class="card__x" data-i18n-html="act1_s3_x">3 de 4 equipos de selección ven postulaciones escritas con IA; el 65% ve más difícil verificar habilidades. <strong>Sólo portafolios sólidos destacan en procesos serios.</strong></p>
         </article>
       </div>
     </div>
 
-    <p class="synthesis" data-i18n="act1_foot">Sources: Sackett et al. (2022) on selection validity; Robert Half, November 2025, n = 2,000+; Deel Global Hiring Report 2026.</p>
+    <p class="synthesis" data-i18n="act1_foot">Fuentes: Sackett et al. (2022) sobre validez en selección; Robert Half, noviembre 2025, n = 2,000+; Deel Global Hiring Report 2026.</p>
   </div>
 </section>
 
@@ -819,33 +818,33 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="act2_eyebrow">Act 02 · Evolution</span>
+        <span class="section__eyebrow-text" data-i18n="act2_eyebrow">Acto 02 · Evolución</span>
       </div>
-      <h2 class="verdict" id="v2" data-i18n="act2_verdict">The three versions.</h2>
-      <p class="scan" data-i18n="act2_lede">From templates to code.</p>
+      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Las tres versiones.</h2>
+      <p class="scan" data-i18n="act2_lede">De plantillas a código.</p>
     </div>
 
     <div class="timeline">
-      <div class="timeline__track swipe" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="The evolution, in three levels">
+      <div class="timeline__track swipe" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="La evolución, en tres niveles">
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s1_n">Level 1</p>
-          <h3 class="card__t" data-i18n="act2_s1_t">The Template era (2023–25)</h3>
-          <p class="card__x" data-i18n-html="act2_s1_x">Before coding, I used Canva, Figma and Framer. <strong>None matched the fidelity required</strong>. Learning code meant becoming a junior programmer.</p>
+          <p class="catlabel" data-i18n="act2_s1_n">Nivel 1</p>
+          <h3 class="card__t" data-i18n="act2_s1_t">Prototipos (2023–25)</h3>
+          <p class="card__x" data-i18n-html="act2_s1_x">Fui usuario de Canva, Figma y Framer. Ninguno me dio <strong>la fidelidad que exigía</strong>. Aprender código significaba volverme programador junior.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s2_n">Level 2</p>
-          <h3 class="card__t" data-i18n="act2_s2_t">The Single-Page (Q2 2026)</h3>
-          <p class="card__x" data-i18n-html="act2_s2_x">Weeks on a one-scroll landing page gave me <strong>the practical experience no school could</strong>, locking the AI workflows behind this site.</p>
+          <p class="catlabel" data-i18n="act2_s2_n">Nivel 2</p>
+          <h3 class="card__t" data-i18n="act2_s2_t">Landing page (T2 2026)</h3>
+          <p class="card__x" data-i18n-html="act2_s2_x">Mi primera versión fue en una sola página, ganando <strong>experiencia práctica en desarrollo con IA</strong> con cada implementación.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s3_n">Level 3</p>
-          <h3 class="card__t" data-i18n="act2_s3_t">The Multi-Page (Now)</h3>
-          <p class="card__x" data-i18n-html="act2_s3_x">I accomplished this version with the Microsoft Front-End specialization. <strong>Seven pages, four case briefs</strong>, copy in two languages.</p>
+          <p class="catlabel" data-i18n="act2_s3_n">Nivel 3</p>
+          <h3 class="card__t" data-i18n="act2_s3_t">Web multipágina (hoy)</h3>
+          <p class="card__x" data-i18n-html="act2_s3_x">Esta versión se logró con la Especialización Microsoft Front-end. <strong>Siete páginas, cuatro briefs</strong>, copy en dos idiomas.</p>
         </article>
       </div>
     </div>
 
-    <p class="synthesis" data-i18n="act2_foot">Building with AI takes orchestration, research to review, not a prompt.</p>
+    <p class="synthesis" data-i18n="act2_foot">Construir con IA exige orquestación, de la investigación a la revisión.</p>
   </div>
 </section>
 
@@ -855,34 +854,34 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act03_solution">Act 03 · Solution</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act03_solution">Acto 03 · Solución</span>
       </div>
-      <h2 class="verdict" id="v3" data-i18n="sol_verdict">The testament</h2>
-      <p class="scan" data-i18n="sol_lede">Crushing generic noise.</p>
+      <h2 class="verdict" id="v3" data-i18n="sol_verdict">El testamento</h2>
+      <p class="scan" data-i18n="sol_lede">Cómo mi web pulveriza el ruido genérico</p>
     </div>
 
     <div class="dl" data-dl data-dl-num>
       <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="v3" tabindex="0">
         <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/act3-01-balance.svg" alt="A balance scale holding the business case and the code, level." data-i18n-alt="sol_s1_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">Strategy &amp; tech</p><h3 class="dl__title" data-i18n="sol_s1_t">Senior judgment turned into software</h3><p class="dl__body" data-i18n="sol_s1_x">I launched this independent product lab to prove that solutions make a real impact when you build, test and deploy them yourself.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-01-balance.svg" alt="Una balanza que sostiene el caso de negocio y el código, en equilibrio." data-i18n-alt="sol_s1_alt" width="768" height="512"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">Estrategia y tech</p><h3 class="dl__title" data-i18n="sol_s1_t">Criterio senior llevado a software</h3><p class="dl__body" data-i18n="sol_s1_x">Lancé este laboratorio independiente de producto para probar que las soluciones impactan de verdad cuando se construyen, prueban y despliegan.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/act3-02-components.svg" alt="Modular components arranged across mobile and desktop screens." data-i18n-alt="sol_s2_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Visual rigor</p><h3 class="dl__title" data-i18n="sol_s2_t">Refined design, solid build</h3><p class="dl__body" data-i18n="sol_s2_x">I built a modular component system that delivers fluid navigation, accessibility and a seamless finish.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-02-components.svg" alt="Sistema modular de componentes ordenados para móvil y escritorio." data-i18n-alt="sol_s2_alt" width="768" height="512"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Rigor visual</p><h3 class="dl__title" data-i18n="sol_s2_t">Diseño refinado, construcción sólida</h3><p class="dl__body" data-i18n="sol_s2_x">Construí un sistema de componentes modulares que ofrece navegación fluida, accesibilidad y acabados impecables.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="img/act3-03-releases.svg" alt="A release history showing continuous shipping." data-i18n-alt="sol_s3_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Delivery cadence</p><h3 class="dl__title" data-i18n="sol_s3_t">Continuous releases and improvements</h3><p class="dl__body" data-i18n="sol_s3_x">I keep shipping improvements to prove rapid execution, autonomy and a constant focus on business impact.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-03-releases.svg" alt="Historial de entregas con un ritmo continuo." data-i18n-alt="sol_s3_alt" width="768" height="512"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Ritmo de entrega</p><h3 class="dl__title" data-i18n="sol_s3_t">Nuevas versiones y mejoras continuas</h3><p class="dl__body" data-i18n="sol_s3_x">Sigo desplegando mejoras para demostrar capacidad de ejecución, autonomía y orientación al impacto.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
         </ol>
       </div>
-      <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+      <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     </div>
     <div class="ctaset">
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
-        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span>
+        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
@@ -895,68 +894,68 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act04_architecture">Act 04 · Architecture</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act04_architecture">Acto 04 · Arquitectura</span>
       </div>
-      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Scalable portfolio.</h2>
-      <p class="scan" data-i18n="act4_lede">Integrated technical stack.</p>
+      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Portafolio escalable.</h2>
+      <p class="scan" data-i18n="act4_lede">Decisiones técnicas integradas.</p>
     </div>
 
     <div class="cardgrid cardgrid--2 swipe" id="act4Cards" data-deco-run="768" tabindex="0" role="group" aria-labelledby="v4">
       <article class="card">
-        <p class="catlabel" data-i18n="act4_c1_cat">Speed</p>
-        <h3 class="card__t" data-i18n="act4_c1_t">1) Light, fast and built to last</h3>
-        <p class="card__x" data-i18n-html="act4_c1_x">The site runs on the web's three core languages, with no framework so <strong>pages load fast and nothing breaks after a hard change</strong>.</p>
+        <p class="catlabel" data-i18n="act4_c1_cat">Velocidad</p>
+        <h3 class="card__t" data-i18n="act4_c1_t">1) Web ligera, rápida y perdurable</h3>
+        <p class="card__x" data-i18n-html="act4_c1_x">Esta página funciona con lenguajes básicos de programación, <strong>sin arriesgar la carga del contenido y el mantenimiento de la arquitectura de código</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="Light, fast and built to last" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_t">The stack</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="Light, fast and built to last" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_t">El stack</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c1">
-            <p data-i18n="act4_c1_rv_txt">Vanilla HTML, CSS and JavaScript: the web's native standards, with no framework, and no library, deployed as static files on GitHub Pages. No major-version migrations, no dependency to patch, full control of every byte, and a light payload that loads fast on an average phone.</p>
+            <p data-i18n="act4_c1_rv_txt">HTML, CSS y JavaScript vanilla: los estándares nativos de la web, sin framework y sin librerías, desplegados como archivos estáticos en GitHub Pages. Sin migraciones de versión mayor, sin dependencias que parchar, control total de cada byte y un peso ligero que permite carga rápida en un celular promedio.</p>
           </div>
         </div>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act4_c2_cat">Accessibility</p>
-        <h3 class="card__t" data-i18n="act4_c2_t">2) Made for everyone</h3>
-        <p class="card__x" data-i18n-html="act4_c2_x">Anyone can navigate with <strong>a keyboard or a screen reader</strong>, with text readable in light and dark themes, on a phone or a wide screen.</p>
+        <p class="catlabel" data-i18n="act4_c2_cat">Accesibilidad</p>
+        <h3 class="card__t" data-i18n="act4_c2_t">2) Hecha para todos</h3>
+        <p class="card__x" data-i18n-html="act4_c2_x">Cualquier persona puede navegar con <strong>teclado o lector de pantalla</strong>, con texto legible en temas claro y oscuro, en un celular o una pantalla ancha.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="Made for everyone" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_t">The checks</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="Made for everyone" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_t">Las verificaciones</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c2">
-            <p data-i18n="act4_c2_rv_txt">Built to WCAG AA: every meaningful image carries alt text, every control is reachable by keyboard with a visible focus state, and contrast is verified in both themes. Responsive layout resolves at three declared breakpoints: <767px, 768–1023px, and ≥1024px.</p>
+            <p data-i18n="act4_c2_rv_txt">Construido sobre WCAG AA: cada imagen con texto alternativo, cada control es accesible por teclado con un estado de enfoque visible, y el contraste es verificable en ambos temas. El diseño responsive se resuelve en tres breakpoints declarados: &lt;767px, 768–1023px, y ≥1024px.</p>
           </div>
         </div>
       </article>
       <article class="card">
         <p class="catlabel" data-i18n="act4_c3_cat">Copy</p>
-        <h3 class="card__t" data-i18n="act4_c3_t">3) Every word in its place</h3>
-        <p class="card__x" data-i18n-html="act4_c3_x">Every word lives in one of three dictionary types: <strong>text every page shares, text every case brief shares, and text for one page only</strong>.</p>
+        <h3 class="card__t" data-i18n="act4_c3_t">3) Cada palabra en su lugar</h3>
+        <p class="card__x" data-i18n-html="act4_c3_x">Tres tipos de diccionarios: <strong>el texto que comparten todas las páginas, el que comparten todos los casos y el exclusivo de una página</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="Every word in its place" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_t">The levels</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="Every word in its place" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_t">Los niveles</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c3">
-            <p data-i18n="act4_c3_rv_txt">Internationalization (i18n) runs on three layers of JSON dictionaries, merged in order: global for site chrome, regional for the strings every brief shares, local for each brief's own copy. Every string sits under one key at one level, and each English locale file has a Spanish twin with the same keys, checked by script. Spanish is transcreated, not translated.</p>
+            <p data-i18n="act4_c3_rv_txt">La internacionalización (i18n) funciona en tres capas jerárquicas de diccionarios JSON: global para el chrome de toda la web, regional para los strings que comparten todos los casos, y local para el copy propio de cada página. Cada string vive bajo una key a un solo nivel, y cada key en inglés tiene un equivalente en español, reconocido en JS. El español es transcreado, no traducido.</p>
           </div>
         </div>
       </article>
       <article class="card">
         <p class="catlabel" data-i18n="act4_c4_cat">Design System</p>
-        <h3 class="card__t" data-i18n="act4_c4_t">4) The same scaffold on every brief</h3>
-        <p class="card__x" data-i18n-html="act4_c4_x">Every case brief uses <strong>the same interface components as templates</strong>: editorials, cards, panels, charts and dashboards.</p>
+        <h3 class="card__t" data-i18n="act4_c4_t">4) El mismo esqueleto para cada brief</h3>
+        <p class="card__x" data-i18n-html="act4_c4_x">Cada página de usa <strong>los mismos componentes de interfaz como plantilla</strong>: editoriales, contenedores, paneles, gráficos y tablas de datos.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="The same templates on every brief" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_t">The stylesheet</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="The same templates on every brief" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_t">El diseño atómico</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c4">
-            <p data-i18n="act4_c4_rv_txt">The web applies principles from Atomic Design and DesignOps. Global tokens for color, type and spacing feed atoms such as buttons and tags, molecules such as cards and reveal panels, and organisms such as this schedule and dashboard. Each brief builds the same organisms from its own data and dictionary, so one fix lands everywhere, and every change is checked at three page widths, two themes and two languages.</p>
+            <p data-i18n="act4_c4_rv_txt">La web aplica principios de Diseño Atómico y DesignOps. Los design tokens globales de color, tipografía y espaciado alimentan átomos (botones y etiquetas), moléculas (contenedores y paneles desplegables), y organismos (cronograma y dashboard). Cada brief de caso construye los mismos organismos con sus propios datos y diccionario, verificando tres resoluciones de pantalla, dos temas y dos idiomas.</p>
           </div>
         </div>
       </article>
     </div>
 
     <!-- The build links again, where a technical reader wants them (Brief 01 pattern, W2A-G3-Q2). -->
-    <p class="scan act__foot" data-i18n="act4_foot">For more, access the repository.</p>
+    <p class="scan act__foot" data-i18n="act4_foot">Para más detalles, visite el repositorio.</p>
     <div class="ctaset">
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
-        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span>
+        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
       <a class="capsule-cta" href="https://github.com/jdsaire" target="_blank" rel="noopener noreferrer">
-        <span class="capsule-cta__label" data-i18n="ui_cta_github">Browse my GitHub</span>
+        <span class="capsule-cta__label" data-i18n="ui_cta_github">Visitar mi GitHub</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
@@ -969,56 +968,54 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act05_schedule">Act 05 · Schedule</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act05_schedule">Acto 05 · Cronograma</span>
       </div>
-      <h2 class="verdict" id="v5" data-i18n="act3_verdict">The rollout.</h2>
-      <p class="scan" data-i18n="act3_lede">Commits and pull requests.</p>
+      <h2 class="verdict" id="v5" data-i18n="act3_verdict">El despliegue.</h2>
+      <p class="scan" data-i18n="act3_lede">Commits y pull requests.</p>
     </div>
 
     <div class="sched__ctas chart-aside">
       <div class="reveal" data-act="act5">
-        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch2" data-panel-title="How to read the chart" data-panel-title-key="ui_chart_read_btn" data-i18n="ui_chart_read_btn">How to read the chart</button>
+        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch2" data-panel-title="How to read the chart" data-panel-title-key="ui_chart_read_btn" data-i18n="ui_chart_read_btn">Cómo leer el gráfico</button>
         <div class="reveal__body reveal__body--poster" id="rv-sch2">
-          <p data-i18n-html="act3_rv1_txt">This Gantt chart turns cold project work into a visual summary for tracking purposes. Each row is one stage of the work, read from left to right along the calendar, so you can see <strong>what happened when, how long each deploy took and where overlaps happen</strong>. This visual records completed work, not planned.</p>
+          <p data-i18n-html="act3_rv1_txt">Este diagrama de Gantt convierte el trabajo hecho en el proyecto en un resumen visual para seguimiento. Cada fila es un bloque de trabajo relacionado que se lee de izquierda a derecha en el calendario. Así se ve <strong>qué pasó y cuándo, cuánto duró cada despliegue y dónde hubo conflictos</strong>. Sólo se registra trabajo finalizado, no planeado.</p>
         </div>
       </div>
       <div class="reveal" data-act="act5">
-        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch1" data-panel-title="The first schedule" data-panel-title-key="act3_rv2_btn" data-i18n="act3_rv2_btn">The first schedule</button>
+        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch1" data-panel-title="The first schedule" data-panel-title-key="act3_rv2_btn" data-i18n="act3_rv2_btn">El primer cronograma</button>
         <div class="reveal__body reveal__body--poster" id="rv-sch1">
-          <p data-i18n-html="act3_rv2_txt">Before this site, a one-page version of this portfolio was built and tested internally. Work was carried out from 24 Apr to 04 Jul 2026. <strong>Epic 01: Single Page</strong> built section by section: hero, work, capabilities, and contact. <strong>Epic 02: Repo Hygiene</strong> prepared the handoff. In total, two GitHub repositories ('jdigital' and 'legacy-desops') carried 240 and 46 commits respectively in public history across 32 active build-days.</p>
+          <p data-i18n-html="act3_rv2_txt">Previo a esta versión, una web de una sola página se diseñó y probó internamente, del 24 abr al 04 jul 2026. <strong>Épica 01: Single Page</strong> se construyó sección por sección: Hero, Portafolio, Capacidades y Contacto. <strong>Épica 02: Repo Hygiene</strong> preparó el terreno para el desarrollo multipágina. En total, dos repositorios de GitHub ('jdigital' y 'legacy-desops') sumaron 240 y 46 commits en su historial público, a lo largo de 32 días de despliegues activos.</p>
         </div>
       </div>
     </div>
 
     <div class="gantt" id="gantt2">
       <div class="gantt__chart" id="gantt2Chart">
-        <div class="gantt__grid" id="gantt2Grid" role="group" data-i18n-aria="sch_aria_chart"
-             aria-label="The multi-page build on a calendar axis: five stages, each with a duration bar and its pull requests as numbered diamonds on their merge dates."
-             ></div>
+        <div class="gantt__grid" id="gantt2Grid" role="group" data-i18n-aria="sch_aria_chart" aria-label="El build multipágina en un eje de calendario: cinco etapas, cada una con su barra de duración y sus pull requests como rombos numerados en sus fechas de integración."></div>
       </div>
-      <noscript><p class="gantt__caption" data-i18n="sch_noscript">This chart renders from its data object and requires JavaScript. The reading guide above states the window it draws and its source.</p></noscript>
+      <noscript><p class="gantt__caption" data-i18n="sch_noscript">Este gráfico se construye desde su objeto de datos y requiere JavaScript. La guía de lectura de arriba indica el periodo que cubre y su fuente.</p></noscript>
     </div>
 
 
     <!-- Phones (PR #40): the schedule as a vertical relay, then where to see the full Gantt. Hidden from 768. -->
     <div class="relay relay--sched">
       <div class="relay__seg"><ol class="relay__track">
-        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Defect inventory</span><span class="relay__x" data-i18n="sch_m1_x">28 Aug · 1 commit · 1 PR</span></span></li>
-        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Case briefs</span><span class="relay__x" data-i18n="sch_m2_x">30 Aug – 11 Sep · 30 commits · 4 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Core pages</span><span class="relay__x" data-i18n="sch_m3_x">30 Aug – 20 Sep · 83 commits · 5 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">Themes and artwork</span><span class="relay__x" data-i18n="sch_m4_x">5–6 Sep · 22 commits · 2 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">Bilingual copy</span><span class="relay__x" data-i18n="sch_m5_x">20–26 Sep · 139 commits · 3 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Inventario de defectos</span><span class="relay__x" data-i18n="sch_m1_x">28 ago · 1 commit · 1 PR</span></span></li>
+        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Briefs de casos</span><span class="relay__x" data-i18n="sch_m2_x">30 ago – 11 sep · 30 commits · 4 PR</span></span></li>
+        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Páginas principales</span><span class="relay__x" data-i18n="sch_m3_x">30 ago – 20 sep · 83 commits · 5 PR</span></span></li>
+        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">Temas e ilustraciones</span><span class="relay__x" data-i18n="sch_m4_x">5–6 sep · 22 commits · 2 PR</span></span></li>
+        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">Textos bilingües</span><span class="relay__x" data-i18n="sch_m5_x">20–26 sep · 139 commits · 3 PR</span></span></li>
       </ol></div>
     </div>
     <aside class="desk-how" aria-labelledby="schHowT">
       <svg class="desk-how__i" viewBox="0 0 48 40" width="48" height="40" aria-hidden="true" focusable="false"><path d="M8 5h32v23H8zM3 32h42l-3 5H6z"/></svg>
-      <p class="desk-how__t" id="schHowT" data-i18n="ui_sched_mob_t">See schedule</p>
-      <p class="desk-how__x" data-i18n="ui_sched_mob_x">Full visual available on desktop.</p>
+      <p class="desk-how__t" id="schHowT" data-i18n="ui_sched_mob_t">Ver cronograma</p>
+      <p class="desk-how__x" data-i18n="ui_sched_mob_x">El cronograma completo puede verse desde una pc.</p>
     </aside>
     <!-- Notes for the technical reader: commits, pull requests, source (WC-Q22). -->
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_commits"><strong>Commits.</strong> A commit is one saved change to the site's code, with a note on what changed.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_prs"><strong>Pull requests.</strong> A pull request is a set of commits proposed together, reviewed, then merged into the live site.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_source"><strong>Source.</strong> The public history of github.com/jdsaire/designops, 28 Aug – 26 Sep 2026.</p>  </div>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_commits"><strong>Commits.</strong> Un commit es un cambio guardado en el código del sitio, con una nota de lo que cambió.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_prs"><strong>Pull requests.</strong> Un pull request es un conjunto de commits que se proponen juntos, se revisan y luego se integran al sitio en vivo.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_source"><strong>Fuente.</strong> El historial público de github.com/jdsaire/designops, 28 ago – 26 sep 2026.</p>  </div>
 </section>
 
 <!-- ================= ACT 06 · THE DASHBOARD — paired figures and what they mean ================= -->
@@ -1027,31 +1024,31 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act06_dashboard">Act 06 · Impact</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act06_dashboard">Acto 06 · Impacto</span>
       </div>
       <h2 class="verdict" id="v6" data-i18n="act5_verdict">V2 vs V1.</h2>
-      <p class="scan" data-i18n="act5_lede">Baseline contrast.</p>
+      <p class="scan" data-i18n="act5_lede">Contraste con línea base.</p>
     </div>
 
 
     <!-- The figures, "What it means" and two insights in one panel at every width (PR40-Q25, Q26, Q28); from 768 each
          figure is drawn as what it says and up to three footnotes follow, hidden on phones. -->
     <div class="hlr">
-      <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">The figures</span>
+      <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">Las cifras</span>
         <ul class="hl__list">
-          <li class="hl__item"><span class="hl__n">561 vs 286</span><span class="viz viz--vs"><span class="viz__big">561<span class="viz__of"> vs 286</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:51.0%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl1_l">Commits</span><span class="hl__x" data-i18n="dash_hl1_x">In 45 days on the multi-page site, against 71 on the landing page.</span></span></li>
-          <li class="hl__item"><span class="hl__n">64 vs 10</span><span class="viz viz--vs"><span class="viz__big">64<span class="viz__of"> vs 10</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:15.6%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl2_l">Organisms</span><span class="hl__x" data-i18n="dash_hl2_x">Reusable page sections, across 7 pages against 1.</span></span></li>
-          <li class="hl__item"><span class="hl__n">990 vs 175</span><span class="viz viz--vs"><span class="viz__big">990<span class="viz__of"> vs 175</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:17.7%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl3_l">Dictionary keys</span><span class="hl__x" data-i18n="dash_hl3_x">Labeled pieces of text, each kept in EN/ES.</span></span></li>
+          <li class="hl__item"><span class="hl__n">561 vs 286</span><span class="viz viz--vs"><span class="viz__big">561<span class="viz__of"> vs 286</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:51.0%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl1_l">Commits</span><span class="hl__x" data-i18n="dash_hl1_x">En 45 días en el sitio multipágina, frente a 71 en la landing page.</span></span></li>
+          <li class="hl__item"><span class="hl__n">64 vs 10</span><span class="viz viz--vs"><span class="viz__big">64<span class="viz__of"> vs 10</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:15.6%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl2_l">Organismos</span><span class="hl__x" data-i18n="dash_hl2_x">Secciones reutilizables, en 7 páginas frente a 1.</span></span></li>
+          <li class="hl__item"><span class="hl__n">990 vs 175</span><span class="viz viz--vs"><span class="viz__big">990<span class="viz__of"> vs 175</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:17.7%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl3_l">Keys de diccionario</span><span class="hl__x" data-i18n="dash_hl3_x">Fragmentos de texto etiquetados, EN/ES.</span></span></li>
         </ul></div>
-      <div class="hlr__baton"><span data-i18n="ui_dash_means">What it means</span></div>
+      <div class="hlr__baton"><span data-i18n="ui_dash_means">Qué significan</span></div>
       <div class="hlr__seg hlr__seg--ins">
-        <p class="ins" data-i18n-html="dash_ins1"><strong>Reviewed, not rushed.</strong> In both builds nothing shipped without passing a check set first; the second started from a written list of known defects.</p>
-        <p class="ins" data-i18n-html="dash_ins2"><strong>What transfers.</strong> What a team gains is not this code. It is the way of working that made the second build cheaper.</p>
+        <p class="ins" data-i18n-html="dash_ins1"><strong>Revisado, no apresurado.</strong> En ambos builds nada se desplegó sin pasar antes un control fijado de antemano; el segundo partió de una lista escrita de defectos conocidos.</p>
+        <p class="ins" data-i18n-html="dash_ins2"><strong>Lo que se transfiere.</strong> Lo que gana un equipo no es este código. Es la forma de trabajar que hizo más barato el segundo build.</p>
       </div>
     </div>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Method.</strong> Landing-page figures from the public commit history, jdigital and legacy-desops summed, 24 Apr – 04 Jul 2026 (71 days).</p>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Cut-off.</strong> Multi-page figures measured on 12 Oct 2026, at the merge of PR #38.</p>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn3"><strong>Review gates.</strong> 21 pull requests in 45 days on the multi-page site, against 52 in 71 on the landing page.</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Método.</strong> Cifras de la landing page desde el historial público de commits, jdigital y legacy-desops sumados, 24 abr – 04 jul 2026 (71 días).</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Corte.</strong> Cifras del sitio multipágina medidas el 12 oct 2026, al merge del PR #38.</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn3"><strong>Gates de revisión.</strong> 21 pull requests en 45 días en el sitio multipágina, frente a 52 en 71 en la landing page.</p>
   </div>
 </section>
 
@@ -1061,29 +1058,29 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="act__head">
       <div class="section__eyebrow">
         <span class="section__eyebrow-bar"></span>
-        <span class="section__eyebrow-text" data-i18n="ui_act07_reflection">Act 07 · Reflection</span>
+        <span class="section__eyebrow-text" data-i18n="ui_act07_reflection">Acto 07 · Reflexión</span>
       </div>
-      <h2 class="verdict" id="v7" data-i18n="act6_verdict">True legacy.</h2>
-      <p class="scan" data-i18n="act6_lede">Key takeaways.</p>
+      <h2 class="verdict" id="v7" data-i18n="act6_verdict">Legado verídico.</h2>
+      <p class="scan" data-i18n="act6_lede">Habilidades ganadas.</p>
     </div>
 
     <!-- Three cards on the Act 04 chassis, one lesson of the multi-page pipeline each,
          descending, so the ladder falls where Act 02's climbs. -->
     <div class="cardgrid cardgrid--3 ladder-down swipe" tabindex="0" role="group" aria-labelledby="v7">
       <article class="card">
-        <p class="catlabel" data-i18n="act6_p1_cat">Governance</p>
-        <h3 class="card__t" data-i18n="act6_p1_t">Checkpoints that hold</h3>
-        <p class="card__x" data-i18n-html="act6_p1_x"><strong>A run stops at every gate until I release it.</strong> Review happens on localhost before changes reach the live browser.</p>
+        <p class="catlabel" data-i18n="act6_p1_cat">Gobernanza</p>
+        <h3 class="card__t" data-i18n="act6_p1_t">Puntos de control obligados</h3>
+        <p class="card__x" data-i18n-html="act6_p1_x"><strong>El despliegue se detiene en cada etapa hasta aprobarlo.</strong> La revisión ocurre en el servidor local antes de publicarlo.</p>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act6_p2_cat">Tracking</p>
-        <h3 class="card__t" data-i18n="act6_p2_t">One-time decisions</h3>
-        <p class="card__x" data-i18n-html="act6_p2_x">Every decision becomes <strong>a numbered ruling in one log</strong>, and every edit I make is recorded without a project controller.</p>
+        <p class="catlabel" data-i18n="act6_p2_cat">Seguimiento</p>
+        <h3 class="card__t" data-i18n="act6_p2_t">Decisiones registradas</h3>
+        <p class="card__x" data-i18n-html="act6_p2_x">Toda decisión es <strong>una regla numerada en un registro maestro</strong>, guardando en automático sin necesidad de un controller.</p>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act6_p3_cat">Audience</p>
-        <h3 class="card__t" data-i18n="act6_p3_t">Effective communication</h3>
-        <p class="card__x" data-i18n-html="act6_p3_x">Every claim traces to its source and is <strong>written for professionals outside systems engineering.</strong></p>
+        <p class="catlabel" data-i18n="act6_p3_cat">Audiencia</p>
+        <h3 class="card__t" data-i18n="act6_p3_t">Comunicación efectiva</h3>
+        <p class="card__x" data-i18n-html="act6_p3_x">Cada afirmación se rastrea a su fuente y <strong>se escribe para profesionales fuera del área de sistemas.</strong></p>
       </article>
     </div>
 
@@ -1100,29 +1097,29 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <div class="act__head">
         <div class="section__eyebrow">
           <span class="section__eyebrow-bar"></span>
-          <span class="section__eyebrow-text" data-i18n="ui_next_steps">Next steps</span>
+          <span class="section__eyebrow-text" data-i18n="ui_next_steps">Próximos pasos</span>
         </div>
-        <h2 class="verdict" id="moreH" data-i18n="ui_keep_exploring">Keep exploring</h2>
-        <p class="scan" data-i18n="ui_more_lede">Read the case closest to yours.</p>
+        <h2 class="verdict" id="moreH" data-i18n="ui_keep_exploring">Explorar más</h2>
+        <p class="scan" data-i18n="ui_more_lede">Lea el caso más cercano al suyo.</p>
       </div>
       <div class="dl" data-dl="more">
         <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="moreH" tabindex="0">
           <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/accreditapass.svg" alt="AccreditaPass illustration: illuminated stadium bowl and pitch beside a press accreditation badge." data-i18n-alt="work_card1_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card1_label">SPORTS</p><h3 class="dl__title" data-i18n="work_card1_heading">World Cup 2026 press pass: know your access before you arrive.</h3><p class="dl__body" data-i18n="work_card1_body">AccreditaPass: a Blazor and .NET app that tracks the whole journey of journalists across 3 countries and 16 stadiums. Built in five weeks.</p><a class="dl__cta capsule-cta" href="../accreditapass/" aria-label="Inspect AccreditaPass: World Cup 2026 press accreditation app brief" data-i18n-aria="work_card1_cta_aria"><span class="capsule-cta__label" data-i18n="work_card1_cta">AccreditaPass: press pass app</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="../../assets/img/work/accreditapass.svg" alt="Ilustración de AccreditaPass: estadio iluminado y cancha junto a una credencial colgante de prensa." data-i18n-alt="work_card1_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card1_label">DEPORTES</p><h3 class="dl__title" data-i18n="work_card1_heading">Pase de prensa Mundial 2026: conozca su acceso antes de llegar.</h3><p class="dl__body" data-i18n="work_card1_body">AccreditaPass: una app en Blazor y .NET que acompaña todo el recorrido de los periodistas en 3 países y 16 estadios. Construida en cinco semanas.</p><a class="dl__cta capsule-cta" href="../accreditapass/" aria-label="Ver caso AccreditaPass: app simulada de acreditación de prensa para el Mundial 2026" data-i18n-aria="work_card1_cta_aria"><span class="capsule-cta__label" data-i18n="work_card1_cta">AccreditaPass: pase de prensa</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/yape-trust-verify.svg" alt="Trust &amp; Verify illustration: sending phone transmitting a payment across an arc to a verified merchant phone." data-i18n-alt="work_card2_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANKING</p><h3 class="dl__title" data-i18n="work_card2_heading">Yape photo says paid. This app checks it's genuine.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: a React and TypeScript app that lets a merchant check a Yape payment is genuine. Built in under a week.</p><a class="dl__cta capsule-cta" href="../trust-verify-brief/" aria-label="Inspect Trust &amp; Verify: mobile payment proof verification app brief" data-i18n-aria="work_card2_cta_aria"><span class="capsule-cta__label" data-i18n="work_card2_cta">Trust &amp; Verify: payment check</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="../../assets/img/work/yape-trust-verify.svg" alt="Ilustración de Trust &amp; Verify: teléfono emisor enviando un pago hacia el teléfono verificado del comercio." data-i18n-alt="work_card2_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card2_label">BANCA</p><h3 class="dl__title" data-i18n="work_card2_heading">La captura de Yape dice pagado. Esta app comprueba si es real.</h3><p class="dl__body" data-i18n="work_card2_body">Trust &amp; Verify: una app en React y TypeScript que permite a un comercio verificar que un pago con Yape es genuino. Construida en menos de una semana.</p><a class="dl__cta capsule-cta" href="../trust-verify-brief/" aria-label="Ver caso Trust &amp; Verify: app simulada de verificación de pagos móviles" data-i18n-aria="work_card2_cta_aria"><span class="capsule-cta__label" data-i18n="work_card2_cta">Trust &amp; Verify: comprobar pago</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Illustration</span><img class="dl__img" src="../../assets/img/work/airport.svg" alt="TUUA Transfer illustration: airport control tower emitting signal arcs beside a climbing aircraft." data-i18n-alt="work_card3_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="work_card3_label">AIRPORT</p><h3 class="dl__title" data-i18n="work_card3_heading">Paying a fee Lima's airport had never charged.</h3><p class="dl__body" data-i18n="work_card3_body">TUUA Transfer: the web payment flow I designed for international transfer passengers at Jorge Chávez. Handed over in 2025.</p><a class="dl__cta capsule-cta" href="../airport/" aria-label="Inspect TUUA Transfer: Lima Airport transfer fee payment UX brief" data-i18n-aria="work_card3_cta_aria"><span class="capsule-cta__label" data-i18n="work_card3_cta">TUUA Transfer: airport fee UX</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="../../assets/img/work/airport.svg" alt="Ilustración de TUUA Transfer: torre de control aeroportuaria emitiendo ondas junto a un avión en ascenso." data-i18n-alt="work_card3_img_alt" width="640" height="512" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="work_card3_label">AEROPUERTO</p><h3 class="dl__title" data-i18n="work_card3_heading">Pagando la nueva tarifa del aeropuerto de Lima.</h3><p class="dl__body" data-i18n="work_card3_body">TUUA Transfer: el flujo de pago web que diseñé para los pasajeros en transferencia internacional del Jorge Chávez. Entregado en 2025.</p><a class="dl__cta capsule-cta" href="../airport/" aria-label="Ver caso TUUA Transfer: diseño UX de pago web para pasajeros en conexión" data-i18n-aria="work_card3_cta_aria"><span class="capsule-cta__label" data-i18n="work_card3_cta">TUUA Transfer: flujo de pago</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           </ol>
         </div>
-        <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Previous" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Next" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+        <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -1137,10 +1134,10 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <div class="footer__content">
         <div class="footer__close">
           <span class="section__eyebrow-bar footer__bar" aria-hidden="true"></span>
-          <p class="footer__tagline"><span class="footer__line"><span data-i18n="footer_l1_pre">Tested </span><span class="footer__em" data-i18n="footer_l1_em">concepts</span><span data-i18n="footer_l1_post">.</span></span><span class="footer__line purple"><span data-i18n="footer_l2_pre">Protected </span><span class="footer__em" data-i18n="footer_l2_em">budgets</span><span data-i18n="footer_l2_post">.</span></span></p>
+          <p class="footer__tagline"><span class="footer__line"><span data-i18n="footer_l1_pre">Conceptos </span><span class="footer__em" data-i18n="footer_l1_em">probados</span><span data-i18n="footer_l1_post">.</span></span><span class="footer__line purple"><span data-i18n="footer_l2_pre">Presupuestos </span><span class="footer__em" data-i18n="footer_l2_em">blindados</span><span data-i18n="footer_l2_post">.</span></span></p>
         </div>
         <a class="footer__cta" href="../../contact/" data-nav-page="contact/">
-            <span data-i18n="chrome_nav_cta">Start a conversation</span>
+            <span data-i18n="chrome_nav_cta">Iniciar conversación</span>
             <span class="footer__cta-icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
           </a>
           <div class="footer__links">
@@ -1159,40 +1156,40 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
           </div>
       </div>
     </div>
-    <nav class="footer__map" aria-label="Site map" data-i18n-aria="footer_map_name">
+    <nav class="footer__map" aria-label="Mapa del sitio" data-i18n-aria="footer_map_name">
       <div class="footer__col">
-        <p class="footer__col-head" data-i18n="footer_col_briefs">Work</p>
+        <p class="footer__col-head" data-i18n="footer_col_briefs">Casos</p>
         <a class="footer__map-link" href="../../work/accreditapass/" data-nav-work="accreditapass/">AccreditaPass</a>
         <a class="footer__map-link" href="../../work/trust-verify-brief/" data-nav-work="trust-verify-brief/">Trust &amp; Verify</a>
         <a class="footer__map-link" href="../../work/airport/" data-nav-work="airport/">TUUA Transfer</a>
         <a class="footer__map-link" href="../../work/portfolio-evolution/" data-nav-work="portfolio-evolution/">Portfolio</a>
       </div>
       <div class="footer__col">
-        <p class="footer__col-head" data-i18n="footer_col_services">Services</p>
+        <p class="footer__col-head" data-i18n="footer_col_services">Servicios</p>
         <a class="footer__map-link" href="../../services/forward-deployed-engineer/" data-nav-page="services/forward-deployed-engineer/" data-i18n="footer_svc_fde">Forward Deployed Engineer</a>
-        <a class="footer__map-link" href="../../services/ai-educator/" data-nav-page="services/ai-educator/" data-i18n="footer_svc_edu">AI Educator</a>
+        <a class="footer__map-link" href="../../services/ai-educator/" data-nav-page="services/ai-educator/" data-i18n="footer_svc_edu">Docente en IA</a>
       </div>
       <div class="footer__col">
-        <p class="footer__col-head" data-i18n="footer_col_profile">Profile</p>
-        <a class="footer__map-link" href="../../resume/" data-nav-page="resume/" data-i18n="nav_resume">Résumé</a>
-        <a class="footer__map-link" href="../../history/" data-nav-page="history/" data-i18n="nav_evolution">History</a>
+        <p class="footer__col-head" data-i18n="footer_col_profile">Perfil</p>
+        <a class="footer__map-link" href="../../resume/" data-nav-page="resume/" data-i18n="nav_resume">CV</a>
+        <a class="footer__map-link" href="../../history/" data-nav-page="history/" data-i18n="nav_evolution">Historia</a>
         <a class="footer__map-link" href="../../design-system/" data-nav-page="design-system/"><span data-i18n="nav_design_system">Design System</span></a>
       </div>
       <div class="footer__col">
-        <p class="footer__col-head" data-i18n="footer_col_forms">Forms</p>
-        <a class="footer__map-link" href="../../contact/" data-nav-page="contact/" data-i18n="nav_cta">Contact</a>
+        <p class="footer__col-head" data-i18n="footer_col_forms">Formularios</p>
+        <a class="footer__map-link" href="../../contact/" data-nav-page="contact/" data-i18n="nav_cta">Contacto</a>
         <a class="footer__map-link" href="../../feedback/" data-nav-page="feedback/" data-i18n="nav_feedback">Feedback</a>
       </div>
     </nav>
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.10.0</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.10.1</span></span>
         <ul class="legal__links">
-            <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
-            <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
-            <li><button type="button" class="legal__link" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span data-i18n="legal_privacy">Privacy policy</span></button></li>
-            <li><button type="button" class="legal__link" data-legal-open="legalChoices" aria-haspopup="dialog"><span data-i18n="legal_choices">Your privacy choices</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span data-i18n="legal_privacy">Política de privacidad</span></button></li>
+            <li><button type="button" class="legal__link" data-legal-open="legalChoices" aria-haspopup="dialog"><span data-i18n="legal_choices">Preferencias de privacidad</span></button></li>
           </ul>
       </div>
     </div>
@@ -1203,51 +1200,51 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
      from links inside sentences; core/legal.js -->
 <div class="legal-dialog" id="legalTerms" role="dialog" aria-modal="true" aria-labelledby="legalTermsT" aria-hidden="true">
   <div class="legal-dialog__window">
-    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalTermsT" data-i18n="terms_title">Terms of use</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
-    <div class="legal-dialog__body" data-i18n-list="terms_body"><p>Personal portfolio and independent practice hub. Content does not guarantee:</p><ul><li>Continuous uptime or zero technical flaws,</li><li>Binding professional advice,</li><li>Results from applying its ideas, methods or code.</li></ul><p>External links are reference only, and I'm not responsible for their content. Governed by the laws of Peru.</p></div>
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalTermsT" data-i18n="terms_title">Términos de uso</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body" data-i18n-list="terms_body"><p>Portafolio personal y espacio de práctica independiente. El contenido no garantiza:</p><ul><li>Funcionamiento continuo ni ausencia de fallas técnicas,</li><li>Asesoría profesional vinculante,</li><li>Resultados al aplicar sus ideas, métodos o código.</li></ul><p>Los enlaces a terceros son solo referencia y no respondo por su contenido. Rigen las leyes del Perú.</p></div>
   </div>
 </div>
 <div class="legal-dialog" id="legalLicense" role="dialog" aria-modal="true" aria-labelledby="legalLicenseT" aria-hidden="true">
   <div class="legal-dialog__window">
-    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalLicenseT" data-i18n="license_title">License</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
-    <div class="legal-dialog__body"><p data-i18n="license_body">© 2026 Juan Diego Saire. All rights reserved. The text, images, design and code of this site and its repository may not be copied or reused without written permission. Third-party names and logos in the case studies belong to their owners and appear only to identify them.</p></div>
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalLicenseT" data-i18n="license_title">Licencia</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="license_body">© 2026 Juan Diego Saire. Todos los derechos reservados. El texto, las imágenes, el diseño y el código de este sitio y de su repositorio no pueden copiarse ni reutilizarse sin autorización por escrito. Los nombres y logotipos de terceros en los casos de estudio pertenecen a sus propietarios y aparecen solo para identificarlos.</p></div>
   </div>
 </div>
 <div class="legal-dialog" id="legalPrivacy" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyT" aria-hidden="true">
   <div class="legal-dialog__window">
-    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalPrivacyT" data-i18n="privacy_h1">Privacy policy</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalPrivacyT" data-i18n="privacy_h1">Política de privacidad</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
     <div class="legal-dialog__body">
-      <p class="legal-dialog__meta" data-i18n="privacy_updated">Last updated: December 2026</p>
-      <h3 data-i18n="privacy_s1_h">Who is responsible</h3>
-      <p data-i18n="privacy_s1_x">This site is run by Juan Diego Saire, an individual based in Lima, Peru. I am responsible for the personal data described here.</p>
-      <h3 data-i18n="privacy_s2_h">What its forms collect</h3>
-      <p data-i18n="privacy_s2_x">Only what you send through its two forms: the contact form (What brings you here?, Full name, Corporate email and Details) and the issue report form (Report category, Affected page, Browser, Device, Details of what happened, Full name and Email). No personal data is collected while you browse.</p>
-      <h3 data-i18n="privacy_s3_h">Why</h3>
-      <p data-i18n="privacy_s3_x">To read what you send, reply to it, and fix what you report. Your data is not used for marketing, newsletters or profiling, and it is never sold.</p>
-      <h3 data-i18n="privacy_s4_h">Who processes it</h3>
-      <p data-i18n="privacy_s4_x">Both forms are delivered by Web3Forms, operated by Web3Creative from India. Under its Data Processing Agreement, Web3Forms stores submissions on Amazon Web Services for up to three years, and its spam filters (CleanTalk and Akismet) receive your IP address and email address. Your message then reaches my inbox, hosted by Google.</p>
-      <h3 data-i18n="privacy_s5_h">Transfers outside Peru</h3>
-      <p data-i18n="privacy_s5_x">Because of these providers, your data is processed outside Peru, including in India, the United States and other regions where they operate. By ticking the consent box on either form, you agree to this transfer.</p>
-      <h3 data-i18n="privacy_s6_h">How long it is kept</h3>
-      <p data-i18n="privacy_s6_x">I keep what you send for as long as our conversation needs it, and delete it from my inbox twelve months after the last reply. The copy held by Web3Forms follows its own three-year limit.</p>
-      <h3 data-i18n="privacy_s7_h">Your rights</h3>
-      <p data-i18n-link="privacy_s7_x|privacy_s7_link" data-href="../../feedback/?reason=privacy">You can ask to access, correct or delete your data, or object to its use, under Peru's Personal Data Protection Law (Law 29733), by sending a privacy request from <a href="../../feedback/?reason=privacy">the report page</a>. If you are not satisfied with my answer, you can complain to Peru's National Authority for Personal Data Protection.</p>
-      <h3 data-i18n="privacy_s8_h">Cookies and tracking</h3>
-      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">This site sets no cookies, loads no cross-site trackers and measures aggregated page views and referrers through Cloudflare Web Analytics without browser storage or personal identifiers. Your own browser keeps only your theme, language, page text and menu state, and you can clear them from “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Your privacy choices</button>” at the foot of any page.</p>
-      <h3 data-i18n="privacy_s9_h">Changes</h3>
-      <p data-i18n="privacy_s9_x">If this policy changes, the date at the top changes with it.</p>
+      <p class="legal-dialog__meta" data-i18n="privacy_updated">Última actualización: diciembre de 2026</p>
+      <h3 data-i18n="privacy_s1_h">Quién es responsable</h3>
+      <p data-i18n="privacy_s1_x">Este sitio está a cargo de Juan Diego Saire, persona natural en Lima, Perú. Soy el responsable de los datos personales descritos aquí.</p>
+      <h3 data-i18n="privacy_s2_h">Qué recopilan sus formularios</h3>
+      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo y Detalles) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
+      <h3 data-i18n="privacy_s3_h">Para qué</h3>
+      <p data-i18n="privacy_s3_x">Para leer lo que usted envía, responderle y corregir lo que reporte. No uso sus datos para publicidad, boletines ni perfiles, y nunca los vendo.</p>
+      <h3 data-i18n="privacy_s4_h">Quién lo procesa</h3>
+      <p data-i18n="privacy_s4_x">Ambos formularios operan con Web3Forms, un servicio de Web3Creative desde India. Según su Acuerdo de Procesamiento de Datos, Web3Forms almacena los envíos en Amazon Web Services por hasta tres años, y sus filtros de spam (CleanTalk y Akismet) reciben su dirección IP y correo electrónico. Luego, el mensaje llega a mi bandeja de entrada en Google.</p>
+      <h3 data-i18n="privacy_s5_h">Transferencias fuera del Perú</h3>
+      <p data-i18n="privacy_s5_x">Debido a estos proveedores, sus datos se procesan fuera del Perú, incluidos India, Estados Unidos y otras regiones donde operan. Al marcar la casilla de consentimiento en cualquiera de los formularios, usted acepta esta transferencia.</p>
+      <h3 data-i18n="privacy_s6_h">Cuánto tiempo los guardo</h3>
+      <p data-i18n="privacy_s6_x">Guardo lo que usted envía mientras dure nuestra conversación y lo borro de mi bandeja de entrada doce meses después de la última respuesta. La copia en Web3Forms se rige por su propio límite de tres años.</p>
+      <h3 data-i18n="privacy_s7_h">Sus derechos</h3>
+      <p data-i18n-link="privacy_s7_x|privacy_s7_link" data-href="../../feedback/?reason=privacy">Usted puede pedir el acceso, rectificación, cancelación u oposición al uso de sus datos, conforme a la Ley de Protección de Datos Personales (Ley 29733), mediante una solicitud de privacidad en <a href="../../feedback/?reason=privacy">la página de reportes</a>. Si mi respuesta no le satisface, puede recurrir a la Autoridad Nacional de Protección de Datos Personales.</p>
+      <h3 data-i18n="privacy_s8_h">Cookies y rastreo</h3>
+      <p data-i18n-link="privacy_s8_x|legal_choices" data-legal-target="legalChoices">Este sitio no instala cookies, no carga rastreadores entre sitios y mide visitas agregadas y sitios de origen mediante Cloudflare Web Analytics, sin usar almacenamiento del navegador ni identificadores personales. Su propio navegador solo guarda su tema, idioma, texto del sitio y el estado del menú. Puede borrarlos desde “<button type="button" class="legal__inline" data-legal-open="legalChoices" aria-haspopup="dialog">Preferencias de privacidad</button>” al pie de cualquier página.</p>
+      <h3 data-i18n="privacy_s9_h">Cambios</h3>
+      <p data-i18n="privacy_s9_x">Si esta política cambia, la fecha del inicio cambia con ella.</p>
     </div>
   </div>
 </div>
 <div class="legal-dialog" id="legalChoices" role="dialog" aria-modal="true" aria-labelledby="legalChoicesT" aria-hidden="true">
   <div class="legal-dialog__window">
-    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalChoicesT" data-i18n="choices_title">Your privacy choices</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Close" data-i18n-aria="legal_close"><span></span><span></span></button></div>
-    <div class="legal-dialog__body"><p data-i18n="choices_body">No cookies, no cross-site trackers. Traffic counts are aggregated without cookies or personal identifiers, and this device keeps only your theme, language, page text and menu state.</p></div>
+    <div class="legal-dialog__head"><div class="legal-dialog__heading"><span class="legal-dialog__rule" aria-hidden="true"></span><h2 class="legal-dialog__title" id="legalChoicesT" data-i18n="choices_title">Preferencias de privacidad</h2></div><button type="button" class="legal-dialog__close" data-legal-close aria-label="Cerrar" data-i18n-aria="legal_close"><span></span><span></span></button></div>
+    <div class="legal-dialog__body"><p data-i18n="choices_body">Cero cookies y cero rastreadores entre sitios. Las visitas se miden de forma agregada sin cookies ni identificadores personales, y en su equipo solo se guarda el tema, el idioma, el texto del sitio y el estado del menú.</p></div>
     <div class="legal-dialog__actions">
-      <button type="button" class="capsule-cta" data-legal-clear><span class="capsule-cta__label" data-i18n="choices_button">Clear my saved preferences</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
-      <button type="button" class="capsule-cta" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span class="capsule-cta__label" data-i18n="choices_link">Read the privacy policy</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+      <button type="button" class="capsule-cta" data-legal-clear><span class="capsule-cta__label" data-i18n="choices_button">Borrar mis preferencias guardadas</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
+      <button type="button" class="capsule-cta" data-legal-open="legalPrivacy" aria-haspopup="dialog"><span class="capsule-cta__label" data-i18n="choices_link">Leer la política de privacidad</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></button>
     </div>
-    <p class="legal-dialog__done" role="status" data-legal-done hidden data-i18n="choices_done">Cleared. The site is back to its defaults.</p>
+    <p class="legal-dialog__done" role="status" data-legal-done hidden data-i18n="choices_done">Listo. El sitio volvió a sus valores predeterminados.</p>
   </div>
 </div>
 

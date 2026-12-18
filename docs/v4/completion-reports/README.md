@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.10.1 · Spanish canonical root (`/`), English `/en/` mirrors, `/es/` `noindex` redirect stubs & `version.json` cache auto-sync (`release.py --verify-live`, `locales.py`) | [`v1101-es-root-cache-sync-completion-report.md`](v1101-es-root-cache-sync-completion-report.md) |
 | v1.10.0 · Multilingual locale URLs (`/es/`), reciprocal `hreflang`, zero-drift builder/CSP verifier (`locale_es.py`), crawlable `<a href>` switchers & `24`-URL `sitemap.xml` (`#68`) | [`v1100-es-locale-hreflang-completion-report.md`](v1100-es-locale-hreflang-completion-report.md) |
 | v1.9.0 · `/history/` Time-Portal rebuild, `SR-5` WebPs, `SR-8` sticky index, `>=768px` Evolved Direction B, `.hlr--story` boards & Derivation Hub (`#118`, `#82`, `#89`) | [`v190-history-time-portal-completion-report.md`](v190-history-time-portal-completion-report.md) |
 | v1.8.7 · Brief hero product+function clarity, asset byte budgets & `@graph` `Article` schema (`#65`, `#67`) | [`v187-brief-hero-clarity-budgets-completion-report.md`](v187-brief-hero-clarity-budgets-completion-report.md) |
