@@ -4,7 +4,7 @@
    shared chrome in assets/i18n/{lang}.json and the page's own dictionary,
    named by the page entry through setPage() before init(). When a key
    exists in both, the page's value wins.
-   Each route URL is authoritative for its static locale (/ for EN, /es/ for ES).
+   Each route URL is authoritative for its static locale (/ for ES, /en/ for EN).
    swapLang(lang)'s public signature is unchanged — callers fire-and-forget. */
 import { rootPrefix } from './paths.js';
 
@@ -98,6 +98,36 @@ function swapLang(lang) {
   applyLang(lang, true);
 }
 
+function scheduleVersionSync() {
+  if (typeof window === 'undefined' || !/^https?:$/.test(location.protocol)) return;
+  const check = () => {
+    const domVerEl = document.querySelector('.footer__meta .footer__version');
+    const domVer = domVerEl ? domVerEl.textContent.trim() : '';
+    if (!domVer) return;
+    fetch(rootPrefix + 'assets/version.json?ts=' + Date.now(), {
+      cache: 'no-store',
+      credentials: 'same-origin',
+    })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        const liveVer = data && typeof data.version === 'string' ? data.version.trim() : '';
+        if (!liveVer || liveVer === domVer) return;
+        const guardKey = 'jds-ver-sync:' + location.pathname;
+        try {
+          if (sessionStorage.getItem(guardKey) === liveVer) return;
+          sessionStorage.setItem(guardKey, liveVer);
+        } catch (e) {}
+        return fetch(location.href, { cache: 'reload', credentials: 'same-origin' })
+          .catch(() => null)
+          .then(() => { location.reload(); });
+      })
+      .catch(() => {});
+  };
+  const schedule = () => setTimeout(check, 250);
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+}
+
 function init() {
   const initialLang = getPageLang();
   applyLang(initialLang, false);
@@ -116,6 +146,7 @@ function init() {
       }
     });
   }
+  scheduleVersionSync();
 }
 
 export { loadDict, swapLang, init, setPage };
