@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-5dNUN11abPtLdTgBottEvk5Lm3qd+428wTfi0PqnzbE=' 'sha256-KcC+3eCvVfzmVur4QaIO9R2ehK0GW71NJHM/HjZx1uo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-6FqXIqtY/jAOrGQRIgDsrJARKqO5GN/k/Ljvf/i/0YM='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-53cccOJsDTjM36l1oXrbFfWllJPjvhnCPISWBp6w29k=' 'sha256-KcC+3eCvVfzmVur4QaIO9R2ehK0GW71NJHM/HjZx1uo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-hW4cZ9Ox5uRFWlh0pOpWXQly5MQ4apkb4rO4CjMeMyw='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Diseño UX pago TUUA aeropuerto · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Caso TUUA Transfer: prototipo web, alcances PCI DSS y mapa de procesos diseñados en Lima Airport para más de 130,000 pasajeros en conexión al mes.">
 <link rel="canonical" href="https://jdsaire.com/work/airport/">
@@ -94,7 +94,7 @@
       "image": "https://jdsaire.com/assets/img/og/og-06-airport.png?v=2",
       "inLanguage": "es",
       "datePublished": "2026-09-05",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "author": {
         "@id": "https://jdsaire.com/#person"
       },
@@ -120,6 +120,36 @@
         {
           "@type": "Thing",
           "name": "Service Design"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jdsaire.com/work/airport/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál fue exactamente el rol de Juan Diego Saire en la plataforma TUUA Transfer de Lima Airport?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Como Especialista de Innovación en Lima Airport Partners (mayo a octubre de 2025), estuve a cargo del diseño UX/UI, el prototipo web navegable, los alcances de plataforma y pasarela PCI DSS, la casuística operativa y el mapa de procesos junto a 17 actores internos y externos. Mi participación terminó en la entrega de octubre de 2025; Arquitectura-TI de Lima Airport desarrolló, desplegó y opera la plataforma en vivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué la plataforma en vivo de 2026 movió los datos personales de la primera a la cuarta pantalla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mi propuesta de 2025 asumía que el pasajero llegaba desde la señalética del terminal sabiendo que debía pagar la tarifa, por lo que abría con captura de datos y validación por correo. En producción, TI agregó primero una portada explicativa, verificación de elegibilidad y resumen de tarifa para que el visitante entienda el cobro antes de ingresar sus datos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se dimensionó la demanda entre el canal web y los puntos físicos del aeropuerto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A partir de tres referentes de pagos electrónicos en transporte, estimé una adopción inicial de la web de entre 5% y 7% de los pasajeros en transferencia internacional. Ese reparto distribuyó el volumen restante entre cajas, PoS en eGate y PoS móvil para que PlanOps dimensionara módulos y colas antes del lanzamiento."
+          }
         }
       ]
     }
@@ -602,8 +632,69 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
   html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.rt--d{display:none;}
   html:not([lang="es"]) .read__n .rt--en.rt--m, html[lang="es"] .read__n .rt--es.rt--m{display:inline;}
 }
+
+/* Brief 03 additions (PR #79): mobile flowchart summary, responsive comparison table, provenance bar */
+.flow-mob{display:none;}
+@media (max-width:767px){
+  .flow-mob{display:block; margin-top:.75rem; border:1px solid var(--border-hairline); background:var(--surface-card);}
+  .flow-mob__q{min-height:44px; padding:.85rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+    cursor:pointer; list-style:none; font-size:.76rem; font-weight:var(--fw-semibold); letter-spacing:.08em; text-transform:uppercase; color:var(--color-brand-white);}
+  .flow-mob__q::-webkit-details-marker{display:none;}
+  .flow-mob__q:focus-visible{outline:2px solid var(--color-brand-purple); outline-offset:-2px;}
+  .flow-mob__chev{flex:0 0 auto; width:.5rem; height:.5rem; margin-right:.2rem; border-right:2px solid var(--color-brand-purple);
+    border-bottom:2px solid var(--color-brand-purple); transform:rotate(45deg); transition:transform 240ms var(--ease-decelerate);}
+  .flow-mob[open] .flow-mob__chev{transform:rotate(-135deg);}
+  .flow-mob__list{list-style:none; margin:0; padding:0 1rem 1rem; display:flex; flex-direction:column; gap:.65rem;
+    border-top:1px solid var(--border-hairline); padding-top:.85rem;}
+  .flow-mob__list li{font-size:.86rem; line-height:1.5; font-weight:var(--fw-light); color:var(--color-text-muted);}
+  .flow-mob__list strong{color:var(--color-brand-white); font-weight:var(--fw-semibold);}
+}
+.cmp-tbl{width:100%; border-collapse:collapse; margin-top:clamp(1.6rem,3vw,2.4rem); border-top:2px solid var(--color-brand-purple);
+  border-bottom:1px solid var(--border-hairline); font-size:.9rem; line-height:1.5;}
+.cmp-tbl caption{caption-side:top; text-align:left; font-size:.66rem; font-weight:var(--fw-semibold); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--color-text-dim); padding-bottom:.8rem;}
+.cmp-tbl thead th{text-align:left; padding:.85rem 1rem; font-size:.68rem; font-weight:var(--fw-bold); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--color-purple-light); border-bottom:1px solid var(--border-hairline); background:var(--surface-card);}
+.cmp-tbl tbody th{text-align:left; vertical-align:top; padding:.95rem 1rem; font-weight:var(--fw-semibold); color:var(--color-brand-white);
+  border-bottom:1px solid var(--border-hairline); width:24%;}
+.cmp-tbl tbody td{vertical-align:top; padding:.95rem 1rem; font-weight:var(--fw-light); color:var(--color-text-muted);
+  border-bottom:1px solid var(--border-hairline); width:38%;}
+.cmp-tbl tbody tr:last-child th,.cmp-tbl tbody tr:last-child td{border-bottom:0;}
+.cmp-tbl__btn{display:inline; width:auto; padding:0; text-align:left; font:inherit; font-weight:var(--fw-semibold);
+  color:var(--color-brand-white); background:none; border:0; cursor:default; -webkit-text-fill-color:currentColor;}
+.cmp-tbl__btn:disabled{opacity:1; color:var(--color-brand-white); cursor:default;}
+.cmp-tbl__lbl{display:none;}
+@media (max-width:767px){
+  .cmp-tbl{display:block; border-top:2px solid var(--color-brand-purple); border-bottom:0; padding-top:.75rem;}
+  .cmp-tbl caption{display:block; padding-bottom:.65rem;}
+  .cmp-tbl thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .cmp-tbl tbody{display:flex; flex-direction:column; gap:.5rem; width:100%;}
+  .cmp-tbl tbody tr{display:block; width:100%; border:1px solid var(--border-hairline); background:var(--surface-card);
+    padding:0; margin:0; transition:border-color var(--duration-ui) var(--ease-standard), background-color var(--duration-ui) var(--ease-standard);}
+  .cmp-tbl tbody tr[data-open="true"]{border-color:var(--color-brand-purple); background:var(--surface-raised);}
+  .cmp-tbl tbody th{display:block; width:100%; padding:0; border-bottom:0;}
+  .cmp-tbl tbody tr[data-open="true"] th{border-bottom:1px solid var(--border-hairline);}
+  .cmp-tbl__btn{display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; min-height:52px;
+    padding:.8rem 1rem; font-size:.94rem; line-height:1.3; cursor:pointer;}
+  .cmp-tbl__btn::after{content:"⊕"; flex:0 0 auto; font-size:1.05rem; font-weight:var(--fw-regular);
+    line-height:1; color:var(--color-purple-light);}
+  .cmp-tbl__btn[aria-expanded="true"]::after{content:"⊖";}
+  .cmp-tbl__btn:focus-visible{outline:2px solid var(--color-brand-purple); outline-offset:-2px;}
+  .cmp-tbl tbody td{display:block; width:auto; padding:.1rem 0 .1rem .75rem; border-bottom:0; font-size:.86rem; line-height:1.5;}
+  .cmp-tbl tbody td:nth-of-type(1){margin:.85rem 1rem 0; border-left:2px solid var(--border-hairline);}
+  .cmp-tbl tbody td:nth-of-type(2){margin:.75rem 1rem .95rem; border-left:2px solid var(--color-brand-purple);}
+  .js .cmp-tbl tbody tr:not([data-open="true"]) td{display:none;}
+  .cmp-tbl__lbl{display:block; margin-bottom:.2rem; font-size:.62rem; font-weight:var(--fw-bold); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--color-text-dim);}
+  .cmp-tbl tbody td:nth-of-type(2) .cmp-tbl__lbl{color:var(--color-purple-light);}
+}
+.provenance{margin-top:clamp(1.5rem,2.8vw,2.25rem); padding:.95rem 1.15rem; border:1px solid var(--border-hairline);
+  border-left:3px solid var(--color-border-soft); background:var(--surface-sunken); display:flex; flex-direction:column; gap:.35rem;
+  font-size:.78rem; line-height:1.5; color:var(--color-text-dim); max-width:60rem;}
+@media (prefers-reduced-motion:reduce){ .flow-mob__chev,.cmp-tbl tbody tr{transition:none;} }
 </style>
 <link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.2">
+<link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.11.2">
 </head>
 <body id="top">
 
@@ -767,10 +858,10 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">6</span><span class="rt rt--en rt--m">6</span><span class="rt rt--es rt--d">7</span><span class="rt rt--es rt--m">7</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">9</span><span class="rt rt--en rt--m">10</span><span class="rt rt--es rt--d">10</span><span class="rt rt--es rt--m">11</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
     </div>
-    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">Pagar lo que nunca se pagó</h1>
-    <p class="hero__deck" data-i18n="hero_deck">Diseñé el prototipo web de pago TUUA Transfer para pasajeros en conexión internacional en Lima Airport.</p>
+    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">Cobrar una tarifa que Lima Airport nunca cobró</h1>
+    <p class="hero__deck" data-i18n="hero_deck">TUUA Transfer: diseño UX/UI, prototipo web navegable, alcances técnicos PCI DSS y blueprint de servicio para la tarifa de transferencia internacional de Lima Airport, entregados a TI.</p>
     <div class="kwrow" role="list" aria-label="Case keywords">
       <span class="kw" role="listitem" data-i18n="tag_airport_operations">Aeropuertos</span>
       <span class="kw" role="listitem" data-i18n="tag_customer_experience">Experiencia del cliente</span>
@@ -779,21 +870,25 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
       <span class="kw" role="listitem" data-i18n="tag_service_design">Service Design</span>
     </div>
     <div class="rolestrip" aria-label="Role and scope">
-      <span data-i18n-html="hero_role1"><b>Roles</b> — Especialista de Innovación · UX/UI designer · CX designer</span>
-      <span data-i18n-html="hero_role2"><b>Duración</b> — may – oct 2025 · Lima Airport Partners</span>
-      <span data-i18n-html="hero_role3"><b>Alcance</b> — Planificación → UX/UI design → prototipado → evaluación → entrega</span>
+      <span data-i18n-html="hero_role1"><b>Roles:</b> Especialista de Innovación · UX/UI designer · CX designer</span>
+      <span data-i18n-html="hero_role2"><b>Duración:</b> may – oct 2025 · Lima Airport Partners</span>
+      <span data-i18n-html="hero_role3"><b>Alcance:</b> Planificación → diseño UX/UI → prototipado → evaluación → entrega a TI</span>
+    </div>
+    <div class="proofstrip" role="list">
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val" data-i18n="hero_ps1_val">17</span><span class="proofstrip__label" data-i18n="hero_ps1_lbl">Actores alineados</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val" data-i18n="hero_ps2_val">5</span><span class="proofstrip__label" data-i18n="hero_ps2_lbl">Artefactos entregados</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val" data-i18n="hero_ps3_val">4</span><span class="proofstrip__label" data-i18n="hero_ps3_lbl">Pantallas móviles</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val" data-i18n="hero_ps4_val">6 meses</span><span class="proofstrip__label" data-i18n="hero_ps4_lbl">May a oct 2025</span></div>
     </div>
     <div class="ctaset">
       <a class="capsule-cta" href="https://pagotuua.lima-airport.com/" target="_blank" rel="noopener noreferrer">
         <span class="capsule-cta__label" data-i18n="cta_live">Abrir la plataforma TUUA en vivo</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
-    </div>
-    <div class="reveal" data-act="hero">
-      <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Versión de 10 segundos</button>
-      <div class="reveal__body reveal__body--poster" id="rv-hero">
-        <p data-i18n="hero_rv_txt">Como especialista de Innovación, diseñé el flujo de pago web TUUA Transfer para solucionar la falta de un canal de cobro para pasajeros en conexión internacional, junto con las gerencias centrales del aeropuerto. Hoy, el sistema implementado recauda esta tarifa a 130,000+ pasajeros en transferencia internacional cada mes.</p>
-      </div>
+      <a class="capsule-cta" href="#a4-screens">
+        <span class="capsule-cta__label" data-i18n="cta_jump_design">Ver el diseño en 4 pantallas</span>
+        <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -828,8 +923,8 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act00_context">Acto 00 · Contexto</span>
       </div>
-      <h2 class="verdict" id="v0" data-i18n="act0_verdict">Pagando en la conexión.</h2>
-      <p class="scan" data-i18n="act0_lede">Punto de dolor entre vuelos.</p>
+      <h2 class="verdict" id="v0" data-i18n="act0_verdict">Pagar por una conexión internacional.</h2>
+      <p class="scan" data-i18n="act0_lede">Cuando el aeropuerto Jorge Chávez inauguró su nuevo terminal en junio de 2025, los pasajeros en conexión internacional enfrentaron una tarifa recién habilitada (TUUA Transfer) sin un canal de pago web. Entre la llegada y el embarque, necesitaban pagar con claridad sin congestionar el eGate.</p>
     </div>
 
     <div class="journey">
@@ -861,8 +956,8 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act01_problem">Acto 01 · Problema</span>
       </div>
-      <h2 class="verdict" id="v1" data-i18n="act1_verdict">No poder cobrar.</h2>
-      <p class="scan" data-i18n="act1_lede">Los ingresos en juego.</p>
+      <h2 class="verdict" id="v1" data-i18n="act1_verdict">Una tarifa autorizada sin canal de cobro.</h2>
+      <p class="scan" data-i18n="act1_lede">La Adenda N.° 6 del contrato de concesión autorizó el cobro al inaugurarse el nuevo terminal, pero su inclusión en el boleto aéreo seguía sin acuerdo. Cada día sin un mecanismo físico y web dejaba sin recaudar unos $43,600 antes de impuestos entre más de 130,000 pasajeros en conexión al mes.</p>
     </div>
 
     <div class="relay relay--solo relay--5">
@@ -892,8 +987,8 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act2_eyebrow">Acto 02 · Actores</span>
       </div>
-      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Áreas clave.</h2>
-      <p class="scan" data-i18n="act2_lede">Contribuciones principales.</p>
+      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Alinear a 17 actores internos y externos.</h2>
+      <p class="scan" data-i18n="act2_lede">Diseñar un canal de pago aeroportuario exigió alinear a Finanzas, Facturación, Arquitectura-TI, Operaciones, Comercial y proveedores externos bajo un mismo cronograma. Desde Innovación, articulé diez áreas internas de cuatro gerencias centrales y siete roles externos antes de que TI desarrollara la plataforma.</p>
     </div>
 
     <div class="net" data-net>
@@ -975,37 +1070,38 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act3_eyebrow">Acto 03 · Alcance</span>
       </div>
-      <h2 class="verdict" id="v3" data-i18n="act3_verdict">Artefactos producidos.</h2>
-      <p class="scan" data-i18n="act3_lede">Mis contribuciones al proyecto.</p>
+      <h2 class="verdict" id="v3" data-i18n="act3_verdict">Cinco artefactos entregados antes del desarrollo.</h2>
+      <p class="scan" data-i18n="act3_lede">Para evitar pérdidas en el traspaso entre Finanzas, Operaciones y Arquitectura-TI, elaboré cinco entregables interdependientes que cubren especificaciones técnicas, diseño interactivo, modelado de demanda y operación. Facturación y las áreas clave revisaron y aprobaron cada artefacto antes del desarrollo.</p>
     </div>
 
     <div class="dl" data-dl>
       <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="v3" tabindex="0">
         <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 05">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-01-platform.svg" alt="Flujo móvil conectado a reportes y sincronización de back office" data-i18n-alt="act3_img1_alt" width="768" height="512"></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/airport/b03-s1-platform-800.webp" srcset="../../assets/img/briefs/airport/b03-s1-platform-480.webp 480w, ../../assets/img/briefs/airport/b03-s1-platform-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Sala de control aeroportuaria al anochecer con mesa de vidrio oscuro, líneas de flujo violetas abstractas en pantalla panorámica y pista iluminada al fondo." data-i18n-alt="act3_img1_alt" width="800" height="533" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="act3_b1">Alcances técnicos</p><h3 class="dl__title" data-i18n="act3_l1_t">01 · Alcance de plataforma</h3><p class="dl__body" data-i18n="act3_l1_x">Lado del pasajero: captura de datos, pago con tarjeta y comprobante electrónico. Back office: reportes conciliados, sincronización con sistemas internos y capacidad para más de 4 millones de pasajeros al año.</p></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 05">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-02-gateway.svg" alt="Tarjeta de pago junto a un escudo de seguridad, sincronizados" data-i18n-alt="act3_img2_alt" width="768" height="512"></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/airport/b03-s2-gateway-800.webp" srcset="../../assets/img/briefs/airport/b03-s2-gateway-480.webp 480w, ../../assets/img/briefs/airport/b03-s2-gateway-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Primer plano editorial de un lector de pago sin contacto negro mate sobre riel de acero cepillado con reflejos violetas en un terminal en penumbra." data-i18n-alt="act3_img2_alt" width="800" height="533" loading="lazy" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="act3_b1">Alcances técnicos</p><h3 class="dl__title" data-i18n="act3_l2_t">02 · Alcance de pasarela de pago</h3><p class="dl__body" data-i18n="act3_l2_x">Pagos electrónicos en tiempo real, retornando datos para comprobantes. Certificación PCI DSS, disponibilidad 99.9%, picos de 1,500 transacciones por hora y reportes diarios de conciliación y contracargos.</p></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 05">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-03-mockup.svg" alt="Cuatro pantallas móviles en abanico, la segunda resaltada" data-i18n-alt="act3_img3_alt" width="768" height="512"></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/airport/b03-s3-mockup-800.webp" srcset="../../assets/img/briefs/airport/b03-s3-mockup-480.webp 480w, ../../assets/img/briefs/airport/b03-s3-mockup-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Cuatro smartphones negros sin marca dispuestos en diagonal sobre nogal oscuro con tarjetas geométricas abstractas y un emblema cuadrado estilizado." data-i18n-alt="act3_img3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="act3_b2">Experiencia</p><h3 class="dl__title" data-i18n="act3_l3_t">03 · Mockup de pantallas y prototipo web</h3><p class="dl__body" data-i18n="act3_l3_x">Cuatro pantallas para móviles: datos personales, código por correo, pago con tarjeta y ticket QR para el eGate. Una maqueta navegable del flujo completo se usó en la revisión de la web con actores clave.</p><a class="dl__cta capsule-cta" href="#a4-screens"><span class="capsule-cta__label" data-i18n="act3_l3_go">Ver pantallas</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="04 / 05">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-04-casuistry.svg" alt="Tres referentes que alimentan una estimación, repartida en cuatro canales" data-i18n-alt="act3_img4_alt" width="768" height="512"></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/airport/b03-s4-casuistry-800.webp" srcset="../../assets/img/briefs/airport/b03-s4-casuistry-480.webp 480w, ../../assets/img/briefs/airport/b03-s4-casuistry-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Vista elevada de una sala de conexiones al anochecer con dos carriles iluminados que guían a viajeros de espaldas hacia módulos y e-gates de vidrio." data-i18n-alt="act3_img4_alt" width="800" height="533" loading="lazy" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="act3_b3">Operaciones</p><h3 class="dl__title" data-i18n="act3_l4_t">04 · Casuística operativa</h3><p class="dl__body" data-i18n="act3_l4_x">Tres modelos de pagos en transporte estimaron la adopción inicial de la web entre 5% y 7% de pasajeros. La demanda se repartió entre web, cajas, PoS eGate y PoS móvil para que PlanOps dimensionara módulos y colas.</p></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="05 / 05">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-05-process.svg" alt="Blueprint de cuatro carriles cruzado por el flujo de pago online" data-i18n-alt="act3_img5_alt" width="768" height="512"></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/airport/b03-s5-process-800.webp" srcset="../../assets/img/briefs/airport/b03-s5-process-480.webp 480w, ../../assets/img/briefs/airport/b03-s5-process-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Escritorio de diseño oscuro con una lámina de carriles geométricos abstractos sin texto junto a un lápiz metálico bajo luz lineal violeta." data-i18n-alt="act3_img5_alt" width="800" height="533" loading="lazy" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="act3_b3">Operaciones</p><h3 class="dl__title" data-i18n="act3_l5_t">05 · Mapa de procesos</h3><p class="dl__body" data-i18n="act3_l5_x">Blueprint del flujo de la experiencia de pago, segmentado en tareas del pasajero, front office, back office y automatizadas.</p><a class="dl__cta capsule-cta" href="#a4-flow"><span class="capsule-cta__label" data-i18n="act3_l5_go">Ver flujograma</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
         </ol>
       </div>
       <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="act3_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 05</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="act3_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     </div>
+    <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
   </div>
 </section>
 
@@ -1017,8 +1113,8 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act4_eyebrow">Acto 04 · Diseño</span>
       </div>
-      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Del registro al eGate.</h2>
-      <p class="scan" data-i18n="act4_lede">El flujo de pago que propuse.</p>
+      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Cuatro pantallas móviles del registro al eGate.</h2>
+      <p class="scan" data-i18n="act4_lede">La propuesta de 2025 priorizó completar el pago desde el móvil durante conexiones ajustadas: campos mínimos, código por correo para respaldar el comprobante, pasarela PCI DSS y un QR inmediato para el eGate. Cada punto de control contempla una salida de error o asistencia presencial para que ningún pasajero quede varado.</p>
     </div>
 
     <!-- The proposed screens, redrawn in this site's style (WD-Q23…Q25). -->
@@ -1093,6 +1189,15 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
       <p class="desk-how__t" id="flowHowT" data-i18n="act4_mob_t">Ver flujograma</p>
       <p class="desk-how__x" data-i18n="act4_mob_x">El flujograma completo puede verse desde una pc.</p>
     </aside>
+    <details class="flow-mob">
+      <summary class="flow-mob__q"><span data-i18n="act4_mob_sum_btn">Leer el resumen del flujo en 4 controles</span><span class="flow-mob__chev" aria-hidden="true"></span></summary>
+      <ol class="flow-mob__list">
+        <li data-i18n-html="act4_mob_s1"><strong>1. Acceso y control de conexión:</strong> El pasajero escanea el QR del panel en terminal. Si falla la conexión móvil, el estado de error lo deriva a los puntos presenciales.</li>
+        <li data-i18n-html="act4_mob_s2"><strong>2. Datos y control de código:</strong> La pantalla 1 captura nombre y correo; la pantalla 2 valida un código de 4 dígitos para respaldar el comprobante, con opciones de reenvío o corrección.</li>
+        <li data-i18n-html="act4_mob_s3"><strong>3. Control de pasarela:</strong> La pantalla 3 procesa la tarjeta en la pasarela PCI DSS. Si el pago se rechaza, se activa un retorno de error antes de emitir el ticket.</li>
+        <li data-i18n-html="act4_mob_s4"><strong>4. Confirmación QR y control en eGate:</strong> La pantalla 4 muestra el QR de acceso y lo remite por correo. Si el molinete no reconoce el código, la rama de asistencia activa apoyo en campo antes del embarque.</li>
+      </ol>
+    </details>
     <div class="flow" data-flow>
       <p class="cap" data-i18n="act4_flow_cap">Flujo de pago web</p>
       <ul class="fcl" aria-hidden="true"><li><i class="fcl__i fcl__i--act"></i><span data-i18n="act4_fc_lg_action">Acción</span></li><li><i class="fcl__i fcl__i--dec"></i><span data-i18n="act4_fc_lg_decision">Decisión</span></li><li><i class="fcl__i fcl__i--scr"></i><span data-i18n="act4_fc_lg_screen">Pantalla de plataforma (mi diseño)</span></li><li><i class="fcl__i fcl__i--phy"></i><span data-i18n="act4_fc_lg_physical">Interacción física</span></li></ul>
@@ -1112,14 +1217,52 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act5_eyebrow">Acto 05 · Entrega</span>
       </div>
-      <h2 class="verdict" id="v5" data-i18n="act5_verdict">Tareas desbloqueadas.</h2>
-      <p class="scan" data-i18n="act5_lede">Continuación del trabajo.</p>
+      <h2 class="verdict" id="v5" data-i18n="act5_verdict">Dónde terminó mi diseño y empezó el desarrollo de TI.</h2>
+      <p class="scan" data-i18n="act5_lede">Mi participación técnica concluyó en octubre de 2025 con la entrega de los alcances aprobados, el prototipo navegable, la casuística y el mapa de procesos. A partir de ese punto, Arquitectura-TI de Lima Airport ajustó pantallas, desarrolló la plataforma web y lanzó el cobro en vivo en diciembre de 2025.</p>
     </div>
 
     <div class="relay">
       <div class="relay__seg relay__seg--mine"><span class="relay__h" data-i18n="act5_mine_h">Mi parte</span><ol class="relay__track"><li class="relay__st"><span class="relay__node">1</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_mine1">Diseño</span><span class="relay__x" data-i18n="act5_mine1_x">De la captura de datos al QR</span></span></li><li class="relay__st"><span class="relay__node">2</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_mine2">Prototipo</span><span class="relay__x" data-i18n="act5_mine2_x">Flujo navegable con actores clave</span></span></li><li class="relay__st"><span class="relay__node">3</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_mine3">Evaluación</span><span class="relay__x" data-i18n="act5_mine3_x">Test online y recorrido en campo</span></span></li><li class="relay__st"><span class="relay__node">4</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_mine4">Entrega</span><span class="relay__x" data-i18n="act5_mine4_x">Alcances, mockup, casuística y mapa</span></span></li></ol></div>
       <div class="relay__baton"><span data-i18n="act5_edge">Entrega</span></div>
       <div class="relay__seg relay__seg--after"><span class="relay__h" data-i18n="act5_after_h">Tras la entrega</span><ol class="relay__track" start="5"><li class="relay__st"><span class="relay__node">5</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_after1_t">Más pantallas</span><span class="relay__x" data-i18n="act5_after1_x">Ajustes menores a mi propuesta</span></span></li><li class="relay__st"><span class="relay__node">6</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_after2_t">Desarrollo</span><span class="relay__x" data-i18n="act5_after2_x">Por Lima Airport (Arquitectura-TI)</span></span></li><li class="relay__st"><span class="relay__node">7</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_after3">Despliegue</span><span class="relay__x" data-i18n="act5_after3_x">Cobro en vivo desde dic 2025</span></span></li><li class="relay__st"><span class="relay__node">8</span><span class="relay__tx"><span class="relay__t" data-i18n="act5_after4_t">Operación</span><span class="relay__x" data-i18n="act5_after4_x">Activación antes de colas en terminal</span></span></li></ol></div>
+    </div>
+    <div class="hlr hlr--3 hlr--story">
+      <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">Las cifras</span><ul class="hl__list">
+        <li class="hl__item">
+          <span class="hl__n">130,000+</span>
+          <span class="viz viz--vs">
+            <span class="viz__big">130,000+</span>
+            <span class="viz__rows">
+              <span class="viz__row"><span class="viz__tag" data-i18n="act5_dash_f1_row1">HOY</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:39%"></span></span><span class="viz__val">1.56M+</span></span>
+              <span class="viz__row"><span class="viz__tag" data-i18n="act5_dash_f1_row2">CAP</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:100%"></span></span><span class="viz__val">4M+</span></span>
+            </span>
+          </span>
+          <span class="hl__tx"><span class="hl__l" data-i18n="act5_dash_f1_l">Pasajeros en conexión al mes</span><span class="hl__x" data-i18n="act5_dash_f1_x">Anualizado (1.56M+) frente al alcance de plataforma (4M+ al año).</span></span>
+        </li>
+        <li class="hl__item">
+          <span class="hl__n">1,500 tx/h</span>
+          <span class="viz">
+            <span class="viz__big">1,500<span class="viz__of"> tx/h</span></span>
+            <span class="viz__meter" aria-hidden="true"><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span></span>
+            <span class="viz__span-meta"><span data-i18n="act5_dash_f2_meta_l">PCI DSS</span><span data-i18n="act5_dash_f2_meta_r">99.9% disp.</span></span>
+          </span>
+          <span class="hl__tx"><span class="hl__l" data-i18n="act5_dash_f2_l">Pico de pasarela (alcance)</span><span class="hl__x" data-i18n="act5_dash_f2_x">Especificación entregada: 99.9% de disponibilidad, conciliación diaria y PCI DSS.</span></span>
+        </li>
+        <li class="hl__item">
+          <span class="hl__n">5–7%</span>
+          <span class="viz viz--split">
+            <span class="viz__big">5–7%</span>
+            <span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:7"></span><span class="viz__seg viz__seg--1" style="flex-grow:93"></span></span>
+            <span class="viz__legend">
+              <span class="viz__key viz__key--0"><b>5–7%</b> <span data-i18n="act5_dash_f3_leg1">Web (est.)</span></span>
+              <span class="viz__key viz__key--1"><b>93–95%</b> <span data-i18n="act5_dash_f3_leg2">Presencial</span></span>
+            </span>
+          </span>
+          <span class="hl__tx"><span class="hl__l" data-i18n="act5_dash_f3_l">Adopción web inicial estimada</span><span class="hl__x" data-i18n="act5_dash_f3_x">Estimación por referentes de transporte para dimensionar módulos y colas; no es tráfico medido.</span></span>
+        </li>
+      </ul></div>
+      <div class="hlr__baton"><span data-i18n="ui_dash_means">Qué significan</span></div>
+      <div class="hlr__seg hlr__seg--ins"><p class="ins" data-i18n-html="act5_dash_ins1"><strong>Dimensionamiento antes del código.</strong> Separar el alcance de plataforma (4M+/año) y la pasarela (1,500 tx/h, PCI DSS) evitó decisiones improvisadas durante el desarrollo de TI.</p><p class="ins" data-i18n-html="act5_dash_ins2"><strong>Canal web como alivio de colas.</strong> Con 5% a 7% estimado en web (no medido), PlanOps dimensionó cajas, PoS en eGate y PoS móvil para el 93% a 95% restante en horas punta.</p></div>
     </div>
     <div class="ctaset act5__cta">
       <a class="capsule-cta" href="https://pagotuua.lima-airport.com/" target="_blank" rel="noopener noreferrer">
@@ -1138,8 +1281,8 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act6_eyebrow">Acto 06 · Contraste</span>
       </div>
-      <h2 class="verdict" id="v6" data-i18n="act6_verdict">Cambios en el flujo.</h2>
-      <p class="scan" data-i18n="act6_lede">Un año después.</p>
+      <h2 class="verdict" id="v6" data-i18n="act6_verdict">Propuesta 2025 frente a la plataforma en vivo 2026.</h2>
+      <p class="scan" data-i18n="act6_lede">Un año después de la entrega, una revisión pública de pagotuua.lima-airport.com muestra cómo TI evolucionó el flujo en producción: añadió una portada explicativa, adelantó el detalle del vuelo y la tarifa, y trasladó los datos personales al cuarto paso. La tabla resume los compromisos UX sin enviar datos ni ejecutar pagos.</p>
     </div>
 
     <div class="relay relay--solo relay--5">
@@ -1147,6 +1290,80 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
     </div>
 
     <p class="method-line" data-i18n="act6_method">Solo páginas públicas, sin autenticación. No se ejecutaron transacciones ni se enviaron datos.</p>
+
+    <table class="cmp-tbl">
+      <caption data-i18n="act6_tbl_cap">Comparación de arquitectura: propuesta 2025 vs. flujo en vivo 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="act6_tbl_h1">Dimensión</th>
+          <th scope="col" data-i18n="act6_tbl_h2">Propuesta UX 2025 (mi entrega)</th>
+          <th scope="col" data-i18n="act6_tbl_h3">Flujo en vivo 2026 (TI aeropuerto)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r1-c2 cmp-r1-c3" data-i18n="act6_tbl_r1_c1">Ingreso y contexto</button></th>
+          <td id="cmp-r1-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">Propuesta UX 2025 (mi entrega)</span><span data-i18n="act6_tbl_r1_c2">Abre directo en la pantalla 1 de datos personales, asumiendo señalética previa en terminal.</span></td>
+          <td id="cmp-r1-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">Flujo en vivo 2026 (TI aeropuerto)</span><span data-i18n="act6_tbl_r1_c3">Añade una portada explicativa que presenta TUUA Transfer antes del formulario.</span></td>
+        </tr>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r2-c2 cmp-r2-c3" data-i18n="act6_tbl_r2_c1">Elegibilidad y tarifa</button></th>
+          <td id="cmp-r2-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">Propuesta UX 2025 (mi entrega)</span><span data-i18n="act6_tbl_r2_c2">Contemplaba validación automática de elegibilidad dentro del alcance de plataforma.</span></td>
+          <td id="cmp-r2-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">Flujo en vivo 2026 (TI aeropuerto)</span><span data-i18n="act6_tbl_r2_c3">Solicita confirmar elegibilidad y muestra datos de vuelo más el monto total en el paso 3.</span></td>
+        </tr>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r3-c2 cmp-r3-c3" data-i18n="act6_tbl_r3_c1">Momento de datos personales</button></th>
+          <td id="cmp-r3-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">Propuesta UX 2025 (mi entrega)</span><span data-i18n="act6_tbl_r3_c2">Capturaba nombre y correo en pantalla 1 con código de 4 dígitos inmediato en pantalla 2.</span></td>
+          <td id="cmp-r3-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">Flujo en vivo 2026 (TI aeropuerto)</span><span data-i18n="act6_tbl_r3_c3">Traslada los datos del cliente al paso 4, justo antes del control de pasarela de pago.</span></td>
+        </tr>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r4-c2 cmp-r4-c3" data-i18n="act6_tbl_r4_c1">Compromiso UX</button></th>
+          <td id="cmp-r4-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">Propuesta UX 2025 (mi entrega)</span><span data-i18n="act6_tbl_r4_c2">Minimiza pasos para pasajeros apurados que ya reciben guía presencial en terminal.</span></td>
+          <td id="cmp-r4-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">Flujo en vivo 2026 (TI aeropuerto)</span><span data-i18n="act6_tbl_r4_c3">Reduce sorpresas y abandono para visitantes web que llegan sin contexto previo del terminal.</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="subhead" id="faq">
+      <div class="subeyebrow"><span class="subeyebrow__text" data-i18n="act6_faq_eyebrow">Preguntas frecuentes</span></div>
+      <h3 class="verdict verdict--sub" id="faqSubH" data-i18n="act6_faq_h">Preguntas clave sobre alcance y arquitectura.</h3>
+      <div class="brief-faq">
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q"><span class="brief-faq__q-main"><span class="brief-faq__topic" data-i18n="act6_faq_t1">Alcance y rol</span><span class="brief-faq__q-text" data-i18n="act6_faq_q1">¿Cuál fue exactamente el rol de Juan Diego Saire en la plataforma TUUA Transfer de Lima Airport?</span></span><span class="brief-faq__chev" aria-hidden="true"></span></summary>
+          <p class="brief-faq__a" data-i18n="act6_faq_a1">Como Especialista de Innovación en Lima Airport Partners (mayo a octubre de 2025), estuve a cargo del diseño UX/UI, el prototipo web navegable, los alcances de plataforma y pasarela PCI DSS, la casuística operativa y el mapa de procesos junto a 17 actores internos y externos. Mi participación terminó en la entrega de octubre de 2025; Arquitectura-TI de Lima Airport desarrolló, desplegó y opera la plataforma en vivo.</p>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q"><span class="brief-faq__q-main"><span class="brief-faq__topic" data-i18n="act6_faq_t2">Contraste UX</span><span class="brief-faq__q-text" data-i18n="act6_faq_q2">¿Por qué la plataforma en vivo de 2026 movió los datos personales de la primera a la cuarta pantalla?</span></span><span class="brief-faq__chev" aria-hidden="true"></span></summary>
+          <p class="brief-faq__a" data-i18n="act6_faq_a2">Mi propuesta de 2025 asumía que el pasajero llegaba desde la señalética del terminal sabiendo que debía pagar la tarifa, por lo que abría con captura de datos y validación por correo. En producción, TI agregó primero una portada explicativa, verificación de elegibilidad y resumen de tarifa para que el visitante entienda el cobro antes de ingresar sus datos.</p>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q"><span class="brief-faq__q-main"><span class="brief-faq__topic" data-i18n="act6_faq_t3">Capacidad</span><span class="brief-faq__q-text" data-i18n="act6_faq_q3">¿Cómo se dimensionó la demanda entre el canal web y los puntos físicos del aeropuerto?</span></span><span class="brief-faq__chev" aria-hidden="true"></span></summary>
+          <p class="brief-faq__a" data-i18n="act6_faq_a3">A partir de tres referentes de pagos electrónicos en transporte, estimé una adopción inicial de la web de entre 5% y 7% de los pasajeros en transferencia internacional. Ese reparto distribuyó el volumen restante entre cajas, PoS en eGate y PoS móvil para que PlanOps dimensionara módulos y colas antes del lanzamiento.</p>
+        </details>
+      </div>
+    </div>
+
+    <aside class="provenance" aria-label="Procedencia">
+      <p data-i18n="act6_prov_author">Autor: Juan Diego Saire · AI Product &amp; Experience Engineer</p>
+      <p data-i18n="act6_prov_updated">Última actualización: diciembre de 2026</p>
+      <p data-i18n="act6_prov_scope">Alcance: documenta el diseño UX/UI y los alcances técnicos corporativos de 2025 entregados a TI del aeropuerto. No es un desarrollo de IA; las pantallas en vivo y la operación pertenecen a Lima Airport Partners.</p>
+    </aside>
+
+    <aside class="brief-conv" aria-labelledby="convH">
+      <p class="brief-conv__eyebrow" data-i18n="act6_conv_eyebrow">Forward Deployed Engineer</p>
+      <h3 class="brief-conv__title" id="convH" data-i18n="act6_conv_h">¿Necesita un puente entre negocio, UX y TI para un flujo complejo?</h3>
+      <p class="brief-conv__body" data-i18n="act6_conv_x">Me integro a equipos corporativos para convertir ambigüedad entre áreas en alcances técnicos claros, prototipos interactivos y ejecución probada.</p>
+      <div class="ctaset">
+        <a class="capsule-cta capsule-cta--focal" href="../../services/forward-deployed-engineer/">
+          <span class="capsule-cta__label" data-i18n="act6_conv_cta">Ver perfil Forward Deployed Engineer</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+        <a class="capsule-cta" href="../../resume/">
+          <span class="capsule-cta__label" data-i18n="act6_conv_cta_res">Ver CV y trayectoria</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+      </div>
+    </aside>
 
     <!-- Disclosure notes — footnotes before the close (W2A-G3-Q2). -->
     <div class="notes" id="disclosure">
@@ -1414,6 +1631,43 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   const save = ()=> uiState.set("rv", btns.filter(b=>b.getAttribute("aria-expanded")==="true").map(b=>b.getAttribute("aria-controls")));
   (uiState.get("rv") || []).forEach(id=>{ const b = btns.find(x=>x.getAttribute("aria-controls")===id); if(b && b.getAttribute("aria-expanded")!=="true") b.click(); });
   const mo = new MutationObserver(save); btns.forEach(b=> mo.observe(b, { attributes:true, attributeFilter:["aria-expanded"] })); }
+
+/* ============ Act 06 comparison table — single-open ⊕ accordion below 768px ============ */
+(function(){
+  const tbl = document.querySelector('.cmp-tbl'); if(!tbl) return;
+  const rows = [...tbl.querySelectorAll('tbody tr')];
+  const btns = rows.map(r => r.querySelector('.cmp-tbl__btn')).filter(Boolean);
+  const mqMob = window.matchMedia('(max-width:767px)');
+  function sync(){
+    const isMob = mqMob.matches;
+    rows.forEach((r, i) => {
+      const b = btns[i]; if(!b) return;
+      if(isMob){
+        b.disabled = false;
+        b.setAttribute('aria-expanded', r.dataset.open === 'true' ? 'true' : 'false');
+        if(!b.hasAttribute('aria-controls') && b.dataset.ctrl) b.setAttribute('aria-controls', b.dataset.ctrl);
+      } else {
+        b.dataset.ctrl = b.getAttribute('aria-controls') || b.dataset.ctrl || '';
+        b.removeAttribute('aria-expanded');
+        b.removeAttribute('aria-controls');
+        b.disabled = true;
+      }
+    });
+  }
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      if(!mqMob.matches) return;
+      const open = rows[i].dataset.open === 'true';
+      rows.forEach((r, j) => {
+        const next = j === i && !open;
+        r.dataset.open = next ? 'true' : 'false';
+        btns[j].setAttribute('aria-expanded', next ? 'true' : 'false');
+      });
+    });
+  });
+  mqMob.addEventListener('change', sync);
+  sync();
+})();
 
 
 /* ============ Act 04 screens — phone swipe track with dots (Main Work pattern) ============ */

@@ -207,6 +207,8 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 q_pfx, a_pfx = "fde_faq_q", "fde_faq_a"
             elif pid == "svc-edu":
                 q_pfx, a_pfx = "edu_faq_q", "edu_faq_a"
+            elif "act6_faq_q1" in lang_dict and "act6_faq_a1" in lang_dict:
+                q_pfx, a_pfx = "act6_faq_q", "act6_faq_a"
             else:
                 q_pfx, a_pfx = "faq_q", "faq_a"
             faq_entities = []

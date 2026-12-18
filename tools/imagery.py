@@ -130,7 +130,7 @@ for b in BRIEFS:
     en_html = open(en_html_path, encoding='utf-8').read() if os.path.exists(en_html_path) else ''
     both_html = html + '\n' + en_html
 
-    for f in sorted(os.listdir(img_dir)):
+    for f in (sorted(os.listdir(img_dir)) if os.path.isdir(img_dir) else ()):
         if f.startswith('.') or f == 'README.md':
             continue
         brief_files += 1

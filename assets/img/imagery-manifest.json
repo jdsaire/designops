@@ -706,6 +706,146 @@
         "b02-s3-queue-480.webp": 13.9,
         "b02-s3-queue-800.webp": 28.9
       }
+    },
+    {
+      "id": "b03-s1-platform",
+      "organism": "brief03.act3.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/airport/b03-s1-platform-480.webp",
+        "assets/img/briefs/airport/b03-s1-platform-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "act3_img1_alt",
+      "description": "Blue-hour airport operations room with dark glass table, abstract violet flow lines on a panoramic dark screen, and illuminated night runway bokeh beyond.",
+      "replaces": "work/airport/img/act3-01-platform.svg",
+      "fence": [
+        "no airline or airport logos",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b03-s1-platform-480.webp": 17.2,
+        "b03-s1-platform-800.webp": 38.0
+      }
+    },
+    {
+      "id": "b03-s2-gateway",
+      "organism": "brief03.act3.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/airport/b03-s2-gateway-480.webp",
+        "assets/img/briefs/airport/b03-s2-gateway-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "act3_img2_alt",
+      "description": "Editorial macro of a matte-black contactless payment reader on a brushed steel rail with subtle violet and emerald rim reflections in a dim terminal concourse.",
+      "replaces": "work/airport/img/act3-02-gateway.svg",
+      "fence": [
+        "no airline or airport logos",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b03-s2-gateway-480.webp": 12.8,
+        "b03-s2-gateway-800.webp": 23.8
+      }
+    },
+    {
+      "id": "b03-s3-mockup",
+      "organism": "brief03.act3.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/airport/b03-s3-mockup-480.webp",
+        "assets/img/briefs/airport/b03-s3-mockup-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "act3_img3_alt",
+      "description": "Four unbranded matte-black smartphones arranged diagonally on dark smoked walnut displaying minimal geometric flow blocks and a stylized non-scannable emblem.",
+      "replaces": "work/airport/img/act3-03-mockup.svg",
+      "fence": [
+        "no airline or airport logos",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b03-s3-mockup-480.webp": 8.8,
+        "b03-s3-mockup-800.webp": 21.7
+      }
+    },
+    {
+      "id": "b03-s4-casuistry",
+      "organism": "brief03.act3.carousel.04",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/airport/b03-s4-casuistry-480.webp",
+        "assets/img/briefs/airport/b03-s4-casuistry-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "act3_img4_alt",
+      "description": "High-angle blue-hour transfer concourse where luminous floor lanes separate silhouetted travelers from behind toward dark counters and glass biometric e-gates.",
+      "replaces": "work/airport/img/act3-04-casuistry.svg",
+      "fence": [
+        "no airline or airport logos",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b03-s4-casuistry-480.webp": 21.3,
+        "b03-s4-casuistry-800.webp": 52.0
+      }
+    },
+    {
+      "id": "b03-s5-process",
+      "organism": "brief03.act3.carousel.05",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/airport/b03-s5-process-480.webp",
+        "assets/img/briefs/airport/b03-s5-process-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "act3_img5_alt",
+      "description": "Dark architectural drafting desk with translucent sheet showing abstract hairline swimlane connectors without text beside a matte-black metal stylus under violet light.",
+      "replaces": "work/airport/img/act3-05-process.svg",
+      "fence": [
+        "no airline or airport logos",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b03-s5-process-480.webp": 17.4,
+        "b03-s5-process-800.webp": 37.5
+      }
     }
   ],
   "round": "briefs-more-v1110"
