@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-D9DkEEOzcny7ig0DAwzU5CBE8A49dmdpS8U2+rd5YZ4=' 'sha256-gLoGs4K6VASXAzT2dy4/u59HrQWFZmz5grL+Zcyrcac=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3rF3ja62MJSyF9kcWtlK00c/UljMOWZZwZEBfMjq9S4='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-ZxRSDfPkWhm3IkVPP4X+1i7PQ/dmeH4xGaubSeK4/yI=' 'sha256-gLoGs4K6VASXAzT2dy4/u59HrQWFZmz5grL+Zcyrcac=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-HPOkUyDfzx1NGCVAyc4i4OatYYET1Cl1qiJPY0HmbeA='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Design System bilingüe en código · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Caso Portfolio Evolution: cómo diseñé y gobierno jdsaire.com de inicio a fin en HTML, CSS y JS nativos con paridad bilingüe y pruebas en Chromium.">
 <link rel="canonical" href="https://jdsaire.com/work/portfolio-evolution/">
@@ -94,7 +94,7 @@
       "image": "https://jdsaire.com/assets/img/og/og-07-portfolio-evolution.png?v=2",
       "inLanguage": "es",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "author": {
         "@id": "https://jdsaire.com/#person"
       },
@@ -106,7 +106,7 @@
       },
       "about": {
         "@type": "Thing",
-        "name": "Bilingual design system architecture and automated front-end quality governance"
+        "name": "Governed bilingual design system architecture and automated front-end quality verification"
       },
       "mentions": [
         {
@@ -115,11 +115,53 @@
         },
         {
           "@type": "Thing",
-          "name": "WCAG AA"
+          "name": "WCAG 2.2 AA"
         },
         {
           "@type": "Thing",
           "name": "Content Security Policy"
+        },
+        {
+          "@type": "Thing",
+          "name": "Cloudflare Web Analytics"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jdsaire.com/work/portfolio-evolution/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿jdsaire.com ejecuta funciones de IA en vivo o usa un framework web?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. jdsaire.com funciona como un sitio estático en HTML, CSS y JS nativos, sin modelos de IA integrados ni servidor propio. La IA me apoya únicamente en el diseño por especificaciones, la verificación bilingüe y el flujo de ingeniería."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se evita que los textos en inglés y español pierdan sincronía?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las 16 parejas de diccionarios JSON comparten exactamente las mismas claves. Un verificador automático detiene el despliegue si falta alguna clave, un texto cambia de lugar o el espejo en inglés se desvía del español raíz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué verifica el control de calidad antes de cada publicación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada cambio pasa ocho verificadores en Python (autoría, paridad, orden, enlaces, archivos huérfanos, imágenes, compilación bilingüe y versión) más una matriz de 48 celdas en Chromium que cubre 12 rutas, ambos idiomas y escritorio/móvil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué documentar un portafolio con la misma disciplina que un sistema de negocio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque cualquier equipo o fundador puede inspeccionar directamente el repositorio público, los informes de entrega y las pruebas automáticas. El propio sitio funciona como evidencia concreta de mi criterio técnico y visual antes de iniciar una conversación."
+          }
         }
       ]
     }
@@ -284,23 +326,6 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .act{padding:var(--act-pad) 0; border-top:1px solid var(--color-border-faint); position:relative;}
 .act__head{display:flex; flex-direction:column; gap:1rem; margin-bottom:clamp(2rem,4vw,3.25rem); max-width:60rem;}
 
-/* ---- Contrast card (Act 1) ---- */
-/* .contrast* — retired at S10-A. The Describe/Build block it styled was deleted
-   with act1_c1_*, act1_c2_* and act1_bridge. Rules kept, unreferenced, rather than
-   removed in a copy commit; logged for a later sweep. */
-.contrast{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--color-border-soft); margin-bottom:clamp(1.75rem,3vw,2.5rem);}
-.contrast__face{padding:clamp(1.4rem,2.5vw,2.25rem); display:flex; flex-direction:column; gap:.7rem;}
-.contrast__face + .contrast__face{border-left:1px solid var(--color-border-soft);}
-.contrast__tag{font-size:.66rem; font-weight:var(--fw-bold); letter-spacing:.2em; text-transform:uppercase; color:var(--color-text-dim);}
-.contrast__face--build .contrast__tag{color:var(--color-brand-purple);}
-.contrast__txt{font-size:clamp(.98rem,1.2vw,1.1rem); font-weight:var(--fw-light); color:var(--color-text-muted);}
-.contrast__bridge{grid-column:1 / -1; border-top:1px solid var(--color-border-soft); padding:1rem clamp(1.4rem,2.5vw,2.25rem);
-  font-size:.9rem; color:var(--color-text-dim); font-weight:var(--fw-light);}
-.contrast__bridge strong{color:var(--color-brand-white); font-weight:var(--fw-semibold);}
-/* .scanstack — retired at the iteration. act1_scan1/2 were deleted with no replacement
-   and the problem grid took their place. Rule kept, unreferenced, rather than removed
-   in a copy commit; logged for a later sweep alongside .contrast. */
-.scanstack{display:flex; flex-direction:column; gap:.9rem; margin-bottom:clamp(1.75rem,3vw,2.5rem);}
 /* Role strip — three stacked lines */
 /* ---- Problem cards (Act 01) — the Act 04 card chassis, four up.
         Heading, body and reveal all inherit their type from the components they copy:
@@ -368,7 +393,6 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .act__foot{margin:clamp(2rem,3.5vw,2.75rem) 0 1rem;}
 .hero__fn{font-size:.72rem; color:var(--color-text-dim); font-weight:var(--fw-light); margin-top:-.4rem;}
 /* ---- Close — standard on all four briefs (W2A-G3-Q2): Next steps, Main's contact CTA, two related briefs. ---- */
-.convert__nextlabel{font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--color-text-dim); font-weight:var(--fw-semibold); margin-bottom:.9rem;}
 /* ---- Reveal system (⊕): accordion ≤1023 / side-panel ≥1024 — approved mechanics ---- */
 .reveal{margin-top:auto;}
 .reveal__btn{display:inline-flex; align-items:center; gap:.45rem; text-align:left; font-size:.74rem; font-weight:var(--fw-semibold);
@@ -412,7 +436,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .gantt *{border-radius:0; box-shadow:none;}
 .gantt__chart{position:relative; border:1px solid var(--g-border); overflow-x:auto;}
 /* Wide enough that diamonds two days apart never touch; closer ones stack. */
-.gantt__grid{min-width:1100px;}
+.gantt__grid{min-width:1200px;}
 .gantt__axis{display:grid; grid-template-columns:minmax(200px,260px) 1fr minmax(104px,140px);
   border-bottom:1px solid var(--g-border); font-size:.75rem; color:var(--color-text-muted);}
 .gantt__axis > div{padding:.75rem 1rem;}
@@ -430,7 +454,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .gantt__gridline{position:absolute; top:0; bottom:0; width:1px; background:var(--g-border);}
 /* A stage: its number, its locked name, and its commit count as a quiet annotation. */
 .gantt__stage{font-size:.9375rem; font-weight:var(--fw-semibold); color:var(--color-brand-white); line-height:1.35;}
-.gantt__stage-n{color:var(--color-brand-purple); margin-right:.35em;}
+.gantt__stage-n{color:var(--color-purple-light); margin-right:.35em;}
 .gantt__stage-note{font-size:.8125rem; font-weight:var(--fw-regular); color:var(--color-text-dim); white-space:nowrap;}
 /* The duration bar runs through the stage's diamonds; its length in days sits beside it. */
 .gantt__bar{position:absolute; top:50%; transform:translateY(-50%); height:1.625rem; background:var(--color-brand-purple);
@@ -450,7 +474,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .gantt__cap{position:absolute; z-index:6; max-width:17rem; padding:.55rem .75rem; pointer-events:none;
   background:var(--color-brand-black); border:1px solid var(--color-brand-purple);
   font-size:.8125rem; line-height:1.45; color:var(--color-text-muted);}
-.gantt__cap b{color:var(--color-brand-purple); font-weight:var(--fw-bold); margin-right:.35em;}
+.gantt__cap b{color:var(--color-purple-light); font-weight:var(--fw-bold); margin-right:.35em;}
 .gantt__cap-d{color:var(--color-text-dim); white-space:nowrap;}
 /* The two reading panels sit side by side where they open as a side panel (≥1024),
    and stack where they open inline, so an open body keeps the full column. */
@@ -478,16 +502,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   .ladder-down > .card:nth-child(3){margin-top:calc(var(--slide-gap) * 3);}
 }
 
-.card[hidden],.evidence[hidden]{display:none !important;}
-
-/* ---- Evidence bar (Act 3) ---- */
-.evidence{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;
-  border:1px solid var(--color-border-soft); padding:clamp(1.1rem,2vw,1.5rem) clamp(1.2rem,2.2vw,1.8rem); margin-top:1.4rem;}
-.evidence__label{font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--color-text-dim); font-weight:var(--fw-semibold);}
-.evidence__links{display:flex; gap:1.4rem; flex-wrap:wrap;}
-.evidence__link{font-weight:var(--fw-semibold); font-size:.95rem; border-bottom:1px solid var(--color-brand-purple);
-  padding-bottom:.15rem; transition:color var(--duration-ui) var(--ease-standard);}
-.evidence__link:hover{color:var(--color-brand-purple);}
+.card[hidden]{display:none !important;}
 
 /* Three across at tablet as well as desktop: the default cardgrid--3 drops to two
    columns below 1024, which would leave this row of three as two-and-one. */
@@ -519,6 +534,58 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
 
 
+
+/* ---- Brief 04 scoped additions (v1.11.x reconciliation) ---- */
+/* 4-stage ladder in Act 02 (#tlTrack only; Acts 00 & 01 stay 3-up) */
+@media (min-width:768px) and (max-width:1023px){
+  .timeline__track--4{grid-template-columns:repeat(2,1fr); align-items:start;}
+  .timeline__track--4 > .card:nth-child(1),
+  .timeline__track--4 > .card:nth-child(2),
+  .timeline__track--4 > .card:nth-child(3),
+  .timeline__track--4 > .card:nth-child(4){margin-top:0;}
+}
+@media (min-width:1024px){
+  .timeline__track--4{grid-template-columns:repeat(4,1fr); align-items:start;}
+  .timeline__track--4 > .card:nth-child(1){margin-top:calc(var(--slide-gap) * 3);}
+  .timeline__track--4 > .card:nth-child(2){margin-top:calc(var(--slide-gap) * 2);}
+  .timeline__track--4 > .card:nth-child(3){margin-top:var(--slide-gap);}
+  .timeline__track--4 > .card:nth-child(4){margin-top:0;}
+}
+/* Local 6-card swipe counter (avoids editing shared brief-charts.css during parallel Brief PRs) */
+@media (max-width:767px){
+  .act .swipe:has(> :nth-child(6)){counter-reset:swipe 0 swipen 6;}
+}
+/* Contextual inline links in body prose (WCAG 2.2 AA in Dark & Light) */
+.inline-link{color:var(--color-purple-light); text-decoration:underline; text-underline-offset:0.2em;
+  transition:color var(--duration-ui) var(--ease-standard);}
+.inline-link:hover,.inline-link:focus-visible{color:var(--color-brand-white);}
+/* Trade-off HTML table (Act 04) */
+.tradeoff-wrap{margin-top:clamp(2.25rem,4vw,3.25rem); border:1px solid var(--color-border-soft); background:var(--surface-card);}
+.tradeoff-head{padding:clamp(1.1rem,2vw,1.5rem) clamp(1.1rem,2vw,1.6rem); border-bottom:1px solid var(--color-border-soft);}
+.tradeoff-head__t{font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:var(--fw-bold); letter-spacing:-0.015em; color:var(--color-brand-white);}
+.tradeoff-head__x{margin-top:.35rem; font-size:.9rem; font-weight:var(--fw-light); color:var(--color-text-muted); max-width:65ch;}
+.table-scroll{overflow-x:auto;}
+.tradeoff{width:100%; border-collapse:collapse; min-width:42rem; font-size:.86rem; line-height:1.5;}
+.tradeoff th,.tradeoff td{padding:.85rem 1rem; text-align:left; vertical-align:top; border-top:1px solid var(--color-border-faint);}
+.tradeoff thead th{border-top:0; border-bottom:1px solid var(--color-border-soft); font-size:.66rem; font-weight:var(--fw-bold);
+  letter-spacing:.16em; text-transform:uppercase; color:var(--color-text-muted); background:var(--surface-sunken);}
+.tradeoff thead th.tradeoff__own{color:var(--color-purple-light);}
+.tradeoff tbody th{font-weight:var(--fw-semibold); color:var(--color-brand-white); width:18%;}
+.tradeoff tbody td{font-weight:var(--fw-light); color:var(--color-text-muted); width:27.33%;}
+.tradeoff tbody td.tradeoff__own{color:var(--color-brand-white); background:rgba(161,0,255,0.04);}
+/* Active backlog honesty strip (Act 06) */
+.backlog-strip{margin-top:clamp(1.5rem,2.8vw,2.25rem); padding:1rem 1.25rem; border:1px solid var(--color-border-soft);
+  border-left:3px solid var(--color-purple-light); background:var(--surface-card);}
+.backlog-strip__eyebrow{display:block; margin-bottom:.35rem; font-size:.64rem; font-weight:var(--fw-bold);
+  letter-spacing:.18em; text-transform:uppercase; color:var(--color-purple-light);}
+.backlog-strip__text{font-size:.88rem; font-weight:var(--fw-light); line-height:1.58; color:var(--color-text-muted); max-width:68ch;}
+.backlog-strip__text strong{color:var(--color-brand-white); font-weight:var(--fw-semibold);}
+/* Act 07 spacing for FAQ, Provenance & focal conversion bridge */
+.faq-block{margin-top:clamp(2.5rem,4.5vw,3.75rem);}
+.faq-block .brief-faq{margin-top:1rem;}
+.prov-block{margin-top:clamp(1.5rem,2.8vw,2.25rem);}
+.brief-conv__aux{margin-top:.2rem; font-size:.88rem;}
+.act .imagery-note + .ctaset{margin-top:1.5rem;}
 </style>
 <link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.0">
 </head>
@@ -684,10 +751,10 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">8</span><span class="rt rt--en rt--m">5</span><span class="rt rt--es rt--d">8</span><span class="rt rt--es rt--m">5</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">10</span><span class="rt rt--en rt--m">8</span><span class="rt rt--es rt--d">10</span><span class="rt rt--es rt--m">9</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
     </div>
-    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">Mi propia web.</h1>
-    <p class="hero__deck" data-i18n="hero_lede">Transformé jdsaire.com en tres versiones, de plantillas en 2023 a una plataforma web y Design System bilingüe con IA.</p>
+    <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">jdsaire.com: Design System con IA.</h1>
+    <p class="hero__deck" data-i18n="hero_lede">Evolucioné jdsaire.com en cuatro etapas, de plantillas en 2023 a una plataforma web bilingüe en HTML, CSS y JS nativos con 56 controles automáticos.</p>
     <div class="kwrow" role="list" aria-label="Case keywords">
       <span class="kw" role="listitem" data-i18n="tag_web_development">Desarrollo web</span>
       <span class="kw" role="listitem" data-i18n="tag_front_end">Front-end</span>
@@ -696,22 +763,31 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <span class="kw" role="listitem" data-i18n="tag_designops">DesignOps</span>
     </div>
     <div class="rolestrip" aria-label="Role and scope">
-      <span data-i18n-html="hero_role1"><b>Roles</b> — Product owner · UX designer · Front-end developer</span>
-      <span data-i18n-html="hero_role2"><b>Duración</b> — Cinco meses · abr – sep 2026</span>
-      <span data-i18n-html="hero_role3"><b>Alcance</b> — Estrategia UX → design system → desarrollo → operación</span>
+      <span data-i18n-html="hero_role1"><b>Roles</b>: arquitectura de producto · diseño UX · ingeniería front-end</span>
+      <span data-i18n-html="hero_role2"><b>Duración</b>: ocho meses · abr – dic 2026</span>
+      <span data-i18n-html="hero_role3"><b>Alcance</b>: estrategia UX, Design System, código y operación</span>
     </div>
     <div class="ctaset">
+      <a class="capsule-cta capsule-cta--focal" href="../../design-system/">
+        <span class="capsule-cta__label" data-i18n="hero_cta_ds">Explorar el Design System</span>
+        <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+      </a>
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
         <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
-    <p class="hero__fn" data-i18n="hero_live_note">Usted está leyendo el sitio en vivo ahora mismo.</p>
+    <div class="proofstrip" role="list" aria-label="Métricas verificadas en v1.11.0">
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">24</span><span class="proofstrip__label" data-i18n="proof_k1_l">URLs canónicas EN/ES</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">1,852</span><span class="proofstrip__label" data-i18n="proof_k2_l">Claves de diccionario</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">56</span><span class="proofstrip__label" data-i18n="proof_k3_l">Controles automáticos</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">44</span><span class="proofstrip__label" data-i18n="proof_k4_l">WebPs con manifiesto</span></div>
+    </div>
+    <p class="hero__fn" data-i18n="hero_live_note">Usted está leyendo el sitio estático en vivo ahora mismo.</p>
     <div class="reveal" data-act="hero">
       <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Versión de 10 segundos</button>
-      <!-- canonical: this copy supersedes work_card1_body upstream (pending designops Fable-5 pass) -->
       <div class="reveal__body reveal__body--poster" id="rv-hero">
-        <p data-i18n="hero_short">La IA ya redacta CVs y cartas de presentación: parecer competente nunca fue tan fácil. Un profesional senior debe mostrar su trabajo; por eso actúo ante ese cambio en vez de esperarlo. Esta web es el centro de mi marca personal: un desarrollo front-end que diseñé y construí con IA en cinco meses. Conozca por qué tenía que existir, cómo creció desde una sola página, cómo se construyó y las cifras que dejó.</p>
+        <p data-i18n="hero_short">La IA ya redacta CVs y cartas de presentación, así que parecer competente nunca fue tan barato. Un perfil senior debe mostrar trabajo verificable. En cuatro etapas convertí jdsaire.com en una plataforma estática en HTML, CSS y JS nativos sin modelos de IA en vivo, con español raíz en /, espejo inglés compilado en /en/ y 56 controles automáticos en cada entrega.</p>
       </div>
     </div>
   </div>
@@ -766,7 +842,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         </article>
         <article class="card">
           <p class="catlabel" data-i18n="act0_s3_n">La ventaja</p>
-          <h3 class="card__t" data-i18n="act0_s3_t">IA vs experiencia obsoleta</h3>
+          <h3 class="card__t" data-i18n="act0_s3_t">IA frente a experiencia obsoleta</h3>
           <p class="card__x" data-i18n-html="act0_s3_x">El 66% de los líderes no contrataría a alguien sin habilidades IA, y <strong>el 71% elegiría a un candidato con menos experiencia que sí las tenga</strong>.</p>
         </article>
       </div>
@@ -804,7 +880,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <article class="card">
           <p class="catlabel" data-i18n="act1_s3_n">El argumento</p>
           <h3 class="card__t" data-i18n="act1_s3_t">Ahora todos son expertos</h3>
-          <p class="card__x" data-i18n-html="act1_s3_x">3 de 4 equipos de selección ven postulaciones escritas con IA; el 65% ve más difícil verificar habilidades. <strong>Sólo portafolios sólidos destacan en procesos serios.</strong></p>
+          <p class="card__x" data-i18n-html="act1_s3_x">3 de 4 equipos de selección ven postulaciones escritas con IA; el 65% ve más difícil verificar habilidades. <strong>Solo portafolios sólidos destacan en procesos serios.</strong></p>
         </article>
       </div>
     </div>
@@ -821,31 +897,36 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act2_eyebrow">Acto 02 · Evolución</span>
       </div>
-      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Las tres versiones.</h2>
-      <p class="scan" data-i18n="act2_lede">De plantillas a código.</p>
+      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Cuatro etapas de evolución.</h2>
+      <p class="scan" data-i18n="act2_lede">De plantillas a una plataforma gobernada.</p>
     </div>
 
     <div class="timeline">
-      <div class="timeline__track swipe" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="La evolución, en tres niveles">
+      <div class="timeline__track timeline__track--4 swipe" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="La evolución, en cuatro etapas">
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s1_n">Nivel 1</p>
-          <h3 class="card__t" data-i18n="act2_s1_t">Prototipos (2023–25)</h3>
-          <p class="card__x" data-i18n-html="act2_s1_x">Fui usuario de Canva, Figma y Framer. Ninguno me dio <strong>la fidelidad que exigía</strong>. Aprender código significaba volverme programador junior.</p>
+          <p class="catlabel" data-i18n="act2_s1_n">Etapa 1</p>
+          <h3 class="card__t" data-i18n="act2_s1_t">Era de plantillas (2023–25)</h3>
+          <p class="card__x" data-i18n-html="act2_s1_x">Antes de programar trabajé en Canva, Figma y Framer. <strong>Ninguna alcanzó la fidelidad que exigía</strong>, y maquetar cada cambio a mano frenaba la iteración.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s2_n">Nivel 2</p>
-          <h3 class="card__t" data-i18n="act2_s2_t">Landing page (T2 2026)</h3>
-          <p class="card__x" data-i18n-html="act2_s2_x">Mi primera versión fue en una sola página, ganando <strong>experiencia práctica en desarrollo con IA</strong> con cada implementación.</p>
+          <p class="catlabel" data-i18n="act2_s2_n">Etapa 2</p>
+          <h3 class="card__t" data-i18n="act2_s2_t">Página única (T2 2026)</h3>
+          <p class="card__x" data-i18n-html="act2_s2_x">Setenta y un días en una landing inicial fijaron <strong>el método de trabajo detrás de este sitio</strong> con 286 commits y 52 pull requests revisados.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s3_n">Nivel 3</p>
-          <h3 class="card__t" data-i18n="act2_s3_t">Web multipágina (hoy)</h3>
-          <p class="card__x" data-i18n-html="act2_s3_x">Esta versión se logró con la Especialización Microsoft Front-end. <strong>Siete páginas, cuatro briefs</strong>, copy en dos idiomas.</p>
+          <p class="catlabel" data-i18n="act2_s3_n">Etapa 3</p>
+          <h3 class="card__t" data-i18n="act2_s3_t">Base multipágina (sep–oct 2026)</h3>
+          <p class="card__x" data-i18n-html="act2_s3_x">Consolidada junto con la especialización Microsoft Front-End: <strong>siete páginas base, tres capas de diccionarios</strong> y las primeras pruebas en Chromium.</p>
+        </article>
+        <article class="card">
+          <p class="catlabel" data-i18n="act2_s4_n">Etapa 4 · v1.11.0</p>
+          <h3 class="card__t" data-i18n="act2_s4_t">Plataforma bilingüe gobernada (dic 2026)</h3>
+          <p class="card__x" data-i18n-html="act2_s4_x">Hoy opera en <strong>24 URLs canónicas</strong> (español raíz en / y espejo inglés en /en/), DNS y analítica sin cookies en Cloudflare, verificación en Search Console, <strong>56 controles automáticos</strong> y un <a class="inline-link" href="../../design-system/">Design System documentado</a> que sostiene los casos <a class="inline-link" href="../accreditapass/">AccreditaPass</a>, <a class="inline-link" href="../trust-verify-brief/">Trust &amp; Verify</a> y <a class="inline-link" href="../airport/">TUUA Transfer</a>.</p>
         </article>
       </div>
     </div>
 
-    <p class="synthesis" data-i18n="act2_foot">Construir con IA exige orquestación, de la investigación a la revisión.</p>
+    <p class="synthesis" data-i18n="act2_foot">Construir con IA exige coordinación disciplinada, desde el alcance escrito y la revisión visual hasta el código revisado línea por línea.</p>
   </div>
 </section>
 
@@ -857,29 +938,30 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act03_solution">Acto 03 · Solución</span>
       </div>
-      <h2 class="verdict" id="v3" data-i18n="sol_verdict">El testamento</h2>
-      <p class="scan" data-i18n="sol_lede">Cómo mi web pulveriza el ruido genérico</p>
+      <h2 class="verdict" id="v3" data-i18n="sol_verdict">La prueba en vivo.</h2>
+      <p class="scan" data-i18n="sol_lede">Cómo un sitio estático supera a una presentación.</p>
     </div>
 
     <div class="dl" data-dl data-dl-num>
       <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="v3" tabindex="0">
         <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-01-balance.svg" alt="Una balanza que sostiene el caso de negocio y el código, en equilibrio." data-i18n-alt="sol_s1_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">Estrategia y tech</p><h3 class="dl__title" data-i18n="sol_s1_t">Criterio senior llevado a software</h3><p class="dl__body" data-i18n="sol_s1_x">Lancé este laboratorio independiente de producto para probar que las soluciones impactan de verdad cuando se construyen, prueban y despliegan.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/portfolio-evolution/b04-s1-balance-800.webp" srcset="../../assets/img/briefs/portfolio-evolution/b04-s1-balance-480.webp 480w, ../../assets/img/briefs/portfolio-evolution/b04-s1-balance-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Escritorio de estudio arquitectónico al anochecer con laptop negra mate abierta, plano geométrico en retícula, lámpara de brazo y lente óptico sobre concreto oscuro." data-i18n-alt="sol_s1_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">Estrategia y código</p><h3 class="dl__title" data-i18n="sol_s1_t">Criterio senior llevado a software</h3><p class="dl__body" data-i18n="sol_s1_x">Lancé este laboratorio independiente para demostrar que las decisiones de producto se sostienen cuando se diseñan, verifican y publican en código real.</p><a class="dl__cta capsule-cta" href="../../design-system/"><span class="capsule-cta__label" data-i18n="sol_s1_cta">Explorar el Design System</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-02-components.svg" alt="Sistema modular de componentes ordenados para móvil y escritorio." data-i18n-alt="sol_s2_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Rigor visual</p><h3 class="dl__title" data-i18n="sol_s2_t">Diseño refinado, construcción sólida</h3><p class="dl__body" data-i18n="sol_s2_x">Construí un sistema de componentes modulares que ofrece navegación fluida, accesibilidad y acabados impecables.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/portfolio-evolution/b04-s2-components-800.webp" srcset="../../assets/img/briefs/portfolio-evolution/b04-s2-components-480.webp 480w, ../../assets/img/briefs/portfolio-evolution/b04-s2-components-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Composición cenital de placas modulares en aluminio negro mate, cerámica blanca y acrílico violeta traslúcido en retícula ortogonal exacta sobre acero cepillado." data-i18n-alt="sol_s2_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Rigor visual</p><h3 class="dl__title" data-i18n="sol_s2_t">Sistema modular, ejecución consistente</h3><p class="dl__body" data-i18n="sol_s2_x">Cada página reutiliza tokens compartidos, temas claro y oscuro accesibles y componentes reproducibles verificados en ambos idiomas.</p><a class="dl__cta capsule-cta" href="../../history/"><span class="capsule-cta__label" data-i18n="sol_s2_cta">Ver la historia técnica</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-03-releases.svg" alt="Historial de entregas con un ritmo continuo." data-i18n-alt="sol_s3_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Ritmo de entrega</p><h3 class="dl__title" data-i18n="sol_s3_t">Nuevas versiones y mejoras continuas</h3><p class="dl__body" data-i18n="sol_s3_x">Sigo desplegando mejoras para demostrar capacidad de ejecución, autonomía y orientación al impacto.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp" srcset="../../assets/img/briefs/portfolio-evolution/b04-s3-releases-480.webp 480w, ../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Escritorio oscuro con monitor ultraancho mate mostrando barras horizontales abstractas de línea de tiempo con marcas violeta y esmeralda junto a un teclado negro sin inscripciones." data-i18n-alt="sol_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Ritmo de entrega</p><h3 class="dl__title" data-i18n="sol_s3_t">Lotes pequeños, entregas continuas</h3><p class="dl__body" data-i18n="sol_s3_x">Publico mejoras en pull requests acotados para que cada afirmación se rastree a un commit integrado y a un registro automático de versión.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
         </ol>
       </div>
       <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     </div>
+    <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
     <div class="ctaset">
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
         <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
@@ -897,59 +979,125 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act04_architecture">Acto 04 · Arquitectura</span>
       </div>
-      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Portafolio escalable.</h2>
-      <p class="scan" data-i18n="act4_lede">Decisiones técnicas integradas.</p>
+      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Arquitectura escalable.</h2>
+      <p class="scan" data-i18n="act4_lede">Decisiones técnicas hechas para perdurar.</p>
     </div>
 
     <div class="cardgrid cardgrid--2 swipe" id="act4Cards" data-deco-run="768" tabindex="0" role="group" aria-labelledby="v4">
       <article class="card">
-        <p class="catlabel" data-i18n="act4_c1_cat">Velocidad</p>
-        <h3 class="card__t" data-i18n="act4_c1_t">1) Web ligera, rápida y perdurable</h3>
-        <p class="card__x" data-i18n-html="act4_c1_x">Esta página funciona con lenguajes básicos de programación, <strong>sin arriesgar la carga del contenido y el mantenimiento de la arquitectura de código</strong>.</p>
+        <p class="catlabel" data-i18n="act4_c1_cat">Base sin compilación</p>
+        <h3 class="card__t" data-i18n="act4_c1_t">1) HTML, CSS y JS nativos</h3>
+        <p class="card__x" data-i18n-html="act4_c1_x">El sitio funciona con estándares web nativos, <strong>sin dependencias en tiempo de ejecución ni herramientas de compilación</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="Light, fast and built to last" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_t">El stack</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="1) HTML, CSS y JS nativos" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_t">El stack</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c1">
-            <p data-i18n="act4_c1_rv_txt">HTML, CSS y JavaScript vanilla: los estándares nativos de la web, sin framework y sin librerías, desplegados como archivos estáticos en GitHub Pages. Sin migraciones de versión mayor, sin dependencias que parchar, control total de cada byte y un peso ligero que permite carga rápida en un celular promedio.</p>
+            <p data-i18n="act4_c1_rv_txt">HTML, CSS y módulos ES nativos desplegados como archivos estáticos en GitHub Pages detrás de Cloudflare. Cero paquetes que parchar, cero migraciones mayores de framework y carga predecible en un celular de gama media.</p>
           </div>
         </div>
       </article>
       <article class="card">
         <p class="catlabel" data-i18n="act4_c2_cat">Accesibilidad</p>
-        <h3 class="card__t" data-i18n="act4_c2_t">2) Hecha para todos</h3>
-        <p class="card__x" data-i18n-html="act4_c2_x">Cualquier persona puede navegar con <strong>teclado o lector de pantalla</strong>, con texto legible en temas claro y oscuro, en un celular o una pantalla ancha.</p>
+        <h3 class="card__t" data-i18n="act4_c2_t">2) Hecha para cada lector</h3>
+        <p class="card__x" data-i18n-html="act4_c2_x">Cada vista admite <strong>navegación por teclado, lector de pantalla y contraste legible</strong> en temas claro y oscuro en móvil y escritorio.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="Made for everyone" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_t">Las verificaciones</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="2) Hecha para cada lector" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_t">Las verificaciones</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c2">
-            <p data-i18n="act4_c2_rv_txt">Construido sobre WCAG AA: cada imagen con texto alternativo, cada control es accesible por teclado con un estado de enfoque visible, y el contraste es verificable en ambos temas. El diseño responsive se resuelve en tres breakpoints declarados: &lt;767px, 768–1023px, y ≥1024px.</p>
+            <p data-i18n="act4_c2_rv_txt">Alineada con WCAG 2.2 AA: texto alternativo descriptivo, foco visible, áreas táctiles mínimas de 44 px en móvil, respeto a movimiento reducido y contraste verificado en tres rangos (&lt;768 px, 768–1023 px y &gt;=1024 px).</p>
           </div>
         </div>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act4_c3_cat">Copy</p>
+        <p class="catlabel" data-i18n="act4_c3_cat">Copy bilingüe</p>
         <h3 class="card__t" data-i18n="act4_c3_t">3) Cada palabra en su lugar</h3>
-        <p class="card__x" data-i18n-html="act4_c3_x">Tres tipos de diccionarios: <strong>el texto que comparten todas las páginas, el que comparten todos los casos y el exclusivo de una página</strong>.</p>
+        <p class="card__x" data-i18n-html="act4_c3_x">Tres capas de diccionarios JSON mantienen <strong>el chrome global, el de los casos y el texto de cada página</strong> en paridad exacta ES/EN.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="Every word in its place" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_t">Los niveles</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="3) Cada palabra en su lugar" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_t">El compilador</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c3">
-            <p data-i18n="act4_c3_rv_txt">La internacionalización (i18n) funciona en tres capas jerárquicas de diccionarios JSON: global para el chrome de toda la web, regional para los strings que comparten todos los casos, y local para el copy propio de cada página. Cada string vive bajo una key a un solo nivel, y cada key en inglés tiene un equivalente en español, reconocido en JS. El español es transcreado, no traducido.</p>
+            <p data-i18n="act4_c3_rv_txt">El español es el HTML estático canónico en /, y tools/locales.py compila las 12 rutas espejo en inglés bajo /en/ más 12 redirecciones noindex en /es/, con hreflang recíproco y cero archivos duplicados. El español se transcrea de forma nativa.</p>
           </div>
         </div>
       </article>
       <article class="card">
         <p class="catlabel" data-i18n="act4_c4_cat">Design System</p>
-        <h3 class="card__t" data-i18n="act4_c4_t">4) El mismo esqueleto para cada brief</h3>
-        <p class="card__x" data-i18n-html="act4_c4_x">Cada página de usa <strong>los mismos componentes de interfaz como plantilla</strong>: editoriales, contenedores, paneles, gráficos y tablas de datos.</p>
+        <h3 class="card__t" data-i18n="act4_c4_t">4) El mismo esqueleto para cada caso</h3>
+        <p class="card__x" data-i18n-html="act4_c4_x">Cada página usa <strong>los mismos tokens, retículas y organismos compartidos</strong> para cabeceras editoriales, carruseles, Gantt y dashboards.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="The same templates on every brief" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_t">El diseño atómico</button>
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="4) El mismo esqueleto para cada caso" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_t">Estructura atómica</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c4">
-            <p data-i18n="act4_c4_rv_txt">La web aplica principios de Diseño Atómico y DesignOps. Los design tokens globales de color, tipografía y espaciado alimentan átomos (botones y etiquetas), moléculas (contenedores y paneles desplegables), y organismos (cronograma y dashboard). Cada brief de caso construye los mismos organismos con sus propios datos y diccionario, verificando tres resoluciones de pantalla, dos temas y dos idiomas.</p>
+            <p data-i18n="act4_c4_rv_txt">Los tokens globales alimentan átomos (cápsulas CTA-D, etiquetas), moléculas (tarjetas, paneles, acordeones FAQ) y organismos (cronograma Gantt y tableros editoriales). brief-chassis.css unifica los cuatro casos con estilos ligeros por página.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <p class="catlabel" data-i18n="act4_c5_cat">Cabeceras y hosting</p>
+        <h3 class="card__t" data-i18n="act4_c5_t">5) Política estricta y entrega en borde</h3>
+        <p class="card__x" data-i18n-html="act4_c5_x">Cada archivo HTML aplica <strong>cabeceras CSP fijadas por hash</strong> detrás de Cloudflare DNS y analítica sin cookies.</p>
+        <div class="reveal" data-act="act4">
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c5" data-panel-title="5) Política estricta y entrega en borde" data-i18n="act4_c5_rv_btn" data-panel-title-key="act4_c5_t">Despliegue</button>
+          <div class="reveal__body reveal__body--poster" id="rv-a4c5">
+            <p data-i18n="act4_c5_rv_txt">Los bloques inline de estilo y script llevan hashes SHA-256 verificados en CI. Cloudflare gestiona DNS, proxy y analítica agregada sin cookies junto con la verificación de dominio en Search Console. assets/version.json sincroniza pestañas abiertas tras cada publicación.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <p class="catlabel" data-i18n="act4_c6_cat">Controles automáticos</p>
+        <h3 class="card__t" data-i18n="act4_c6_t">6) 56 controles antes de publicar</h3>
+        <p class="card__x" data-i18n-html="act4_c6_x">Cada cambio supera <strong>8 verificadores en Python y una matriz de 48 celdas en Chromium</strong> antes de integrarse a main.</p>
+        <div class="reveal" data-act="act4">
+          <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a4c6" data-panel-title="6) 56 controles antes de publicar" data-i18n="act4_c6_rv_btn" data-panel-title-key="act4_c6_t">Controles de calidad</button>
+          <div class="reveal__body reveal__body--poster" id="rv-a4c6">
+            <p data-i18n="act4_c6_rv_txt">Ocho scripts en biblioteca estándar de Python auditan autoría, paridad, orden de claves, enlaces, archivos huérfanos, presupuestos WebP sin EXIF, compilación bilingüe y versión. Chromium verifica 12 rutas, ambos idiomas y escritorio/móvil.</p>
           </div>
         </div>
       </article>
     </div>
 
-    <!-- The build links again, where a technical reader wants them (Brief 01 pattern, W2A-G3-Q2). -->
-    <p class="scan act__foot" data-i18n="act4_foot">Para más detalles, visite el repositorio.</p>
+    <div class="tradeoff-wrap">
+      <div class="tradeoff-head">
+        <h3 class="tradeoff-head__t" data-i18n="act4_tbl_h">Balance de arquitectura</h3>
+        <p class="tradeoff-head__x" data-i18n="act4_tbl_sub">Por qué una base estática en HTML, CSS y JS nativos encaja en una plataforma editorial gobernada, y cuándo conviene un framework.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="tradeoff" data-i18n-aria="act4_tbl_aria" aria-label="Comparación entre arquitectura estática nativa, framework SPA con empaquetador y CMS administrado">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="act4_tbl_ch1">Criterio</th>
+              <th scope="col" class="tradeoff__own" data-i18n="act4_tbl_ch2">Estático nativo + Python</th>
+              <th scope="col" data-i18n="act4_tbl_ch3">Framework SPA compilado</th>
+              <th scope="col" data-i18n="act4_tbl_ch4">CMS administrado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="act4_tbl_r1_c1">Dependencias y mantenimiento</th>
+              <td class="tradeoff__own" data-i18n="act4_tbl_r1_c2">Cero paquetes en ejecución; solo biblioteca estándar de Python.</td>
+              <td data-i18n="act4_tbl_r1_c3">Actualizaciones frecuentes de empaquetador y versiones mayores.</td>
+              <td data-i18n="act4_tbl_r1_c4">Plugins, dependencia de proveedor y costos recurrentes.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="act4_tbl_r2_c1">Paridad bilingüe</th>
+              <td class="tradeoff__own" data-i18n="act4_tbl_r2_c2">Fallo automático en CI si falta una clave o se desvía una ruta.</td>
+              <td data-i18n="act4_tbl_r2_c3">Suele resolverse en ejecución; exige SSR adicional para HTML estático.</td>
+              <td data-i18n="act4_tbl_r2_c4">Flujos manuales propensos a desincronía silenciosa con el tiempo.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="act4_tbl_r3_c1">Hosting y caché</th>
+              <td class="tradeoff__own" data-i18n="act4_tbl_r3_c2">GitHub Pages tras Cloudflare y recarga guiada con version.json.</td>
+              <td data-i18n="act4_tbl_r3_c3">Requiere pipeline de compilación e invalidación de caché CDN.</td>
+              <td data-i18n="act4_tbl_r3_c4">Renderizado con base de datos y capas de caché propias.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="act4_tbl_r4_c1">Límite honesto</th>
+              <td class="tradeoff__own" data-i18n="act4_tbl_r4_c2">No aplica para cuentas de usuario, bases de datos ni IA en vivo.</td>
+              <td data-i18n="act4_tbl_r4_c3">Buen ajuste para apps con estado e interfaces colaborativas.</td>
+              <td data-i18n="act4_tbl_r4_c4">Buen ajuste cuando editores publican artículos todos los días.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="scan act__foot" data-i18n="act4_foot">Para consultar el detalle técnico y los verificadores automáticos, visite el repositorio.</p>
     <div class="ctaset">
       <a class="capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer">
         <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
@@ -972,40 +1120,39 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-text" data-i18n="ui_act05_schedule">Acto 05 · Cronograma</span>
       </div>
       <h2 class="verdict" id="v5" data-i18n="act3_verdict">El despliegue.</h2>
-      <p class="scan" data-i18n="act3_lede">Commits y pull requests.</p>
+      <p class="scan" data-i18n="act3_lede">Seis etapas, 964 commits, 63 pull requests.</p>
     </div>
 
     <div class="sched__ctas chart-aside">
       <div class="reveal" data-act="act5">
         <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch2" data-panel-title="How to read the chart" data-panel-title-key="ui_chart_read_btn" data-i18n="ui_chart_read_btn">Cómo leer el gráfico</button>
         <div class="reveal__body reveal__body--poster" id="rv-sch2">
-          <p data-i18n-html="act3_rv1_txt">Este diagrama de Gantt convierte el trabajo hecho en el proyecto en un resumen visual para seguimiento. Cada fila es un bloque de trabajo relacionado que se lee de izquierda a derecha en el calendario. Así se ve <strong>qué pasó y cuándo, cuánto duró cada despliegue y dónde hubo conflictos</strong>. Sólo se registra trabajo finalizado, no planeado.</p>
+          <p data-i18n-html="act3_rv1_txt">Este cronograma a escala de calendario ordena el trabajo entregado desde el historial público de git. Cada fila es una etapa leída de izquierda a derecha, mostrando <strong>duración, pull requests totales, días activos e hitos representativos integrados</strong>. Solo registra trabajo publicado, nunca pendientes.</p>
         </div>
       </div>
       <div class="reveal" data-act="act5">
         <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-sch1" data-panel-title="The first schedule" data-panel-title-key="act3_rv2_btn" data-i18n="act3_rv2_btn">El primer cronograma</button>
         <div class="reveal__body reveal__body--poster" id="rv-sch1">
-          <p data-i18n-html="act3_rv2_txt">Previo a esta versión, una web de una sola página se diseñó y probó internamente, del 24 abr al 04 jul 2026. <strong>Épica 01: Single Page</strong> se construyó sección por sección: Hero, Portafolio, Capacidades y Contacto. <strong>Épica 02: Repo Hygiene</strong> preparó el terreno para el desarrollo multipágina. En total, dos repositorios de GitHub ('jdigital' y 'legacy-desops') sumaron 240 y 46 commits en su historial público, a lo largo de 32 días de despliegues activos.</p>
+          <p data-i18n-html="act3_rv2_txt">Previo a esta plataforma multipágina, una versión de una sola página operó del 24 abr al 04 jul 2026 en dos repositorios (jdigital y legacy-desops): <strong>286 commits, 52 pull requests integrados y 32 días activos</strong> en 71 días calendario. Ese prototipo definió el lenguaje visual antes de reconstruir sobre una lista escrita de defectos.</p>
         </div>
       </div>
     </div>
 
     <div class="gantt" id="gantt2">
       <div class="gantt__chart" id="gantt2Chart">
-        <div class="gantt__grid" id="gantt2Grid" role="group" data-i18n-aria="sch_aria_chart" aria-label="El build multipágina en un eje de calendario: cinco etapas, cada una con su barra de duración y sus pull requests como rombos numerados en sus fechas de integración."></div>
+        <div class="gantt__grid" id="gantt2Grid" role="group" data-i18n-aria="sch_aria_chart" aria-label="Construcción multipágina en un eje de calendario del 28 ago al 18 dic 2026: seis etapas con 964 commits, 63 pull requests y 63 días activos, con hitos representativos como rombos numerados."></div>
       </div>
-      <noscript><p class="gantt__caption" data-i18n="sch_noscript">Este gráfico se construye desde su objeto de datos y requiere JavaScript. La guía de lectura de arriba indica el periodo que cubre y su fuente.</p></noscript>
+      <noscript><p class="gantt__caption" data-i18n="sch_noscript">Este gráfico se construye desde su objeto de datos y requiere JavaScript. La guía superior resume el periodo y la fuente pública.</p></noscript>
     </div>
 
-
-    <!-- Phones (PR #40): the schedule as a vertical relay, then where to see the full Gantt. Hidden from 768. -->
     <div class="relay relay--sched">
       <div class="relay__seg"><ol class="relay__track">
-        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Inventario de defectos</span><span class="relay__x" data-i18n="sch_m1_x">28 ago · 1 commit · 1 PR</span></span></li>
-        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Briefs de casos</span><span class="relay__x" data-i18n="sch_m2_x">30 ago – 11 sep · 30 commits · 4 PR</span></span></li>
-        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Páginas principales</span><span class="relay__x" data-i18n="sch_m3_x">30 ago – 20 sep · 83 commits · 5 PR</span></span></li>
-        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">Temas e ilustraciones</span><span class="relay__x" data-i18n="sch_m4_x">5–6 sep · 22 commits · 2 PR</span></span></li>
-        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">Textos bilingües</span><span class="relay__x" data-i18n="sch_m5_x">20–26 sep · 139 commits · 3 PR</span></span></li>
+        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Base y casos</span><span class="relay__x" data-i18n="sch_m1_x">28 ago – 26 sep · 291 commits · 15 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Copy y móvil</span><span class="relay__x" data-i18n="sch_m2_x">27 sep – 12 oct · 270 commits · 6 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Legal y salida CSP</span><span class="relay__x" data-i18n="sch_m3_x">13 – 29 oct · 157 commits · 7 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">Arquitectura y CV</span><span class="relay__x" data-i18n="sch_m4_x">31 oct – 30 nov · 110 commits · 9 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">SEO y autoría</span><span class="relay__x" data-i18n="sch_m5_x">6 – 11 dic · 52 commits · 9 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">06</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c6">Servicios y raíz ES</span><span class="relay__x" data-i18n="sch_m6_x">13 – 18 dic · 84 commits · 17 PRs</span></span></li>
       </ol></div>
     </div>
     <aside class="desk-how" aria-labelledby="schHowT">
@@ -1013,10 +1160,10 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <p class="desk-how__t" id="schHowT" data-i18n="ui_sched_mob_t">Ver cronograma</p>
       <p class="desk-how__x" data-i18n="ui_sched_mob_x">El cronograma completo puede verse desde una pc.</p>
     </aside>
-    <!-- Notes for the technical reader: commits, pull requests, source (WC-Q22). -->
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_commits"><strong>Commits.</strong> Un commit es un cambio guardado en el código del sitio, con una nota de lo que cambió.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_prs"><strong>Pull requests.</strong> Un pull request es un conjunto de commits que se proponen juntos, se revisan y luego se integran al sitio en vivo.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_source"><strong>Fuente.</strong> El historial público de github.com/jdsaire/designops, 28 ago – 26 sep 2026.</p>  </div>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_commits"><strong>Commits.</strong> Cambios individuales registrados en el historial del repositorio con una nota de lo modificado.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_prs"><strong>Pull requests.</strong> Propuestas agrupadas que se revisan y verifican antes de integrarse a main.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_source"><strong>Fuente.</strong> Historial público de github.com/jdsaire/designops, 28 ago – 18 dic 2026 (hora de Lima), 964 commits y 63 pull requests integrados en 63 días activos.</p>
+  </div>
 </section>
 
 <!-- ================= ACT 06 · THE DASHBOARD — paired figures and what they mean ================= -->
@@ -1027,29 +1174,75 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act06_dashboard">Acto 06 · Impacto</span>
       </div>
-      <h2 class="verdict" id="v6" data-i18n="act5_verdict">V2 vs V1.</h2>
-      <p class="scan" data-i18n="act5_lede">Contraste con línea base.</p>
+      <h2 class="verdict" id="v6" data-i18n="act5_verdict">Plataforma frente a prototipo.</h2>
+      <p class="scan" data-i18n="act5_lede">Escala viva en v1.11.0 frente a la línea base V1.</p>
     </div>
 
-
-    <!-- The figures, "What it means" and two insights in one panel at every width (PR40-Q25, Q26, Q28); from 768 each
-         figure is drawn as what it says and up to three footnotes follow, hidden on phones. -->
-    <div class="hlr">
+    <div class="hlr hlr--4 hlr--story">
       <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">Las cifras</span>
         <ul class="hl__list">
-          <li class="hl__item"><span class="hl__n">561 vs 286</span><span class="viz viz--vs"><span class="viz__big">561<span class="viz__of"> vs 286</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:51.0%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl1_l">Commits</span><span class="hl__x" data-i18n="dash_hl1_x">En 45 días en el sitio multipágina, frente a 71 en la landing page.</span></span></li>
-          <li class="hl__item"><span class="hl__n">64 vs 10</span><span class="viz viz--vs"><span class="viz__big">64<span class="viz__of"> vs 10</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:15.6%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl2_l">Organismos</span><span class="hl__x" data-i18n="dash_hl2_x">Secciones reutilizables, en 7 páginas frente a 1.</span></span></li>
-          <li class="hl__item"><span class="hl__n">990 vs 175</span><span class="viz viz--vs"><span class="viz__big">990<span class="viz__of"> vs 175</span></span><span class="viz__rows"><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span></span><span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:17.7%"></span></span></span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="dash_hl3_l">Keys de diccionario</span><span class="hl__x" data-i18n="dash_hl3_x">Fragmentos de texto etiquetados, EN/ES.</span></span></li>
-        </ul></div>
+          <li class="hl__item">
+            <span class="hl__n">964 vs 286</span>
+            <span class="viz viz--vs">
+              <span class="viz__big">964<span class="viz__of"> vs 286</span></span>
+              <span class="viz__rows">
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">964</span></span>
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:29.7%"></span></span><span class="viz__val">286</span></span>
+              </span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl1_l">Commits</span><span class="hl__x" data-i18n="dash_hl1_x">113 días calendario (63 activos) en la plataforma multipágina, frente a 71 días (32 activos) en V1.</span></span>
+          </li>
+          <li class="hl__item">
+            <span class="hl__n">24 vs 1</span>
+            <span class="viz viz--vs">
+              <span class="viz__big">24<span class="viz__of"> vs 1</span></span>
+              <span class="viz__rows">
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">24</span></span>
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:4.2%"></span></span><span class="viz__val">1</span></span>
+              </span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl2_l">URLs canónicas</span><span class="hl__x" data-i18n="dash_hl2_x">12 rutas en español raíz y 12 espejos compilados en inglés, frente a 1 página inicial.</span></span>
+          </li>
+          <li class="hl__item">
+            <span class="hl__n">1,852 vs 175</span>
+            <span class="viz viz--vs">
+              <span class="viz__big">1,852<span class="viz__of"> vs 175</span></span>
+              <span class="viz__rows">
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">1,852</span></span>
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:9.4%"></span></span><span class="viz__val">175</span></span>
+              </span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl3_l">Claves de diccionario</span><span class="hl__x" data-i18n="dash_hl3_x">16 parejas JSON EN/ES verificadas por paridad automática antes de publicar, frente a 175 en V1.</span></span>
+          </li>
+          <li class="hl__item">
+            <span class="hl__n">56</span>
+            <span class="viz viz--split">
+              <span class="viz__big">56</span>
+              <span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:48"></span><span class="viz__seg viz__seg--1" style="flex-grow:8"></span></span>
+              <span class="viz__legend">
+                <span class="viz__key viz__key--0"><b data-i18n="dash_hl4_k0">48</b> <span data-i18n="dash_hl4_k0_l">celdas Chromium</span></span>
+                <span class="viz__key viz__key--1"><b data-i18n="dash_hl4_k1">8</b> <span data-i18n="dash_hl4_k1_l">scripts Python</span></span>
+              </span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl4_l">Controles automáticos</span><span class="hl__x" data-i18n="dash_hl4_x">8 verificadores en Python más 48 celdas en Chromium en cada pull request.</span></span>
+          </li>
+        </ul>
+      </div>
       <div class="hlr__baton"><span data-i18n="ui_dash_means">Qué significan</span></div>
       <div class="hlr__seg hlr__seg--ins">
-        <p class="ins" data-i18n-html="dash_ins1"><strong>Revisado, no apresurado.</strong> En ambos builds nada se desplegó sin pasar antes un control fijado de antemano; el segundo partió de una lista escrita de defectos conocidos.</p>
-        <p class="ins" data-i18n-html="dash_ins2"><strong>Lo que se transfiere.</strong> Lo que gana un equipo no es este código. Es la forma de trabajar que hizo más barato el segundo build.</p>
+        <p class="ins" data-i18n-html="dash_ins1"><strong>Lotes pequeños y verificables.</strong> Entre E5 y E6 el tamaño medio bajó a 5.2 commits por PR (frente a 26.7 en E1–E2), apoyado en reglas escritas y 56 controles automáticos.</p>
+        <p class="ins" data-i18n-html="dash_ins2"><strong>Lo que se transfiere a equipos.</strong> No es este código estático. Es el método reproducible: alcance escrito, paridad bilingüe, código revisado línea por línea y entregas medibles.</p>
       </div>
     </div>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Método.</strong> Cifras de la landing page desde el historial público de commits, jdigital y legacy-desops sumados, 24 abr – 04 jul 2026 (71 días).</p>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Corte.</strong> Cifras del sitio multipágina medidas el 12 oct 2026, al merge del PR #38.</p>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn3"><strong>Gates de revisión.</strong> 21 pull requests en 45 días en el sitio multipágina, frente a 52 en 71 en la landing page.</p>
+
+    <aside class="backlog-strip" aria-labelledby="backlogLabel">
+      <span class="backlog-strip__eyebrow" id="backlogLabel" data-i18n="backlog_eyebrow">Pendientes activos</span>
+      <p class="backlog-strip__text" data-i18n-html="backlog_text"><strong>En vivo en v1.11.0:</strong> español raíz con 24 URLs canónicas, CSP por hash, DNS y analítica sin cookies en Cloudflare, 44 WebPs con manifiesto y 56 controles en CI. <strong>En cola:</strong> reproductor de audio narrado con transcripción, nueva página de servicio dedicada y alineación visual de cabeceras secundarias.</p>
+    </aside>
+
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Método.</strong> La línea base V1 suma los historiales públicos de jdigital y legacy-desops, 24 abr – 04 jul 2026 (71 días calendario, 286 commits, 52 PRs).</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Corte.</strong> Cifras multipágina medidas el 18 dic 2026 en v1.11.0 (merge del PR #123): 1,004 commits totales y 80 PRs integrados en main.</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn3"><strong>Ritmo de revisión.</strong> 63 PRs multipágina integrados en 113 días calendario, más 17 redirecciones noindex que preservan enlaces antiguos.</p>
   </div>
 </section>
 
@@ -1061,31 +1254,98 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act07_reflection">Acto 07 · Reflexión</span>
       </div>
-      <h2 class="verdict" id="v7" data-i18n="act6_verdict">Legado verídico.</h2>
-      <p class="scan" data-i18n="act6_lede">Habilidades ganadas.</p>
+      <h2 class="verdict" id="v7" data-i18n="act6_verdict">Lecciones duraderas.</h2>
+      <p class="scan" data-i18n="act6_lede">Hábitos aplicados en cada entrega.</p>
     </div>
 
-    <!-- Three cards on the Act 04 chassis, one lesson of the multi-page pipeline each,
-         descending, so the ladder falls where Act 02's climbs. -->
     <div class="cardgrid cardgrid--3 ladder-down swipe" tabindex="0" role="group" aria-labelledby="v7">
       <article class="card">
         <p class="catlabel" data-i18n="act6_p1_cat">Gobernanza</p>
-        <h3 class="card__t" data-i18n="act6_p1_t">Puntos de control obligados</h3>
-        <p class="card__x" data-i18n-html="act6_p1_x"><strong>El despliegue se detiene en cada etapa hasta aprobarlo.</strong> La revisión ocurre en el servidor local antes de publicarlo.</p>
+        <h3 class="card__t" data-i18n="act6_p1_t">Puntos de control obligatorios</h3>
+        <p class="card__x" data-i18n-html="act6_p1_x"><strong>Cada cambio se detiene para verificación antes de publicarse.</strong> Los controles corren en local y en CI antes de llegar al sitio en vivo.</p>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act6_p2_cat">Seguimiento</p>
-        <h3 class="card__t" data-i18n="act6_p2_t">Decisiones registradas</h3>
-        <p class="card__x" data-i18n-html="act6_p2_x">Toda decisión es <strong>una regla numerada en un registro maestro</strong>, guardando en automático sin necesidad de un controller.</p>
+        <p class="catlabel" data-i18n="act6_p2_cat">Trazabilidad</p>
+        <h3 class="card__t" data-i18n="act6_p2_t">Decisiones por escrito</h3>
+        <p class="card__x" data-i18n-html="act6_p2_x">Las reglas de arquitectura viven en <strong>especificaciones numeradas e informes de cierre</strong> para no depender de la memoria.</p>
       </article>
       <article class="card">
-        <p class="catlabel" data-i18n="act6_p3_cat">Audiencia</p>
-        <h3 class="card__t" data-i18n="act6_p3_t">Comunicación efectiva</h3>
-        <p class="card__x" data-i18n-html="act6_p3_x">Cada afirmación se rastrea a su fuente y <strong>se escribe para profesionales fuera del área de sistemas.</strong></p>
+        <p class="catlabel" data-i18n="act6_p3_cat">Claridad</p>
+        <h3 class="card__t" data-i18n="act6_p3_t">Evidencia fuera de sistemas</h3>
+        <p class="card__x" data-i18n-html="act6_p3_x">Cada afirmación apunta a su commit, informe o prueba automática, <strong>redactada con claridad para líderes fuera de ingeniería.</strong></p>
       </article>
     </div>
 
-    <!-- The end of the brief: the closing rule (PR #43, PR43-Q10) -->
+    <div class="faq-block">
+      <div class="section__eyebrow" style="margin-bottom:0;">
+        <span class="section__eyebrow-bar"></span>
+        <span class="section__eyebrow-text" id="faqH" data-i18n="faq_eyebrow">Preguntas frecuentes</span>
+      </div>
+      <div class="brief-faq" aria-labelledby="faqH">
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t1">Arquitectura</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q1">¿jdsaire.com ejecuta funciones de IA en vivo o usa un framework web?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="brief-faq__a" data-i18n="faq_a1">No. jdsaire.com funciona como un sitio estático en HTML, CSS y JS nativos, sin modelos de IA integrados ni servidor propio. La IA me apoya únicamente en el diseño por especificaciones, la verificación bilingüe y el flujo de ingeniería.</div>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t2">Localización</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q2">¿Cómo se evita que los textos en inglés y español pierdan sincronía?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="brief-faq__a" data-i18n="faq_a2">Las 16 parejas de diccionarios JSON comparten exactamente las mismas claves. Un verificador automático detiene el despliegue si falta alguna clave, un texto cambia de lugar o el espejo en inglés se desvía del español raíz.</div>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t3">Calidad</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q3">¿Qué verifica el control de calidad antes de cada publicación?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="brief-faq__a" data-i18n="faq_a3">Cada cambio pasa ocho verificadores en Python (autoría, paridad, orden, enlaces, archivos huérfanos, imágenes, compilación bilingüe y versión) más una matriz de 48 celdas en Chromium que cubre 12 rutas, ambos idiomas y escritorio/móvil.</div>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t4">Método</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q4">¿Por qué documentar un portafolio con la misma disciplina que un sistema de negocio?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="brief-faq__a" data-i18n="faq_a4">Porque cualquier equipo o fundador puede inspeccionar directamente el repositorio público, los informes de entrega y las pruebas automáticas. El propio sitio funciona como evidencia concreta de mi criterio técnico y visual antes de iniciar una conversación.</div>
+        </details>
+      </div>
+    </div>
+
+    <div class="prov-block">
+      <p class="sim-notice" data-i18n-html="prov_note"><strong>Nota de origen y transparencia.</strong> Las cifras provienen del historial público de github.com/jdsaire/designops y los controles automáticos en v1.11.0 (18 dic 2026). El sitio estático no ejecuta modelos de IA en vivo.</p>
+    </div>
+
+    <aside class="brief-conv" aria-labelledby="convTitle">
+      <span class="brief-conv__eyebrow" data-i18n="conv_eyebrow">Siguiente paso</span>
+      <h3 class="brief-conv__title" id="convTitle" data-i18n="conv_title">¿Necesita una plataforma web clara y mantenible?</h3>
+      <p class="brief-conv__body" data-i18n="conv_body">Revise la documentación viva de tokens y componentes que sostiene este sitio, o escríbame para conversar sobre una web asistida con IA gobernada con la misma disciplina.</p>
+      <div class="ctaset">
+        <a class="capsule-cta capsule-cta--focal" href="../../design-system/">
+          <span class="capsule-cta__label" data-i18n="conv_cta_ds">Explorar el Design System</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+        <a class="capsule-cta" href="../../contact/?service=web-architect">
+          <span class="capsule-cta__label" data-i18n="conv_cta_wa">Conversar sobre una web</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+      </div>
+      <p class="brief-conv__aux"><a class="inline-link" href="../../resume/" data-i18n="conv_cta_cv">Ver CV</a></p>
+    </aside>
+
     <hr class="brief-end" data-brief-end data-idx-end>
   </div>
 </section>
@@ -1362,7 +1622,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
 
   var DAY = 86400000;
   var EN = {
-    sch_axis_cluster:'Stage', sch_axis_window:'Window',
+    sch_axis_cluster:'Epoch', sch_axis_window:'Window',
     sch_aria_months:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
     sch_commits_1:'{n} commit', sch_commits_n:'{n} commits',
     sch_prs_1:'{n} PR', sch_prs_n:'{n} PRs',
@@ -1425,7 +1685,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
         '</div><div class="gantt__axis-summary">' + esc(t('sch_axis_window')) + '</div></div>';
 
       cfg.stages.forEach(function(st, si){
-        var name = nameOf(st), prs = count('sch_prs', st.prs.length), active = count('sch_active', st.active), days = spanOf(st);
+        var name = nameOf(st), prs = count('sch_prs', st.prTotal || st.prs.length), active = count('sch_active', st.active), days = spanOf(st);
         var field = st.tall ? 5 : 3.25;                  /* rem: a stack of two needs the taller row */
         var dots = st.stacks.map(function(stack){
           return stack.map(function(pr, i){
@@ -1442,9 +1702,9 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
         var after = Math.max(offset(st.end), Math.max.apply(null, merges)) + 1;
         var before = Math.min(offset(st.start), Math.min.apply(null, merges));
         var len = esc(count('sch_days', days));
-        var lenHtml = after <= TOTAL_DAYS - 4
-          ? '<span class="gantt__len" style="left:calc(' + pct(after) + ' + ' + (after > offset(st.end) + 1 ? '.9rem' : '.5rem') + ')" aria-hidden="true">' + len + '</span>'
-          : '<span class="gantt__len gantt__len--before" style="right:calc(' + pct(TOTAL_DAYS - before) + ' + .5rem)" aria-hidden="true">' + len + '</span>';
+        var lenHtml = after <= TOTAL_DAYS - 7
+          ? '<span class="gantt__len" style="left:calc(' + pct(after) + ' + 1.35rem)" aria-hidden="true">' + len + '</span>'
+          : '<span class="gantt__len gantt__len--before" style="right:calc(' + pct(TOTAL_DAYS - before) + ' + 1.35rem)" aria-hidden="true">' + len + '</span>';
         html += '<div class="gantt__epic" data-epic="' + st.id + '"><div class="gantt__row">' +
           '<div class="gantt__row-label"><span class="gantt__stage"><span class="gantt__stage-n">' + two(si + 1) + '</span>' + esc(name) +
             ' <span class="gantt__stage-note">– ' + esc(count('sch_commits', st.commits)) + '</span></span></div>' +
@@ -1537,34 +1797,34 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   }
 
   var instances = [
-    /* The multi-page build: from the first commit on 28 Aug to the merge of #32 on
-       26 Sep, in five stages. Spans, active days and commits are counted from each
-       stage's pull requests; merge dates are converted to Lima time. */
+    /* The multi-page build: 28 Aug to 18 Dec 2026 (v1.11.0, PR #123) across six
+       non-overlapping epochs summing 964 commits, 63 merged PRs and 63 active days.
+       prTotal carries the verified epoch PR count while diamonds mark representative
+       milestones on their exact Lima merge dates. */
     renderSchedule({
       root:'gantt2', chart:'gantt2Chart', grid:'gantt2Grid',
-      axisStart:'2026-08-28', axisEnd:'2026-09-26',
-      ticks:['2026-08-28','2026-09-01','2026-09-08','2026-09-15','2026-09-22'],
+      axisStart:'2026-08-28', axisEnd:'2026-12-18',
+      ticks:['2026-08-28','2026-09-15','2026-10-01','2026-10-15','2026-11-01','2026-11-15','2026-12-01','2026-12-15'],
       stages: [
-        { id:'c1', key:'sch_c1', name:'Defect inventory', start:'2026-08-28', end:'2026-08-28', active:1, commits:1, prs:[
-            { n:18, key:'sch_pr18', name:'Listed what was broken before rebuilding', merge:'2026-08-29' } ]},
-        { id:'c2', key:'sch_c2', name:'Case briefs', start:'2026-08-30', end:'2026-09-11', active:6, commits:30, prs:[
-            { n:19, key:'sch_pr19', name:'Published the AccreditaPass case brief', merge:'2026-08-30' },
-            { n:22, key:'sch_pr22', name:'Moved the Trust-Verify app to its own repository', merge:'2026-09-01' },
-            { n:23, key:'sch_pr23', name:'Published the Airport brief and retired two draft pages', merge:'2026-09-05' },
-            { n:26, key:'sch_pr26', name:'Reviewed and revised this Portfolio Evolution brief', merge:'2026-09-11' } ]},
-        { id:'c3', key:'sch_c3', name:'Core pages', start:'2026-08-30', end:'2026-09-20', active:6, commits:83, prs:[
-            { n:20, key:'sch_pr20', name:'Reorganized the home page around four work cards', merge:'2026-08-31' },
-            { n:21, key:'sch_pr21', name:'Refined home navigation, cards and track record', merge:'2026-08-31' },
-            { n:27, key:'sch_pr27', name:"Tidied the home page's building blocks", merge:'2026-09-13' },
-            { n:28, key:'sch_pr28', name:"Built the About page's journey", merge:'2026-09-16' },
-            { n:29, key:'sch_pr29', name:'Finished the Contact page in English and Spanish', merge:'2026-09-20' } ]},
-        { id:'c4', key:'sch_c4', name:'Themes and artwork', start:'2026-09-05', end:'2026-09-06', active:2, commits:22, prs:[
-            { n:24, key:'sch_pr24', name:'Added light and dark themes and connected the contact form', merge:'2026-09-05' },
-            { n:25, key:'sch_pr25', name:'Drew vector artwork for the work and capability cards', merge:'2026-09-06' } ]},
-        { id:'c5', key:'sch_c5', name:'Bilingual copy', start:'2026-09-20', end:'2026-09-26', active:7, commits:139, prs:[
-            { n:30, key:'sch_pr30', name:'Approved copy for Home and About in both languages', merge:'2026-09-22' },
-            { n:31, key:'sch_pr31', name:'Split the dictionaries and standardized the briefs', merge:'2026-09-24' },
-            { n:32, key:'sch_pr32', name:'Spanish for every brief, on three dictionary levels', merge:'2026-09-26' } ]}
+        { id:'e1', key:'sch_c1', name:'Foundation & briefs', start:'2026-08-28', end:'2026-09-26', active:20, commits:291, prTotal:15, prs:[
+            { n:18, key:'sch_pr18', name:'Opened defect inventory before rebuilding', merge:'2026-08-29' },
+            { n:26, key:'sch_pr26', name:'Revised Portfolio Evolution brief', merge:'2026-09-11' },
+            { n:32, key:'sch_pr32', name:'Spanish parity on three dictionary layers', merge:'2026-09-26' } ]},
+        { id:'e2', key:'sch_c2', name:'Copy & mobile', start:'2026-09-27', end:'2026-10-12', active:13, commits:270, prTotal:6, prs:[
+            { n:33, key:'sch_pr33', name:'Refocused brief 04 on multi-page architecture', merge:'2026-09-30' },
+            { n:38, key:'sch_pr38', name:'Tightened mobile reading copy in EN and ES', merge:'2026-10-12' } ]},
+        { id:'e3', key:'sch_c3', name:'Legal & CSP go-live', start:'2026-10-13', end:'2026-10-29', active:10, commits:157, prTotal:7, prs:[
+            { n:39, key:'sch_pr39', name:'Recorded closure baseline metrics', merge:'2026-10-13' },
+            { n:45, key:'sch_pr45', name:'Shipped legal row, feedback route, and CSP', merge:'2026-10-29' } ]},
+        { id:'e4', key:'sch_c4', name:'IA & résumé sync', start:'2026-10-31', end:'2026-11-30', active:9, commits:110, prTotal:9, prs:[
+            { n:46, key:'sch_pr46', name:'Standardized global navbar and footer IA', merge:'2026-11-03' },
+            { n:54, key:'sch_pr54', name:'Synced updated résumé PDF and layout', merge:'2026-11-30' } ]},
+        { id:'e5', key:'sch_c5', name:'SEO & authorship', start:'2026-12-06', end:'2026-12-11', active:5, commits:52, prTotal:9, prs:[
+            { n:55, key:'sch_pr55', name:'Added cookieless analytics and technical SEO', merge:'2026-12-06' },
+            { n:96, key:'sch_pr96', name:'Enforced sole-author git identity guard', merge:'2026-12-11' } ]},
+        { id:'e6', key:'sch_c6', name:'Services & ES root', start:'2026-12-13', end:'2026-12-18', active:6, commits:84, prTotal:17, prs:[
+            { n:102, key:'sch_pr102', name:'Launched v1.7.0 Main cut line and chrome', merge:'2026-12-13' },
+            { n:123, key:'sch_pr123', name:'Shipped shared brief chassis and 3:2 WebPs', merge:'2026-12-18' } ]}
       ]
     })
   ];

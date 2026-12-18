@@ -535,6 +535,90 @@
         "more-04-software-480.webp": 12.9,
         "more-04-software-800.webp": 32.7
       }
+    },
+    {
+      "id": "b04-s1-balance",
+      "organism": "briefs.04.act03.slide.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/portfolio-evolution/b04-s1-balance-480.webp",
+        "assets/img/briefs/portfolio-evolution/b04-s1-balance-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s1_alt",
+      "description": "Dusk architectural studio desk with a matte black open laptop, faint geometric grid blueprint, black articulated arm lamp, and clear glass optical lens on dark concrete.",
+      "replaces": "work/portfolio-evolution/img/act3-01-balance.svg",
+      "fence": [
+        "no readable code or text",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b04-s1-balance-480.webp": 11.4,
+        "b04-s1-balance-800.webp": 24.3
+      }
+    },
+    {
+      "id": "b04-s2-components",
+      "organism": "briefs.04.act03.slide.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/portfolio-evolution/b04-s2-components-480.webp",
+        "assets/img/briefs/portfolio-evolution/b04-s2-components-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s2_alt",
+      "description": "Overhead minimalist flat-lay of matte black aluminum, off-white ceramic, and translucent violet acrylic plates arranged on a sharp orthogonal grid over brushed dark steel.",
+      "replaces": "work/portfolio-evolution/img/act3-02-components.svg",
+      "fence": [
+        "no readable code or text",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b04-s2-components-480.webp": 5.0,
+        "b04-s2-components-800.webp": 11.6
+      }
+    },
+    {
+      "id": "b04-s3-releases",
+      "organism": "briefs.04.act03.slide.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/briefs/portfolio-evolution/b04-s3-releases-480.webp",
+        "assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "sol_s3_alt",
+      "description": "Dark studio desk with an ultrawide matte monitor showing abstract horizontal timeline bars and small violet and emerald diamond markers beside a blank black mechanical keyboard.",
+      "replaces": "work/portfolio-evolution/img/act3-03-releases.svg",
+      "fence": [
+        "no readable code or text",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "b04-s3-releases-480.webp": 8.1,
+        "b04-s3-releases-800.webp": 18.4
+      }
     }
   ],
   "round": "briefs-more-v1110"
