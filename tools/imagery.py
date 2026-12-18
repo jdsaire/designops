@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""imagery.py: audit SR-5 rasters under assets/img/{work,services} and #67 brief-local asset/transfer budgets.
+"""imagery.py: audit SR-5 rasters under assets/img/{work,services,history} and #67 brief-local asset/transfer budgets.
 
-Checks (SR-5 as proposed in PR #46): every raster under assets/img/{work,services} is listed in the manifest; every
+Checks (SR-5 as proposed in PR #46): every raster under assets/img/{work,services,history} is listed in the manifest; every
 listed file exists, is a WebP within its budget (max_kb_480 / max_kb_800) and has the width its name says; and every
 page that shows one carries the manifest's label key, visibly.
 Checks (#67 brief asset budgets): every file under work/*/img/ is referenced by its brief page, has stripped EXIF
@@ -82,7 +82,7 @@ def raster_size(path):
 m = json.load(open(MAN, encoding='utf-8'))
 budget = m['budgets']
 listed = {f for a in m['assets'] for f in a['files']}
-for d in ('assets/img/work', 'assets/img/services'):
+for d in ('assets/img/work', 'assets/img/services', 'assets/img/history'):
     for f in sorted(os.listdir(d)):
         p = f'{d}/{f}'
         if re.search(r'\.(webp|png|jpe?g|avif)$', f) and p not in listed:

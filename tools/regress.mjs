@@ -1093,20 +1093,170 @@ async function main() {
             }
           }
 
-          // History carousel CTAs
+          // History v1.9.0 Time Portal & SR-5 / Evolved Direction B checks
           if (route === '/history/') {
-            const histCheck = await page.evaluate(() => {
+            await page.evaluate(async () => {
+              const targets = [
+                document.querySelector('#lab-manifesto .dl__slide:first-child .dl__img'),
+                document.querySelector('#pre-lab-manifesto .dl__slide:first-child .dl__img'),
+                document.querySelector('img[src*="microsoft-fullstack.webp"]'),
+              ].filter(Boolean);
+              for (const el of targets) {
+                el.scrollIntoView({ behavior: 'instant', block: 'center' });
+                await new Promise((r) => setTimeout(r, 80));
+              }
+              window.scrollTo({ top: 0, behavior: 'instant' });
+              window.dispatchEvent(new Event('scroll'));
+              await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 40)));
+            });
+
+            const histCheck = await page.evaluate((w) => {
               const ctas = [...document.querySelectorAll('.dl__cta.capsule-cta')];
               const hrefs = ctas.map((a) => a.getAttribute('href') || '');
+              const activeCtas = [...document.querySelectorAll('.dl__slide:first-child .dl__cta.capsule-cta')];
+              const activeCtasVisible = activeCtas.length === 2 && activeCtas.every((a) => {
+                const cs = getComputedStyle(a);
+                const r = a.getBoundingClientRect();
+                return cs.display !== 'none' && cs.visibility !== 'hidden' && r.height >= 36 && r.width > 40;
+              });
+              const dlImgs = [...document.querySelectorAll('.dl__img')];
+              const webpSrcsOk = dlImgs.length === 6 && dlImgs.every((img) =>
+                /\/assets\/img\/history\/hist-(lab|pre)-0[123]-.+\.webp$/i.test(img.getAttribute('src') || ''),
+              );
+              const firstImgsLoaded = [
+                document.querySelector('#lab-manifesto .dl__slide:first-child .dl__img'),
+                document.querySelector('#pre-lab-manifesto .dl__slide:first-child .dl__img'),
+              ].every((img) => img && img.complete && img.naturalWidth > 0);
+
+              const labHeroPause = document.getElementById('labHeroPause');
+              const portalPause = document.getElementById('portalPause');
+              const portalVideo = document.getElementById('portalVideo');
+              const portalSrc = portalVideo?.querySelector('source')?.getAttribute('src') || '';
+              const portalPoster = portalVideo?.getAttribute('poster') || '';
+              const lpRect = labHeroPause ? labHeroPause.getBoundingClientRect() : null;
+              const ppRect = portalPause ? portalPause.getBoundingClientRect() : null;
+
+              const labItems = [...document.querySelectorAll('#lab-timeline .jr-item:not([data-skip])')];
+              const preItems = [...document.querySelectorAll('#pre-lab-timeline .jr-item:not([data-skip])')];
+              const isDesc = (list) => list.every((el, idx) => idx === 0 || Number(list[idx - 1].dataset.sort) >= Number(el.dataset.sort));
+              const msImg = document.querySelector('img[src*="microsoft-fullstack.webp"]');
+
+              const chipsVis = document.querySelectorAll('.jr-chips').length === 2 &&
+                [...document.querySelectorAll('.jr-chips')].every((el) => getComputedStyle(el).display !== 'none');
+              const selectVis = document.querySelectorAll('.jr-select').length === 2 &&
+                [...document.querySelectorAll('.jr-select')].every((el) => getComputedStyle(el).display !== 'none');
+              const clusterHosts = document.querySelectorAll('.jr-cluster-host').length;
+              const clusters = document.querySelectorAll('.jr-cluster').length;
+              const openWorkPanels = [...document.querySelectorAll('.jr-item[data-class="work"] .timeline__panel, .jr-item[data-class="build"] .timeline__panel')]
+                .every((p) => getComputedStyle(p).display === 'block');
+
+              const jumpPills = document.querySelectorAll('#lab-figures [data-tl-jump]').length;
+              const storyBoards = document.querySelectorAll('.hlr--story').length;
+              const figText = [...document.querySelectorAll('#lab-figures, #pre-lab-figures')].map((n) => n.textContent || '').join(' ');
+              const hasLegacyDashMarker = /\[(?:M|SIM)\]/i.test(figText);
+              const hasExactCount = figText.includes('1,781');
+              const idxEnd = Boolean(document.querySelector('hr.arc-end[data-idx-end]'));
+
+              const nextCards = [...document.querySelectorAll('#history-next .hist-next__card')];
+              const nextHrefs = nextCards.map((a) => a.getAttribute('href') || '');
+              const hasWebArchLink = [...document.querySelectorAll('main a[href]')].some((a) => /ai-web-architect/.test(a.getAttribute('href') || ''));
+
+              let ldOk = false;
+              try {
+                const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || '{}');
+                const graph = Array.isArray(ld['@graph']) ? ld['@graph'] : [];
+                const types = graph.map((n) => n['@type']);
+                const banned = ['Product', 'Offer', 'AggregateRating', 'OfferCatalog', 'FAQPage'];
+                ldOk = ld['@context'] === 'https://schema.org' &&
+                  types.includes('Person') &&
+                  types.includes('WebSite') &&
+                  types.includes('BreadcrumbList') &&
+                  types.includes('ProfilePage') &&
+                  !banned.some((b) => types.includes(b));
+              } catch {
+                ldOk = false;
+              }
+
               return {
                 count: ctas.length,
                 radii: ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0')),
-                hasFde: hrefs.includes('../contact/?service=fde'),
-                hasEdu: hrefs.includes('../contact/?service=educator'),
+                activeCtasVisible,
+                hasFde: hrefs.includes('../services/forward-deployed-engineer/'),
+                hasEdu: hrefs.includes('../services/ai-educator/'),
+                webpSrcsOk,
+                firstImgsLoaded,
+                legacyTagCount: document.querySelectorAll('.dl__tag, .arc-th').length,
+                imageryNoteCount: document.querySelectorAll('.imagery-note[data-i18n="ui_ai_imagery_note"]').length,
+                hasHero1: Boolean(document.querySelector('#lab.arc-hero--lab .arc-hero__rail')),
+                hasPortalHero: Boolean(document.querySelector('#pre-lab.arc-hero--portal .arc-hero__rail')),
+                portalMediaOk: portalSrc.includes('sec-history.mp4') && portalPoster.includes('sec-history-800.webp'),
+                labPauseOk: Boolean(lpRect && lpRect.width >= 43.5 && lpRect.height >= 43.5),
+                portalPauseOk: Boolean(ppRect && ppRect.width >= 43.5 && ppRect.height >= 43.5),
+                labCount: labItems.length,
+                preCount: preItems.length,
+                labDesc: isDesc(labItems),
+                preDesc: isDesc(preItems),
+                msBadgeW: msImg ? msImg.naturalWidth : 0,
+                prismCount: document.querySelectorAll('.jr-prism').length,
+                chipsVis,
+                selectVis,
+                clusterHosts,
+                clusters,
+                openWorkPanels,
+                jumpPills,
+                storyBoards,
+                hasLegacyDashMarker,
+                hasExactCount,
+                idxEnd,
+                nextCount: nextCards.length,
+                hasWebArchLink,
+                ldOk,
+                w,
               };
-            });
-            if (histCheck.count !== 6 || histCheck.radii.some((r) => r < 999) || !histCheck.hasFde || !histCheck.hasEdu) {
-              cellErrors.push(`/history/ carousel CTA-D check failed: ${JSON.stringify(histCheck)}`);
+            }, mode.width);
+
+            if (
+              histCheck.count !== 6 ||
+              histCheck.radii.some((r) => r < 999) ||
+              !histCheck.activeCtasVisible ||
+              !histCheck.hasFde ||
+              !histCheck.hasEdu ||
+              !histCheck.webpSrcsOk ||
+              !histCheck.firstImgsLoaded ||
+              histCheck.legacyTagCount !== 0 ||
+              histCheck.imageryNoteCount !== 2
+            ) {
+              cellErrors.push(`/history/ carousel/SR-5 check failed: ${JSON.stringify(histCheck)}`);
+            }
+            if (
+              !histCheck.hasHero1 ||
+              !histCheck.hasPortalHero ||
+              !histCheck.portalMediaOk ||
+              !histCheck.labPauseOk ||
+              !histCheck.portalPauseOk ||
+              histCheck.labCount !== 15 ||
+              histCheck.preCount !== 12 ||
+              !histCheck.labDesc ||
+              !histCheck.preDesc ||
+              histCheck.msBadgeW !== 160 ||
+              histCheck.prismCount !== 3 ||
+              histCheck.jumpPills !== 5 ||
+              histCheck.storyBoards !== 2 ||
+              histCheck.hasLegacyDashMarker ||
+              !histCheck.hasExactCount ||
+              !histCheck.idxEnd ||
+              histCheck.nextCount !== 6 ||
+              histCheck.hasWebArchLink ||
+              !histCheck.ldOk
+            ) {
+              cellErrors.push(`/history/ v1.9.0 structural check failed: ${JSON.stringify(histCheck)}`);
+            }
+            if (mode.width >= 768) {
+              if (!histCheck.chipsVis || histCheck.selectVis || histCheck.clusters < 1 || !histCheck.openWorkPanels) {
+                cellErrors.push(`/history/ >=768px Evolved Direction B check failed: ${JSON.stringify(histCheck)}`);
+              }
+            } else if (histCheck.chipsVis || !histCheck.selectVis || histCheck.clusterHosts !== 0) {
+              cellErrors.push(`/history/ <768px timeline parity check failed: ${JSON.stringify(histCheck)}`);
             }
           }
 
@@ -1644,8 +1794,9 @@ async function main() {
             }
           }
 
-          // Standardized Page Index Chassis checks (SR-8 across all 7 index routes)
+          // Standardized Page Index Chassis checks (SR-8 across all 8 index routes)
           if (
+            route === '/history/' ||
             route === '/design-system/' ||
             route.startsWith('/services/') ||
             route.startsWith('/work/')
