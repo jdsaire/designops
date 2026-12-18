@@ -29,25 +29,95 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://jdsaire.com/"
+      "@type": "Person",
+      "@id": "https://jdsaire.com/#person",
+      "name": "Juan Diego Saire",
+      "jobTitle": "AI Product & Experience Engineer",
+      "url": "https://jdsaire.com/",
+      "sameAs": [
+        "https://linkedin.com/in/jdsaire/",
+        "https://github.com/jdsaire"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lima",
+        "addressCountry": "PE"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Work",
-      "item": "https://jdsaire.com/#work"
+      "@type": "WebSite",
+      "@id": "https://jdsaire.com/#website",
+      "name": "Juan Diego Saire · AI Lab",
+      "url": "https://jdsaire.com/",
+      "publisher": {
+        "@id": "https://jdsaire.com/#person"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "TUUA Transfer",
-      "item": "https://jdsaire.com/work/airport/"
+      "@type": "BreadcrumbList",
+      "@id": "https://jdsaire.com/work/airport/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jdsaire.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://jdsaire.com/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TUUA Transfer",
+          "item": "https://jdsaire.com/work/airport/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jdsaire.com/work/airport/#article",
+      "headline": "Airport Transfer Payment UX · Juan Diego Saire",
+      "name": "TUUA Transfer Case Study",
+      "description": "TUUA Transfer case study: UX mockup, PCI DSS scopes, and process blueprint designed at Lima Airport for 130,000+ monthly connecting passengers.",
+      "url": "https://jdsaire.com/work/airport/",
+      "mainEntityOfPage": "https://jdsaire.com/work/airport/",
+      "image": "https://jdsaire.com/assets/img/og/og-06-airport.png?v=2",
+      "inLanguage": "en",
+      "datePublished": "2026-09-05",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "publisher": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://jdsaire.com/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Airport international transfer fee checkout UX prototype and technical scoping"
+      },
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Lima Airport"
+        },
+        {
+          "@type": "Thing",
+          "name": "PCI DSS"
+        },
+        {
+          "@type": "Thing",
+          "name": "Service Design"
+        }
+      ]
     }
   ]
 }

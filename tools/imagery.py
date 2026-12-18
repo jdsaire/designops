@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""imagery.py: the raster images under assets/img/work and assets/img/services against assets/img/imagery-manifest.json.
+"""imagery.py: audit SR-5 rasters under assets/img/{work,services} and #67 brief-local asset/transfer budgets.
 
-Checks (SR-5 as proposed in PR #46): every raster there is listed in the manifest; every listed file exists, is a WebP
-within its budget (max_kb_480 / max_kb_800) and has the width its name says; and every page that shows one carries the
-manifest's label key, visibly. Run from the repository root; ends with `failures: 0`.
-"""
+Checks (SR-5 as proposed in PR #46): every raster under assets/img/{work,services} is listed in the manifest; every
+listed file exists, is a WebP within its budget (max_kb_480 / max_kb_800) and has the width its name says; and every
+page that shows one carries the manifest's label key, visibly.
+Checks (#67 brief asset budgets): every file under work/*/img/ is referenced by its brief page, has stripped EXIF
+metadata (rasters), matches its HTML width/height and non-empty alt attributes, and obeys per-brief byte budgets
+(<= 120 KiB raster, <= 12 KiB SVG, <= 160 KiB total brief images, <= 360 KiB total HTML-referenced brief assets).
+Run from the repository root; ends with `failures: 0`."""
 import json, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +17,13 @@ PAGES = ['index.html', 'history/index.html', 'resume/index.html', 'contact/index
          'work/accreditapass/index.html', 'work/trust-verify-brief/index.html', 'work/airport/index.html',
          'work/portfolio-evolution/index.html', 'design-system/index.html',
          'services/forward-deployed-engineer/index.html', 'services/ai-educator/index.html']
+BRIEFS = ['work/accreditapass', 'work/trust-verify-brief', 'work/airport', 'work/portfolio-evolution']
+MAX_BRIEF_RASTER_KB = 120
+MAX_BRIEF_SVG_KB = 12
+MAX_BRIEF_IMG_TOTAL_KB = 160
+MAX_BRIEF_ASSET_TOTAL_KB = 360
 fail = []
+
 
 def webp_size(path):
     b = open(path, 'rb').read(30)
@@ -28,6 +37,47 @@ def webp_size(path):
     if kind == b'VP8L':
         n = int.from_bytes(b[21:25], 'little'); return (n & 0x3FFF) + 1, ((n >> 14) & 0x3FFF) + 1
     return None
+
+
+def jpeg_size(raw):
+    if raw[:2] != b'\xff\xd8':
+        return None
+    i = 2
+    n = len(raw)
+    while i + 1 < n:
+        if raw[i] != 0xFF:
+            i += 1
+            continue
+        while i < n and raw[i] == 0xFF:
+            i += 1
+        if i >= n:
+            break
+        marker = raw[i]
+        i += 1
+        if marker in (0xD8, 0xD9, 0x00, 0x01) or 0xD0 <= marker <= 0xD7:
+            continue
+        if i + 2 > n:
+            break
+        seg_len = struct.unpack('>H', raw[i:i + 2])[0]
+        if marker in (0xC0, 0xC1, 0xC2):
+            if i + 7 > n:
+                return None
+            h, w = struct.unpack('>HH', raw[i + 3:i + 7])
+            return w, h
+        i += seg_len
+    return None
+
+
+def raster_size(path):
+    raw = open(path, 'rb').read()
+    if raw[:4] == b'RIFF' and raw[8:12] == b'WEBP':
+        return webp_size(path)
+    if raw[:8] == b'\x89PNG\r\n\x1a\n' and len(raw) >= 24:
+        return struct.unpack('>II', raw[16:24])
+    if raw[:2] == b'\xff\xd8':
+        return jpeg_size(raw)
+    return None
+
 
 m = json.load(open(MAN, encoding='utf-8'))
 budget = m['budgets']
@@ -58,8 +108,76 @@ for page in PAGES:
         pages_using += 1
         if f'data-i18n="{key}"' not in html:
             fail.append(f'{page} shows a listed image without {key}')
+
+brief_files = 0
+max_brief_img_kb = 0.0
+max_brief_assets_kb = 0.0
+for b in BRIEFS:
+    html_path = f'{b}/index.html'
+    html = open(html_path, encoding='utf-8').read()
+    img_dir = f'{b}/img'
+    for f in sorted(os.listdir(img_dir)):
+        if f.startswith('.') or f == 'README.md':
+            continue
+        brief_files += 1
+        p = f'{img_dir}/{f}'
+        raw = open(p, 'rb').read()
+        kb = len(raw) / 1024
+        if f'img/{f}' not in html:
+            fail.append(f'orphan brief image: {p}')
+        if f.lower().endswith('.svg'):
+            if kb > MAX_BRIEF_SVG_KB:
+                fail.append(f'{kb:.1f} KiB over {MAX_BRIEF_SVG_KB} KiB brief SVG budget: {p}')
+        elif re.search(r'\.(webp|png|jpe?g|avif)$', f, re.I):
+            if kb > MAX_BRIEF_RASTER_KB:
+                fail.append(f'{kb:.1f} KiB over {MAX_BRIEF_RASTER_KB} KiB brief raster budget: {p}')
+            if b'Exif\x00\x00' in raw:
+                fail.append(f'unstripped EXIF metadata: {p}')
+            dims = raster_size(p)
+            if not dims:
+                fail.append(f'unreadable brief raster dimensions: {p}')
+            else:
+                tag_m = re.search(r'<img\b[^>]*\bsrc="img/' + re.escape(f) + r'"[^>]*>', html)
+                if not tag_m:
+                    fail.append(f'missing <img> tag for {p}')
+                else:
+                    tag = tag_m.group(0)
+                    wm = re.search(r'\bwidth="(\d+)"', tag)
+                    hm = re.search(r'\bheight="(\d+)"', tag)
+                    am = re.search(r'\balt="([^"]*)"', tag)
+                    if not wm or not hm or int(wm.group(1)) != dims[0] or int(hm.group(1)) != dims[1]:
+                        fail.append(f'brief img dimensions mismatch ({dims[0]}x{dims[1]}): {p}')
+                    if not am or not am.group(1).strip():
+                        fail.append(f'brief img missing alt: {p}')
+
+    refs = set()
+    for m_ref in re.finditer(r'<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"', html):
+        if 'rel="canonical"' in m_ref.group(0):
+            continue
+        u = m_ref.group(1).split('?')[0]
+        if u.startswith(('http://', 'https://', '#', 'mailto:')):
+            continue
+        full = os.path.normpath(os.path.join(b, u))
+        if os.path.isfile(full):
+            refs.add(full)
+    img_kb = sum(os.path.getsize(r) for r in refs if r.lower().endswith(('.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif'))) / 1024
+    asset_kb = sum(os.path.getsize(r) for r in refs) / 1024
+    max_brief_img_kb = max(max_brief_img_kb, img_kb)
+    max_brief_assets_kb = max(max_brief_assets_kb, asset_kb)
+    if img_kb > MAX_BRIEF_IMG_TOTAL_KB:
+        fail.append(f'{html_path}: {img_kb:.1f} KiB images exceed {MAX_BRIEF_IMG_TOTAL_KB} KiB brief cap')
+    if asset_kb > MAX_BRIEF_ASSET_TOTAL_KB:
+        fail.append(f'{html_path}: {asset_kb:.1f} KiB HTML-referenced assets exceed {MAX_BRIEF_ASSET_TOTAL_KB} KiB brief cap')
+
 for f in fail:
     print('  ' + f)
-print(json.dumps({'listed_files': len(listed), 'pages_using': pages_using, 'label_key': key}))
+print(json.dumps({
+    'listed_files': len(listed),
+    'pages_using': pages_using,
+    'label_key': key,
+    'brief_files': brief_files,
+    'brief_max_img_kb': round(max_brief_img_kb, 1),
+    'brief_max_assets_kb': round(max_brief_assets_kb, 1),
+}))
 print(f'failures: {len(fail)}')
 sys.exit(1 if fail else 0)

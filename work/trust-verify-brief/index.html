@@ -29,25 +29,95 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://jdsaire.com/"
+      "@type": "Person",
+      "@id": "https://jdsaire.com/#person",
+      "name": "Juan Diego Saire",
+      "jobTitle": "AI Product & Experience Engineer",
+      "url": "https://jdsaire.com/",
+      "sameAs": [
+        "https://linkedin.com/in/jdsaire/",
+        "https://github.com/jdsaire"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lima",
+        "addressCountry": "PE"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Work",
-      "item": "https://jdsaire.com/#work"
+      "@type": "WebSite",
+      "@id": "https://jdsaire.com/#website",
+      "name": "Juan Diego Saire · AI Lab",
+      "url": "https://jdsaire.com/",
+      "publisher": {
+        "@id": "https://jdsaire.com/#person"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Trust & Verify",
-      "item": "https://jdsaire.com/work/trust-verify-brief/"
+      "@type": "BreadcrumbList",
+      "@id": "https://jdsaire.com/work/trust-verify-brief/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jdsaire.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://jdsaire.com/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Trust & Verify",
+          "item": "https://jdsaire.com/work/trust-verify-brief/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jdsaire.com/work/trust-verify-brief/#article",
+      "headline": "Payment Proof Verification App · Juan Diego Saire",
+      "name": "Trust & Verify Case Study",
+      "description": "Trust & Verify case study: simulated merchant app checking fake Yape payment screenshots in Peru with randomized keypad and 45 fraud scenario tests.",
+      "url": "https://jdsaire.com/work/trust-verify-brief/",
+      "mainEntityOfPage": "https://jdsaire.com/work/trust-verify-brief/",
+      "image": "https://jdsaire.com/assets/img/og/og-05-trust-verify.png?v=2",
+      "inLanguage": "en",
+      "datePublished": "2026-07-19",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "publisher": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://jdsaire.com/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Mobile payment proof verification UX and merchant fraud prevention simulation"
+      },
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "React"
+        },
+        {
+          "@type": "Thing",
+          "name": "TypeScript"
+        },
+        {
+          "@type": "Thing",
+          "name": "Vitest"
+        }
+      ]
     }
   ]
 }
@@ -721,7 +791,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       </div>
 
       <figure class="receipt">
-        <img src="img/yape-receipt.jpg" width="1260" height="1915" loading="lazy" decoding="async"
+        <img src="img/yape-receipt.jpg" width="800" height="1216" loading="lazy" decoding="async"
              alt="A Yape payment confirmation screen showing an amount in soles, a recipient name, a date and time, a three-digit security code, and an operation number."
              data-i18n-alt="act1_receipt_alt">
         <figcaption class="receipt__cap" data-i18n-html="act1_receipt_cap"><b>The surface the fraud copies.</b> Amount, recipient, date, security code — every line here is text on an image. Only the operation number is written by the bank's own record.</figcaption>
