@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-ZxRSDfPkWhm3IkVPP4X+1i7PQ/dmeH4xGaubSeK4/yI=' 'sha256-0nQqaNcESiyWL5qMBcTkf548GudQy7+Ql5VJRkbayB8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-HPOkUyDfzx1NGCVAyc4i4OatYYET1Cl1qiJPY0HmbeA='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Qx0t7WdaSp1BhC4I0JQIpIX5oN9XHkAT75rldsRtpbU=' 'sha256-0nQqaNcESiyWL5qMBcTkf548GudQy7+Ql5VJRkbayB8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Jwnrtogqj1pWv/l0fln9nQhZBUfsoRpf2W7uvREIRk='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Spec-Driven Bilingual Design System · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Portfolio Evolution case study: how I architected and govern jdsaire.com end to end in native HTML, CSS, and JS with bilingual parity and Chromium CI.">
 <link rel="canonical" href="https://jdsaire.com/en/work/portfolio-evolution/">
@@ -544,12 +544,20 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   .timeline__track--4 > .card:nth-child(3),
   .timeline__track--4 > .card:nth-child(4){margin-top:0;}
 }
+.funnel-wrap{position:relative;}
+.funnel-bg{display:none;}
 @media (min-width:1024px){
-  .timeline__track--4{grid-template-columns:repeat(4,1fr); align-items:start;}
-  .timeline__track--4 > .card:nth-child(1){margin-top:calc(var(--slide-gap) * 3);}
-  .timeline__track--4 > .card:nth-child(2){margin-top:calc(var(--slide-gap) * 2);}
-  .timeline__track--4 > .card:nth-child(3){margin-top:var(--slide-gap);}
-  .timeline__track--4 > .card:nth-child(4){margin-top:0;}
+  .funnel-wrap{padding:clamp(.5rem,1vw,.9rem) 0;}
+  .funnel-bg{display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;}
+  .funnel-bg polygon{fill:rgba(161,0,255,0.035); stroke:rgba(161,0,255,0.22); stroke-width:1;}
+  html[data-theme="light"] .funnel-bg polygon{fill:rgba(161,0,255,0.03); stroke:rgba(140,0,217,0.20);}
+  .timeline__track--4{position:relative; z-index:1; grid-template-columns:0.88fr 0.94fr 1.02fr 1.24fr; align-items:center; gap:clamp(1rem,1.6vw,1.5rem);}
+  .timeline__track--4 > .card{display:flex; flex-direction:column; justify-content:center; margin-top:0 !important; background:var(--surface-card);}
+  .timeline__track--4 > .card:nth-child(1){min-height:14.25rem; padding:1.25rem 1.2rem; border-color:var(--color-border-faint);}
+  .timeline__track--4 > .card:nth-child(2){min-height:17.25rem; padding:1.4rem 1.3rem; border-color:var(--color-border-soft);}
+  .timeline__track--4 > .card:nth-child(3){min-height:20.75rem; padding:1.55rem 1.4rem; border-color:rgba(161,0,255,0.34);}
+  .timeline__track--4 > .card:nth-child(4){min-height:25rem; padding:1.85rem 1.6rem; border-color:var(--color-brand-purple); background:var(--surface-raised);}
+  .timeline__track--4 .card__t{white-space:nowrap;}
 }
 /* Local 6-card swipe counter (avoids editing shared brief-charts.css during parallel Brief PRs) */
 @media (max-width:767px){
@@ -572,7 +580,8 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .tradeoff thead th.tradeoff__own{color:var(--color-purple-light);}
 .tradeoff tbody th{font-weight:var(--fw-semibold); color:var(--color-brand-white); width:18%;}
 .tradeoff tbody td{font-weight:var(--fw-light); color:var(--color-text-muted); width:27.33%;}
-.tradeoff tbody td.tradeoff__own{color:var(--color-brand-white); background:rgba(161,0,255,0.04);}
+.tradeoff tbody td.tradeoff__own{color:var(--color-text-muted); background:rgba(161,0,255,0.045);}
+.tradeoff tbody td strong{display:block; margin-bottom:.2rem; font-weight:var(--fw-semibold); color:var(--color-brand-white);}
 /* Active backlog honesty strip (Act 06) */
 .backlog-strip{margin-top:clamp(1.5rem,2.8vw,2.25rem); padding:1rem 1.25rem; border:1px solid var(--color-border-soft);
   border-left:3px solid var(--color-purple-light); background:var(--surface-card);}
@@ -751,7 +760,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Work brief</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">10</span><span class="rt rt--en rt--m">8</span><span class="rt rt--es rt--d">10</span><span class="rt rt--es rt--m">9</span></span> <span data-i18n="ui_read_min">min read</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Work brief</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">10</span><span class="rt rt--en rt--m">8</span><span class="rt rt--es rt--d">11</span><span class="rt rt--es rt--m">9</span></span> <span data-i18n="ui_read_min">min read</span></span></span>
     </div>
     <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">jdsaire.com: Governed Design System.</h1>
     <p class="hero__deck" data-i18n="hero_lede">I evolved jdsaire.com across four stages, from 2023 templates to a bilingual, zero-build platform governed by 56 automated checks.</p>
@@ -901,26 +910,27 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <p class="scan" data-i18n="act2_lede">From templates to a governed platform.</p>
     </div>
 
-    <div class="timeline">
+    <div class="timeline funnel-wrap">
+      <svg class="funnel-bg" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="0,192 1200,4 1200,416 0,228"/></svg>
       <div class="timeline__track timeline__track--4 swipe" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="The evolution, in four stages">
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s1_n">Stage 1</p>
-          <h3 class="card__t" data-i18n="act2_s1_t">Template era (2023–25)</h3>
+          <p class="catlabel" data-i18n="act2_s1_n">Stage 1 · 2023–25</p>
+          <h3 class="card__t" data-i18n="act2_s1_t">Template era</h3>
           <p class="card__x" data-i18n-html="act2_s1_x">Before writing code, I worked in Canva, Figma, and Framer. <strong>None held the fidelity I required</strong>, and hand-coding every layout slowed iteration.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s2_n">Stage 2</p>
-          <h3 class="card__t" data-i18n="act2_s2_t">Single-page build (Q2 2026)</h3>
+          <p class="catlabel" data-i18n="act2_s2_n">Stage 2 · Q2 2026</p>
+          <h3 class="card__t" data-i18n="act2_s2_t">Single-page site</h3>
           <p class="card__x" data-i18n-html="act2_s2_x">Seventy-one days on a one-scroll site locked <strong>the practical workflow behind this build</strong> across 286 commits and 52 reviewed pull requests.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s3_n">Stage 3</p>
-          <h3 class="card__t" data-i18n="act2_s3_t">Multi-page core (Sep–Oct 2026)</h3>
+          <p class="catlabel" data-i18n="act2_s3_n">Stage 3 · Sep–Oct 2026</p>
+          <h3 class="card__t" data-i18n="act2_s3_t">Multi-page core</h3>
           <p class="card__x" data-i18n-html="act2_s3_x">Completed alongside the Microsoft Front-End specialization: <strong>seven core pages, three dictionary layers</strong>, and the first Chromium verification suite.</p>
         </article>
         <article class="card">
           <p class="catlabel" data-i18n="act2_s4_n">Stage 4 · v1.11.0</p>
-          <h3 class="card__t" data-i18n="act2_s4_t">Governed bilingual platform (Dec 2026)</h3>
+          <h3 class="card__t" data-i18n="act2_s4_t">Bilingual platform</h3>
           <p class="card__x" data-i18n-html="act2_s4_x">Now live across <strong>24 canonical URLs</strong> (Spanish root at / and English mirror at /en/), Cloudflare DNS with cookieless analytics, Search Console verification, <strong>56 automated checks</strong>, and a <a class="inline-link" href="../../design-system/">documented Design System</a> powering <a class="inline-link" href="../accreditapass/">AccreditaPass</a>, <a class="inline-link" href="../trust-verify-brief/">Trust &amp; Verify</a>, and <a class="inline-link" href="../airport/">TUUA Transfer</a>.</p>
         </article>
       </div>
@@ -954,7 +964,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
             <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Visual rigor</p><h3 class="dl__title" data-i18n="sol_s2_t">Modular system, consistent execution</h3><p class="dl__body" data-i18n="sol_s2_x">Every page draws from shared tokens, accessible dark and light themes, and reproducible interface components verified across both languages.</p><a class="dl__cta capsule-cta" href="../../history/"><span class="capsule-cta__label" data-i18n="sol_s2_cta">Inspect technical history</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><img class="dl__img" src="../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp" srcset="../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-480.webp 480w, ../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Dark studio desk with an ultrawide matte monitor displaying abstract horizontal timeline bars and small violet and emerald markers beside a blank black keyboard." data-i18n-alt="sol_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__media"><img class="dl__img" src="../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp" srcset="../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-480.webp 480w, ../../../assets/img/briefs/portfolio-evolution/b04-s3-releases-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Warm dusk editorial view of hands aligning blank matte grid proof sheets beside progressive stacks of dark, clear acrylic, and matte black plates on concrete." data-i18n-alt="sol_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
             <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Delivery cadence</p><h3 class="dl__title" data-i18n="sol_s3_t">Small batches, continuous releases</h3><p class="dl__body" data-i18n="sol_s3_x">I ship ongoing improvements in focused pull requests so every claim traces back to a merged commit and an automated release record.</p><a class="dl__cta capsule-cta" href="https://github.com/jdsaire/designops" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_repo">Read the repository</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
         </ol>
@@ -1055,42 +1065,42 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="tradeoff-wrap">
       <div class="tradeoff-head">
         <h3 class="tradeoff-head__t" data-i18n="act4_tbl_h">Architecture trade-offs</h3>
-        <p class="tradeoff-head__x" data-i18n="act4_tbl_sub">Why a static, zero-build core fits a governed portfolio and editorial platform, and where a framework belongs instead.</p>
+        <p class="tradeoff-head__x" data-i18n="act4_tbl_sub">A plain-language comparison showing why a native static stack fits this platform, and when to choose another tool.</p>
       </div>
       <div class="table-scroll">
-        <table class="tradeoff" data-i18n-aria="act4_tbl_aria" aria-label="Comparison between native static architecture, bundled SPA frameworks, and managed CMS">
+        <table class="tradeoff" data-i18n-aria="act4_tbl_aria" aria-label="Comparison between my native HTML, CSS, and JS site, React or Next.js, and WordPress or Webflow">
           <thead>
             <tr>
-              <th scope="col" data-i18n="act4_tbl_ch1">Dimension</th>
-              <th scope="col" class="tradeoff__own" data-i18n="act4_tbl_ch2">Native static + Python checks</th>
-              <th scope="col" data-i18n="act4_tbl_ch3">Bundled SPA framework</th>
-              <th scope="col" data-i18n="act4_tbl_ch4">Managed CMS</th>
+              <th scope="col" data-i18n="act4_tbl_ch1">Why it matters</th>
+              <th scope="col" class="tradeoff__own" data-i18n="act4_tbl_ch2">My site (HTML/CSS/JS)</th>
+              <th scope="col" data-i18n="act4_tbl_ch3">React / Next.js</th>
+              <th scope="col" data-i18n="act4_tbl_ch4">WordPress / Webflow</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row" data-i18n="act4_tbl_r1_c1">Dependencies &amp; maintenance</th>
-              <td class="tradeoff__own" data-i18n="act4_tbl_r1_c2">Zero runtime packages; Python standard library checks only.</td>
-              <td data-i18n="act4_tbl_r1_c3">Recurring bundler, dependency, and major-version upgrades.</td>
-              <td data-i18n="act4_tbl_r1_c4">Plugin updates, vendor lock-in, and recurring hosting fees.</td>
+              <th scope="row" data-i18n="act4_tbl_r1_c1">Maintenance</th>
+              <td class="tradeoff__own" data-i18n-html="act4_tbl_r1_c2"><strong>Minimal upkeep.</strong> No external runtime packages or major upgrades to patch.</td>
+              <td data-i18n-html="act4_tbl_r1_c3"><strong>Ongoing upgrades.</strong> Libraries and build tools need regular version updates.</td>
+              <td data-i18n-html="act4_tbl_r1_c4"><strong>Recurring cost.</strong> Paid plans, plugins, and vendor rules keep evolving.</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="act4_tbl_r2_c1">Bilingual parity</th>
-              <td class="tradeoff__own" data-i18n="act4_tbl_r2_c2">Hard CI failure on any missing key or compiled route drift.</td>
-              <td data-i18n="act4_tbl_r2_c3">Usually runtime-fetched; needs extra SSR work for static HTML.</td>
-              <td data-i18n="act4_tbl_r2_c4">Manual translation workflows prone to silent drift over time.</td>
+              <th scope="row" data-i18n="act4_tbl_r2_c1">Two languages (ES/EN)</th>
+              <td class="tradeoff__own" data-i18n-html="act4_tbl_r2_c2"><strong>Exact parity.</strong> Automated checks stop publication if any text key is missing.</td>
+              <td data-i18n-html="act4_tbl_r2_c3"><strong>Extra setup.</strong> Requires additional configuration to serve static bilingual pages.</td>
+              <td data-i18n-html="act4_tbl_r2_c4"><strong>Prone to drift.</strong> Manual translations easily fall out of sync over time.</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="act4_tbl_r3_c1">Hosting &amp; cache sync</th>
-              <td class="tradeoff__own" data-i18n="act4_tbl_r3_c2">GitHub Pages behind Cloudflare plus version.json reload guard.</td>
-              <td data-i18n="act4_tbl_r3_c3">Requires build pipeline and CDN cache invalidation rules.</td>
-              <td data-i18n="act4_tbl_r3_c4">Database-backed page rendering and proprietary cache layers.</td>
+              <th scope="row" data-i18n="act4_tbl_r3_c1">Loading &amp; security</th>
+              <td class="tradeoff__own" data-i18n-html="act4_tbl_r3_c2"><strong>Light and locked down.</strong> Plain files behind Cloudflare with strict browser rules.</td>
+              <td data-i18n-html="act4_tbl_r3_c3"><strong>Heavier bundle.</strong> More JavaScript shipped unless carefully trimmed.</td>
+              <td data-i18n-html="act4_tbl_r3_c4"><strong>Larger surface.</strong> Plugins and databases add exposure and extra cache layers.</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="act4_tbl_r4_c1">Honest boundary</th>
-              <td class="tradeoff__own" data-i18n="act4_tbl_r4_c2">Not suited for live user accounts, databases, or AI chat runtime.</td>
-              <td data-i18n="act4_tbl_r4_c3">Strong fit for stateful apps and real-time collaborative UIs.</td>
-              <td data-i18n="act4_tbl_r4_c4">Strong fit when non-technical editors publish daily articles.</td>
+              <th scope="row" data-i18n="act4_tbl_r4_c1">When to choose it</th>
+              <td class="tradeoff__own" data-i18n-html="act4_tbl_r4_c2"><strong>Editorial & portfolio platforms.</strong> Not meant for logins, databases, or live AI chat.</td>
+              <td data-i18n-html="act4_tbl_r4_c3"><strong>Interactive web apps.</strong> Best for accounts, dashboards, and live client state.</td>
+              <td data-i18n-html="act4_tbl_r4_c4"><strong>Daily editorial teams.</strong> Best when non-technical writers publish every day.</td>
             </tr>
           </tbody>
         </table>
@@ -1147,12 +1157,12 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
     <div class="relay relay--sched">
       <div class="relay__seg"><ol class="relay__track">
-        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Foundation &amp; briefs</span><span class="relay__x" data-i18n="sch_m1_x">28 Aug – 26 Sep · 291 commits · 15 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Copy &amp; mobile</span><span class="relay__x" data-i18n="sch_m2_x">27 Sep – 12 Oct · 270 commits · 6 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Legal &amp; CSP go-live</span><span class="relay__x" data-i18n="sch_m3_x">13 – 29 Oct · 157 commits · 7 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">IA &amp; résumé sync</span><span class="relay__x" data-i18n="sch_m4_x">31 Oct – 30 Nov · 110 commits · 9 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">SEO &amp; authorship</span><span class="relay__x" data-i18n="sch_m5_x">6 – 11 Dec · 52 commits · 9 PRs</span></span></li>
-        <li class="relay__st"><span class="relay__node">06</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c6">Services &amp; ES root</span><span class="relay__x" data-i18n="sch_m6_x">13 – 18 Dec · 84 commits · 17 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c1">Structure &amp; briefs</span><span class="relay__x" data-i18n="sch_m1_x">28 Aug – 26 Sep · 291 commits · 15 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c2">Copy &amp; mobile view</span><span class="relay__x" data-i18n="sch_m2_x">27 Sep – 12 Oct · 270 commits · 6 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c3">Privacy &amp; go-live</span><span class="relay__x" data-i18n="sch_m3_x">13 – 29 Oct · 157 commits · 7 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c4">Navigation &amp; Design System</span><span class="relay__x" data-i18n="sch_m4_x">31 Oct – 30 Nov · 110 commits · 9 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c5">Brand, SEO &amp; authorship</span><span class="relay__x" data-i18n="sch_m5_x">6 – 11 Dec · 52 commits · 9 PRs</span></span></li>
+        <li class="relay__st"><span class="relay__node">06</span><span class="relay__tx"><span class="relay__t" data-i18n="sch_c6">Services &amp; live locales</span><span class="relay__x" data-i18n="sch_m6_x">13 – 18 Dec · 84 commits · 17 PRs</span></span></li>
       </ol></div>
     </div>
     <aside class="desk-how" aria-labelledby="schHowT">
@@ -1236,8 +1246,8 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     </div>
 
     <aside class="backlog-strip" aria-labelledby="backlogLabel">
-      <span class="backlog-strip__eyebrow" id="backlogLabel" data-i18n="backlog_eyebrow">Active backlog</span>
-      <p class="backlog-strip__text" data-i18n-html="backlog_text"><strong>Live at v1.11.0:</strong> Spanish root routing with 24 canonical URLs, hash-pinned CSP, Cloudflare DNS and cookieless analytics, 44 manifest-governed WebP rasters, and 56 CI checks. <strong>Queued next:</strong> narrated bilingual audio with collapsible transcripts, a dedicated web-architecture service page, and secondary hero visual alignment.</p>
+      <span class="backlog-strip__eyebrow" id="backlogLabel" data-i18n="backlog_eyebrow">In progress / Coming next</span>
+      <p class="backlog-strip__text" data-i18n-html="backlog_text"><strong>Live at v1.11.0:</strong> Spanish root routing with 24 canonical URLs, hash-pinned browser security rules, Cloudflare DNS and cookieless analytics, 44 manifest-governed WebPs, and 56 CI checks. <strong>Coming next:</strong> narrated bilingual audio with collapsible transcripts, a dedicated web-architecture service page, secondary hero visual alignment, and monthly search-query tracking.</p>
     </aside>
 
     <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Method.</strong> V1 baseline combines public histories of jdigital and legacy-desops, 24 Apr – 04 Jul 2026 (71 calendar days, 286 commits, 52 PRs).</p>
@@ -1806,23 +1816,23 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
       axisStart:'2026-08-28', axisEnd:'2026-12-18',
       ticks:['2026-08-28','2026-09-15','2026-10-01','2026-10-15','2026-11-01','2026-11-15','2026-12-01','2026-12-15'],
       stages: [
-        { id:'e1', key:'sch_c1', name:'Foundation & briefs', start:'2026-08-28', end:'2026-09-26', active:20, commits:291, prTotal:15, prs:[
+        { id:'e1', key:'sch_c1', name:'Structure & briefs', start:'2026-08-28', end:'2026-09-26', active:20, commits:291, prTotal:15, prs:[
             { n:18, key:'sch_pr18', name:'Opened defect inventory before rebuilding', merge:'2026-08-29' },
             { n:26, key:'sch_pr26', name:'Revised Portfolio Evolution brief', merge:'2026-09-11' },
             { n:32, key:'sch_pr32', name:'Spanish parity on three dictionary layers', merge:'2026-09-26' } ]},
-        { id:'e2', key:'sch_c2', name:'Copy & mobile', start:'2026-09-27', end:'2026-10-12', active:13, commits:270, prTotal:6, prs:[
+        { id:'e2', key:'sch_c2', name:'Copy & mobile view', start:'2026-09-27', end:'2026-10-12', active:13, commits:270, prTotal:6, prs:[
             { n:33, key:'sch_pr33', name:'Refocused brief 04 on multi-page architecture', merge:'2026-09-30' },
             { n:38, key:'sch_pr38', name:'Tightened mobile reading copy in EN and ES', merge:'2026-10-12' } ]},
-        { id:'e3', key:'sch_c3', name:'Legal & CSP go-live', start:'2026-10-13', end:'2026-10-29', active:10, commits:157, prTotal:7, prs:[
+        { id:'e3', key:'sch_c3', name:'Privacy & go-live', start:'2026-10-13', end:'2026-10-29', active:10, commits:157, prTotal:7, prs:[
             { n:39, key:'sch_pr39', name:'Recorded closure baseline metrics', merge:'2026-10-13' },
-            { n:45, key:'sch_pr45', name:'Shipped legal row, feedback route, and CSP', merge:'2026-10-29' } ]},
-        { id:'e4', key:'sch_c4', name:'IA & résumé sync', start:'2026-10-31', end:'2026-11-30', active:9, commits:110, prTotal:9, prs:[
+            { n:45, key:'sch_pr45', name:'Legal row, feedback route, and browser security rules', merge:'2026-10-29' } ]},
+        { id:'e4', key:'sch_c4', name:'Navigation & Design System', start:'2026-10-31', end:'2026-11-30', active:9, commits:110, prTotal:9, prs:[
             { n:46, key:'sch_pr46', name:'Standardized global navbar and footer IA', merge:'2026-11-03' },
-            { n:54, key:'sch_pr54', name:'Synced updated résumé PDF and layout', merge:'2026-11-30' } ]},
-        { id:'e5', key:'sch_c5', name:'SEO & authorship', start:'2026-12-06', end:'2026-12-11', active:5, commits:52, prTotal:9, prs:[
+            { n:52, key:'sch_pr52', name:'Launched the live Design System page', merge:'2026-11-16' } ]},
+        { id:'e5', key:'sch_c5', name:'Brand, SEO & authorship', start:'2026-12-06', end:'2026-12-11', active:5, commits:52, prTotal:9, prs:[
             { n:55, key:'sch_pr55', name:'Added cookieless analytics and technical SEO', merge:'2026-12-06' },
             { n:96, key:'sch_pr96', name:'Enforced sole-author git identity guard', merge:'2026-12-11' } ]},
-        { id:'e6', key:'sch_c6', name:'Services & ES root', start:'2026-12-13', end:'2026-12-18', active:6, commits:84, prTotal:17, prs:[
+        { id:'e6', key:'sch_c6', name:'Services & live locales', start:'2026-12-13', end:'2026-12-18', active:6, commits:84, prTotal:17, prs:[
             { n:102, key:'sch_pr102', name:'Launched v1.7.0 Main cut line and chrome', merge:'2026-12-13' },
             { n:123, key:'sch_pr123', name:'Shipped shared brief chassis and 3:2 WebPs', merge:'2026-12-18' } ]}
       ]
