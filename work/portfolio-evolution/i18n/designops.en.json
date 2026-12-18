@@ -2,7 +2,7 @@
   "page_title": "Spec-Driven Bilingual Design System · Juan Diego Saire",
   "page_description": "Portfolio Evolution case study: how I architected and govern jdsaire.com end to end in native HTML, CSS, and JS with bilingual parity and Chromium CI.",
   "og_description": "How I stopped handing off strategy and built jdsaire.com end to end: a native bilingual design system governed by automated CI checks.",
-  "hero_title": "jdsaire.com: Governed Design System.",
+  "hero_title": "How I built JD·SAIRE AI Lab.",
   "hero_lede": "I evolved jdsaire.com across four stages, from 2023 templates to a bilingual, zero-build platform governed by 56 automated checks.",
   "hero_role1": "<b>Roles</b>: Product architecture · UX design · Front-end engineering",
   "hero_role2": "<b>Duration</b>: Eight months · Apr – Dec 2026",
