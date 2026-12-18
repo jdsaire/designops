@@ -1946,6 +1946,14 @@ async function main() {
                 const faqItems = [...document.querySelectorAll('#act6 .brief-faq .brief-faq__item')];
                 const faqAllClosed = faqItems.length === 3 && faqItems.every((d) => !d.hasAttribute('open'));
                 const hasCmpTbl = Boolean(document.querySelector('#act6 table.cmp-tbl'));
+                const cmpBtns = [...document.querySelectorAll('#act6 table.cmp-tbl .cmp-tbl__btn')];
+                const cmpCells = [...document.querySelectorAll('#act6 table.cmp-tbl tbody td')];
+                const isMobVw = window.innerWidth < 768;
+                const cmpResponsiveOk = cmpBtns.length === 4 && (isMobVw
+                  ? cmpBtns.every((b) => !b.disabled && b.getAttribute('aria-expanded') === 'false') &&
+                    cmpCells.every((td) => getComputedStyle(td).display === 'none')
+                  : cmpBtns.every((b) => b.disabled && !b.hasAttribute('aria-expanded')) &&
+                    cmpCells.every((td) => getComputedStyle(td).display === 'table-cell'));
                 const convFocal = document.querySelector('#act6 .brief-conv a.capsule-cta--focal')?.getAttribute('href') || '';
                 const convSec = [...document.querySelectorAll('#act6 .brief-conv a.capsule-cta:not(.capsule-cta--focal)')]
                   .map((a) => a.getAttribute('href') || '');
@@ -1960,6 +1968,7 @@ async function main() {
                   faqCount: faqItems.length,
                   faqAllClosed,
                   hasCmpTbl,
+                  cmpResponsiveOk,
                   convFocalOk: convFocal.includes('services/forward-deployed-engineer/'),
                   convSecOk: convSec.some((h) => h.includes('resume/')),
                   audioCount,
@@ -1975,6 +1984,7 @@ async function main() {
                 b03Check.faqCount !== 3 ||
                 !b03Check.faqAllClosed ||
                 !b03Check.hasCmpTbl ||
+                !b03Check.cmpResponsiveOk ||
                 !b03Check.convFocalOk ||
                 !b03Check.convSecOk ||
                 b03Check.audioCount !== 0 ||

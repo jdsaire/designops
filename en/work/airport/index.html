@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-5dNUN11abPtLdTgBottEvk5Lm3qd+428wTfi0PqnzbE=' 'sha256-CqBQOVjIq90t8cPCbYWkqSMeDjLjCLYk26sT7hfAG5k=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-E+ErKi8zga1AJRNrD9tftGfnLDPwzA/6FLEGDtlgJO8='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-53cccOJsDTjM36l1oXrbFfWllJPjvhnCPISWBp6w29k=' 'sha256-CqBQOVjIq90t8cPCbYWkqSMeDjLjCLYk26sT7hfAG5k=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-hW4cZ9Ox5uRFWlh0pOpWXQly5MQ4apkb4rO4CjMeMyw='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Airport Transfer Payment UX · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="TUUA Transfer case study: UX mockup, PCI DSS scopes, and process blueprint designed at Lima Airport for 130,000+ monthly connecting passengers.">
 <link rel="canonical" href="https://jdsaire.com/en/work/airport/">
@@ -660,23 +660,38 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
 .cmp-tbl tbody td{vertical-align:top; padding:.95rem 1rem; font-weight:var(--fw-light); color:var(--color-text-muted);
   border-bottom:1px solid var(--border-hairline); width:38%;}
 .cmp-tbl tbody tr:last-child th,.cmp-tbl tbody tr:last-child td{border-bottom:0;}
+.cmp-tbl__btn{display:inline; width:auto; padding:0; text-align:left; font:inherit; font-weight:var(--fw-semibold);
+  color:var(--color-brand-white); background:none; border:0; cursor:default; -webkit-text-fill-color:currentColor;}
+.cmp-tbl__btn:disabled{opacity:1; color:var(--color-brand-white); cursor:default;}
 .cmp-tbl__lbl{display:none;}
 @media (max-width:767px){
-  .cmp-tbl{display:block; border-bottom:0;}
-  .cmp-tbl caption{display:block;}
+  .cmp-tbl{display:block; border-top:2px solid var(--color-brand-purple); border-bottom:0; padding-top:.75rem;}
+  .cmp-tbl caption{display:block; padding-bottom:.65rem;}
   .cmp-tbl thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
-  .cmp-tbl tbody,.cmp-tbl tr,.cmp-tbl tbody th,.cmp-tbl tbody td{display:block; width:100%;}
-  .cmp-tbl tbody tr{border:1px solid var(--border-hairline); background:var(--surface-card); padding:.95rem 1rem; margin-bottom:.75rem;}
-  .cmp-tbl tbody tr:last-child{margin-bottom:0;}
-  .cmp-tbl tbody th{padding:0 0 .65rem; border-bottom:1px solid var(--border-hairline); font-size:.98rem;}
-  .cmp-tbl tbody td{padding:.65rem 0 0; border-bottom:0; font-size:.86rem;}
-  .cmp-tbl__lbl{display:block; margin-bottom:.2rem; font-size:.64rem; font-weight:var(--fw-bold); letter-spacing:.12em;
-    text-transform:uppercase; color:var(--color-purple-light);}
+  .cmp-tbl tbody{display:flex; flex-direction:column; gap:.5rem; width:100%;}
+  .cmp-tbl tbody tr{display:block; width:100%; border:1px solid var(--border-hairline); background:var(--surface-card);
+    padding:0; margin:0; transition:border-color var(--duration-ui) var(--ease-standard), background-color var(--duration-ui) var(--ease-standard);}
+  .cmp-tbl tbody tr[data-open="true"]{border-color:var(--color-brand-purple); background:var(--surface-raised);}
+  .cmp-tbl tbody th{display:block; width:100%; padding:0; border-bottom:0;}
+  .cmp-tbl tbody tr[data-open="true"] th{border-bottom:1px solid var(--border-hairline);}
+  .cmp-tbl__btn{display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; min-height:52px;
+    padding:.8rem 1rem; font-size:.94rem; line-height:1.3; cursor:pointer;}
+  .cmp-tbl__btn::after{content:"⊕"; flex:0 0 auto; font-size:1.05rem; font-weight:var(--fw-regular);
+    line-height:1; color:var(--color-purple-light);}
+  .cmp-tbl__btn[aria-expanded="true"]::after{content:"⊖";}
+  .cmp-tbl__btn:focus-visible{outline:2px solid var(--color-brand-purple); outline-offset:-2px;}
+  .cmp-tbl tbody td{display:block; width:auto; padding:.1rem 0 .1rem .75rem; border-bottom:0; font-size:.86rem; line-height:1.5;}
+  .cmp-tbl tbody td:nth-of-type(1){margin:.85rem 1rem 0; border-left:2px solid var(--border-hairline);}
+  .cmp-tbl tbody td:nth-of-type(2){margin:.75rem 1rem .95rem; border-left:2px solid var(--color-brand-purple);}
+  .js .cmp-tbl tbody tr:not([data-open="true"]) td{display:none;}
+  .cmp-tbl__lbl{display:block; margin-bottom:.2rem; font-size:.62rem; font-weight:var(--fw-bold); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--color-text-dim);}
+  .cmp-tbl tbody td:nth-of-type(2) .cmp-tbl__lbl{color:var(--color-purple-light);}
 }
 .provenance{margin-top:clamp(1.5rem,2.8vw,2.25rem); padding:.95rem 1.15rem; border:1px solid var(--border-hairline);
   border-left:3px solid var(--color-border-soft); background:var(--surface-sunken); display:flex; flex-direction:column; gap:.35rem;
   font-size:.78rem; line-height:1.5; color:var(--color-text-dim); max-width:60rem;}
-@media (prefers-reduced-motion:reduce){ .flow-mob__chev{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .flow-mob__chev,.cmp-tbl tbody tr{transition:none;} }
 </style>
 <link rel="stylesheet" href="../../../assets/css/shared/brief-chassis.css?v=1.11.0">
 <link rel="stylesheet" href="../../../assets/css/shared/dashboard.css?v=1.11.0">
@@ -1286,25 +1301,25 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <th scope="row" data-i18n="act6_tbl_r1_c1">Entry &amp; context</th>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r1_c2">Opens directly on Screen 1 personal details, assuming terminal signage explained the fee.</span></td>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r1_c3">Adds an explanatory homepage introducing TUUA Transfer before form entry.</span></td>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r1-c2 cmp-r1-c3" data-i18n="act6_tbl_r1_c1">Entry &amp; context</button></th>
+          <td id="cmp-r1-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r1_c2">Opens directly on Screen 1 personal details, assuming terminal signage explained the fee.</span></td>
+          <td id="cmp-r1-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r1_c3">Adds an explanatory homepage introducing TUUA Transfer before form entry.</span></td>
         </tr>
-        <tr>
-          <th scope="row" data-i18n="act6_tbl_r2_c1">Eligibility &amp; fee clarity</th>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r2_c2">Assumed automatic eligibility lookup within the backend platform scope.</span></td>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r2_c3">Prompts manual eligibility confirmation and displays flight details plus total fee at step 3.</span></td>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r2-c2 cmp-r2-c3" data-i18n="act6_tbl_r2_c1">Eligibility &amp; fee clarity</button></th>
+          <td id="cmp-r2-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r2_c2">Assumed automatic eligibility lookup within the backend platform scope.</span></td>
+          <td id="cmp-r2-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r2_c3">Prompts manual eligibility confirmation and displays flight details plus total fee at step 3.</span></td>
         </tr>
-        <tr>
-          <th scope="row" data-i18n="act6_tbl_r3_c1">Personal data timing</th>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r3_c2">Captured name and email on Screen 1 with immediate 4-digit email verification on Screen 2.</span></td>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r3_c3">Moves customer details to step 4, immediately before payment gateway control.</span></td>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r3-c2 cmp-r3-c3" data-i18n="act6_tbl_r3_c1">Personal data timing</button></th>
+          <td id="cmp-r3-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r3_c2">Captured name and email on Screen 1 with immediate 4-digit email verification on Screen 2.</span></td>
+          <td id="cmp-r3-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r3_c3">Moves customer details to step 4, immediately before payment gateway control.</span></td>
         </tr>
-        <tr>
-          <th scope="row" data-i18n="act6_tbl_r4_c1">UX trade-off</th>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r4_c2">Minimizes step count for hurried layover passengers already guided by airport staff.</span></td>
-          <td><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r4_c3">Reduces surprise and form abandonment for cold web visitors arriving without terminal context.</span></td>
+        <tr data-open="false">
+          <th scope="row"><button class="cmp-tbl__btn" type="button" aria-expanded="false" aria-controls="cmp-r4-c2 cmp-r4-c3" data-i18n="act6_tbl_r4_c1">UX trade-off</button></th>
+          <td id="cmp-r4-c2"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h2">2025 UX proposal (my handoff)</span><span data-i18n="act6_tbl_r4_c2">Minimizes step count for hurried layover passengers already guided by airport staff.</span></td>
+          <td id="cmp-r4-c3"><span class="cmp-tbl__lbl" data-i18n="act6_tbl_h3">2026 live flow (Airport IT)</span><span data-i18n="act6_tbl_r4_c3">Reduces surprise and form abandonment for cold web visitors arriving without terminal context.</span></td>
         </tr>
       </tbody>
     </table>
@@ -1616,6 +1631,43 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   const save = ()=> uiState.set("rv", btns.filter(b=>b.getAttribute("aria-expanded")==="true").map(b=>b.getAttribute("aria-controls")));
   (uiState.get("rv") || []).forEach(id=>{ const b = btns.find(x=>x.getAttribute("aria-controls")===id); if(b && b.getAttribute("aria-expanded")!=="true") b.click(); });
   const mo = new MutationObserver(save); btns.forEach(b=> mo.observe(b, { attributes:true, attributeFilter:["aria-expanded"] })); }
+
+/* ============ Act 06 comparison table — single-open ⊕ accordion below 768px ============ */
+(function(){
+  const tbl = document.querySelector('.cmp-tbl'); if(!tbl) return;
+  const rows = [...tbl.querySelectorAll('tbody tr')];
+  const btns = rows.map(r => r.querySelector('.cmp-tbl__btn')).filter(Boolean);
+  const mqMob = window.matchMedia('(max-width:767px)');
+  function sync(){
+    const isMob = mqMob.matches;
+    rows.forEach((r, i) => {
+      const b = btns[i]; if(!b) return;
+      if(isMob){
+        b.disabled = false;
+        b.setAttribute('aria-expanded', r.dataset.open === 'true' ? 'true' : 'false');
+        if(!b.hasAttribute('aria-controls') && b.dataset.ctrl) b.setAttribute('aria-controls', b.dataset.ctrl);
+      } else {
+        b.dataset.ctrl = b.getAttribute('aria-controls') || b.dataset.ctrl || '';
+        b.removeAttribute('aria-expanded');
+        b.removeAttribute('aria-controls');
+        b.disabled = true;
+      }
+    });
+  }
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      if(!mqMob.matches) return;
+      const open = rows[i].dataset.open === 'true';
+      rows.forEach((r, j) => {
+        const next = j === i && !open;
+        r.dataset.open = next ? 'true' : 'false';
+        btns[j].setAttribute('aria-expanded', next ? 'true' : 'false');
+      });
+    });
+  });
+  mqMob.addEventListener('change', sync);
+  sync();
+})();
 
 
 /* ============ Act 04 screens — phone swipe track with dots (Main Work pattern) ============ */
