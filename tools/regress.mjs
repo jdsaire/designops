@@ -1900,6 +1900,111 @@ async function main() {
             if (briefCheck.ldErr || !briefCheck.ldGraphOk || briefCheck.ldBanned.length || !briefCheck.faqCheckOk) {
               cellErrors.push(`${route} brief JSON-LD @graph check failed: ${JSON.stringify({ err: briefCheck.ldErr, ok: briefCheck.ldGraphOk, banned: briefCheck.ldBanned, faqOk: briefCheck.faqCheckOk, faqErr: briefCheck.faqCheckErr })}`);
             }
+            if (route.endsWith('/work/trust-verify-brief/')) {
+              const b02Check = await page.evaluate((langCode) => {
+                const simEl = document.querySelector('.sim-notice');
+                const simVisible = Boolean(simEl && getComputedStyle(simEl).display !== 'none');
+                const psCount = document.querySelectorAll('.proofstrip .proofstrip__item').length;
+                const act3Slides = [...document.querySelectorAll('#act3 .dl__slide')];
+                const act3Bad = [];
+                act3Slides.forEach((s, idx) => {
+                  const img = s.querySelector('img.dl__img');
+                  const src = img?.getAttribute('src') || '';
+                  const srcset = img?.getAttribute('srcset') || '';
+                  const w = img?.getAttribute('width') || '';
+                  const h = img?.getAttribute('height') || '';
+                  if (!/^(\.\.\/)+assets\/img\/briefs\/trust-verify\/b02-s[1-3]-[a-z]+-800\.webp$/.test(src)) {
+                    act3Bad.push(`slide${idx + 1} src=${src}`);
+                  }
+                  if (!/-480\.webp\s+480w/.test(srcset) || !/-800\.webp\s+800w/.test(srcset)) {
+                    act3Bad.push(`slide${idx + 1} srcset=${srcset}`);
+                  }
+                  if (w !== '800' || h !== '533') act3Bad.push(`slide${idx + 1} dims=${w}x${h}`);
+                });
+                const act3Tags = document.querySelectorAll('#act3 .dl__tag').length;
+                const act3Notes = document.querySelectorAll('#act3 .imagery-note[data-i18n="ui_ai_imagery_note"]').length;
+                const expBadge = langCode === 'ES' ? 'Simulado' : 'Simulated';
+                const specimens = [...document.querySelectorAll('#act3 .ui-specimen')];
+                const expSrcs = ['img/ui-preview-entry.webp', 'img/ui-preview-verdict.webp'];
+                const specimenBadgesOk = specimens.length === 2 && specimens.every((el, idx) => {
+                  const b = el.querySelector('.ui-specimen__badge');
+                  const img = el.querySelector('img');
+                  return (
+                    b &&
+                    b.textContent.trim() === expBadge &&
+                    img &&
+                    (img.getAttribute('src') || '').endsWith(expSrcs[idx]) &&
+                    img.getAttribute('width') === '390' &&
+                    img.getAttribute('height') === '844'
+                  );
+                });
+                const iphoneFrames = document.querySelectorAll('#act3 .ui-specimen .iphone17-frame').length;
+                const act3RepoHref = document.querySelector('#act3 > .container > .ctaset a')?.getAttribute('href') || '';
+                const act3RepoOk = act3RepoHref.includes('github.com/jdsaire/trust-verify');
+                const proofStack = document.querySelector('#act4 .act4-proof-stack');
+                const proofStackVisible = Boolean(proofStack && getComputedStyle(proofStack).display !== 'none');
+                const execDefCount = document.querySelectorAll('#act4 .exec-def').length;
+                const cardCodeCount = document.querySelectorAll('#act4 .card__x code').length;
+                const visibleProofTables = document.querySelectorAll('#act4 .act4-proof-stack > .proof-table-wrap .proof-table').length;
+                const archDeepItems = document.querySelectorAll('#act4 .arch-deep details').length;
+                const smNodes = document.querySelectorAll('#act4 .arch-deep .sm-strip .sm-node').length;
+                const defectCount = document.querySelectorAll('#act4 .arch-deep .defect-callout').length;
+                const deepProofTables = document.querySelectorAll('#act4 .arch-deep .proof-table').length;
+                const dashStory = Boolean(document.querySelector('#act6 .hlr.hlr--story.hlr--3'));
+                const dashFirstN = document.querySelector('#act6 .hl__item .hl__n')?.textContent?.trim() || '';
+                const faqCount = document.querySelectorAll('#act7 .brief-faq details').length;
+                const convHrefs = [...document.querySelectorAll('#act7 .brief-conv a[href]')].map((a) => a.getAttribute('href') || '');
+                const convOk = convHrefs.some((h) => h.includes('services/forward-deployed-engineer/')) && convHrefs.some((h) => h.includes('resume/'));
+                return {
+                  simVisible,
+                  psCount,
+                  act3Count: act3Slides.length,
+                  act3Bad,
+                  act3Tags,
+                  act3Notes,
+                  specimenBadgesOk,
+                  iphoneFrames,
+                  act3RepoOk,
+                  proofStackVisible,
+                  execDefCount,
+                  cardCodeCount,
+                  visibleProofTables,
+                  archDeepItems,
+                  smNodes,
+                  defectCount,
+                  deepProofTables,
+                  dashStory,
+                  dashFirstN,
+                  faqCount,
+                  convOk,
+                };
+              }, mode.lang);
+              if (
+                !b02Check.simVisible ||
+                b02Check.psCount !== 4 ||
+                b02Check.act3Count !== 3 ||
+                b02Check.act3Bad.length ||
+                b02Check.act3Tags !== 0 ||
+                b02Check.act3Notes !== 1 ||
+                !b02Check.specimenBadgesOk ||
+                b02Check.iphoneFrames !== 2 ||
+                !b02Check.act3RepoOk ||
+                !b02Check.proofStackVisible ||
+                b02Check.execDefCount !== 0 ||
+                b02Check.cardCodeCount !== 0 ||
+                b02Check.visibleProofTables !== 1 ||
+                b02Check.archDeepItems !== 3 ||
+                b02Check.smNodes !== 6 ||
+                b02Check.defectCount !== 1 ||
+                b02Check.deepProofTables !== 1 ||
+                !b02Check.dashStory ||
+                b02Check.dashFirstN !== '52/52' ||
+                b02Check.faqCount !== 3 ||
+                !b02Check.convOk
+              ) {
+                cellErrors.push(`${route} Brief 02 v1.11.x contract check failed (${mode.lang}): ${JSON.stringify(b02Check)}`);
+              }
+            }
             await Promise.allSettled(pendingNetBodies);
             // Keep per-file image byte verification separate from briefNetBytes so lazy carousel images
             // fetched out-of-band do not inflate the initial-load transfer budget check.
@@ -1925,8 +2030,100 @@ async function main() {
               cellErrors.push(`${route} brief critical non-lazy img budget exceeded: ${criticalImgBytes} B > 163840 B`);
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
-            if (totalNetBytes > 573440) {
-              cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > 573440 B`);
+            // Brief 02 fits its full Hero inside 1440x900 (786px ES / 765px EN), bringing untouched PR #117
+            // yape-receipt.jpg (114,265 B, loading="lazy") into Chromium's 1250px desktop prefetch margin.
+            const totalNetCap = route.endsWith('/work/trust-verify-brief/') ? 593920 : 573440;
+            if (totalNetBytes > totalNetCap) {
+              cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);
+            }
+            if (route === '/work/accreditapass/') {
+              const b01 = await page.evaluate(() => ({
+                act3Svgs: document.querySelectorAll('#act3 img[src$=".svg"]').length,
+                act3Tags: document.querySelectorAll('#act3 .dl__tag').length,
+                act3Note: document.querySelectorAll('#act3 .imagery-note[data-i18n="ui_ai_imagery_note"]').length,
+                hasSpecimen: document.querySelectorAll('#act3 .ui-specimen img.ui-specimen__img').length,
+                hasStoryDash: document.querySelectorAll('#act6 .hlr.hlr--story.hlr--3').length,
+                faqItems: document.querySelectorAll('#act7 .brief-faq details.brief-faq__item').length,
+                proofCells: document.querySelectorAll('.hero .proofstrip__item').length,
+                hasSimNotice: document.querySelectorAll('.hero .sim-notice').length,
+              }));
+              if (
+                b01.act3Svgs !== 0 ||
+                b01.act3Tags !== 0 ||
+                b01.act3Note !== 1 ||
+                b01.hasSpecimen !== 1 ||
+                b01.hasStoryDash !== 1 ||
+                b01.faqItems !== 3 ||
+                b01.proofCells !== 4 ||
+                b01.hasSimNotice !== 1
+              ) {
+                cellErrors.push(`${route} brief 01 structure check failed: ${JSON.stringify(b01)}`);
+              }
+            }
+            if (route === '/work/airport/') {
+              const b03Check = await page.evaluate(() => {
+                const act3Imgs = [...document.querySelectorAll('#act3 .dl__slide img.dl__img')];
+                const act3Ok = act3Imgs.length === 5 && act3Imgs.every((img) => {
+                  const src = img.getAttribute('src') || '';
+                  return (
+                    /assets\/img\/briefs\/airport\/b03-s[1-5]-[a-z]+-800\.webp$/.test(src) &&
+                    img.getAttribute('width') === '800' &&
+                    img.getAttribute('height') === '533'
+                  );
+                });
+                const act3Tags = document.querySelectorAll('#act3 .dl__tag').length;
+                const imageryNotes = document.querySelectorAll('.imagery-note[data-i18n="ui_ai_imagery_note"]').length;
+                const proofCount = document.querySelectorAll('.proofstrip .proofstrip__item').length;
+                const dashItems = document.querySelectorAll('#act5 .hlr--story.hlr--3 .hl__item').length;
+                const faqItems = [...document.querySelectorAll('#act6 .brief-faq .brief-faq__item')];
+                const faqAllClosed = faqItems.length === 3 && faqItems.every((d) => !d.hasAttribute('open'));
+                const hasCmpTbl = Boolean(document.querySelector('#act6 table.cmp-tbl'));
+                const cmpBtns = [...document.querySelectorAll('#act6 table.cmp-tbl .cmp-tbl__btn')];
+                const cmpCells = [...document.querySelectorAll('#act6 table.cmp-tbl tbody td')];
+                const isMobVw = window.innerWidth < 768;
+                const cmpResponsiveOk = cmpBtns.length === 4 && (isMobVw
+                  ? cmpBtns.every((b) => !b.disabled && b.getAttribute('aria-expanded') === 'false') &&
+                    cmpCells.every((td) => getComputedStyle(td).display === 'none')
+                  : cmpBtns.every((b) => b.disabled && !b.hasAttribute('aria-expanded')) &&
+                    cmpCells.every((td) => getComputedStyle(td).display === 'table-cell'));
+                const convFocal = document.querySelector('#act6 .brief-conv a.capsule-cta--focal')?.getAttribute('href') || '';
+                const convSec = [...document.querySelectorAll('#act6 .brief-conv a.capsule-cta:not(.capsule-cta--focal)')]
+                  .map((a) => a.getAttribute('href') || '');
+                const audioCount = document.querySelectorAll('audio').length;
+                const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') || '';
+                return {
+                  act3Ok,
+                  act3Tags,
+                  imageryNotes,
+                  proofCount,
+                  dashItems,
+                  faqCount: faqItems.length,
+                  faqAllClosed,
+                  hasCmpTbl,
+                  cmpResponsiveOk,
+                  convFocalOk: convFocal.includes('services/forward-deployed-engineer/'),
+                  convSecOk: convSec.some((h) => h.includes('resume/')),
+                  audioCount,
+                  hasMediaSrc: /media-src/i.test(csp),
+                };
+              });
+              if (
+                !b03Check.act3Ok ||
+                b03Check.act3Tags !== 0 ||
+                b03Check.imageryNotes !== 2 ||
+                b03Check.proofCount !== 4 ||
+                b03Check.dashItems !== 3 ||
+                b03Check.faqCount !== 3 ||
+                !b03Check.faqAllClosed ||
+                !b03Check.hasCmpTbl ||
+                !b03Check.cmpResponsiveOk ||
+                !b03Check.convFocalOk ||
+                !b03Check.convSecOk ||
+                b03Check.audioCount !== 0 ||
+                b03Check.hasMediaSrc
+              ) {
+                cellErrors.push(`${route} Brief 03 airport checks failed: ${JSON.stringify(b03Check)}`);
+              }
             }
           }
 

@@ -203,34 +203,26 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 node["mainEntity"]["@id"] = f"{page_url}#faq"
         elif ntype == "FAQPage":
             node["@id"] = f"{page_url}#faq"
-            faq_entities = []
-            if pid in ("svc-fde", "svc-edu"):
-                pfx = "fde" if pid == "svc-fde" else "edu"
-                for idx in range(1, 6):
-                    q_key = f"{pfx}_faq_q{idx}"
-                    a_key = f"{pfx}_faq_a{idx}"
-                    faq_entities.append({
-                        "@type": "Question",
-                        "name": strip_tags_plain(lang_dict[q_key]),
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": strip_tags_plain(lang_dict[a_key]),
-                        },
-                    })
+            if pid == "svc-fde":
+                q_pfx, a_pfx = "fde_faq_q", "fde_faq_a"
+            elif pid == "svc-edu":
+                q_pfx, a_pfx = "edu_faq_q", "edu_faq_a"
+            elif "act6_faq_q1" in lang_dict and "act6_faq_a1" in lang_dict:
+                q_pfx, a_pfx = "act6_faq_q", "act6_faq_a"
             else:
-                idx = 1
-                while f"faq_q{idx}" in lang_dict and f"faq_a{idx}" in lang_dict:
-                    faq_entities.append({
-                        "@type": "Question",
-                        "name": strip_tags_plain(lang_dict[f"faq_q{idx}"]),
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": strip_tags_plain(lang_dict[f"faq_a{idx}"]),
-                        },
-                    })
-                    idx += 1
-            if not faq_entities:
-                raise KeyError(f"FAQPage on {pid} requires faq_q1/faq_a1 keys")
+                q_pfx, a_pfx = "faq_q", "faq_a"
+            faq_entities = []
+            idx = 1
+            while f"{q_pfx}{idx}" in lang_dict and f"{a_pfx}{idx}" in lang_dict:
+                faq_entities.append({
+                    "@type": "Question",
+                    "name": strip_tags_plain(lang_dict[f"{q_pfx}{idx}"]),
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": strip_tags_plain(lang_dict[f"{a_pfx}{idx}"]),
+                    },
+                })
+                idx += 1
             node["mainEntity"] = faq_entities
 
     dumped = json.dumps(data, ensure_ascii=False, indent=2)
@@ -454,16 +446,21 @@ class PassB(HTMLParser):
                 cv_href = self.lang_dict["resume_cv_href"]
                 set_attr("href", ("../" + cv_href) if self.rebase_from_root else cv_href)
             elif self.rebase_from_root:
+                is_locale_media = "data-locale-media" in d
                 for attr_name in ("href", "src", "poster", "data-src", "data-video-src"):
                     val = d.get(attr_name)
                     if val is not None:
                         rebased = rebase_asset_url(val, self.route)
+                        if is_locale_media and "-es.webp" in rebased:
+                            rebased = rebased.replace("-es.webp", "-en.webp")
                         if rebased != val:
                             set_attr(attr_name, rebased)
                 for attr_name in ("srcset", "data-srcset"):
                     val = d.get(attr_name)
                     if val is not None:
                         rebased = rebase_srcset(val, self.route)
+                        if is_locale_media and "-es.webp" in rebased:
+                            rebased = rebased.replace("-es.webp", "-en.webp")
                         if rebased != val:
                             set_attr(attr_name, rebased)
 

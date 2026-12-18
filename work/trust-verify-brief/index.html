@@ -6,9 +6,9 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-9YxIZUi6O2thcBtnBFvNTAfpCs+Q1tunLFa0S/r/b5w=' 'sha256-x2GaaGSEDa1X52a75EfihSL6X/AU4K9R0WlJY80viLo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-eex3D1TmkOD8FGC7sU+WAA1WB9azZJsNs5afpdSPE8E='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
-<title data-i18n="page_title">App para verificar pagos móviles · Juan Diego Saire</title>
-<meta name="description" data-i18n-content="page_description" content="Caso Trust &amp; Verify: app simulada en React y TypeScript para comprobar pagos con Yape frente a capturas falsas en comercios del Perú.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-uFJ5sgEke7Jxg5mx8pGl+fceF4lW3H8glWnYnYupnVE=' 'sha256-x2GaaGSEDa1X52a75EfihSL6X/AU4K9R0WlJY80viLo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-rzS4H+Gmw27Q4Xkif9IGNszDfoKcN41RVdf32vt+aAw='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<title data-i18n="page_title">Trust &amp; Verify: Verificar pagos falsos · Juan Diego Saire</title>
+<meta name="description" data-i18n-content="page_description" content="Caso Trust &amp; Verify: app simulada en React y TypeScript que comprueba pagos móviles frente a registros de operación con 52 aserciones Vitest.">
 <link rel="canonical" href="https://jdsaire.com/work/trust-verify-brief/">
 <link rel="alternate" hreflang="en" href="https://jdsaire.com/en/work/trust-verify-brief/">
 <link rel="alternate" hreflang="es" href="https://jdsaire.com/work/trust-verify-brief/">
@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://jdsaire.com/work/trust-verify-brief/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JD·SAIRE AI Lab">
-<meta property="og:title" data-i18n-content="page_title" content="App para verificar pagos móviles · Juan Diego Saire">
-<meta property="og:description" data-i18n-content="og_description" content="App simulada para comercios que comprueba si un pago móvil es genuino frente a capturas falsas antes de entregar la mercadería.">
+<meta property="og:title" data-i18n-content="page_title" content="Trust &amp; Verify: Verificar pagos falsos · Juan Diego Saire">
+<meta property="og:description" data-i18n-content="og_description" content="Demo simulado para comercios que comprueba el número de operación frente a capturas alteradas antes de entregar la mercadería.">
 <meta property="og:image" content="https://jdsaire.com/assets/img/og/og-05-trust-verify.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" data-i18n-content="page_title" content="App para verificar pagos móviles · Juan Diego Saire">
-<meta name="twitter:description" data-i18n-content="og_description" content="App simulada para comercios que comprueba si un pago móvil es genuino frente a capturas falsas antes de entregar la mercadería.">
+<meta name="twitter:title" data-i18n-content="page_title" content="Trust &amp; Verify: Verificar pagos falsos · Juan Diego Saire">
+<meta name="twitter:description" data-i18n-content="og_description" content="Demo simulado para comercios que comprueba el número de operación frente a capturas alteradas antes de entregar la mercadería.">
 <meta name="twitter:image" content="https://jdsaire.com/assets/img/og/og-05-trust-verify.png?v=2">
 <meta name="twitter:image:alt" content="JD·SAIRE AI Lab · Work Brief 02: Trust &amp; Verify, prove every payment. AI Product &amp; Experience Engineer.">
 <script type="application/ld+json">
@@ -86,15 +86,15 @@
     {
       "@type": "Article",
       "@id": "https://jdsaire.com/work/trust-verify-brief/#article",
-      "headline": "App para verificar pagos móviles · Juan Diego Saire",
+      "headline": "Trust & Verify: Verificar pagos falsos · Juan Diego Saire",
       "name": "Caso Trust & Verify",
-      "description": "Caso Trust & Verify: app simulada en React y TypeScript para comprobar pagos con Yape frente a capturas falsas en comercios del Perú.",
+      "description": "Caso Trust & Verify: app simulada en React y TypeScript que comprueba pagos móviles frente a registros de operación con 52 aserciones Vitest.",
       "url": "https://jdsaire.com/work/trust-verify-brief/",
       "mainEntityOfPage": "https://jdsaire.com/work/trust-verify-brief/",
       "image": "https://jdsaire.com/assets/img/og/og-05-trust-verify.png?v=2",
       "inLanguage": "es",
       "datePublished": "2026-07-19",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "author": {
         "@id": "https://jdsaire.com/#person"
       },
@@ -122,19 +122,45 @@
           "name": "Vitest"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jdsaire.com/work/trust-verify-brief/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Trust & Verify se conecta a un banco real o procesa pagos reales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Trust & Verify es una demostración front-end independiente y fuera de producción, construida sobre cinco archivos JSON estáticos (tres registros de operación y dos perfiles de handshake simulados). No existe conexión a bancos, cuentas ni registros contables reales."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo ingresa el comerciante los datos del comprobante sin escanear capturas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El comerciante ingresa el número de operación y el monto directamente en un teclado numérico aleatorio integrado que reordena los dígitos en cada sesión. Los campos opcionales como el código de tres dígitos inician como no visibles para no bloquear la consulta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué defecto de concurrencia descubrió el protocolo de pruebas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Escenario 3 detectó una condición de carrera donde las esperas asíncronas internas se suscribían al evento abort sin revisar antes signal.aborted. Un retroceso inmediato podía mostrar un veredicto cancelado sobre la pantalla inicial. Verificar la bandera primero cerró la falla y quedó cubierto por 52 aserciones Vitest."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
 <!-- ============================================================
-     Brief 04 · Payment-confirmation trust & verification · EN
-     Structure per Brief-4_YapeTrustVerify_Spec_v4_0.md
-     Copy verbatim per Brief-4_YapeTrustVerify_Copy_v4_0.md
-     Acts: 00 The Context · 01 The Problem · 02 The Adaptation ·
-           03 The Build Shape · 04 The Architecture ·
-           05 The Dashboard · 06 The Reflection
+     Brief 02 · Trust & Verify · Payment-proof verification (v1.11.x)
+     Acts: 00 Context · 01 Problem · 02 Scope · 03 Solution ·
+           04 Architecture · 05 Schedule · 06 Impact · 07 Reflection
      Route depth: work/trust-verify-brief/ — nav paths ../../
-     Close: Next steps · contact CTA (../../contact/) · Keep exploring (W2A-G3-Q2)
      ============================================================ -->
 <script>try{if(localStorage.getItem('jds-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('deco-armed');</script>
 <script>document.documentElement.classList.add('js');</script>
@@ -149,22 +175,22 @@
   <link rel="modulepreload" href="../../assets/js/core/theme.js">
   <link rel="modulepreload" href="../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-index.js">
-<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.11.0">
-  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.11.0">
-  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.11.0">
+<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.11.4">
+  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.11.4">
+  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.11.4">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -307,7 +333,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 @media (min-width:1024px){ .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(2rem,4vw,4rem); align-items:stretch;}
   /* The receipt follows the text column: every text row of the card stays visible (rows 623-1756 of 1915); the crop falls on the bottom purple band and the card's padding. */
   .split .receipt{min-height:0;}
-  .split .receipt img{flex:1 1 0; min-height:0; height:0; object-fit:cover; object-position:50% 86%;} }
+  .split .receipt img{flex:1 1 0; min-height:0; height:0; object-fit:cover; object-position:50% 94%;} }
 .receipt{border:1px solid var(--color-border-soft); padding:clamp(.75rem,1.5vw,1.1rem);
   display:flex; flex-direction:column; gap:.75rem;}
 .receipt img{width:100%; height:auto; max-width:23rem; margin:0 auto;}
@@ -488,8 +514,153 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
 /* ================= MOTION · D7 NATIVE LAYER — Brief 04's, verbatim (progressive enhancement, compositor-only) ================= */
 
+/* ================= HERO DENSITY OVERRIDE (keep CTAs + reveal above 900px desktop fold) ================= */
+body section.hero{padding-top:calc(var(--nav-height) + 3px + clamp(1.25rem,2.6vh,1.9rem)); padding-bottom:clamp(1.5rem,2.8vh,2.2rem);}
+body section.hero .hero__inner{gap:clamp(.75rem,1.1vw,1rem);}
+body section.hero .hero__h1{font-size:clamp(2.05rem,4.3vw,3.75rem);}
+body section.hero .hero__deck{max-width:66ch;}
+body section.hero .sim-notice{padding:.55rem .95rem; font-size:.8rem; max-width:66rem;}
+body section.hero .proofstrip{margin-top:0;}
+body section.hero .proofstrip__item{padding:clamp(.6rem,1.1vw,.85rem) clamp(.8rem,1.4vw,1.1rem);}
+body section.hero .proofstrip__val{font-size:clamp(1.25rem,2vw,1.65rem);}
+body section.hero .rolestrip{margin-bottom:0; padding:.65rem 0; gap:.35rem;}
+
+/* ================= ACT 03 · UI SPECIMENS (dark-padded stage + desktop iPhone 17 frame) ================= */
+.ui-specimens-wrap{margin-top:clamp(2.25rem,4vw,3.25rem);}
+.ui-specimens__eb{font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; font-weight:var(--fw-bold);
+  color:var(--color-purple-light); margin-bottom:1rem;}
+.ui-specimens-grid{display:grid; grid-template-columns:1fr; gap:1rem;}
+@media (min-width:768px){
+  .ui-specimens-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:stretch;}
+}
+.ui-specimens-grid .ui-specimen{margin-top:0; display:flex; flex-direction:column;}
+.ui-specimens-grid .ui-specimen__media{flex:1; display:flex; align-items:center; justify-content:center;}
+.ui-specimens-grid .ui-specimen__media--stage{
+  padding:clamp(1.25rem,3vw,2.25rem);
+  background:radial-gradient(75% 65% at 50% 15%, rgba(161,0,255,0.14) 0%, transparent 72%), #08080A;
+}
+.iphone17-frame{position:relative; width:100%; max-width:310px; margin:0 auto;}
+.iphone17-screen{border:1px solid rgba(255,255,255,0.14); background:#FFFFFF; overflow:hidden;}
+.iphone17-screen img{display:block; width:100%; height:auto;}
+.iphone17-bar,.iphone17-island,.iphone17-home{display:none;}
+@media (min-width:768px){
+  .iphone17-frame{
+    width:min(296px, 100%);
+    max-width:none;
+    padding:10px;
+    border-radius:44px;
+    background:linear-gradient(155deg, #2A2A32 0%, #141418 45%, #23232A 100%);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.85), 0 22px 48px rgba(0,0,0,0.48);
+  }
+  .iphone17-frame::before{
+    content:""; position:absolute; left:-3px; top:112px; width:3px; height:28px;
+    background:#2A2A32; border-radius:2px 0 0 2px;
+    box-shadow:0 42px 0 #2A2A32, 0 86px 0 #2A2A32;
+  }
+  .iphone17-frame::after{
+    content:""; position:absolute; right:-3px; top:146px; width:3px; height:64px;
+    background:#2A2A32; border-radius:0 2px 2px 0;
+  }
+  .iphone17-screen{position:relative; border:0; border-radius:34px; overflow:hidden; background:#FFFFFF;}
+  .iphone17-bar{
+    display:flex; align-items:center; justify-content:center;
+    height:34px; background:#742c8a;
+  }
+  .iphone17-island{display:block; width:76px; height:22px; border-radius:999px; background:#070709;}
+  .iphone17-home{
+    display:block; position:relative; height:18px; background:#FFFFFF;
+  }
+  .iphone17-home::after{
+    content:""; position:absolute; left:50%; bottom:6px; transform:translateX(-50%);
+    width:96px; height:4px; border-radius:999px; background:rgba(20,20,24,0.28);
+  }
+}
+.ui-specimen__cap b{color:var(--color-brand-white); font-weight:var(--fw-semibold);}
+
+/* ================= ACT 04 · PROOF TABLE + ON-DEMAND DEEP DIVE ================= */
+.reveal__body code,.defect-callout__x code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.86em;
+  padding:.08rem .32rem; background:var(--surface-raised); border:1px solid var(--border-hairline); color:var(--color-brand-white);}
+.act4-proof-stack{display:flex; flex-direction:column; gap:1.5rem; margin:clamp(1.75rem,3vw,2.5rem) 0 clamp(1.5rem,2.5vw,2rem);}
+.sm-strip{border:1px solid var(--border-hairline); background:var(--surface-sunken); padding:clamp(1rem,2vw,1.4rem);}
+.sm-strip__label{font-size:.66rem; font-weight:var(--fw-bold); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--color-purple-light); margin-bottom:.85rem;}
+.sm-strip__flow{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .5rem; list-style:none; margin:0; padding:0;}
+.sm-node{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.78rem; font-weight:var(--fw-semibold);
+  padding:.38rem .65rem; background:var(--surface-card); border:1px solid var(--border-hairline); color:var(--color-brand-white);}
+.sm-node--end{border-color:var(--color-brand-purple);}
+.sm-arrow{color:var(--color-purple-light); font-size:.9rem; font-weight:var(--fw-bold); user-select:none;}
+.sm-abort{margin-top:.85rem; padding-top:.75rem; border-top:1px solid var(--color-border-faint);
+  font-size:.82rem; font-weight:var(--fw-light); color:var(--color-text-muted); line-height:1.5;}
+.defect-callout{border:1px solid var(--border-hairline); border-left:3px solid var(--color-brand-purple);
+  background:var(--surface-sunken); padding:clamp(1.1rem,2vw,1.5rem); display:flex; flex-direction:column; gap:.55rem;}
+.defect-callout__tag{font-size:.64rem; font-weight:var(--fw-bold); letter-spacing:.18em; text-transform:uppercase; color:var(--color-purple-light);}
+.defect-callout__t{font-size:clamp(1.02rem,1.35vw,1.2rem); font-weight:var(--fw-bold); letter-spacing:-.01em; color:var(--color-brand-white);}
+.defect-callout__x{font-size:.9rem; font-weight:var(--fw-light); line-height:1.6; color:var(--color-text-muted); max-width:74ch;}
+.proof-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border-hairline);
+  background:var(--surface-card); max-width:100%;}
+.proof-table{width:100%; min-width:560px; border-collapse:collapse; text-align:left; font-size:.86rem; line-height:1.5;}
+.proof-table caption{caption-side:top; text-align:left; padding:.8rem 1rem; font-size:.68rem; font-weight:var(--fw-bold);
+  letter-spacing:.14em; text-transform:uppercase; color:var(--color-purple-light); background:var(--surface-sunken);
+  border-bottom:1px solid var(--border-hairline);}
+.proof-table th{padding:.65rem 1rem; font-size:.66rem; font-weight:var(--fw-bold); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--color-text-dim); border-bottom:1px solid var(--border-hairline); white-space:nowrap;}
+.proof-table td{padding:.75rem 1rem; color:var(--color-text-muted); font-weight:var(--fw-light);
+  border-bottom:1px solid var(--color-border-faint); vertical-align:top;}
+.proof-table tr:last-child td{border-bottom:0;}
+.proof-table td:first-child{color:var(--color-brand-white); font-weight:var(--fw-medium); min-width:12rem;}
+.proof-table td.proof-num{white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:var(--fw-semibold); color:var(--color-brand-white);}
+@media (max-width:767px){
+  .proof-table-wrap{overflow-x:visible;}
+  .proof-table,.proof-table caption,.proof-table tbody{display:block; width:100%; min-width:0;}
+  .proof-table thead{display:none;}
+  .proof-table tr{display:flex; flex-direction:column; gap:.35rem; padding:.9rem 1rem; border-bottom:1px solid var(--color-border-faint);}
+  .proof-table tr:last-child{border-bottom:0;}
+  .proof-table td,.proof-table td:first-child{padding:0; border:0; min-width:0;}
+  .proof-table td.proof-num{color:var(--color-purple-light); font-size:.78rem; letter-spacing:.04em;}
+}
+.badge-impl,.badge-sim{display:inline-block; padding:.2rem .5rem; font-size:.62rem; font-weight:var(--fw-bold);
+  letter-spacing:.1em; text-transform:uppercase; white-space:nowrap;}
+.badge-impl{background:var(--color-brand-purple); color:var(--color-on-brand); border:1px solid var(--color-brand-purple);}
+.badge-sim{background:var(--surface-raised); color:var(--color-brand-white); border:1px solid var(--border-hairline);}
+
+.arch-deep-wrap{display:flex; flex-direction:column; gap:.75rem;}
+.arch-deep__eyebrow{font-size:.66rem; font-weight:var(--fw-bold); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--color-text-dim); margin-top:.35rem;}
+.arch-deep{display:flex; flex-direction:column; gap:.75rem; width:100%;}
+.arch-deep__item{border-radius:0; background:var(--surface-card); border:1px solid var(--border-hairline);
+  transition:border-color var(--duration-ui) var(--ease-standard), background-color var(--duration-ui) var(--ease-standard);}
+.arch-deep__item:hover,.arch-deep__item[open]{border-color:var(--color-brand-purple); background:var(--surface-raised);}
+.arch-deep__q{min-height:54px; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; cursor:pointer; list-style:none; color:var(--color-brand-white);}
+.arch-deep__q::-webkit-details-marker{display:none;}
+.arch-deep__q:focus-visible{outline:2px solid var(--color-brand-purple); outline-offset:-2px;}
+.arch-deep__q-main{min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:.35rem;}
+@media (min-width:768px){ .arch-deep__q-main{flex-direction:row; align-items:center; gap:.85rem;} }
+.arch-deep__topic{flex:0 0 auto; padding:.22rem .55rem; border-radius:0; background:var(--surface-sunken);
+  border:1px solid var(--border-hairline); font-size:.62rem; font-weight:var(--fw-bold); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--color-purple-light); white-space:nowrap;}
+.arch-deep__q-text{min-width:0; font-size:clamp(.95rem,1.18vw,1.06rem); font-weight:var(--fw-semibold);
+  letter-spacing:-.015em; line-height:1.35;}
+.arch-deep__chev{flex:0 0 auto; width:.55rem; height:.55rem; margin-right:.2rem;
+  border-right:2px solid var(--color-brand-purple); border-bottom:2px solid var(--color-brand-purple);
+  transform:rotate(45deg); transition:transform 240ms var(--ease-decelerate);}
+.arch-deep__item[open] .arch-deep__chev{transform:rotate(-135deg);}
+.arch-deep__body{padding:0 1.25rem 1.25rem;}
+@media (prefers-reduced-motion:reduce){ .arch-deep__item,.arch-deep__chev{transition:none;} }
+
+/* ================= ACT 07 · FAQ & CONV FULL-WIDTH ALIGNMENT (A5) ================= */
+.brief-faq-wrap{margin-top:clamp(2.5rem,5vw,4rem);}
+.brief-faq-wrap .section__eyebrow{margin-bottom:.9rem;}
+.brief-faq__h{font-size:clamp(1.25rem,2.1vw,1.7rem); font-weight:var(--fw-bold); letter-spacing:-.02em;
+  line-height:1.2; color:var(--color-brand-white);}
+.brief-faq-wrap .brief-faq{margin-top:1.25rem;}
+body .brief-faq,body .brief-conv{max-width:100%;}
+body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
+
 </style>
-<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.0">
+<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.4">
 </head>
 <body id="top">
 
@@ -653,10 +824,17 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">9</span><span class="rt rt--en rt--m">6</span><span class="rt rt--es rt--d">10</span><span class="rt rt--es rt--m">7</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">12</span><span class="rt rt--en rt--m">10</span><span class="rt rt--es rt--d">13</span><span class="rt rt--es rt--m">11</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
     </div>
     <h1 class="hero__h1" id="heroTitle" data-i18n="hero_title">Combate de pagos fraudulentos</h1>
-    <p class="hero__deck" data-i18n="hero_lede">Trust &amp; Verify es mi app simulada para comercios que comprueba si un pago con Yape en la pantalla del cliente es real.</p>
+    <p class="hero__deck" data-i18n="hero_lede">Trust &amp; Verify es mi app simulada en React 19 y TypeScript para comercios que contrasta números de operación frente a registros de prueba ante capturas alteradas.</p>
+    <p class="sim-notice" data-i18n-html="hero_sim_notice"><strong>Demo simulado · Fuera de producción:</strong> opera con 5 archivos JSON estáticos sin conexión bancaria real. Autor: Juan Diego Saire, AI Product &amp; Experience Engineer · Actualizado dic 2026.</p>
+    <div class="proofstrip" aria-label="Cifras de verificación">
+      <div class="proofstrip__item"><span class="proofstrip__val" data-i18n="hero_ps1_v">52/52</span><span class="proofstrip__label" data-i18n="hero_ps1_l">Aserciones Vitest</span></div>
+      <div class="proofstrip__item"><span class="proofstrip__val" data-i18n="hero_ps2_v">4</span><span class="proofstrip__label" data-i18n="hero_ps2_l">Gates CI por push</span></div>
+      <div class="proofstrip__item"><span class="proofstrip__val" data-i18n="hero_ps3_v">&lt;7 d</span><span class="proofstrip__label" data-i18n="hero_ps3_l">Investigación a app</span></div>
+      <div class="proofstrip__item"><span class="proofstrip__val" data-i18n="hero_ps4_v">5</span><span class="proofstrip__label" data-i18n="hero_ps4_l">Fixtures JSON</span></div>
+    </div>
     <div class="kwrow" role="list" aria-label="Case keywords">
       <span class="kw" role="listitem" data-i18n="tag_fintech">Fintech</span>
       <span class="kw" role="listitem" data-i18n="tag_fraud_prevention">Fraudes</span>
@@ -665,12 +843,12 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       <span class="kw" role="listitem" data-i18n="tag_mobile">Mobile</span>
     </div>
     <div class="rolestrip" aria-label="Role and scope">
-      <span data-i18n-html="hero_role1"><b>Roles</b> — Product designer · Front-end developer · Tester</span>
-      <span data-i18n-html="hero_role2"><b>Duración</b> — Menos de una semana · julio 2026</span>
-      <span data-i18n-html="hero_role3"><b>Alcance</b> — Investigación → UX design → desarrollo → seguridad → pruebas</span>
+      <span data-i18n-html="hero_role1"><b>Roles:</b> Producto y UX · Arquitectura front-end · Verificación QA</span>
+      <span data-i18n-html="hero_role2"><b>Cadencia:</b> Menos de una semana (66 h planificadas) · Build inicial jul 2026 · v1.0.1 dic 2026</span>
+      <span data-i18n-html="hero_role3"><b>Alcance:</b> Investigación → Flujo UX → App React 19 y TypeScript → Controles en cliente → 52 pruebas Vitest</span>
     </div>
     <div class="ctaset">
-      <a class="capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer">
+      <a class="capsule-cta capsule-cta--focal" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer">
         <span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
@@ -682,7 +860,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     <div class="reveal" data-act="hero">
       <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Versión de 10 segundos</button>
       <div class="reveal__body reveal__body--poster" id="rv-hero">
-        <p data-i18n="hero_short">Cola en un puesto de mercado: un cliente muestra una captura que dice que el pago se realizó, y el comerciante tiene segundos para aceptar. Cada dato de confirmación puede falsificarse, menos el número de operación. La app lo comprueba, aquí contra registros simulados y no contra un banco en vivo, antes de la salida de la mercadería. Teclado seguro con dígitos aleatorios, prevención del doble clic y la protección de datos privados resguardan la interfaz. Investigada, diseñada y construida en una semana, en un stack que nunca había usado.</p>
+        <p data-i18n="hero_short">Fila en un puesto de mercado: un cliente muestra una captura de pago y el comerciante tiene segundos para decidir. Cada dato visible puede falsificarse salvo el número de operación. Trust &amp; Verify lo contrasta aquí contra registros simulados, nunca contra un banco en vivo, antes de entregar la mercadería. Un teclado numérico aleatorio, bloqueo contra doble toque y enmascarado de datos protegen la interfaz. Investigada, diseñada y construida en menos de una semana en un stack que no había usado antes.</p>
       </div>
     </div>
   </div>
@@ -719,33 +897,33 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act00_context">Acto 00 · Contexto</span>
       </div>
-      <h2 class="verdict" id="v0" data-i18n="act0_verdict">La app de pagos de Perú.</h2>
-      <p class="scan" data-i18n="act0_lede">Éxito y nuevo fraude.</p>
+      <h2 class="verdict" id="v0" data-i18n="act0_verdict">La billetera con la que paga el Perú.</h2>
+      <p class="scan" data-i18n="act0_lede">La adopción masiva dejó una brecha de confianza en mostrador.</p>
     </div>
 
     <div class="scanstack">
       <div class="reveal" data-act="act0">
-        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a0" data-panel-title="Yape in three facts" data-panel-title-key="act0_rv_btn" data-i18n="act0_rv_btn">Yape en tres datos</button>
+        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a0" data-panel-title="Peruvian P2P context in three facts" data-panel-title-key="act0_rv_btn" data-i18n="act0_rv_btn">El contexto peruano en tres datos</button>
         <div class="reveal__body reveal__body--poster" id="rv-a0">
-          <p data-i18n-html="act0_scan1">Yape nació para enviar dinero a un número de teléfono. <strong>Hoy buena parte del Perú paga con él a diario.</strong></p>
-          <p data-i18n-html="act0_scan2">Hace tiempo dejó de ser una app de transferencias: crédito, pago de servicios, marketplace y remesas. <strong>Una super app.</strong></p>
-          <p data-i18n-html="act0_scan3">Su éxito creó un fraude nuevo: si todos confían en la pantalla de confirmación, <strong>basta con falsificar la pantalla</strong>.</p>
+          <p data-i18n-html="act0_scan1">Yape nació para enviar dinero a un número de teléfono. <strong>Hoy buena parte del Perú paga con esta app a diario.</strong></p>
+          <p data-i18n-html="act0_scan2">Hace tiempo superó las transferencias simples: crédito, pago de servicios, marketplace y remesas. <strong>Una herramienta de comercio diario.</strong></p>
+          <p data-i18n-html="act0_scan3">Esa escala atrajo un fraude específico: cuando cada mostrador confía en la pantalla de confirmación, <strong>las apps falsificadas copian la pantalla</strong>.</p>
         </div>
       </div>
     </div>
 
     <div class="cardgrid cardgrid--3 swipe" tabindex="0" role="group" aria-labelledby="v0">
       <article class="card">
-        <h3 class="card__t" data-i18n="act0_c1_t">La billetera de todos</h3>
-        <p class="card__x" data-i18n-html="act0_c1_x">El efectivo aún pesa en el Perú, pero su participación cayó con fuerza cuando <strong>los pagos digitales tomaron el comercio diario</strong>, liderados por Yape y otras billeteras digitales.</p>
+        <h3 class="card__t" data-i18n="act0_c1_t">La billetera diaria</h3>
+        <p class="card__x" data-i18n-html="act0_c1_x">El efectivo aún circula en el Perú, pero su peso diario cayó con fuerza cuando <strong>las billeteras digitales tomaron el comercio cotidiano</strong>, lideradas por Yape.</p>
       </article>
       <article class="card">
         <h3 class="card__t" data-i18n="act0_c2_t">La economía de mostrador</h3>
-        <p class="card__x" data-i18n-html="act0_c2_x">Un puesto de mercado o una bodega: el cliente muestra una confirmación, la fila espera y <strong>el comerciante tiene segundos para decidir</strong>.</p>
+        <p class="card__x" data-i18n-html="act0_c2_x">En un puesto de mercado o bodega, el cliente muestra una confirmación, la fila espera y <strong>el comerciante tiene segundos para decidir</strong>.</p>
       </article>
       <article class="card">
         <h3 class="card__t" data-i18n="act0_c3_t">Lo que está en juego</h3>
-        <p class="card__x" data-i18n-html="act0_c3_x">Los más expuestos son a quienes la inclusión financiera debía servir: pequeños comerciantes y trabajadores independientes, para quienes <strong>un pago falso puede borrar el ingreso de un día</strong>.</p>
+        <p class="card__x" data-i18n-html="act0_c3_x">Los pequeños comerciantes y trabajadores independientes asumen la pérdida directa, donde <strong>un pago falsificado puede borrar el ingreso de todo el día</strong>.</p>
       </article>
     </div>
   </div>
@@ -759,43 +937,41 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act01_problem">Acto 01 · Problema</span>
       </div>
-      <h2 class="verdict" id="v1" data-i18n="act1_verdict">Fácil de falsificar.</h2>
-      <p class="scan" data-i18n="act1_lede">Un pantallazo no es un pago.</p>
+      <h2 class="verdict" id="v1" data-i18n="act1_verdict">Una captura es fácil de falsificar.</h2>
+      <p class="scan" data-i18n="act1_lede">Por qué revisar la pantalla con más atención falla en mostrador.</p>
     </div>
 
     <div class="split">
       <div>
         <div class="contrast" role="group" aria-label="The fraud, split in two">
           <div class="contrast__face">
-            <span class="contrast__tag" data-i18n="act1_c1_tag">Lo que usted ve</span>
-            <p class="contrast__txt" data-i18n-html="act1_c1_txt"><strong>Una confirmación de pago</strong>, en un teléfono, mostrada en su mostrador</p>
+            <span class="contrast__tag" data-i18n="act1_c1_tag">Lo que ve el comerciante</span>
+            <p class="contrast__txt" data-i18n-html="act1_c1_txt"><strong>Una confirmación de pago</strong> mostrada en el teléfono del cliente en plena atención.</p>
           </div>
           <div class="contrast__face contrast__face--build">
-            <span class="contrast__tag" data-i18n="act1_c2_tag">Lo que es</span>
-            <p class="contrast__txt" data-i18n-html="act1_c2_txt">una imagen, donde <strong>cada campo es texto falsificable</strong>.</p>
+            <span class="contrast__tag" data-i18n="act1_c2_tag">Lo que realmente es</span>
+            <p class="contrast__txt" data-i18n-html="act1_c2_txt">Texto sobre una imagen donde <strong>cada campo visible puede fabricarse en el teléfono del emisor</strong>.</p>
           </div>
-          <p class="contrast__bridge" data-i18n-html="act1_bridge">La falsificación reproduce exactamente lo que usted está viendo. <strong>Por eso mirar con más atención no funciona.</strong></p>
+          <p class="contrast__bridge" data-i18n-html="act1_bridge">Las aplicaciones falsificadas copian el comprobante real línea por línea. <strong>Mirar la pantalla con más atención nunca detecta el engaño.</strong></p>
         </div>
 
         <div class="scanstack">
-          <p class="scan" data-i18n-html="act1_scan1"
-             data-full="Peru's wallet boom outran its trust infrastructure. In the &quot;Yape falso&quot; fraud, a counterfeit app generates a convincing confirmation screen — and the merchant hands over the goods for a payment that never settles. The national digital-security centre documented the method in an official 2024 alert.">El boom de las billeteras digitales superó a la infraestructura de confianza del Perú, y <strong>el comprobante falso es el hueco que dejó</strong>.</p>
-          <p class="scan" data-i18n-html="act1_scan2"
-             data-full="A three-digit security code shipped in April 2025 to close this. It appears on every receipt in the app. It does not appear in Yape's own public anti-fraud guidance, which still tells users to check their movements, their balance, and their notifications. A verification step a merchant has never heard of is not a verification step.">Se lanzó un código de seguridad para cerrarlo. <strong>La guía pública todavía no menciona el código.</strong></p>
+          <p class="scan" data-i18n-html="act1_scan1">El crecimiento de las billeteras digitales superó el flujo de verificación en mostrador, y <strong>el fraude del «Yape falso» explotó esa brecha exacta</strong>.</p>
+          <p class="scan" data-i18n-html="act1_scan2">En abril de 2025 se lanzó un código de tres dígitos, pero <strong>la guía pública antifraude todavía lo omite</strong>. Un paso desconocido para el comerciante no protege el mostrador.</p>
         </div>
 
 
         <div class="reveal" data-act="act1">
-          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a1" data-panel-title="Why I chose this problem" data-i18n="act1_rv_btn" data-panel-title-key="act1_rv_btn">Por qué este problema</button>
+          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a1" data-panel-title="Why this problem beat broader alternatives" data-i18n="act1_rv_btn" data-panel-title-key="act1_rv_btn">Por qué este problema frente a otras opciones</button>
           <div class="reveal__body reveal__body--poster" id="rv-a1">
-            <p data-i18n-html="act1_rv_txt">Comparé tres bancos con centro de innovación en mercados como el Perú: Nubank, Nequi y Attijariwafa. Los tres tratan la confianza verificable en el pago como producto central, así que <strong>la brecha es real</strong>. Las finanzas para comercios eran un espacio saturado y el onboarding deriva hacia identidad regulada; <strong>la confianza en el pago ganó</strong> por ser urgente y resoluble solo con front-end.</p>
+            <p data-i18n-html="act1_rv_txt">Al comparar tres referentes bancarios en mercados similares (Nubank, Nequi y Attijariwafa), los tres tratan la confianza verificable en el pago como infraestructura central. Las finanzas para comercios estaban saturadas y el onboarding entra en identidad regulada; <strong>la verificación de pagos ganó</strong> por ser urgente, concreta y comprobable en una arquitectura front-end acotada.</p>
           </div>
         </div>
       </div>
 
       <figure class="receipt">
-        <img src="img/yape-receipt.jpg" width="800" height="1216" loading="lazy" decoding="async" alt="Pantalla de confirmación de pago de Yape con un monto en soles, el nombre del destinatario, fecha y hora, un código de seguridad de tres dígitos y un número de operación." data-i18n-alt="act1_receipt_alt">
-        <figcaption class="receipt__cap" data-i18n-html="act1_receipt_cap"><b>La superficie que copia el fraude.</b> Monto, destinatario, fecha, código de seguridad: cada línea aquí es texto sobre una imagen. Solo el número de operación lo escribe el propio registro del banco.</figcaption>
+        <img src="img/yape-receipt.jpg" width="800" height="1216" loading="lazy" decoding="async" alt="Pantalla de confirmación de pago de Yape con un monto en soles, el nombre del destinatario, fecha y hora, un código de tres dígitos y un número de operación." data-i18n-alt="act1_receipt_alt">
+        <figcaption class="receipt__cap" data-i18n-html="act1_receipt_cap"><b>La superficie que copia el fraude.</b> Monto, destinatario, fecha y código de tres dígitos son texto sobre una imagen. Solo el número de operación proviene del registro del banco.</figcaption>
       </figure>
     </div>
   </div>
@@ -809,39 +985,39 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="act2_eyebrow">Acto 02 · Alcance</span>
       </div>
-      <h2 class="verdict" id="v2" data-i18n="act2_verdict">La brecha de confianza.</h2>
-      <p class="scan" data-i18n="act2_lede">No toda la app.</p>
+      <h2 class="verdict" id="v2" data-i18n="act2_verdict">Un límite quirúrgico.</h2>
+      <p class="scan" data-i18n="act2_lede">Resolver la brecha de verificación más riesgosa sin inflar el alcance.</p>
       <div class="reveal" data-act="act2">
-        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a2" data-panel-title="The purpose" data-panel-title-key="act2_rv_btn" data-i18n="act2_rv_btn">El propósito</button>
+        <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a2" data-panel-title="Why isolate one verification flow" data-panel-title-key="act2_rv_btn" data-i18n="act2_rv_btn">Por qué aislar un solo flujo de verificación</button>
         <div class="reveal__body reveal__body--poster" id="rv-a2">
-          <p data-i18n-html="act2_scan">Con el design system exacto podría construir o rediseñar la app completa, pero ese no es el propósito. Este caso resuelve <strong>un problema real de fraude solo con front-end</strong>, con cada decisión de framework, seguridad y código entendida y respaldada por mí.</p>
+          <p data-i18n-html="act2_scan">Rediseñar una super app completa diluye el riesgo técnico real. Este caso aísla <strong>un mecanismo concreto de fraude en mostrador dentro de una arquitectura front-end estricta</strong>, donde cada transición de estado, máscara de privacidad y aserción puede auditarse de forma directa.</p>
         </div>
       </div>
     </div>
 
     <div class="timeline">
-      <div class="timeline__track" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="La adaptación, en tres paradas">
+      <div class="timeline__track" id="tlTrack" tabindex="0" role="group" data-i18n-aria="act2_aria" aria-label="Alcance arquitectónico, en tres pilares">
         <article class="stop">
-          <span class="stop__n" data-i18n="act2_s1_n">Pilar 1</span>
-          <h3 class="stop__t" data-i18n="act2_s1_t">La brecha que mapeé</h3>
-          <p class="stop__x" data-i18n-html="act2_s1_x">Leí los requisitos de front-end para los que contrata el banco más grande del Perú, los comparé con mis habilidades y <strong>apunté este proyecto a la brecha</strong>.</p>
+          <span class="stop__n" data-i18n="act2_s1_n">Pilar 01</span>
+          <h3 class="stop__t" data-i18n="act2_s1_t">Precisar el punto de falla</h3>
+          <p class="stop__x" data-i18n-html="act2_s1_x">Analicé los estándares front-end de la banca corporativa en concurrencia, contratos tipados y trazabilidad, y <strong>enfoqué el desarrollo en el instante exacto en que un comercio entrega la mercadería</strong>.</p>
         </article>
         <article class="stop">
-          <span class="stop__n" data-i18n="act2_s2_n">Pilar 2</span>
-          <h3 class="stop__t" data-i18n="act2_s2_t">El salto a las apps</h3>
-          <p class="stop__x" data-i18n-html="act2_s2_x">Dejé la web vanilla con la que está hecho este sitio y <strong>entré a frameworks y desarrollo de apps</strong>, para comprobar de primera mano lo que puedo construir.</p>
+          <span class="stop__n" data-i18n="act2_s2_n">Pilar 02</span>
+          <h3 class="stop__t" data-i18n="act2_s2_t">Ejecutar en un stack React estricto</h3>
+          <p class="stop__x" data-i18n-html="act2_s2_x">Salí del chasis web nativo de este portafolio para <strong>arquitectar una aplicación independiente en React 19 y TypeScript 5.7</strong> sin dependencias adicionales en ejecución.</p>
         </article>
         <article class="stop">
-          <span class="stop__n" data-i18n="act2_s3_n">Pilar 3</span>
-          <h3 class="stop__t" data-i18n="act2_s3_t">Un problema, resuelto a fondo</h3>
-          <p class="stop__x" data-i18n-html="act2_s3_x">Transformar una super app exitosa toma años. Elegí aprender <strong>qué exige resolver un solo problema bancario con front-end</strong>.</p>
+          <span class="stop__n" data-i18n="act2_s3_n">Pilar 03</span>
+          <h3 class="stop__t" data-i18n="act2_s3_t">Delimitar cada frontera con claridad</h3>
+          <p class="stop__x" data-i18n-html="act2_s3_x">Separé los controles reales del navegador de la escenografía bancaria simulada para que cualquier revisor distinga <strong>qué corre de verdad en cliente y qué opera sobre fixtures fabricados</strong>.</p>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= ACT 03 · THE SOLUTION — 3 storyboard slides, the CTA below the carousel (PR #42) ================= -->
+<!-- ================= ACT 03 · THE SOLUTION — 3 storyboard slides + UI specimens (A4) ================= -->
 <section class="act" id="act3" aria-labelledby="v3">
   <div class="container">
     <div class="act__head">
@@ -849,39 +1025,71 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act03_solution">Acto 03 · Solución</span>
       </div>
-      <h2 class="verdict" id="v3" data-i18n="sol_verdict">Pago y entrega seguros.</h2>
-      <p class="scan" data-i18n="sol_lede">Cómo ayuda a locales con alta clientela.</p>
+      <h2 class="verdict" id="v3" data-i18n="sol_verdict">Verifique antes de entregar.</h2>
+      <p class="scan" data-i18n="sol_lede">Tres flujos de mostrador diseñados para comercios con alta rotación.</p>
     </div>
 
     <div class="dl" data-dl data-dl-num>
       <div class="dl__viewport" role="region" aria-roledescription="carousel" aria-labelledby="v3" tabindex="0">
         <ol class="dl__track">
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="01 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-01-stall.svg" alt="Puesto de mercado: el teléfono del vendedor marca un check verde y se entrega la bolsa de compra." data-i18n-alt="sol_s1_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">En el mostrador</p><h3 class="dl__title" data-i18n="sol_s1_t">Sepa si cobró antes de entregar la compra</h3><p class="dl__body" data-i18n="sol_s1_x">Trust &amp; Verify comprueba si la transferencia ocurrió revisando la operación bancaria y no una captura, protegiendo su mercadería en caja.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/trust-verify/b02-s1-stall-800.webp" srcset="../../assets/img/briefs/trust-verify/b02-s1-stall-480.webp 480w, ../../assets/img/briefs/trust-verify/b02-s1-stall-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Manos de un comerciante sosteniendo un smartphone oscuro con un indicador verde minimalista junto a dos bolsas kraft y un soporte genérico sobre un mostrador de madera." data-i18n-alt="sol_s1_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s1_l">En el mostrador</p><h3 class="dl__title" data-i18n="sol_s1_t">Confirme la operación antes de entregar la mercadería</h3><p class="dl__body" data-i18n="sol_s1_x">Trust &amp; Verify consulta el número de operación directamente contra el registro de prueba y confirma cada campo del comprobante antes de entregar la compra.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="02 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-02-mismatch.svg" alt="El teléfono del vendedor marca una diferencia junto a la captura del cliente." data-i18n-alt="sol_s2_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Capturas falsas</p><h3 class="dl__title" data-i18n="sol_s2_t">Vea qué dato no coincide y por qué</h3><p class="dl__body" data-i18n="sol_s2_x">La aplicación resalta la diferencia exacta frente al comprobante del cliente, permitiéndole explicar con calma por qué la compra no procede.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/trust-verify/b02-s2-mismatch-800.webp" srcset="../../assets/img/briefs/trust-verify/b02-s2-mismatch-480.webp 480w, ../../assets/img/briefs/trust-verify/b02-s2-mismatch-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Dos smartphones oscuros sin marca sobre concreto con líneas geométricas abstractas en ámbar y violeta indicando una discrepancia estructural." data-i18n-alt="sol_s2_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s2_l">Capturas alteradas</p><h3 class="dl__title" data-i18n="sol_s2_t">Identifique el dato exacto que no coincide</h3><p class="dl__body" data-i18n="sol_s2_x">Cuando se altera un monto sobre un número de operación real, el veredicto nombra el campo exacto que falla e indica qué campos opcionales quedaron sin revisar.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
           <li class="dl__slide" role="group" aria-roledescription="slide" aria-label="03 / 03">
-            <div class="dl__media"><span class="dl__tag" data-i18n="ui_illus_label">Ilustración</span><img class="dl__img" src="img/act3-03-queue.svg" alt="Caja concurrida: un teclado con números mezclados y un nombre protegido con puntos." data-i18n-alt="sol_s3_alt" width="768" height="512"></div>
-            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Con clientes en cola</p><h3 class="dl__title" data-i18n="sol_s3_t">Digite seguro a la vista de todos</h3><p class="dl__body" data-i18n="sol_s3_x">El teclado con números mezclados dificulta que alguien siga sus toques, y los nombres y teléfonos se mantienen ocultos en cada atención en caja.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
+            <div class="dl__media"><img class="dl__img" src="../../assets/img/briefs/trust-verify/b02-s3-queue-800.webp" srcset="../../assets/img/briefs/trust-verify/b02-s3-queue-480.webp 480w, ../../assets/img/briefs/trust-verify/b02-s3-queue-800.webp 800w" sizes="(min-width: 768px) 48vw, 100vw" alt="Mano operando un smartphone oscuro con una cuadrícula abstracta de teclas sin dígitos sobre un mostrador, con una fila desenfocada al fondo." data-i18n-alt="sol_s3_alt" width="800" height="533" loading="lazy" decoding="async"></div>
+            <div class="dl__content"><p class="dl__label" data-i18n="sol_s3_l">Con clientes en fila</p><h3 class="dl__title" data-i18n="sol_s3_t">Ingrese los datos con privacidad frente a la fila</h3><p class="dl__body" data-i18n="sol_s3_x">Un teclado numérico integrado mezcla las posiciones en cada sesión, mientras los nombres se mantienen truncados y los teléfonos muestran solo los últimos tres dígitos.</p><a class="dl__cta capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer"><span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span><span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span></a></div>
           </li>
         </ol>
       </div>
       <div class="dl__ctrl"><button class="dl__nav" type="button" data-step="-1" aria-label="Anterior" data-i18n-aria="ui_carousel_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button><span class="dl__count" aria-live="polite" aria-atomic="true">01 / 03</span><button class="dl__nav" type="button" data-step="1" aria-label="Siguiente" data-i18n-aria="ui_carousel_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     </div>
-    <div class="ctaset">
-      <a class="capsule-cta" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer">
-        <span class="capsule-cta__label" data-i18n="ui_cta_live_app">Abrir la aplicación</span>
+    <p class="imagery-note" data-i18n="ui_ai_imagery_note">Visuales creados con IA. Ilustran cada caso y servicio, no pantallas finales.</p>
+
+    <div class="ui-specimens-wrap">
+      <p class="ui-specimens__eb" data-i18n="sol_preview_eyebrow">Capturas reales del demo activo · Datos simulados</p>
+      <div class="ui-specimens-grid">
+        <figure class="ui-specimen">
+          <div class="ui-specimen__media ui-specimen__media--stage">
+            <div class="iphone17-frame">
+              <div class="iphone17-screen">
+                <div class="iphone17-bar" aria-hidden="true"><span class="iphone17-island"></span></div>
+                <img src="img/ui-preview-entry.webp" width="390" height="844" loading="lazy" decoding="async" alt="Pantalla de ingreso de Trust &amp; Verify en español mostrando los cuatro escenarios de ejemplo, los campos de número de operación y monto, el teclado numérico aleatorio y la opción de campos adicionales." data-i18n-alt="sol_preview_entry_alt">
+                <div class="iphone17-home" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="ui-specimen__cap"><span data-i18n-html="sol_preview_entry_cap"><b>Ingreso en mostrador:</b> cuatro escenarios de ejemplo, teclado numérico aleatorio y campos opcionales ocultos por defecto.</span><span class="ui-specimen__badge" data-i18n="sol_preview_badge">Simulado</span></figcaption>
+        </figure>
+        <figure class="ui-specimen">
+          <div class="ui-specimen__media ui-specimen__media--stage">
+            <div class="iphone17-frame">
+              <div class="iphone17-screen">
+                <div class="iphone17-bar" aria-hidden="true"><span class="iphone17-island"></span></div>
+                <img src="img/ui-preview-verdict.webp" width="390" height="844" loading="lazy" decoding="async" alt="Pantalla de veredicto de Trust &amp; Verify en español marcando No aceptar por monto alterado sobre una operación real, con datos del registro enmascarados y contraste campo por campo." data-i18n-alt="sol_preview_verdict_alt">
+                <div class="iphone17-home" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="ui-specimen__cap"><span data-i18n-html="sol_preview_verdict_cap"><b>Veredicto de discrepancia:</b> detecta el monto alterado sobre una operación real y enmascara el teléfono.</span><span class="ui-specimen__badge" data-i18n="sol_preview_badge">Simulado</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="ctaset" style="margin-top:clamp(1.75rem,3vw,2.25rem);">
+      <a class="capsule-cta" href="https://github.com/jdsaire/trust-verify" target="_blank" rel="noopener noreferrer">
+        <span class="capsule-cta__label" data-i18n="ui_cta_repo">Ver el repositorio</span>
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ================= ACT 04 · THE ARCHITECTURE — 4 cards, zero figures on the surface ================= -->
+<!-- ================= ACT 04 · THE ARCHITECTURE — exec def, 4 cards, state machine, defect, tables ================= -->
 <section class="act" id="act4" aria-labelledby="v4">
   <div class="container">
     <div class="act__head">
@@ -889,57 +1097,193 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act04_architecture">Acto 04 · Arquitectura</span>
       </div>
-      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Mecanismo funcional.</h2>
-      <p class="scan" data-i18n="act4_lede">Decisiones técnicas integradas.</p>
+      <h2 class="verdict" id="v4" data-i18n="act4_verdict">Cómo se verifica cada pago.</h2>
+      <p class="scan" data-i18n="act4_lede">Cuatro decisiones técnicas para que el veredicto en mostrador sea confiable.</p>
     </div>
 
     <div class="cardgrid cardgrid--2 swipe" tabindex="0" role="group" aria-labelledby="v4">
       <article class="card">
-        <h3 class="card__t" data-i18n="act4_c1_t">React — una fuente de verdad por pantalla</h3>
-        <p class="card__x" data-i18n-html="act4_c1_x">React crea cada pantalla a partir de los datos de la app, nunca al revés, así <strong>lo que ve el vendedor siempre coincide con lo que la app sabe</strong>. En una app de confianza, esa garantía es el producto.</p>
+        <h3 class="card__t" data-i18n="act4_c1_t">React 19: una sola fuente de verdad</h3>
+        <p class="card__x" data-i18n-html="act4_c1_x">Cada pantalla refleja el estado real de la consulta en curso, así <strong>el comerciante nunca ve un resultado antiguo sobre una operación cancelada</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="Why React, and not vanilla or Angular" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_rv_btn">Por qué React</button>
+          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c1" data-panel-title="Technical detail: single-source state machine" data-i18n="act4_c1_rv_btn" data-panel-title-key="act4_c1_rv_btn">Detalle técnico: estado único (state machine)</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c1">
-            <p data-i18n-html="act4_c1_rv_txt">La única falla que una herramienta de verificación no puede sobrevivir es <strong>una pantalla desactualizada</strong> que muestra «verificado» para un chequeo cancelado. En React la interfaz es una función del estado, así un veredicto no se desincroniza con actualizaciones rápidas. Vanilla obligaría a conectar cada listener a mano, y <strong>el único defecto real de este build fue un listener faltante</strong>. Angular funcionaría, pero suma un framework grande a un build de una sola tarea.</p>
+            <p data-i18n-html="act4_c1_rv_txt">La app opera como una <strong>state machine</strong> (flujo estricto de pasos sin estados contradictorios) conectada a React 19 mediante <code>useSyncExternalStore</code>. En lugar de bloqueos locales con <code>useState</code>, una sola instancia de <code>VerificationSessionService</code> con <code>ObservableSubject</code> impide llamadas duplicadas y permite probar la lógica fuera de React.</p>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <h3 class="card__t" data-i18n="act4_c2_t">TypeScript — código auto-verificado</h3>
-        <p class="card__x" data-i18n-html="act4_c2_x">Es JavaScript que <strong>detecta clases enteras de errores antes de que el código corra</strong>. En una herramienta que le dice a un comerciante que confíe en un pago, esa red no es opcional.</p>
+        <h3 class="card__t" data-i18n="act4_c2_t">TypeScript 5.7: reglas estrictas de datos</h3>
+        <p class="card__x" data-i18n-html="act4_c2_x">Cada campo del comprobante, origen del dato y respuesta esperada tiene un formato fijo, evitando que <strong>un registro incompleto llegue en silencio al veredicto</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="What the safety layer buys" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_rv_btn">La capa de seguridad</button>
+          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c2" data-panel-title="Technical detail: pure domain isolation" data-i18n="act4_c2_rv_btn" data-panel-title-key="act4_c2_rv_btn">Detalle técnico: aislamiento de dominio</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c2">
-            <p data-i18n="act4_c2_rv_txt">Cada campo del comprobante, estado de veredicto y respuesta de API tiene una forma declarada, así un registro malformado no puede llegar en silencio a un veredicto. El compilador corre como gate de CI en cada push: la misma disciplina que exige el código bancario en producción, con contratos tipados, chequeos automatizados e integración continua.</p>
+            <p data-i18n-html="act4_c2_rv_txt">La capa pura de reglas (<code>src/domain/</code>) tiene cero importaciones de React o del navegador. Las reglas de procedencia y clasificación de discrepancias se verifican con <code>tsc --noEmit</code> en cada cambio antes del empaquetado con Vite.</p>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <h3 class="card__t" data-i18n="act4_c3_t">Seguridad — el set de filmación</h3>
-        <p class="card__x" data-i18n-html="act4_c3_x">La infraestructura bancaria pesada es escenografía montada a la vista, mientras <strong>cada candado que el comerciante toca es real, funcional y probado</strong>.</p>
+        <h3 class="card__t" data-i18n="act4_c3_t">Controles reales frente a datos simulados</h3>
+        <p class="card__x" data-i18n-html="act4_c3_x">Los paneles de cifrado bancario están marcados como simulados, mientras <strong>cada control que el comerciante toca corre de verdad en el navegador</strong>.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="What is scenery, what is the lock" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_rv_btn">Escenografía y candado</button>
+          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c3" data-panel-title="Technical detail: real requests on static files" data-i18n="act4_c3_rv_btn" data-panel-title-key="act4_c3_rv_btn">Detalle técnico: solicitudes sobre archivos estáticos</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c3">
-            <p data-i18n-html="act4_c3_rv_txt">La escenografía muestra el vocabulario de seguridad del sector (TLS 1.2, pares de claves RSA-2048, autenticación mutua por certificado, scoring de riesgo adaptativo) sobre material fabricado, <strong>marcado como SIMULADO en todo momento</strong>. <strong>El candado es lo que el comerciante toca</strong>: un teclado propio que ningún teclado de terceros puede leer, dígitos que se mezclan, un bloqueo de ejecución, una capa de bloqueo y enmascarado de privacidad.</p>
+            <p data-i18n-html="act4_c3_rv_txt">En vez de arreglos en memoria, el cliente ejecuta llamadas <code>fetch()</code> reales contra 5 archivos JSON estáticos (<code>api/operations/*.json</code> y <code>api/session/*.json</code>), comprobando respuestas <code>200</code>, errores <code>404</code> y lectura JSON en local, pruebas y GitHub Pages.</p>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <h3 class="card__t" data-i18n="act4_c4_t">Seis escenarios — pruebas rigurosas</h3>
-        <p class="card__x" data-i18n-html="act4_c4_x">Antes de confiar en el build, escribí un <strong>protocolo de prueba de seis escenarios</strong> basado en la investigación del caso: ¿distingue un pago falso de uno real, y evita fallar bajo presión?</p>
+        <h3 class="card__t" data-i18n="act4_c4_t">Seis escenarios probados antes de entregar</h3>
+        <p class="card__x" data-i18n-html="act4_c4_x">Cada cambio pasa <strong>seis escenarios de fraude y uso real junto con pruebas de arquitectura e idioma</strong>: 52 comprobaciones automáticas en total.</p>
         <div class="reveal" data-act="act4">
-          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="What the six scenarios check" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_rv_btn">Los seis escenarios</button>
+          <button class="reveal__btn" aria-expanded="false" aria-controls="rv-a4c4" data-panel-title="Technical detail: the 8 test files" data-i18n="act4_c4_rv_btn" data-panel-title-key="act4_c4_rv_btn">Detalle técnico: los 8 archivos de prueba</button>
           <div class="reveal__body reveal__body--poster" id="rv-a4c4">
-            <p data-i18n-html="act4_c4_rv_txt">1: un monto falsificado sobre un número de operación real <strong>se detecta y se nombra</strong>. 2: un código de seguridad ilegible nunca cuenta como discrepancia. 3: un doble toque o una cancelación a mitad del proceso <strong>nunca dispara el chequeo dos veces</strong>. 4: la acción permanece inactiva hasta cumplir sus precondiciones. 5: la capa de espera bloquea realmente la página. 6: el enmascarado nunca filtra un nombre o número completo.</p>
+            <p data-i18n-html="act4_c4_rv_txt">25 aserciones cubren los 6 escenarios centrales de fraude y concurrencia; 19 verifican patrones singleton/observer, rutas REST y separación de procedencia; 1 comprueba el flujo base; y 7 comprueban el cambio EN/ES, persistencia en <code>jds-lang</code> y cobertura en español.</p>
           </div>
         </div>
       </article>
     </div>
 
-    <p class="synthesis" data-i18n-html="act4_synthesis"><strong>Solo el número de operación viene del banco</strong>; lo demás se falsifica.</p>
+    <div class="act4-proof-stack">
+      <div class="proof-table-wrap" role="region" aria-labelledby="tbl1Cap" tabindex="0">
+        <table class="proof-table">
+          <caption id="tbl1Cap" data-i18n="act4_tbl1_cap">Qué corre en el navegador y qué se simula</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="act4_tbl1_h1">Capa</th>
+              <th scope="col" data-i18n="act4_tbl1_h2">Estado</th>
+              <th scope="col" data-i18n="act4_tbl1_h3">Qué ejecuta realmente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="act4_tbl1_r1_c1">Teclado numérico aleatorio</td>
+              <td><span class="badge-impl" data-i18n="act4_tbl1_r1_c2">IMPLEMENTED</span></td>
+              <td data-i18n="act4_tbl1_r1_c3">Reordena las teclas en cada sesión dentro de la app sin exponer toques al teclado del sistema.</td>
+            </tr>
+            <tr>
+              <td data-i18n="act4_tbl1_r2_c1">Control único de sesión y cancelación</td>
+              <td><span class="badge-impl" data-i18n="act4_tbl1_r2_c2">IMPLEMENTED</span></td>
+              <td data-i18n="act4_tbl1_r2_c3">Bloquea envíos duplicados en curso y cancela de forma limpia si el comerciante retrocede.</td>
+            </tr>
+            <tr>
+              <td data-i18n="act4_tbl1_r3_c1">Pantalla bloqueada y datos enmascarados</td>
+              <td><span class="badge-impl" data-i18n="act4_tbl1_r3_c2">IMPLEMENTED</span></td>
+              <td data-i18n="act4_tbl1_r3_c3">Bloquea toques accidentales durante la consulta; oculta el teléfono a los últimos 3 dígitos y recorta el nombre.</td>
+            </tr>
+            <tr>
+              <td data-i18n="act4_tbl1_r4_c1">Consulta de registro y procedencia</td>
+              <td><span class="badge-sim" data-i18n="act4_tbl1_r4_c2">SIMULATED</span></td>
+              <td data-i18n="act4_tbl1_r4_c3">Solicitudes HTTP reales contra 3 archivos JSON estáticos (coincidencia o inexistente); sin API bancaria en vivo.</td>
+            </tr>
+            <tr>
+              <td data-i18n="act4_tbl1_r5_c1">Simulación de transporte y riesgo</td>
+              <td><span class="badge-sim" data-i18n="act4_tbl1_r5_c2">SIMULATED</span></td>
+              <td data-i18n="act4_tbl1_r5_c3">2 perfiles estáticos que ilustran cifrado TLS 1.2, certificados mutuos y reto PIN de riesgo elevado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="arch-deep-wrap" aria-labelledby="archDeepEyebrow">
+        <p class="arch-deep__eyebrow" id="archDeepEyebrow" data-i18n="act4_deep_eyebrow">Detalle técnico bajo demanda</p>
+        <div class="arch-deep">
+          <details class="arch-deep__item">
+            <summary class="arch-deep__q"><span class="arch-deep__q-main"><span class="arch-deep__topic" data-i18n="act4_d1_t">Flujo · 6 pasos</span><span class="arch-deep__q-text" data-i18n="act4_d1_q">Flujo estricto de verificación (state machine de 6 rutas)</span></span><span class="arch-deep__chev" aria-hidden="true"></span></summary>
+            <div class="arch-deep__body">
+              <div class="sm-strip" role="region" aria-labelledby="smStripLabel">
+                <p class="sm-strip__label" id="smStripLabel" data-i18n="act4_sm_label">Flujo unidireccional de rutas hash (6 estados)</p>
+                <ol class="sm-strip__flow">
+                  <li class="sm-node">#/</li>
+                  <li class="sm-arrow" aria-hidden="true">→</li>
+                  <li class="sm-node">#/step/handshake</li>
+                  <li class="sm-arrow" aria-hidden="true">→</li>
+                  <li class="sm-node">#/step/step-up</li>
+                  <li class="sm-arrow" aria-hidden="true">→</li>
+                  <li class="sm-node">#/step/requesting</li>
+                  <li class="sm-arrow" aria-hidden="true">→</li>
+                  <li class="sm-node sm-node--end">#/verdict</li>
+                  <li class="sm-arrow" aria-hidden="true">|</li>
+                  <li class="sm-node sm-node--end">#/error</li>
+                </ol>
+                <p class="sm-abort" data-i18n="act4_sm_abort">AbortController.abort() regresa limpio a inicio (#/) sin dejar veredictos vencidos.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="arch-deep__item">
+            <summary class="arch-deep__q"><span class="arch-deep__q-main"><span class="arch-deep__topic" data-i18n="act4_d2_t">Hallazgo QA</span><span class="arch-deep__q-text" data-i18n="act4_d2_q">Defecto de concurrencia detectado en el Escenario 3</span></span><span class="arch-deep__chev" aria-hidden="true"></span></summary>
+            <div class="arch-deep__body">
+              <aside class="defect-callout" aria-labelledby="defectCalloutTitle">
+                <span class="defect-callout__tag" data-i18n="act4_defect_tag">Defecto real detectado por el Escenario 3</span>
+                <h3 class="defect-callout__t" id="defectCalloutTitle" data-i18n="act4_defect_t">Cierre de la condición de carrera en AbortController</h3>
+                <p class="defect-callout__x" data-i18n-html="act4_defect_x">Durante las pruebas de bloqueo de ejecución, las rutinas internas (<code>#sleep</code> y <code>#awaitStepUp</code>) se suscribían al evento <code>abort</code> sin verificar primero <code>signal.aborted</code>. Un retroceso inmediato previo a esa espera dejaba pasar la cancelación y permitía pintar un veredicto vencido sobre la pantalla inicial. Verificar <code>signal.aborted</code> al inicio cerró la carrera y quedó fijo en regresión automática.</p>
+              </aside>
+            </div>
+          </details>
+
+          <details class="arch-deep__item">
+            <summary class="arch-deep__q"><span class="arch-deep__q-main"><span class="arch-deep__topic" data-i18n="act4_d3_t">Pruebas · 52/52</span><span class="arch-deep__q-text" data-i18n="act4_d3_q">Desglose de los seis escenarios y suites automatizadas</span></span><span class="arch-deep__chev" aria-hidden="true"></span></summary>
+            <div class="arch-deep__body">
+              <div class="proof-table-wrap" role="region" aria-labelledby="tbl2Cap" tabindex="0">
+                <table class="proof-table">
+                  <caption id="tbl2Cap" data-i18n="act4_tbl2_cap">Protocolo de seis escenarios (52/52 aserciones aprobadas)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="act4_tbl2_h1">Escenario</th>
+                      <th scope="col" data-i18n="act4_tbl2_h2">Regla comprobada</th>
+                      <th scope="col" data-i18n="act4_tbl2_h3">Aserciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r1_c1">01 · Discriminación de falsificación por campo</td>
+                      <td data-i18n="act4_tbl2_r1_c2">Exactamente un campo (número de operación) proviene del registro; un monto alterado sobre una operación real se detecta y se nombra.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r1_c3">5 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r2_c1">02 · Código opcional no visible</td>
+                      <td data-i18n="act4_tbl2_r2_c2">Los campos opcionales inician como no visibles; un código ilegible nunca cuenta como falsificación y se declara en el veredicto.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r2_c3">5 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r3_c1">03 · Bloqueo de ejecución y cancelación</td>
+                      <td data-i18n="act4_tbl2_r3_c2">Cuenta llamadas reales al registro: un doble toque dispara una sola consulta y cancelar en curso deja estado inicial limpio.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r3_c3">5 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r4_c1">04 · Compuerta de precondiciones</td>
+                      <td data-i18n="act4_tbl2_r4_c2">La acción principal permanece inerte (aria-disabled y pointer-events: none) hasta cumplir monto y número de operación.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r4_c3">4 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r5_c1">05 · Integridad de la capa modal</td>
+                      <td data-i18n="act4_tbl2_r5_c2">Durante la consulta, el contenido posterior queda inert y aria-hidden, y se libera al cerrar la operación.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r5_c3">2 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r6_c1">06 · Privacidad por defecto</td>
+                      <td data-i18n="act4_tbl2_r6_c2">Enmascara teléfonos a los últimos 3 dígitos y conserva nombres truncados en toda la pantalla de veredicto.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r6_c3">4 aprob.</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="act4_tbl2_r7_c1">Arquitectura, REST, flujo base e idioma EN/ES</td>
+                      <td data-i18n="act4_tbl2_r7_c2">Contratos singleton/observer, respuestas de fixtures, verificación base y persistencia bilingüe jds-lang en 8 pantallas.</td>
+                      <td class="proof-num" data-i18n="act4_tbl2_r7_c3">27 aprob.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <p class="synthesis" data-i18n-html="act4_synthesis"><strong>Solo el número de operación proviene del registro</strong>; cualquier otra línea de la captura puede falsificarse en el teléfono del emisor.</p>
 
     <!-- The build links again, where a technical reader wants them (Brief 01 pattern, W2A-G3-Q2). -->
     <p class="scan act__foot" data-i18n="ui_arch_foot">Para más detalles, acceda al repositorio.</p>
@@ -968,29 +1312,29 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act05_schedule">Acto 05 · Cronograma</span>
       </div>
-      <h2 class="verdict" id="v5" data-i18n="act3_verdict">Hecha en una semana.</h2>
-      <p class="scan" data-i18n="act3_lede">De investigar a desarrollar.</p>
+      <h2 class="verdict" id="v5" data-i18n="act3_verdict">Construida en menos de una semana.</h2>
+      <p class="scan" data-i18n="act3_lede">Cinco fases secuenciadas desde la investigación del fraude hasta los gates de CI.</p>
       <div class="reveal chart-aside" data-act="act5">
         <button class="reveal__btn" type="button" aria-expanded="false" aria-controls="rv-a5" data-panel-title="How to read the chart" data-panel-title-key="ui_chart_read_btn" data-i18n="ui_chart_read_btn">Cómo leer el gráfico</button>
         <div class="reveal__body reveal__body--poster" id="rv-a5">
-          <p data-i18n-html="act3_rv_txt">Este diagrama de Gantt presenta el build en cinco fases, reconstruidas desde su plan y su registro de cierre. Cada fila es una fase que se lee de izquierda a derecha sobre un eje de horas planificadas, no de fechas: <strong>el largo de la barra son las horas planificadas y las líneas punteadas muestran qué debía terminar antes</strong>. Abra una fase para ver sus tareas, cada una con sus story points y horas.</p>
+          <p data-i18n-html="act3_rv_txt">Este diagrama de Gantt traza el desarrollo inicial en cinco fases reconstruidas desde su plan escrito y registro de cierre. Las barras escalan por horas planificadas y las líneas punteadas muestran dependencias estrictas. Abra cualquier fase para inspeccionar sus tareas, story points y horas.</p>
         </div>
       </div>
     </div>
 
     <div class="gantt" id="gantt">
-      <div class="visually-hidden" id="ganttDepList" data-i18n="gantt_deps_text">Dependencias: 01 Configuración inicial lleva a 02 Flujo de verificación. 02 Flujo de verificación lleva a 03 Sesión y flujo de datos. 03 Sesión y flujo de datos lleva a 04 Seguridad de interfaz. 04 Seguridad de interfaz lleva a 05 Evaluación y entrega. La tarea de sesión singleton en 03 Sesión y flujo de datos lleva a la corrección del bloqueo de ejecución en 05 Evaluación y entrega.</div>
+      <div class="visually-hidden" id="ganttDepList" data-i18n="gantt_deps_text">Dependencias: 01 Configuración inicial lleva a 02 Flujo de verificación. 02 Flujo de verificación lleva a 03 Sesión y flujo de datos. 03 Sesión y flujo de datos lleva a 04 Controles de interfaz. 04 Controles de interfaz lleva a 05 Evaluación y entrega. La tarea de sesión singleton en 03 Sesión y flujo de datos lleva a la corrección del bloqueo de ejecución en 05 Evaluación y entrega.</div>
 
       <div class="gantt__chart" id="ganttChart">
         <svg class="gantt__overlay" id="ganttOverlay" aria-hidden="true"></svg>
         <div class="gantt__grid" id="ganttGrid" role="tree"
-             aria-label="Brief 04 build shape: five phases with task rows, sized in story points. Dependencies are listed before this chart."
+             aria-label="Cronograma de Trust &amp; Verify: cinco fases con tareas, dimensionadas en story points. Las dependencias se enumeran antes de este gráfico."
              aria-describedby="ganttDepList"></div>
       </div>
       <noscript><p class="gantt__caption" data-i18n="gantt_noscript">Este componente se renderiza desde su objeto de datos y requiere JavaScript.</p></noscript>
     </div>
 
-    <p class="synthesis chart-aside" data-i18n-html="act3_fn_sp"><strong>Story Points (SP).</strong> Medida relativa del esfuerzo de una tarea frente a las demás, no una unidad de tiempo. Este build no se ejecutó como sprint formal.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act3_fn_sp"><strong>Story Points (SP).</strong> Medida relativa de esfuerzo entre tareas de este desarrollo, no una unidad de tiempo. No se ejecutó como sprint formal.</p>
 
     <!-- Phones (PR #40): the schedule as a vertical relay, then where to see the full Gantt. Hidden from 768. -->
     <div class="relay relay--sched">
@@ -998,8 +1342,8 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <li class="relay__st"><span class="relay__node">01</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_foundation">Configuración inicial</span><span class="relay__x" data-i18n="act3_m1_x">8 h planificadas</span></span></li>
         <li class="relay__st"><span class="relay__node">02</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_one_job">Flujo de verificación</span><span class="relay__x" data-i18n="act3_m2_x">16 h planificadas</span></span></li>
         <li class="relay__st"><span class="relay__node">03</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_architecture">Sesión y flujo de datos</span><span class="relay__x" data-i18n="act3_m3_x">15 h planificadas</span></span></li>
-        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_security">Seguridad de interfaz</span><span class="relay__x" data-i18n="act3_m4_x">13 h planificadas</span></span></li>
-        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_proof">Evaluación y entrega</span><span class="relay__x" data-i18n="act3_m5_x">14 h planificadas · Live 15 jul 2026</span></span></li>
+        <li class="relay__st"><span class="relay__node">04</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_security">Controles de interfaz</span><span class="relay__x" data-i18n="act3_m4_x">13 h planificadas</span></span></li>
+        <li class="relay__st"><span class="relay__node">05</span><span class="relay__tx"><span class="relay__t" data-i18n="gantt_ph_proof">Evaluación y entrega</span><span class="relay__x" data-i18n="act3_m5_x">14 h planificadas · Versión inicial 15 jul 2026</span></span></li>
       </ol></div>
     </div>
     <aside class="desk-how" aria-labelledby="act3HowT">
@@ -1010,7 +1354,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
   </div>
 </section>
 
-<!-- ================= ACT 06 · THE DASHBOARD — measured figures and what they mean; staged lives in Act 04 Card 3 ================= -->
+<!-- ================= ACT 06 · THE DASHBOARD — .hlr--story.hlr--3 (docs/v4/organisms/dashboard-organism.spec.md) ================= -->
 <section class="act" id="act6" aria-labelledby="v6">
   <div class="container">
     <div class="act__head">
@@ -1018,32 +1362,58 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act06_dashboard">Acto 06 · Impacto</span>
       </div>
-      <h2 class="verdict" id="v6" data-i18n="act5_verdict">Rigor técnico.</h2>
-      <p class="scan" data-i18n="act5_lede">Cifras e implicaciones.</p>
+      <h2 class="verdict" id="v6" data-i18n="act5_verdict">Verificación medida.</h2>
+      <p class="scan" data-i18n="act5_lede">Cifras del repositorio y lo que transfieren a equipos corporativos.</p>
     </div>
 
-    <!-- The figures, "What it means" and two insights in one panel at every width (PR40-Q25, Q26, Q28); from 768 each
-         figure is drawn as what it says and up to three footnotes follow, hidden on phones. -->
-    <div class="hlr">
+    <div class="hlr hlr--story hlr--3">
       <div class="hlr__seg hlr__seg--figs"><span class="hlr__h" data-i18n="ui_dash_figs_h">Las cifras</span>
         <ul class="hl__list">
-          <li class="hl__item"><span class="hl__n">45/45</span><span class="viz viz--meter"><span class="viz__big">45<span class="viz__of">/45</span></span><span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:1"></span></span><span class="viz__legend"><span class="viz__key viz__key--0" data-i18n="act5_hl1_v1">todas aprobadas</span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="act5_hl1_l">Aserciones aprobadas</span><span class="hl__x" data-i18n="act5_hl1_x">En seis escenarios de fraude. Ninguna omitida.</span></span></li>
-          <li class="hl__item"><span class="hl__n">5</span><span class="viz viz--chips"><span class="viz__big">5</span><span class="viz__chips"><span class="viz__chip">Typecheck</span><span class="viz__chip">Tests</span><span class="viz__chip">Build</span><span class="viz__chip">Drift</span><span class="viz__chip" data-i18n="act5_hl2_c5">Rutas</span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="act5_hl2_l">Gates de CI por push</span><span class="hl__x" data-i18n="act5_hl2_x">Typecheck, tests, build, drift y rutas.</span></span></li>
-          <li class="hl__item"><span class="hl__n"><7</span><span class="viz viz--week"><span class="viz__big">&lt;7</span><span class="viz__week" aria-hidden="true"><span class="viz__day"></span><span class="viz__day"></span><span class="viz__day"></span><span class="viz__day"></span><span class="viz__day"></span><span class="viz__day"></span><span class="viz__day"></span></span><span class="viz__legend"><span class="viz__key viz__key--0" data-i18n="act5_hl3_v1">una semana</span></span></span><span class="hl__tx"><span class="hl__l" data-i18n="act5_hl3_l">Días, de investigación a app desplegada</span><span class="hl__x" data-i18n="act5_hl3_x">Primer build de app, primer uso de este stack.</span></span></li>
+          <li class="hl__item">
+            <span class="hl__n">52/52</span>
+            <span class="viz viz--split">
+              <span class="viz__big">52<span class="viz__of">/52</span></span>
+              <span class="viz__bar" aria-hidden="true"><span class="viz__seg viz__seg--0" style="flex-grow:25"></span><span class="viz__seg viz__seg--1" style="flex-grow:19"></span><span class="viz__seg viz__seg--2" style="flex-grow:7"></span><span class="viz__seg viz__seg--3" style="flex-grow:1"></span></span>
+              <span class="viz__legend">
+                <span class="viz__key viz__key--0"><b>25</b> <span data-i18n="act5_hl1_v1">Escenarios</span></span>
+                <span class="viz__key viz__key--1"><b>19</b> <span data-i18n="act5_hl1_v2">Arq. y REST</span></span>
+                <span class="viz__key viz__key--2"><b>7</b> <span data-i18n="act5_hl1_v3">Idioma EN/ES</span></span>
+                <span class="viz__key viz__key--3"><b>1</b> <span data-i18n="act5_hl1_v4">Flujo base</span></span>
+              </span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="act5_hl1_l">Aserciones Vitest aprobadas</span><span class="hl__x" data-i18n="act5_hl1_x">52/52 en 8 archivos de prueba. Ningún escenario omitido.</span></span>
+          </li>
+          <li class="hl__item">
+            <span class="hl__n">4</span>
+            <span class="viz viz--chips">
+              <span class="viz__big">4</span>
+              <span class="viz__chips"><span class="viz__chip" data-i18n="act5_hl2_c1">Autoría</span><span class="viz__chip" data-i18n="act5_hl2_c2">Typecheck</span><span class="viz__chip" data-i18n="act5_hl2_c3">Pruebas</span><span class="viz__chip" data-i18n="act5_hl2_c4">Build</span></span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="act5_hl2_l">Gates de CI automáticos por push</span><span class="hl__x" data-i18n="act5_hl2_x">Autoría, TypeScript estricto, 52 aserciones Vitest y build Vite.</span></span>
+          </li>
+          <li class="hl__item">
+            <span class="hl__n">&lt;7</span>
+            <span class="viz">
+              <span class="viz__big">&lt;7</span>
+              <span class="viz__meter" aria-hidden="true"><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span><span class="viz__block viz__block--full"></span></span>
+              <span class="viz__span-meta"><span data-i18n="act5_hl3_ml">66 h planificadas</span><span data-i18n="act5_hl3_mr">5 fases</span></span>
+            </span>
+            <span class="hl__tx"><span class="hl__l" data-i18n="act5_hl3_l">Días de investigación a demo desplegado</span><span class="hl__x" data-i18n="act5_hl3_x">Versión inicial jul 2026; consolidada a base bilingüe v1.0.1 dic 2026.</span></span>
+          </li>
         </ul></div>
       <div class="hlr__baton"><span data-i18n="ui_dash_means">Qué significan</span></div>
       <div class="hlr__seg hlr__seg--ins">
-        <p class="ins" data-i18n-html="act5_ins1"><strong>El artefacto más rápido de este portafolio es también el más técnico.</strong> Esa inversión es el hallazgo.</p>
-        <p class="ins" data-i18n-html="act5_ins2"><strong>Lo que se transfiere.</strong> Cualquier stack que el problema de un cliente requiera ahora está a mi alcance, con cada decisión propia y cada afirmación verificable.</p>
+        <p class="ins" data-i18n-html="act5_ins1"><strong>Entrega ágil y rigor de pruebas pueden coexistir.</strong> Pasar de la investigación del fraude a una app tipada y verificada en menos de una semana demostró que los ciclos cortos no obligan a omitir controles.</p>
+        <p class="ins" data-i18n-html="act5_ins2"><strong>Lo que se transfiere a equipos corporativos.</strong> Tomar un riesgo operativo ambiguo, fijar un alcance escrito acotado, revisar el código línea por línea y bloquear casos límite con gates de CI se transfiere directo al trabajo Forward Deployed.</p>
       </div>
     </div>
-    <p class="synthesis chart-aside" data-i18n-html="act5_fn1"><strong>Método.</strong> Cifras contadas desde el repositorio y la ejecución de pruebas registrada (Node 24.18.0, Vitest 3.2.7, TypeScript 5.9.3, 15 jul 2026), verificables en la fuente enlazada. Las demostraciones de seguridad simuladas se describen, y se marcan, en La Arquitectura, arriba.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act5_fn2"><strong>Solo front-end.</strong> Sin servicios de backend, por restricción; 3 endpoints de API consumidos, con manejo real de solicitudes contra fixtures simulados.</p>
-    <p class="synthesis chart-aside" data-i18n-html="act5_fn3"><strong>En el cliente.</strong> Los controles de seguridad corren en el navegador, entre ellos teclado seguro, dígitos mezclados, bloqueo de ejecución, capa de bloqueo y enmascarado de privacidad.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act5_fn1"><strong>Línea base medida (v1.0.1).</strong> Cifras verificadas en el repositorio público y su ejecución de CI (Node 24, Vitest 3.2.7, TypeScript 5.7.2, registro del 10 dic 2026). Los registros de transporte están marcados como SIMULATED en el Acto 04 y en la interfaz.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act5_fn2"><strong>Frontera front-end.</strong> Sin infraestructura backend por decisión de alcance; 5 archivos JSON estáticos (3 registros de operación y 2 perfiles de sesión) consumidos con fetch() real en 6 rutas hash unidireccionales.</p>
+    <p class="synthesis chart-aside" data-i18n-html="act5_fn3"><strong>Controles reales en navegador.</strong> Teclado numérico aleatorio integrado, bloqueo singleton, cancelación con AbortController, capa modal inert y enmascarado de privacidad operan directamente en el cliente.</p>
   </div>
 </section>
 
-<!-- ================= ACT 07 · THE REFLECTION — 4 house cards ================= -->
+<!-- ================= ACT 07 · THE REFLECTION — 4 house cards, FAQ, focal conversion ================= -->
 <section class="act" id="act7" aria-labelledby="v7">
   <div class="container">
     <div class="act__head">
@@ -1051,35 +1421,90 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-bar"></span>
         <span class="section__eyebrow-text" data-i18n="ui_act07_reflection">Acto 07 · Reflexión</span>
       </div>
-      <h2 class="verdict" id="v7" data-i18n="act6_verdict">Puntos clave.</h2>
-      <p class="scan" data-i18n="act6_lede">Lecciones aprendidas.</p>
+      <h2 class="verdict" id="v7" data-i18n="act6_verdict">Aprendizajes clave.</h2>
+      <p class="scan" data-i18n="act6_lede">Cuatro lecciones operativas aplicadas en cada desarrollo posterior.</p>
     </div>
 
     <div class="cardgrid cardgrid--4 swipe" tabindex="0" role="group" aria-labelledby="v7">
       <article class="card house">
-        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h1_tag">El techo</span><span data-i18n="act6_h1_t">Territorio que creía cerrado</span></h3>
-        <p class="card__x" data-i18n-html="act6_h1_x">Creía que el desarrollo de apps era de desarrolladores de carrera. Este build rompió ese techo: hoy <strong>trabajo el lado técnico mientras decido cada punto estratégico</strong>, empezando por el stack.</p>
+        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h1_tag">El techo</span><span data-i18n="act6_h1_t">Entrar a un stack nuevo con disciplina</span></h3>
+        <p class="card__x" data-i18n-html="act6_h1_x">React 19, TypeScript y suscripciones externas de estado eran territorio nuevo antes de esa semana. Definir primero las reglas de dominio me permitió <strong>dirigir la arquitectura técnica sin ceder ninguna decisión de producto</strong>.</p>
       </article>
       <article class="card house">
-        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h2_tag">El método</span><span data-i18n="act6_h2_t">Dirigido, no escrito</span></h3>
-        <p class="card__x" data-i18n-html="act6_h2_x">Mi artefacto de portafolio más rápido, <strong>sin escribir una línea de código a mano</strong> y sin atajos de vibe-coding. Cada decisión de framework, seguridad y código fue dirigida, revisada y entendida por mí.</p>
+        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h2_tag">El método</span><span data-i18n="act6_h2_t">Ejecución guiada por especificaciones</span></h3>
+        <p class="card__x" data-i18n-html="act6_h2_x">La entrega ágil nació de alcances escritos y chequeos automáticos, sin atajos sin comprobar. <strong>Planifiqué cada especificación, revisé el código línea por línea y edité los ajustes exactos</strong> cuando las pruebas expusieron casos límite.</p>
       </article>
       <article class="card house">
-        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h3_tag">Las herramientas</span><span data-i18n="act6_h3_t">Saber para qué sirve cada herramienta</span></h3>
-        <p class="card__x" data-i18n-html="act6_h3_x">Gemini compiló quince capturas de la app en un solo flujo maestro. <strong>Claude Code ejecutó prompts de despliegue que escribí como skills reutilizables</strong>, cada ejecución dirigida y revisada.</p>
+        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h3_tag">El flujo</span><span data-i18n="act6_h3_t">Asignar una tarea precisa a cada etapa</span></h3>
+        <p class="card__x" data-i18n-html="act6_h3_x">Las etapas de síntesis consolidaron quince pantallas de referencia en un mapa de flujo único, mientras <strong>especificaciones repetibles y gates de CI gobernaron cada paso</strong> desde la base hasta la verificación.</p>
       </article>
       <article class="card house">
-        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h4_tag">La elección</span><span data-i18n="act6_h4_t">Un problema, no un rediseño</span></h3>
-        <p class="card__x" data-i18n-html="act6_h4_x">El sector bancario es muy amplio para cubrir todos los frentes a la vez. Un estudio corto apuntó a <strong>un solo mecanismo real de fraude</strong>, visto solo desde el front-end, no como UX, rediseño ni teatro de innovación.</p>
+        <h3 class="card__t"><span class="house__tag" data-i18n="act6_h4_tag">El enfoque</span><span data-i18n="act6_h4_t">Un solo punto de falla, resuelto a fondo</span></h3>
+        <p class="card__x" data-i18n-html="act6_h4_x">La banca minorista abarca demasiados frentes para un rediseño genérico. Enfocarme únicamente en <strong>la verificación de comprobantes falsos en mostrador</strong> convirtió un desarrollo de una semana en una prueba concreta e inspeccionable de rigor.</p>
       </article>
     </div>
 
+    <div class="brief-faq-wrap" aria-labelledby="faqHeading">
+      <div class="section__eyebrow">
+        <span class="section__eyebrow-bar"></span>
+        <span class="section__eyebrow-text" data-i18n="faq_eyebrow">Preguntas frecuentes</span>
+      </div>
+      <h3 class="brief-faq__h" id="faqHeading" data-i18n="faq_heading">Alcance, ingreso de datos y evidencia de pruebas.</h3>
+      <div class="brief-faq">
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t1">Alcance</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q1">¿Trust &amp; Verify se conecta a un banco real o procesa pagos reales?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <p class="brief-faq__a" data-i18n="faq_a1">No. Trust &amp; Verify es una demostración front-end independiente y fuera de producción, construida sobre cinco archivos JSON estáticos (tres registros de operación y dos perfiles de handshake simulados). No existe conexión a bancos, cuentas ni registros contables reales.</p>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t2">Ingreso</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q2">¿Cómo ingresa el comerciante los datos del comprobante sin escanear capturas?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <p class="brief-faq__a" data-i18n="faq_a2">El comerciante ingresa el número de operación y el monto directamente en un teclado numérico aleatorio integrado que reordena los dígitos en cada sesión. Los campos opcionales como el código de tres dígitos inician como no visibles para no bloquear la consulta.</p>
+        </details>
+        <details class="brief-faq__item">
+          <summary class="brief-faq__q">
+            <span class="brief-faq__q-main">
+              <span class="brief-faq__topic" data-i18n="faq_t3">Concurrencia</span>
+              <span class="brief-faq__q-text" data-i18n="faq_q3">¿Qué defecto de concurrencia descubrió el protocolo de pruebas?</span>
+            </span>
+            <span class="brief-faq__chev" aria-hidden="true"></span>
+          </summary>
+          <p class="brief-faq__a" data-i18n="faq_a3">El Escenario 3 detectó una condición de carrera donde las esperas asíncronas internas se suscribían al evento abort sin revisar antes signal.aborted. Un retroceso inmediato podía mostrar un veredicto cancelado sobre la pantalla inicial. Verificar la bandera primero cerró la falla y quedó cubierto por 52 aserciones Vitest.</p>
+        </details>
+      </div>
+    </div>
+
+    <aside class="brief-conv" aria-labelledby="convTitle">
+      <p class="brief-conv__eyebrow" data-i18n="conv_eyebrow">Forward Deployed Engineer</p>
+      <h3 class="brief-conv__title" id="convTitle" data-i18n="conv_title">¿Necesita esta disciplina de especificación a código probado en su equipo?</h3>
+      <p class="brief-conv__body" data-i18n="conv_body">Me integro a tiempo completo a equipos corporativos de IA y producto para llevar flujos ambiguos desde el alcance escrito y la arquitectura UX hasta fundamentos front-end y full-stack probados.</p>
+      <div class="ctaset">
+        <a class="capsule-cta capsule-cta--focal" href="../../services/forward-deployed-engineer/">
+          <span class="capsule-cta__label" data-i18n="conv_cta_primary">Ver perfil Forward Deployed</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+        <a class="capsule-cta" href="../../resume/">
+          <span class="capsule-cta__label" data-i18n="conv_cta_secondary">Ver CV completo</span>
+          <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
+        </a>
+      </div>
+    </aside>
 
     <!-- Disclosure notes — footnotes before the close (W2A-G3-Q2). -->
     <div class="notes" id="disclosure">
       <p class="notes__label" data-i18n="ui_disclosure_label">Notas de transparencia</p>
       <div class="notes__grid">
-        <p class="note" data-i18n-html="independence"><strong>Un caso de estudio independiente.</strong> No está afiliado, respaldado ni vinculado a Yape ni a BCP. Construido contra fixtures fabricados. No interviene ningún pago, cuenta ni registro contable real.</p>
+        <p class="note" data-i18n-html="independence"><strong>Un caso de estudio independiente.</strong> No está afiliado, respaldado ni vinculado a Yape ni a BCP. Construido sobre 5 archivos JSON estáticos simulados. No interviene ningún pago, cuenta ni registro contable real. Última actualización: diciembre de 2026.</p>
       </div>
     </div>
 
@@ -1185,7 +1610,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.11.0</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.11.4</span></span>
         <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
@@ -1351,23 +1776,23 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
       ]},
       { id:'one-job', name:'Verification flow', tasks:[
         { id:'entry-screen',  name:'Entry screen',   sp:3, hours:4 },
-        { id:'secure-keypad', name:'Secure keypad',  sp:5, hours:6 },
+        { id:'secure-keypad', name:'Shuffled numeric keypad',  sp:5, hours:6 },
         { id:'verdict-screen',name:'Verdict screen', sp:5, hours:6 }
       ]},
       { id:'architecture', name:'Session and data flow', tasks:[
         { id:'singleton-session', name:'Singleton session service', sp:5, hours:6 },
         { id:'observer-state',    name:'Observer flow state',       sp:5, hours:5 },
-        { id:'mock-rest',         name:'Mock REST surface',         sp:3, hours:4 }
+        { id:'mock-rest',         name:'Static JSON REST surface',         sp:3, hours:4 }
       ]},
-      { id:'security', name:'Interface security', tasks:[
-        { id:'staged-panel',    name:'Staged security panel', sp:5, hours:5 },
-        { id:'client-controls', name:'Client-side controls',  sp:5, hours:6 },
+      { id:'security', name:'Interface controls', tasks:[
+        { id:'staged-panel',    name:'Staged transport panel', sp:5, hours:5 },
+        { id:'client-controls', name:'Client-runtime controls',  sp:5, hours:6 },
         { id:'provenance',      name:'Provenance badging',    sp:2, hours:2 }
       ]},
       { id:'proof', name:'Test and delivery', tasks:[
         { id:'six-scenarios',  name:'Six-scenario protocol',    sp:8, hours:8 },
         { id:'lock-defect',    name:'Execution-lock defect fix', sp:3, hours:3 },
-        { id:'ci-gates',       name:'CI gates & deploy',        sp:3, hours:3 }
+        { id:'ci-gates',       name:'CI gates & Pages deploy',        sp:3, hours:3 }
       ]}
     ],
     milestones: [

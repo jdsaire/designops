@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Qx0t7WdaSp1BhC4I0JQIpIX5oN9XHkAT75rldsRtpbU=' 'sha256-gLoGs4K6VASXAzT2dy4/u59HrQWFZmz5grL+Zcyrcac=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Jwnrtogqj1pWv/l0fln9nQhZBUfsoRpf2W7uvREIRk='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-gijHDDASDunQjJMIwk2l6G+lIM+rjT0JwAZd/H5IvZI=' 'sha256-gLoGs4K6VASXAzT2dy4/u59HrQWFZmz5grL+Zcyrcac=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Jwnrtogqj1pWv/l0fln9nQhZBUfsoRpf2W7uvREIRk='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Design System bilingüe en código · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Caso Portfolio Evolution: cómo diseñé y gobierno jdsaire.com de inicio a fin en HTML, CSS y JS nativos con paridad bilingüe y pruebas en Chromium.">
 <link rel="canonical" href="https://jdsaire.com/work/portfolio-evolution/">
@@ -191,22 +191,22 @@
   <link rel="modulepreload" href="../../assets/js/core/theme.js">
   <link rel="modulepreload" href="../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-index.js">
-<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.11.0">
-  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.11.0">
-  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.11.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.11.0">
+<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.11.4">
+  <link rel="stylesheet" href="../../assets/css/shared/brief-charts.css?v=1.11.4">
+  <link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.11.4">
+<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.11.4">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -596,7 +596,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 .brief-conv__aux{margin-top:.2rem; font-size:.88rem;}
 .act .imagery-note + .ctaset{margin-top:1.5rem;}
 </style>
-<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.0">
+<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.11.4">
 </head>
 <body id="top">
 
@@ -786,11 +786,11 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
-    <div class="proofstrip" role="list" aria-label="Métricas verificadas en v1.11.0">
+    <div class="proofstrip" role="list" aria-label="Métricas verificadas en v1.11.4">
       <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">24</span><span class="proofstrip__label" data-i18n="proof_k1_l">URLs canónicas EN/ES</span></div>
-      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">1,852</span><span class="proofstrip__label" data-i18n="proof_k2_l">Claves de diccionario</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">2,044</span><span class="proofstrip__label" data-i18n="proof_k2_l">Claves de diccionario</span></div>
       <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">56</span><span class="proofstrip__label" data-i18n="proof_k3_l">Controles automáticos</span></div>
-      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">44</span><span class="proofstrip__label" data-i18n="proof_k4_l">WebPs con manifiesto</span></div>
+      <div class="proofstrip__item" role="listitem"><span class="proofstrip__val">66</span><span class="proofstrip__label" data-i18n="proof_k4_l">WebPs con manifiesto</span></div>
     </div>
     <p class="hero__fn" data-i18n="hero_live_note">Usted está leyendo el sitio estático en vivo ahora mismo.</p>
     <div class="reveal" data-act="hero">
@@ -929,7 +929,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
           <p class="card__x" data-i18n-html="act2_s3_x">Consolidada junto con la especialización Microsoft Front-End: <strong>siete páginas base, tres capas de diccionarios</strong> y las primeras pruebas en Chromium.</p>
         </article>
         <article class="card">
-          <p class="catlabel" data-i18n="act2_s4_n">Etapa 4 · v1.11.0</p>
+          <p class="catlabel" data-i18n="act2_s4_n">Etapa 4 · v1.11.4</p>
           <h3 class="card__t" data-i18n="act2_s4_t">Plataforma bilingüe</h3>
           <p class="card__x" data-i18n-html="act2_s4_x">Hoy opera en <strong>24 URLs canónicas</strong> (español raíz en / y espejo inglés en /en/), DNS y analítica sin cookies en Cloudflare, verificación en Search Console, <strong>56 controles automáticos</strong> y un <a class="inline-link" href="../../design-system/">Design System documentado</a> que sostiene los casos <a class="inline-link" href="../accreditapass/">AccreditaPass</a>, <a class="inline-link" href="../trust-verify-brief/">Trust &amp; Verify</a> y <a class="inline-link" href="../airport/">TUUA Transfer</a>.</p>
         </article>
@@ -1185,7 +1185,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         <span class="section__eyebrow-text" data-i18n="ui_act06_dashboard">Acto 06 · Impacto</span>
       </div>
       <h2 class="verdict" id="v6" data-i18n="act5_verdict">Plataforma frente a prototipo.</h2>
-      <p class="scan" data-i18n="act5_lede">Escala viva en v1.11.0 frente a la línea base V1.</p>
+      <p class="scan" data-i18n="act5_lede">Escala viva en v1.11.4 frente a la línea base V1.</p>
     </div>
 
     <div class="hlr hlr--4 hlr--story">
@@ -1214,12 +1214,12 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
             <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl2_l">URLs canónicas</span><span class="hl__x" data-i18n="dash_hl2_x">12 rutas en español raíz y 12 espejos compilados en inglés, frente a 1 página inicial.</span></span>
           </li>
           <li class="hl__item">
-            <span class="hl__n">1,852 vs 175</span>
+            <span class="hl__n">2,044 vs 175</span>
             <span class="viz viz--vs">
-              <span class="viz__big">1,852<span class="viz__of"> vs 175</span></span>
+              <span class="viz__big">2,044<span class="viz__of"> vs 175</span></span>
               <span class="viz__rows">
-                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">1,852</span></span>
-                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:9.4%"></span></span><span class="viz__val">175</span></span>
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v2">V2</span><span class="viz__track"><span class="viz__fill viz__fill--0" style="width:100.0%"></span></span><span class="viz__val">2,044</span></span>
+                <span class="viz__row"><span class="viz__tag" data-i18n="ui_dash_v1">V1</span><span class="viz__track"><span class="viz__fill viz__fill--1" style="width:8.6%"></span></span><span class="viz__val">175</span></span>
               </span>
             </span>
             <span class="hl__tx"><span class="hl__l" data-i18n="dash_hl3_l">Claves de diccionario</span><span class="hl__x" data-i18n="dash_hl3_x">16 parejas JSON EN/ES verificadas por paridad automática antes de publicar, frente a 175 en V1.</span></span>
@@ -1247,11 +1247,11 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
     <aside class="backlog-strip" aria-labelledby="backlogLabel">
       <span class="backlog-strip__eyebrow" id="backlogLabel" data-i18n="backlog_eyebrow">En desarrollo / Próximos pasos</span>
-      <p class="backlog-strip__text" data-i18n-html="backlog_text"><strong>En vivo en v1.11.0:</strong> español raíz con 24 URLs canónicas, reglas de seguridad por hash, DNS y analítica sin cookies en Cloudflare, 44 WebPs con manifiesto y 56 controles en CI. <strong>Próximos pasos:</strong> audio narrado bilingüe con transcripción, página dedicada de arquitectura web, alineación visual de cabeceras secundarias y medición mensual de búsquedas en Search Console.</p>
+      <p class="backlog-strip__text" data-i18n-html="backlog_text"><strong>En vivo en v1.11.4:</strong> español raíz con 24 URLs canónicas, reglas de seguridad por hash, DNS y analítica sin cookies en Cloudflare, 66 WebPs con manifiesto y 56 controles en CI. <strong>Próximos pasos:</strong> audio narrado bilingüe con transcripción, página dedicada de arquitectura web, alineación visual de cabeceras secundarias y medición mensual de búsquedas en Search Console.</p>
     </aside>
 
     <p class="synthesis chart-aside" data-i18n-html="dash_fn1"><strong>Método.</strong> La línea base V1 suma los historiales públicos de jdigital y legacy-desops, 24 abr – 04 jul 2026 (71 días calendario, 286 commits, 52 PRs).</p>
-    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Corte.</strong> Cifras multipágina medidas el 18 dic 2026 en v1.11.0 (merge del PR #123): 1,004 commits totales y 80 PRs integrados en main.</p>
+    <p class="synthesis chart-aside" data-i18n-html="dash_fn2"><strong>Corte.</strong> Cifras multipágina medidas el 18 dic 2026 en v1.11.4 (merge del PR #125): 1,004 commits totales y 80 PRs integrados en main.</p>
     <p class="synthesis chart-aside" data-i18n-html="dash_fn3"><strong>Ritmo de revisión.</strong> 63 PRs multipágina integrados en 113 días calendario, más 17 redirecciones noindex que preservan enlaces antiguos.</p>
   </div>
 </section>
@@ -1336,7 +1336,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
     </div>
 
     <div class="prov-block">
-      <p class="sim-notice" data-i18n-html="prov_note"><strong>Nota de origen y transparencia.</strong> Las cifras provienen del historial público de github.com/jdsaire/designops y los controles automáticos en v1.11.0 (18 dic 2026). El sitio estático no ejecuta modelos de IA en vivo.</p>
+      <p class="sim-notice" data-i18n-html="prov_note"><strong>Nota de origen y transparencia.</strong> Las cifras provienen del historial público de github.com/jdsaire/designops y los controles automáticos en v1.11.4 (18 dic 2026). El sitio estático no ejecuta modelos de IA en vivo.</p>
     </div>
 
     <aside class="brief-conv" aria-labelledby="convTitle">
@@ -1456,7 +1456,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.11.0</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.11.4</span></span>
         <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
@@ -1807,7 +1807,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   }
 
   var instances = [
-    /* The multi-page build: 28 Aug to 18 Dec 2026 (v1.11.0, PR #123) across six
+    /* The multi-page build: 28 Aug to 18 Dec 2026 (v1.11.4, PR #125) across six
        non-overlapping epochs summing 964 commits, 63 merged PRs and 63 active days.
        prTotal carries the verified epoch PR count while diamonds mark representative
        milestones on their exact Lima merge dates. */
