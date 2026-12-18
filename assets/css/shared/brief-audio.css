@@ -1,0 +1,150 @@
+/* shared/brief-audio.css — Audio Deep Dive player contract for Work Briefs (#106 Phase 2).
+   Inactive until Phase 2 ships audited EN/ES MP3 assets under assets/audio/briefs/ and enables
+   media-src 'self' in brief CSP meta policies. Zero <audio> tags ship in PR 0. */
+
+.audio-card {
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-brand-purple);
+  background: var(--surface-card);
+  padding: clamp(1rem, 2vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 60rem;
+}
+.audio-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.audio-card__eyebrow {
+  font-size: 0.66rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+}
+.audio-card__title {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--color-brand-white);
+}
+.audio-card__ctrl {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+}
+@media (max-width: 599px) {
+  .audio-card__ctrl {
+    grid-template-columns: auto 1fr auto;
+  }
+  .audio-card__scrub-wrap {
+    grid-column: 1 / -1;
+    order: 4;
+  }
+}
+.audio-card__btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-raised);
+  color: var(--color-brand-white);
+  font-family: var(--font-primary);
+  font-size: 0.74rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: background-color var(--duration-ui) var(--ease-standard),
+              border-color var(--duration-ui) var(--ease-standard),
+              color var(--duration-ui) var(--ease-standard);
+}
+.audio-card__btn:hover,
+.audio-card__btn:focus-visible {
+  border-color: var(--color-brand-purple);
+  background: var(--color-brand-purple);
+  color: var(--color-on-brand);
+}
+.audio-card__btn:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+.audio-card__scrub-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.audio-card__scrub {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  background: var(--border-hairline);
+  accent-color: var(--color-brand-purple);
+  cursor: pointer;
+}
+.audio-card__scrub:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 6px;
+}
+.audio-card__time {
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.audio-card__status {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-dim);
+}
+.audio-card__status[hidden] {
+  display: none;
+}
+.brief-audio__transcript {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 0.75rem;
+}
+.brief-audio__transcript summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+  cursor: pointer;
+  list-style: none;
+}
+.brief-audio__transcript summary::-webkit-details-marker {
+  display: none;
+}
+.brief-audio__transcript summary:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+.brief-audio__transcript-body {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-card__btn {
+    transition: none;
+  }
+}

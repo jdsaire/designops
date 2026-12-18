@@ -1,0 +1,400 @@
+/* shared/brief-chassis.css — Editorial Brief archetype chassis for Work Briefs 01-04 (v1.11.0).
+   Linked immediately after each brief's inline <style> so inline SHA-256 CSP hashes (SR-2) stay
+   unchanged while unifying:
+   1. Editorial Brief Hero (D1 / HERO-3): min-height: auto, subtle violet aura, safe 1-2L EN/ES H1
+      clamp, 3px left purple rail on .hero__deck, quiet outline .kw chips subordinated to CTA-D.
+   2. Dark/Light WCAG 2.2 AA contrast fixes (.kw, .rolestrip b, .reveal__btn, .panel__title,
+      .fnref, .reveal__body a, .panel__close:hover).
+   3. Shared Brief blocks (.sim-notice, .proofstrip, .ui-specimen, .brief-faq, .brief-conv,
+      .imagery-note). */
+
+/* ---- 1. Editorial Brief Hero (HERO-3 aligned, auto height, subtle aura) ---- */
+section.hero {
+  min-height: auto;
+  overflow-x: clip;
+  padding-top: calc(var(--nav-height) + 3px + clamp(1.85rem, 4.2vh, 3.25rem));
+  padding-bottom: clamp(2.25rem, 4.5vh, 3.25rem);
+  background:
+    radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.09) 0%, transparent 65%),
+    var(--color-brand-black);
+}
+html[data-theme="light"] section.hero {
+  background:
+    radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.05) 0%, transparent 65%),
+    var(--color-brand-black);
+}
+section.hero .hero__inner {
+  position: relative;
+  z-index: 1;
+  gap: clamp(1.05rem, 1.8vw, 1.65rem);
+}
+section.hero .hero__h1 {
+  font-size: clamp(2.1rem, 4.8vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  max-width: 17em;
+  text-wrap: balance;
+}
+/* HERO-3 3px #A100FF left rail on the brief deck */
+section.hero .hero__deck {
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+  color: var(--color-brand-white);
+  background-color: rgba(var(--ground), 0.45);
+  border-left: 3px solid var(--color-brand-purple);
+  padding: 0.22rem 0.5rem 0.22rem 1rem;
+  max-width: 56ch;
+}
+
+/* Optional ambient aura layer (opt-in via .hero--ambient when a brief ships motion + 44x44 pause) */
+.hero--ambient {
+  overflow: hidden;
+}
+.hero--ambient .hero__aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 64% 48% at 50% -6%, rgba(190, 64, 255, 0.16) 0%, rgba(120, 0, 210, 0.05) 48%, transparent 74%);
+  opacity: 0.5;
+  transform: scale3d(0.98, 0.96, 1);
+  transform-origin: 50% 0%;
+  animation: brief-aura-breathe 9s ease-in-out infinite;
+}
+html[data-theme="light"] .hero--ambient .hero__aura {
+  background: radial-gradient(ellipse 64% 48% at 50% -6%, rgba(140, 0, 217, 0.08) 0%, rgba(140, 0, 217, 0.02) 48%, transparent 74%);
+}
+@keyframes brief-aura-breathe {
+  0%, 100% { opacity: 0.35; transform: scale3d(0.97, 0.95, 1); }
+  50%      { opacity: 0.8; transform: scale3d(1.03, 1.04, 1); }
+}
+.hero--ambient.is-motion-paused .hero__aura,
+.hero--ambient.is-offscreen .hero__aura {
+  animation: none;
+  opacity: 0.28;
+}
+.hero__pause-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--color-brand-white);
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hero__pause-btn:hover,
+.hero__pause-btn:focus-visible {
+  border-color: var(--color-brand-purple);
+  color: var(--color-purple-light);
+}
+
+/* Quiet outline chips subordinated visually to CTA-D capsules (7.37:1 Dark / 5.74:1 Light) */
+section.hero .kwrow {
+  gap: 0.45rem;
+}
+section.hero .kw {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--border-hairline);
+  padding: 0.28rem 0.62rem;
+  font-size: 0.66rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+}
+
+/* ---- 2. WCAG 2.2 AA Contrast Fixes (Dark & Light) ---- */
+/* --color-purple-light resolves #C2A3FF in Dark (9.98:1 on #000) and #8C00D9 in Light (6.74:1 on #FFF) */
+.rolestrip b {
+  color: var(--color-purple-light);
+}
+.reveal__btn {
+  color: var(--color-purple-light);
+}
+.reveal__btn:hover,
+.reveal__btn:focus-visible {
+  color: var(--color-brand-white);
+}
+.panel__title {
+  color: var(--color-purple-light);
+}
+.panel__close:hover,
+.panel__close:focus-visible {
+  border-color: var(--color-brand-purple);
+  color: var(--color-purple-light);
+}
+.fnref {
+  color: var(--color-purple-light);
+}
+.fnref:hover,
+.fnref:focus-visible {
+  color: var(--color-brand-white);
+}
+.reveal__body a {
+  color: var(--color-purple-light);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-ui) var(--ease-standard);
+}
+.reveal__body a:hover,
+.reveal__body a:focus-visible {
+  color: var(--color-brand-white);
+}
+
+/* ---- 3. Shared Brief Blocks (PRs 1-4 + live .imagery-note in PR 0) ---- */
+
+/* Simulation disclosure banner */
+.sim-notice {
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-brand-purple);
+  background: var(--surface-card);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.82rem;
+  font-weight: var(--fw-light);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  max-width: 60rem;
+}
+.sim-notice strong {
+  color: var(--color-brand-white);
+  font-weight: var(--fw-semibold);
+}
+
+/* Compact verification proof KPI strip (0px architectural cells) */
+.proofstrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+@media (min-width: 768px) {
+  .proofstrip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.proofstrip__item {
+  background: var(--surface-sunken);
+  padding: clamp(0.9rem, 1.8vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.proofstrip__val {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: var(--fw-black);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-white);
+  font-variant-numeric: tabular-nums;
+}
+.proofstrip__label {
+  font-size: 0.68rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Framed UI capture / preview specimen */
+.ui-specimen {
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-sunken);
+  margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  overflow: hidden;
+}
+.ui-specimen__media {
+  position: relative;
+  background: var(--surface-card);
+}
+.ui-specimen__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ui-specimen__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.ui-specimen__badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(161, 0, 255, 0.5);
+  background: rgba(161, 0, 255, 0.1);
+  color: var(--color-purple-light);
+  font-size: 0.64rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Collapsed FAQ accordion (mirrors shared Service track .srv-faq-* grammar) */
+.brief-faq {
+  max-width: 56rem;
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.brief-faq__item {
+  border-radius: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  transition: border-color var(--duration-ui) var(--ease-standard),
+              background-color var(--duration-ui) var(--ease-standard);
+}
+.brief-faq__item:hover,
+.brief-faq__item[open] {
+  border-color: var(--color-brand-purple);
+  background: var(--surface-raised);
+}
+.brief-faq__q {
+  min-height: 54px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-brand-white);
+}
+.brief-faq__q::-webkit-details-marker {
+  display: none;
+}
+.brief-faq__q:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: -2px;
+}
+.brief-faq__q-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+@media (min-width: 768px) {
+  .brief-faq__q-main {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+}
+.brief-faq__topic {
+  flex: 0 0 auto;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(161, 0, 255, 0.12);
+  border: 1px solid rgba(161, 0, 255, 0.5);
+  font-size: 0.64rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+}
+.brief-faq__q-text {
+  min-width: 0;
+  font-size: clamp(0.98rem, 1.22vw, 1.1rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.brief-faq__chev {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.2rem;
+  border-right: 2px solid var(--color-brand-purple);
+  border-bottom: 2px solid var(--color-brand-purple);
+  transform: rotate(45deg);
+  transition: transform 240ms var(--ease-decelerate);
+}
+.brief-faq__item[open] .brief-faq__chev {
+  transform: rotate(-135deg);
+}
+.brief-faq__a {
+  padding: 0 1.25rem 1.2rem;
+  font-size: 0.94rem;
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 66ch;
+}
+
+/* Closing focal conversion bridge (0px box + 3px purple left rail) */
+.brief-conv {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.35rem, 2.8vw, 2.25rem);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-brand-purple);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  max-width: 60rem;
+}
+.brief-conv__eyebrow {
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-purple-light);
+}
+.brief-conv__title {
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-white);
+}
+.brief-conv__body {
+  font-size: 0.98rem;
+  font-weight: var(--fw-light);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+}
+.brief-conv .ctaset {
+  margin-top: 0.35rem;
+}
+
+/* SR-5 imagery disclosure caption (mirrors shared/section-extras.css for briefs) */
+.imagery-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--color-text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--ambient .hero__aura {
+    animation: none !important;
+    opacity: 0.28;
+  }
+  .brief-faq__item,
+  .brief-faq__chev,
+  .reveal__body a {
+    transition: none;
+  }
+}

@@ -98,11 +98,11 @@ says why in its completion report and opens a backlog line.
 
 A raster image under `assets/img/` is listed in `imagery-manifest.json` with its budget, its label key and its round. It is never replaced by an SVG, re-encoded or swapped without a new round and a manifest update. The page that shows it carries the label key visibly in that section.
 
-**Scope.** `tools/imagery.py` checks the rasters under `assets/img/work/`, `assets/img/services/`, and `assets/img/history/`: each listed, within its budget and width, and labelled on the page that shows it. The link-preview cards in `assets/img/og/`, the Résumé portrait and the credential badges are real captures or brand renders, not round imagery; they sit outside the check and carry no label (V120-Q5).
+**Scope.** `tools/imagery.py` checks the rasters under `assets/img/work/`, `assets/img/services/`, `assets/img/history/`, and `assets/img/briefs/`: each listed, within its budget and width, EXIF stripped, and labelled on the page that shows it. The link-preview cards in `assets/img/og/`, the Résumé portrait and the credential badges are real captures or brand renders, not round imagery; they sit outside the check and carry no label (V120-Q5).
 
 **Why.** PR #46 brought the first AI-generated images to Main. A manifest that names each file, its budget and its label is what keeps a later change from swapping an image without a round, or showing it without saying what it is.
 
-**How to apply.** Run `python3 tools/imagery.py` after any change under `assets/img/work/`, `assets/img/services/`, or `assets/img/history/`; it ends `failures: 0`.
+**How to apply.** Run `python3 tools/imagery.py` after any change under `assets/img/work/`, `assets/img/services/`, `assets/img/history/`, or `assets/img/briefs/`; it ends `failures: 0`.
 
 ---
 

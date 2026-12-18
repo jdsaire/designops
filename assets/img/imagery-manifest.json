@@ -9,7 +9,7 @@
     "docs/v4/STANDING-RULES.md#sr-5",
     "assets/img/README.md"
   ],
-  "scope": "tools/imagery.py checks the SR-5 editorial rasters under assets/img/work, assets/img/services, and assets/img/history against this manifest, and separately audits brief-local captures and storyboards under work/*/img/ against explicit byte and dimension budgets (<= 120 KiB per brief raster, <= 12 KiB per brief SVG, <= 160 KiB total brief images, <= 360 KiB HTML-referenced brief assets). The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges sit outside this manifest (SR-5 Scope).",
+  "scope": "tools/imagery.py checks the SR-5 editorial rasters under assets/img/work, assets/img/services, assets/img/history, and assets/img/briefs against this manifest (480w <= 60 KB, 800w <= 120 KB, EXIF stripped, visible label key), and separately audits brief-local captures under work/*/img/ (<= 120 KiB raster with stripped EXIF, <= 12 KiB SVG) plus critical non-lazy initial asset budgets per brief (<= 160 KiB non-lazy images, <= 360 KiB non-lazy HTML-referenced assets). The link-preview cards in assets/img/og/, the desktop secondary thumbnails in assets/img/secondary/, the Résumé portrait and the credential badges sit outside this manifest (SR-5 Scope).",
   "budgets": {
     "format": "image/webp",
     "variants_px": [
@@ -423,7 +423,119 @@
         "hist-pre-03-classroom-480.webp": 30.4,
         "hist-pre-03-classroom-800.webp": 68.0
       }
+    },
+    {
+      "id": "more-01-sports",
+      "organism": "briefs.more.carousel.01",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/work/more-01-sports-480.webp",
+        "assets/img/work/more-01-sports-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "work_card1_img_alt",
+      "description": "Empty modern football stadium at dusk beneath a violet-indigo sky with canopy floodlights reflecting off wet turf and a blank frosted press badge resting on the tribune rail.",
+      "replaces": "assets/img/work/accreditapass.svg",
+      "fence": [
+        "no readable text",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "more-01-sports-480.webp": 18.2,
+        "more-01-sports-800.webp": 37.1
+      }
+    },
+    {
+      "id": "more-02-banking",
+      "organism": "briefs.more.carousel.02",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/work/more-02-banking-480.webp",
+        "assets/img/work/more-02-banking-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "work_card2_img_alt",
+      "description": "Dim walnut wooden market counter under warm pendant light with merchant hands checking a dark smartphone displaying abstract green and violet shapes beside a blurred non-scannable QR stand, avocados, and granadillas.",
+      "replaces": "assets/img/work/yape-trust-verify.svg",
+      "fence": [
+        "no readable text",
+        "no bank branding or logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "more-02-banking-480.webp": 19.1,
+        "more-02-banking-800.webp": 38.1
+      }
+    },
+    {
+      "id": "more-03-airport",
+      "organism": "briefs.more.carousel.03",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/work/more-03-airport-480.webp",
+        "assets/img/work/more-03-airport-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "work_card3_img_alt",
+      "description": "Blue-hour international airport corridor with dark ceiling ribs, polished terrazzo reflections, illuminated glass biometric e-gates, and three silhouetted travelers rolling luggage seen from behind.",
+      "replaces": "assets/img/work/airport.svg",
+      "fence": [
+        "no airline livery or airport signage",
+        "no readable text",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "more-03-airport-480.webp": 20.9,
+        "more-03-airport-800.webp": 51.6
+      }
+    },
+    {
+      "id": "more-04-software",
+      "organism": "briefs.more.carousel.04",
+      "layout_mode": "editorial-carousel-3x2",
+      "theme_behavior": "dark-editorial-invariant",
+      "files": [
+        "assets/img/work/more-04-software-480.webp",
+        "assets/img/work/more-04-software-800.webp"
+      ],
+      "source": {
+        "aspect_ratio": "3:2",
+        "width": 800,
+        "height": 533
+      },
+      "alt_key": "work_card4_img_alt",
+      "description": "Minimalist walnut and slate studio desk against matte concrete with a bezel-less dark display showing abstract violet geometric grid planes, aluminum caliper, modular square plates, and soft violet desk lamp glow.",
+      "replaces": "assets/img/work/front-end-evolution.svg",
+      "fence": [
+        "no readable code or text",
+        "no third-party logos",
+        "no faces"
+      ],
+      "status": "locked",
+      "bytes_kb": {
+        "more-04-software-480.webp": 12.9,
+        "more-04-software-800.webp": 32.7
+      }
     }
   ],
-  "round": "history-v190"
+  "round": "briefs-more-v1110"
 }

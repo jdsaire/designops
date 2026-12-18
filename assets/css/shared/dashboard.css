@@ -1,11 +1,16 @@
-/* shared/dashboard.css — the dashboard organism, one standard for About and the briefs (PR #43, PR43-Q30; moved from
-   shared/brief-charts.css, PR40-Q25…Q29). One panel: the purple "The figures" label (ui_dash_figs_h), the figures,
-   the purple baton "What it means" (ui_dash_means), then the insight statements (.ins) on the card surface.
-   - Phones: each figure in solid white (.hl__n) above its label and line.
-   - From 768: each figure drawn as what it says (.viz): direction, share, completeness, count, span, comparison.
-   The panel opens and closes with the same space: the figures' top padding equals the gap from the last figure to the
-   baton's line (the last item's padding + the segment's 1.4rem + half the 2.6rem baton): 56 px at 390, 72 px at 1440.
-   Linked by About and by Briefs 01, 02 and 04. */
+/* shared/dashboard.css — the dashboard organism, one standard for History and the briefs (PR #43, PR43-Q30; moved from
+   shared/brief-charts.css, PR40-Q25…Q29; extended with .hlr--story in v1.9.0, PR #119).
+   Spec: docs/v4/organisms/dashboard-organism.spec.md (peer of docs/v3/organisms/gantt-organism.spec.md).
+   One panel: the purple "The figures" label (ui_dash_figs_h), the figures, the purple baton "What it means"
+   (ui_dash_means), then the insight statements (.ins) on the card surface.
+   - Phones (<768px): each figure in solid white (.hl__n) above its label and line; .viz encodings and .chart-aside
+     footnotes stay hidden for clean vertical rhythm.
+   - Desktop (>=768px): each figure drawn as what it says (.viz): direction, share (.viz__seg--0..3), completeness
+     (.viz__meter / .viz__block--{full,partial}), unit matrix (.viz__matrix / .viz__cell), comparison (.viz__rows /
+     .viz__val tabular-nums), and interactive jump chips (.viz__pills / .viz__pill).
+   Variants: .hlr--3 (3 cols >=768px), .hlr--4 (2x2 >=768px in .hlr--story; 4 cols >=1024px in legacy .hlr), and
+   .hlr--story (Clean Editorial Infographic Boards: --surface-card panel, --surface-sunken hairline KPI cards).
+   Linked by History and by Briefs 01, 02 and 04 (Brief 03 evaluates compact adoption in PR #79). */
 
 /* ---- The dashboard act: one panel, figures then what they mean ---- */
 .hlr { margin-top: clamp(1.6rem, 3vw, 2.4rem); border: 1px solid rgba(var(--ink), .5); }
