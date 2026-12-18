@@ -1925,15 +1925,31 @@ async function main() {
                 const act3Notes = document.querySelectorAll('#act3 .imagery-note[data-i18n="ui_ai_imagery_note"]').length;
                 const expBadge = langCode === 'ES' ? 'Simulado' : 'Simulated';
                 const specimens = [...document.querySelectorAll('#act3 .ui-specimen')];
-                const specimenBadgesOk = specimens.length === 2 && specimens.every((el) => {
+                const expSrcs = ['img/ui-preview-entry.webp', 'img/ui-preview-verdict.webp'];
+                const specimenBadgesOk = specimens.length === 2 && specimens.every((el, idx) => {
                   const b = el.querySelector('.ui-specimen__badge');
-                  return b && b.textContent.trim() === expBadge;
+                  const img = el.querySelector('img');
+                  return (
+                    b &&
+                    b.textContent.trim() === expBadge &&
+                    img &&
+                    (img.getAttribute('src') || '').endsWith(expSrcs[idx]) &&
+                    img.getAttribute('width') === '390' &&
+                    img.getAttribute('height') === '844'
+                  );
                 });
+                const iphoneFrames = document.querySelectorAll('#act3 .ui-specimen .iphone17-frame').length;
+                const act3RepoHref = document.querySelector('#act3 > .container > .ctaset a')?.getAttribute('href') || '';
+                const act3RepoOk = act3RepoHref.includes('github.com/jdsaire/trust-verify');
                 const proofStack = document.querySelector('#act4 .act4-proof-stack');
                 const proofStackVisible = Boolean(proofStack && getComputedStyle(proofStack).display !== 'none');
-                const smNodes = document.querySelectorAll('#act4 .sm-strip .sm-node').length;
-                const defectCount = document.querySelectorAll('#act4 .defect-callout').length;
-                const proofTables = document.querySelectorAll('#act4 .proof-table').length;
+                const execDefCount = document.querySelectorAll('#act4 .exec-def').length;
+                const cardCodeCount = document.querySelectorAll('#act4 .card__x code').length;
+                const visibleProofTables = document.querySelectorAll('#act4 .act4-proof-stack > .proof-table-wrap .proof-table').length;
+                const archDeepItems = document.querySelectorAll('#act4 .arch-deep details').length;
+                const smNodes = document.querySelectorAll('#act4 .arch-deep .sm-strip .sm-node').length;
+                const defectCount = document.querySelectorAll('#act4 .arch-deep .defect-callout').length;
+                const deepProofTables = document.querySelectorAll('#act4 .arch-deep .proof-table').length;
                 const dashStory = Boolean(document.querySelector('#act6 .hlr.hlr--story.hlr--3'));
                 const dashFirstN = document.querySelector('#act6 .hl__item .hl__n')?.textContent?.trim() || '';
                 const faqCount = document.querySelectorAll('#act7 .brief-faq details').length;
@@ -1947,10 +1963,16 @@ async function main() {
                   act3Tags,
                   act3Notes,
                   specimenBadgesOk,
+                  iphoneFrames,
+                  act3RepoOk,
                   proofStackVisible,
+                  execDefCount,
+                  cardCodeCount,
+                  visibleProofTables,
+                  archDeepItems,
                   smNodes,
                   defectCount,
-                  proofTables,
+                  deepProofTables,
                   dashStory,
                   dashFirstN,
                   faqCount,
@@ -1965,10 +1987,16 @@ async function main() {
                 b02Check.act3Tags !== 0 ||
                 b02Check.act3Notes !== 1 ||
                 !b02Check.specimenBadgesOk ||
+                b02Check.iphoneFrames !== 2 ||
+                !b02Check.act3RepoOk ||
                 !b02Check.proofStackVisible ||
+                b02Check.execDefCount !== 0 ||
+                b02Check.cardCodeCount !== 0 ||
+                b02Check.visibleProofTables !== 1 ||
+                b02Check.archDeepItems !== 3 ||
                 b02Check.smNodes !== 6 ||
                 b02Check.defectCount !== 1 ||
-                b02Check.proofTables !== 2 ||
+                b02Check.deepProofTables !== 1 ||
                 !b02Check.dashStory ||
                 b02Check.dashFirstN !== '52/52' ||
                 b02Check.faqCount !== 3 ||
