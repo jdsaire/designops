@@ -3,8 +3,33 @@
    shared/legal.css, shared/display.css, shared/brief-index.css), and every colour, weight and size here is a site
    token. Full-width layout under the unified horizontal sticky index bar (SR-8). Values never wrap (V120-Q17). */
 
-/* ---- The opening owns its screen; the docs sit full-width below the sticky index bar ---- */
-.pagehero--ds { padding-bottom: clamp(4rem, 10vw, 9rem); }
+/* ---- Compact Reference/Utility hero (v1.12.0 · #122) with >=768px static WebP atmosphere ---- */
+.pagehero--ds {
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .pagehero--ds::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.94) 0%, rgba(var(--ground), 0.80) 48%, rgba(var(--ground), 0.62) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.65) 0%, rgba(var(--ground), 0.30) 52%, rgba(var(--ground), 0.90) 100%),
+      url('../../../img/secondary/sec-designsystem-800.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  html[data-theme="light"] .pagehero--ds::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.86) 50%, rgba(255, 255, 255, 0.68) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 52%, rgba(255, 255, 255, 0.92) 100%),
+      url('../../../img/secondary/sec-designsystem-800.webp');
+  }
+}
 .ds-docs { max-width: var(--max-content-width); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0; }
 
 /* ---- Sections: eyebrow, hero title, lede, specimens ---- */

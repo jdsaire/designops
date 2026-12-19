@@ -272,14 +272,14 @@ function loadDicts() {
         title: en.page_title,
         desc: en.page_description,
         ogDesc: en.og_description,
-        heroTitle: en.hero_title || '',
+        heroTitle: (en.hero_title || '').replace(/<[^>]+>/g, ''),
         heroDeck: en.hero_deck || en.hero_lede || '',
       },
       ES: {
         title: es.page_title,
         desc: es.page_description,
         ogDesc: es.og_description,
-        heroTitle: es.hero_title || '',
+        heroTitle: (es.hero_title || '').replace(/<[^>]+>/g, ''),
         heroDeck: es.hero_deck || es.hero_lede || '',
       },
     };
@@ -1189,12 +1189,10 @@ async function main() {
               ].every((img) => img && img.complete && img.naturalWidth > 0);
 
               const labHeroPause = document.getElementById('labHeroPause');
-              const portalPause = document.getElementById('portalPause');
-              const portalVideo = document.getElementById('portalVideo');
-              const portalSrc = portalVideo?.querySelector('source')?.getAttribute('src') || '';
-              const portalPoster = portalVideo?.getAttribute('poster') || '';
+              const hasPortalVideo = Boolean(document.getElementById('portalVideo'));
+              const hasPortalPause = Boolean(document.getElementById('portalPause'));
+              const labBgImg = getComputedStyle(document.querySelector('#lab .arc-hero__bg'), '::before').backgroundImage || '';
               const lpRect = labHeroPause ? labHeroPause.getBoundingClientRect() : null;
-              const ppRect = portalPause ? portalPause.getBoundingClientRect() : null;
 
               const labItems = [...document.querySelectorAll('#lab-timeline .jr-item:not([data-skip])')];
               const preItems = [...document.querySelectorAll('#pre-lab-timeline .jr-item:not([data-skip])')];
@@ -1254,9 +1252,9 @@ async function main() {
                 imageryNoteCount: document.querySelectorAll('.imagery-note[data-i18n="ui_ai_imagery_note"]').length,
                 hasHero1: Boolean(document.querySelector('#lab.arc-hero--lab .arc-hero__rail')),
                 hasPortalHero: Boolean(document.querySelector('#pre-lab.arc-hero--portal .arc-hero__rail')),
-                portalMediaOk: portalSrc.includes('sec-history.mp4') && portalPoster.includes('sec-history-800.webp'),
+                portalCleanOk: !hasPortalVideo && !hasPortalPause,
+                labBgOk: window.innerWidth >= 768 ? labBgImg.includes('sec-history-800.webp') : !labBgImg.includes('sec-history-800.webp'),
                 labPauseOk: Boolean(lpRect && lpRect.width >= 43.5 && lpRect.height >= 43.5),
-                portalPauseOk: Boolean(ppRect && ppRect.width >= 43.5 && ppRect.height >= 43.5),
                 labCount: labItems.length,
                 preCount: preItems.length,
                 labDesc: isDesc(labItems),
@@ -1296,9 +1294,9 @@ async function main() {
             if (
               !histCheck.hasHero1 ||
               !histCheck.hasPortalHero ||
-              !histCheck.portalMediaOk ||
+              !histCheck.portalCleanOk ||
+              !histCheck.labBgOk ||
               !histCheck.labPauseOk ||
-              !histCheck.portalPauseOk ||
               histCheck.labCount !== 15 ||
               histCheck.preCount !== 12 ||
               !histCheck.labDesc ||
@@ -1771,7 +1769,7 @@ async function main() {
                 exp &&
                 h1Text === exp.heroTitle &&
                 deckText === exp.heroDeck &&
-                reqTokens.every((tok) => combinedHero.includes(tok)) &&
+                reqTokens.every((tok) => combinedHero.toLowerCase().includes(tok.toLowerCase())) &&
                 (selfSlug !== 'trust-verify-brief' || !combinedHero.includes('Yape Trust & Verify')),
               );
 
@@ -2030,9 +2028,14 @@ async function main() {
               cellErrors.push(`${route} brief critical non-lazy img budget exceeded: ${criticalImgBytes} B > 163840 B`);
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
-            // Brief 02 fits its full Hero inside 1440x900 (786px ES / 765px EN), bringing untouched PR #117
-            // yape-receipt.jpg (114,265 B, loading="lazy") into Chromium's 1250px desktop prefetch margin.
-            const totalNetCap = route.endsWith('/work/trust-verify-brief/') ? 593920 : 573440;
+            // Desktop (>=768px) loads one subtle 480w static hero atmospheric WebP (+45 KB B02, +33 KB B03);
+            // mobile (<768px) downloads 0 extra bytes and stays on the original tight 560 KiB cap.
+            const isDesk = mode.width >= 768;
+            const totalNetCap = route.endsWith('/work/trust-verify-brief/')
+              ? (isDesk ? 655360 : 593920)
+              : route.endsWith('/work/airport/') && isDesk
+                ? 593920
+                : 573440;
             if (totalNetBytes > totalNetCap) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);
             }

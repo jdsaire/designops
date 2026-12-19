@@ -295,16 +295,41 @@ html.has-idx .org { scroll-margin-top: 0; }
   align-items: center;
 }
 .arc-hero--lab {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: clamp(32rem, 84svh, 52rem);
   background: var(--color-brand-black);
-  padding: var(--nav-height) 0 clamp(4.75rem, 8vw, 6rem);
+  padding: calc(var(--nav-height) + clamp(1.5rem, 3vw, 2.75rem)) 0 clamp(4.25rem, 6.5vw, 5.25rem);
+}
+@media (max-width: 767px) {
+  .arc-hero--lab {
+    min-height: clamp(28rem, 76svh, 40rem);
+    padding: calc(var(--nav-height) + 1.5rem) 0 4.25rem;
+  }
 }
 .arc-hero__bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+@media (min-width: 768px) {
+  .arc-hero--lab .arc-hero__bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.92) 0%, rgba(var(--ground), 0.78) 46%, rgba(var(--ground), 0.56) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.58) 0%, rgba(var(--ground), 0.28) 55%, rgba(var(--ground), 0.86) 100%),
+      url('../../../img/secondary/sec-history-800.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  html[data-theme="light"] .arc-hero--lab .arc-hero__bg::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 48%, rgba(255, 255, 255, 0.64) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.36) 55%, rgba(255, 255, 255, 0.90) 100%),
+      url('../../../img/secondary/sec-history-800.webp');
+  }
 }
 .arc-hero__gradient {
   position: absolute;
@@ -397,27 +422,17 @@ html[data-theme="light"] .arc-hero--lab .arc-hero__beam--v2 {
 
 /* Unified Portal Hero (#pre-lab over sec-history.mp4 — dark editorial invariant in both themes) */
 .arc-hero--portal {
-  min-height: clamp(32rem, 76svh, 46rem);
-  background: #050505;
+  min-height: clamp(24rem, 56svh, 36rem);
+  background:
+    radial-gradient(64% 58% at 86% 18%, rgba(161, 0, 255, 0.14) 0%, transparent 66%),
+    #050505;
   color: #FFFFFF;
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
-  padding: clamp(4.5rem, 9vw, 6.5rem) 0 clamp(4.75rem, 8vw, 6rem);
-}
-.arc-hero__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  opacity: 0.62;
-  pointer-events: none;
+  padding: clamp(3.75rem, 7.5vw, 5.5rem) 0 clamp(3.75rem, 7vw, 5rem);
 }
 .arc-hero__scrim--portal {
-  background:
-    linear-gradient(96deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.72) 52%, rgba(16, 4, 28, 0.42) 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, transparent 25%, rgba(5, 5, 5, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, transparent 35%, rgba(5, 5, 5, 0.55) 100%);
 }
 html[data-theme="light"] .arc-hero--portal,
 html[data-theme="light"] .arc-hero--portal .ah,

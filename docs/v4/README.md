@@ -9,6 +9,6 @@ The records of every run from S5 (September 2026) on: the plan approved before e
 | [`cc-completion-reports/`](cc-completion-reports/README.md) | The completion report for each run |
 | [`plans/`](plans/README.md) | Release plans from v1.5.0 onward |
 | [`completion-reports/`](completion-reports/README.md) | Release completion reports from v1.5.0 onward |
-| [`organisms/`](organisms/README.md) | Shared organism specifications introduced from `v1.9.0` onward (including `dashboard-organism.spec.md`) |
+| [`organisms/`](organisms/README.md) | Shared organism specifications introduced from `v1.9.0` onward (`dashboard-organism.spec.md`, `hero-system.spec.md`) |
 
 The S0–S4D runs (pull requests #18–#21) kept no plan or report in this repository; this folder continues the `v1`/`v2`/`v3` pattern from S5.
