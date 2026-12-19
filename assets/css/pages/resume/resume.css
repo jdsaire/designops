@@ -1,11 +1,77 @@
 /* pages/resume/resume.css — the Résumé page: its opening (moved with it from About, PR #46) and the CV read on the page. */
-/* ── The opening ───────────────────────────────────────────────────────────────────────────────────────────
-   Between 1024 and 1279 the split column is narrow (356 px of text at 1024), so the opening takes 3rem of
-   padding instead of 4rem/5rem and the heading ends inside the first screen. shared/bridge.css stays as it
-   is, so Main's positioning bridge is untouched. The CV download row this rule once made room for left the
-   page with GR-Q157; the padding stays so the opening reads as before. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #bridge1-onboarding .bridge__content { padding: 3rem; }
+/* ── Profile Split Hero (v1.12.0 · #122 · 0px B&W portrait, zero sticker halo) ── */
+.pagehero--resume {
+  min-height: 0;
+  overflow-x: clip;
+  padding-top: calc(var(--nav-height) + clamp(1.75rem, 4vw, 3.5rem));
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(64% 58% at 88% 16%, rgba(161, 0, 255, 0.09) 0%, transparent 66%),
+    var(--color-brand-black);
+}
+html[data-theme="light"] .pagehero--resume {
+  background:
+    radial-gradient(64% 58% at 88% 16%, rgba(161, 0, 255, 0.05) 0%, transparent 66%),
+    var(--color-brand-black);
+}
+.resume-hero__inner {
+  width: 100%;
+}
+.resume-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: center;
+}
+.resume-hero__frame {
+  order: -1;
+  margin: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0;
+  background: var(--surface-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+.resume-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) contrast(1.06);
+}
+.pagehero--resume .ah__line {
+  font-size: var(--hero-profile-h1);
+  line-height: 1.02;
+  white-space: normal;
+}
+.resume-hero__sub {
+  margin-top: clamp(1rem, 2.2vw, 1.5rem);
+  max-width: 54ch;
+}
+.resume-hero__ctas {
+  margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+@media (min-width: 768px) {
+  .resume-hero__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 380px);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .resume-hero__frame {
+    order: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 767px) {
+  .pagehero--resume .ah__line {
+    font-size: clamp(2.15rem, 9.2vw, 2.75rem);
+  }
 }
 /* ── The CV, read on the page (GR-Q157; RV-Q12…Q14) ────────────────────────────
    A section on the card surface (both themes), so the white sheet never sits on white. Computers with a mouse
