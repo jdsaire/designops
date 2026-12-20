@@ -304,6 +304,22 @@ html.has-idx .org { scroll-margin-top: 0; }
     min-height: clamp(28rem, 76svh, 40rem);
     padding: calc(var(--nav-height) + 1.5rem) 0 4.25rem;
   }
+  #lab-h .ah__line + .ah__line {
+    margin-top: 0.08em;
+  }
+  #lab-h .ah__noun,
+  #lab-h .ah__hook {
+    display: block;
+    width: fit-content;
+    line-height: 1.04;
+  }
+  #lab-h .ah__noun + .ah__noun,
+  #lab-h .ah__noun + .ah__hook {
+    margin-top: 0.08em;
+  }
+  #lab-h .ah__hook {
+    margin-left: 0;
+  }
 }
 .arc-hero__bg {
   position: absolute;
