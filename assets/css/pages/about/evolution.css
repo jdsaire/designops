@@ -471,8 +471,8 @@ html[data-theme="light"] .arc-hero--portal .ah-label::before {
   line-height: 1.48;
   letter-spacing: -0.012em;
   color: var(--color-brand-white);
-  background-color: rgba(var(--ground), 0.54);
-  padding: 0.28rem 0.78rem 0.28rem 0.95rem;
+  background-color: transparent;
+  padding: 0.25rem 0 0.25rem 1.05rem;
   border-left: 3px solid var(--color-brand-purple);
   border-radius: 0;
 }

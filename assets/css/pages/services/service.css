@@ -39,7 +39,7 @@ html[data-theme="light"] {
   overflow: hidden;
   min-height: auto;
   padding-top: calc(var(--nav-height) + clamp(1.75rem, 3.6vw, 3.25rem));
-  padding-bottom: clamp(2rem, 3.8vw, 3.1rem);
+  padding-bottom: clamp(1.15rem, 2vw, 1.65rem);
   background: radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.09) 0%, transparent 65%),
               var(--color-brand-black);
 }
@@ -151,10 +151,9 @@ html[data-theme="light"] .pagehero--service {
 .srv-hero__card {
   display: grid;
   grid-template-columns: 68px minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: auto;
   align-items: center;
   column-gap: 0.9rem;
-  row-gap: 0.55rem;
   padding: 0.85rem 0.95rem;
   border-radius: 0;
   background: var(--srv-card-bg);
@@ -185,12 +184,16 @@ html[data-theme="light"] .pagehero--service {
   }
 }
 .srv-hero__card-head {
-  grid-column: 1 / -1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.65rem;
+  display: none;
+}
+@media (min-width: 1024px) {
+  .srv-hero__card-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
 }
 .srv-hero__status {
   display: inline-flex;
@@ -242,7 +245,6 @@ html[data-theme="light"] .pagehero--service {
   height: 100%;
   object-fit: cover;
   object-position: 50% 18%;
-  filter: grayscale(1) contrast(1.06);
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .srv-hero__mark {
@@ -341,6 +343,22 @@ html[data-theme="light"] .pagehero--service {
   font-weight: var(--fw-medium);
   line-height: 1.35;
   color: var(--color-text-muted);
+}
+
+/* Static eyebrow directly above Services nav[data-idx] (inherits .section__eyebrow) */
+.srv-idx-head {
+  background: var(--color-brand-black);
+  padding: 0.65rem 0 0.55rem;
+}
+.srv-idx-head .section__eyebrow {
+  gap: 0.45rem;
+  margin-bottom: 0;
+}
+.srv-idx-head .section__eyebrow-bar.deco-pre {
+  transform: none;
+}
+.srv-idx-head .section__eyebrow-text {
+  margin: 0;
 }
 
 /* ---- Shared Section Frame, Typography & Work Brief 03 Minimal Reveals ---- */
