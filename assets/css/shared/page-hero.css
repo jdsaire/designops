@@ -75,8 +75,8 @@
 
 /* ---- Hero System v1.12.0 (#122 · Lab Editorial Soberbio) ----
    Opt-in tokens and modifiers shared by Poster Stage (/history/), Conversion Split
-   (/services/), Profile Split (/resume/), and Compact Reference/Utility (/design-system/
-   and later Track 1B #132). Legacy .pagehero--contact stays untouched until #132 lands. */
+   (/services/), Profile Split (/resume/), Poster-scale Reference (/design-system/),
+   and Compact Utility (/contact/, /feedback/ heroes; forms remain in #132). */
 :root {
   --hero-rail-w:         3px;
   --hero-compact-pt:     clamp(2.5rem, 5vw, 4.5rem);

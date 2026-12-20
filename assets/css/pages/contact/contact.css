@@ -369,11 +369,24 @@ html[data-theme="light"] #successModal .modal-mark .mark__spark--2 {
 .pagehero--contact {
   min-height: 0;
   align-items: flex-start;
-  padding-top: calc(var(--nav-height) + clamp(4rem, 12vw, 10.6rem));
-  padding-bottom: 0;
 }
 .pagehero--contact .pagehero__inner {
   gap: var(--contact-stack-gap);
+}
+@media (max-width: 767px) {
+  #contact-h.is-fit .ah__line {
+    white-space: normal;
+  }
+  #contact-h .ah__noun,
+  #contact-h .ah__hook {
+    display: block;
+    width: fit-content;
+    line-height: 1.04;
+  }
+  #contact-h .ah__hook {
+    margin-top: 0.08em;
+    margin-left: 0;
+  }
 }
 
 /* The opening (label, title, subline) is shared/display.css since PR43-Q29; the former hidden lede is retired. */
