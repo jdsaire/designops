@@ -9,11 +9,11 @@
   justify-content: center;
   gap: 0.35rem;
   width: fit-content;
-  min-height: 38px;
-  padding: 0 0.80rem 0 0.92rem;
+  min-height: 42px;
+  padding: 0 0.94rem 0 1.06rem;
   border-radius: 9999px;
   font-family: var(--font-primary);
-  font-size: 0.88rem;
+  font-size: 0.90rem;
   font-weight: var(--fw-semibold);
   letter-spacing: -0.005em;
   line-height: 1;
@@ -51,11 +51,11 @@
 /* Tier-1 focal capsule for primary form submission and download actions (#101, v1.7.2) */
 html .capsule-cta.capsule-cta--focal {
   min-height: 42px;
-  padding: 0 0.96rem 0 1.10rem;
+  padding: 0 0.94rem 0 1.06rem;
   background: #14101D;
   color: #FFFFFF;
   border: 1px solid rgba(194, 163, 255, 0.52);
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   font-weight: var(--fw-bold);
 }
 @media (max-width: 767px) {

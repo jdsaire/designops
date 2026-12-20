@@ -1339,7 +1339,7 @@ async function main() {
                 .filter((sel) => Boolean(document.querySelector(sel))).length;
               const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
                 const focalHero = document.querySelector(`#${pfx}-hero a.capsule-cta--focal`);
-                const focalFunnel = document.querySelector('nav[data-idx].idx--has-cta a.capsule-cta--focal.idx__cta');
+                const noFunnelCta = !document.querySelector('nav[data-idx] a.idx__cta');
                 const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
                 const focalClose = document.querySelector(`#${pfx}-cta a.capsule-cta--focal`);
                 const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
@@ -1435,9 +1435,9 @@ async function main() {
                 heroKpis: document.querySelectorAll(`#${pfx}-hero .srv-kpi`).length,
                 heroCard: Boolean(document.querySelector(`#${pfx}-hero .srv-hero__card`)),
                 noBridgeSolid: !document.querySelector(`#${pfx}-hero .bridge__heading`),
-                funnelBar: Boolean(document.querySelector('nav[data-idx].idx--has-cta')),
-                funnelSteps: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__list a').length,
-                funnelOpts: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__select option').length,
+                funnelBar: Boolean(document.querySelector('nav[data-idx]')) && noFunnelCta,
+                funnelSteps: document.querySelectorAll('nav[data-idx] .idx__list a').length,
+                funnelOpts: document.querySelectorAll('nav[data-idx] .idx__select option').length,
                 storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
                 storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
                 storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
@@ -1458,7 +1458,7 @@ async function main() {
                 ctaCount: ctas.length,
                 radiiOk: radii.every((r) => r >= 999),
                 focalOk: focalHero?.getAttribute('href')?.endsWith(suffix) &&
-                  focalFunnel?.getAttribute('href')?.endsWith(suffix) &&
+                  noFunnelCta &&
                   focalMid?.getAttribute('href')?.endsWith(suffix) &&
                   focalClose?.getAttribute('href')?.endsWith(suffix),
                 smallVisible,
@@ -1493,7 +1493,7 @@ async function main() {
             if (!srvCheck.hasRelayChassis || srvCheck.relayTabs !== 4 || srvCheck.relayVisibleNodes !== 4 || srvCheck.relayPanels !== 4 || srvCheck.proofNums !== 4 || srvCheck.proofDots !== 4 || !srvCheck.proofSignalsOk || srvCheck.revealsCount !== 5 || !srvCheck.zeroRadiusOk || srvCheck.credPills !== 6 || srvCheck.trustChips !== 3) {
               cellErrors.push(`${srvTrack.tag} relay/proof/0px structure invalid: ${JSON.stringify(srvCheck)}`);
             }
-            if (srvCheck.ctaCount < 12 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
+            if (srvCheck.ctaCount < 11 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
               cellErrors.push(`${srvTrack.tag} CTA-D/touch-target check failed: ${JSON.stringify(srvCheck)}`);
             }
             if (srvCheck.cueBannerCount !== 0 || srvCheck.tallDesktopHeadlines.length) {

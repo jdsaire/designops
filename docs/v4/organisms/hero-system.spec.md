@@ -14,7 +14,7 @@
 | Archetype | Routes | `>768px` Desktop Target | `<768px` Mobile Target | Slab Count & Motion | Underline | `>=768px` Static Bg (`~22–32%` scrim) |
 |---|---|---|---|---|---|---|
 | **1 · Poster Stage** | `/` & `/en/` (Main), `/history/` (`#lab`) | `100svh` Main · `~86svh` History `#lab` | `100svh` Main · `~78svh` History `#lab` | **Main:** 2 slabs + `hero-fill` wipe + looping `::after` sheen · **History:** 1 slab + `jds-slab-wipe` only | **Main `>768px` ONLY** | Main: grid/aura/beams · History `#lab`: `sec-history-800.webp` |
-| **2 · Conversion Split** | `/services/forward-deployed-engineer/`, `/services/ai-educator/` *(PR `#109` parked)* | `~700–760px`, unified `clamp(2.15rem, 4.9vw, 4.65rem)` H1, `nav[data-idx]` visible | Compact CTA flex-wrap row (`>=44px`), tight KPI rows | 1 slab + `jds-slab-wipe` only | None | `srv-01-fde-800.webp` · `srv-02-educator-800.webp` |
+| **2 · Conversion Split** | `/services/forward-deployed-engineer/`, `/services/ai-educator/` *(PR `#109` parked)* | `~700–760px`, unified `clamp(2.15rem, 4.9vw, 4.65rem)` H1, equalized `42px` CTA-D pair, `0px` B&W `4:3` portrait card (all-breakpoint status pill), full-width `nav[data-idx]` (no `.idx__cta`) | Compact CTA row (`>=44px`), status pill + `68×68px` B&W portrait row, tight KPI rows, full-width `<select>` index | 1 slab + `jds-slab-wipe` only | None | `srv-01-fde-800.webp` · `srv-02-educator-800.webp` |
 | **2B · Profile Split** | `/resume/` | 2-col copy + sharp `0px` B&W portrait frame (`portrait-{600,900,1200}`) | Portrait stacked **above** copy (`aspect 4/3`, zero text overlap) | 1 slab + `jds-slab-wipe` only | None | Portrait right column (`grayscale(1) contrast(1.06)`) |
 | **3 · Editorial Brief** | `/work/{accreditapass,trust-verify-brief,airport,portfolio-evolution}/` | `auto` (~760–860px), uppercase H1 `clamp(1.85rem, 4.15vw, 3.6rem)` | `auto`, clean single-column flow, `0px` overflow | 1 slab + `jds-slab-wipe` only | None | `work-01..04-480.webp` (CSS `@media (min-width: 768px)` only; keeps Brief transfer lean) |
 | **4 · Compact Reference / Utility** | `/design-system/` *(and Track 1B `#132`: `/contact/`, `/feedback/`)* | `padding-top: calc(var(--nav-height) + clamp(3rem, 5vw, 4.5rem))` (`~112–136px` total), H1 `clamp(2.25rem, 5vw, 4.5rem)` | Compact `~240–300px`, H1 capped at `~2.6rem` | 1 slab + `jds-slab-wipe` only | None | `sec-designsystem-800.webp` (`#design-system`) · radial aura on `<768px` |
@@ -35,6 +35,7 @@
 7. **Canonical `Briefs 01–04` internal block sequence:**
    `Eyebrow` → `H1 (UPPERCASE + 1 <em> slab)` → `Deck (3px rail)` → `Sim Notice (01 & 02 only)` → `Quiet .kw Chips` → `Role/Duration/Scope Metadata` → `CTAs + 10s jump` → `Proofstrip (4 KPIs)`.
 8. **History `#lab` vs `#pre-lab`:** `sec-history-800.webp` lives behind `#lab` (Hero 1, static, `>=768px` only). `#pre-lab` (Era 02) uses a clean dark-editorial surface without `<video>` or duplicate pause controls.
+9. **Equalized `CTA-D` pair sizing (`>=768px`):** `.capsule-cta--focal` and `.capsule-cta` share `min-height: 42px`, `padding: 0 0.94rem 0 1.06rem`, and `font-size: 0.90rem` on `>=768px` (`44px` on `<768px`). Primary hierarchy relies strictly on purple tint, border, and `--fw-bold` vs `--fw-semibold`, never uneven height.
 
 ---
 

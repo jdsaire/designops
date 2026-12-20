@@ -149,11 +149,13 @@ html[data-theme="light"] .pagehero--service {
 
 /* Architectural 0px Hero Role Card */
 .srv-hero__card {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
+  column-gap: 0.9rem;
+  row-gap: 0.55rem;
+  padding: 0.85rem 0.95rem;
   border-radius: 0;
   background: var(--srv-card-bg);
   border: 1px solid var(--srv-card-border);
@@ -166,25 +168,29 @@ html[data-theme="light"] .pagehero--service {
   background: var(--srv-card-hover);
   border-color: var(--srv-card-border-hover);
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .srv-hero__card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 1.15rem;
+    padding: 1rem 1.2rem;
+  }
+}
 @media (min-width: 1024px) {
   .srv-hero__card {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.1rem;
-    padding: 1.5rem;
+    gap: 1rem;
+    padding: 1.35rem;
   }
 }
 .srv-hero__card-head {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .srv-hero__card-head {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-  }
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
 }
 .srv-hero__status {
   display: inline-flex;
@@ -215,41 +221,41 @@ html[data-theme="light"] .pagehero--service {
 }
 .srv-hero__mark {
   flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem;
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   border-radius: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(161, 0, 255, 0.20) 0%, rgba(161, 0, 255, 0.04) 72%);
+  background: var(--srv-card-bg);
   border: 1px solid var(--srv-purple-line);
 }
-.srv-hero__ico {
+.srv-hero__mark picture {
   display: block;
-  width: 50px;
-  height: 50px;
+  width: 100%;
+  height: 100%;
+}
+.srv-hero__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: grayscale(1) contrast(1.06);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .srv-hero__mark {
+    width: 88px;
+    height: 88px;
+  }
 }
 @media (min-width: 1024px) {
   .srv-hero__mark {
     width: 100%;
-    padding: 1.6rem 1rem;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
-  .srv-hero__ico {
-    width: 84px;
-    height: 84px;
-  }
-}
-.srv-hero__card:hover .ico-fde__cube,
-.srv-hero__card:hover .ico-edu__cap,
-.srv-hero__card:hover .ico-web__frame {
-  animation: jdCubeLift 1200ms ease-in-out infinite;
-}
-.srv-hero__card:hover .ico-fde__spark,
-.srv-hero__card:hover .ico-edu__spark,
-.srv-hero__card:hover .ico-web__spark {
-  animation: jdCorePulse 1150ms ease-in-out infinite;
-}
-.srv-hero__card:hover .p-rim {
-  opacity: 1;
 }
 .srv-hero__card-meta {
   min-width: 0;
