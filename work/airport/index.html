@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
@@ -216,21 +217,21 @@
   <link rel="modulepreload" href="../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-index.js">
   <link rel="modulepreload" href="../../assets/js/core/brief-audio.js">
-<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/net.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.13.0">
+<link rel="stylesheet" href="../../assets/css/base/fonts.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/nav.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/dropdown.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/cta.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/progress.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/footer.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/legal.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/decoration.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/net.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/brief-index.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/brief-ending.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/editorial.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/relay.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/carousel.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/carousel-phone.css?v=1.13.1">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -726,14 +727,14 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
   font-size:.78rem; line-height:1.5; color:var(--color-text-dim); max-width:60rem;}
 @media (prefers-reduced-motion:reduce){ .flow-mob__chev,.cmp-tbl tbody tr{transition:none;} }
 </style>
-<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/brief-audio.css?v=1.13.0">
-<link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.13.0">
+<link rel="stylesheet" href="../../assets/css/shared/brief-chassis.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/brief-audio.css?v=1.13.1">
+<link rel="stylesheet" href="../../assets/css/shared/dashboard.css?v=1.13.1">
 </head>
 <body id="top">
 
 <!-- Scroll progress — above nav, grows L→R, reverses on upscroll -->
-<div class="progress" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
+<div class="progress progress--bottom" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
 
 <!-- ================= NAV — routes BACK to designops home ================= -->
 <header class="nav" id="navbar">
@@ -895,12 +896,6 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
 </div>
 <nav class="idx idx--has-audio" data-idx aria-labelledby="idxL">
   <div class="idx__in">
-    <button type="button" class="idx__audio-btn" data-audio-trigger="airport" aria-pressed="false" aria-label="Reproducir resumen en audio de 2 minutos" data-i18n-aria="ui_audio_trigger_aria">
-      <svg class="idx__audio-ico idx__audio-ico--hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
-      <svg class="idx__audio-ico idx__audio-ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-      <span class="idx__audio-lbl--full" data-i18n="ui_audio_trigger">Escuchar · 2 min</span>
-      <span class="idx__audio-lbl--short" data-i18n="ui_audio_trigger_short">2 min</span>
-    </button>
     <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
     <ol class="idx__list" id="idxList">
       <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Contexto</span></a></li>
@@ -911,6 +906,12 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
       <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="act5_idx">Entrega</span></a></li>
       <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="act6_idx">Contraste</span></a></li>
     </ol>
+    <button type="button" class="idx__audio-btn" data-audio-trigger="airport" aria-pressed="false" aria-label="Reproducir resumen en audio de 2 minutos" data-i18n-aria="ui_audio_trigger_aria">
+      <svg class="idx__audio-ico idx__audio-ico--hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
+      <svg class="idx__audio-ico idx__audio-ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      <span class="idx__audio-lbl--full" data-i18n="ui_audio_trigger">Escuchar · 2 min</span>
+      <span class="idx__audio-lbl--short" data-i18n="ui_audio_trigger_short">2 min</span>
+    </button>
   </div>
 </nav>
 
@@ -1452,21 +1453,12 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
         <div class="audio-banner__player">
           <span class="audio-banner__eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg><span data-i18n="ui_audio_banner_eyebrow">Deep Dive en audio · 2 min</span></span>
           <h3 class="audio-banner__title" data-i18n="audio_title">TUUA Transfer · Resumen en audio</h3>
-          <div class="audio-banner__ctrl">
-            <button type="button" class="audio-banner__play" data-audio-trigger="airport" aria-pressed="false" aria-label="Reproducir resumen en audio de 2 minutos" data-i18n-aria="ui_audio_trigger_aria">
-              <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
-              <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-            </button>
-            <div class="audio-banner__scrub-wrap">
-              <input type="range" class="audio-banner__scrub" data-banner-scrub min="0" max="100" step="0.1" value="0" aria-label="Avanzar o retroceder en el audio" data-i18n-aria="ui_audio_scrub_aria">
-            </div>
-            <span class="audio-banner__time" data-banner-time>0:00 / 1:33</span>
-            <button type="button" class="audio-banner__mute" data-banner-mute aria-pressed="false" aria-label="Silenciar" data-i18n-aria="ui_audio_mute">
-              <svg class="ico-vol" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-              <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
-            </button>
-          </div>
-          <p class="audio-banner__disclosure" data-i18n="ui_audio_ai_tip">Resumen en audio creado con voces sintéticas de IA a partir de los datos verificados del caso. Transcripción completa próximamente en Deep Dives (7 min).</p>
+          <button type="button" class="audio-banner__cta" data-audio-trigger="airport" aria-pressed="false" aria-label="Reproducir resumen en audio de 2 minutos" data-i18n-aria="ui_audio_trigger_aria">
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span data-i18n="ui_audio_trigger">Escuchar · 2 min</span>
+          </button>
+          <p class="audio-banner__disclosure" data-i18n="ui_audio_ai_tip">Resumen en audio creado con voces sintéticas de IA</p>
         </div>
         <aside class="audio-banner__hub" aria-label="Deep Dives">
           <span class="audio-banner__hub-eyebrow" data-i18n="ui_audio_hub_eyebrow">Próximamente · 7 min en total</span>
@@ -1538,17 +1530,7 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
   <span data-k="unmute" data-i18n="ui_audio_unmute">Activar sonido</span>
   <span data-k="unavailable" data-i18n="ui_audio_unavailable">Audio no disponible en este momento.</span>
 </div>
-<div class="audio-whisper" data-audio-whisper hidden>
-  <button type="button" class="audio-whisper__play" data-audio-trigger="airport" aria-pressed="false" aria-label="Reproducir resumen en audio de 2 minutos" data-i18n-aria="ui_audio_trigger_aria">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
-    <span data-i18n="ui_audio_whisper">Resumen en audio · 2 min</span>
-  </button>
-  <button type="button" class="audio-whisper__close" data-audio-whisper-close aria-label="Cerrar aviso de audio" data-i18n-aria="ui_audio_whisper_close">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-  </button>
-</div>
 <aside class="audio-dock" data-audio-dock role="region" aria-label="Reproductor de audio" data-i18n-aria="ui_audio_dock_aria" hidden>
-  <div class="audio-dock__rail" aria-hidden="true"><span class="audio-dock__rail-fill" data-dock-rail-fill></span></div>
   <div class="audio-dock__in">
     <button type="button" class="audio-dock__play" data-dock-play aria-pressed="false" aria-label="Reproducir" data-i18n-aria="ui_audio_play">
       <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
@@ -1573,7 +1555,7 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
       <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </button>
   </div>
-  <p class="audio-dock__note" data-i18n="ui_audio_ai_tip">Resumen en audio creado con voces sintéticas de IA a partir de los datos verificados del caso. Transcripción completa próximamente en Deep Dives (7 min).</p>
+  <p class="audio-dock__note" data-i18n="ui_audio_ai_tip">Resumen en audio creado con voces sintéticas de IA</p>
   <p class="audio-dock__status" data-dock-status aria-live="polite" hidden></p>
 </aside>
 </main>
@@ -1635,7 +1617,7 @@ html:not([lang="es"]) .read__n .rt--en.rt--d, html[lang="es"] .read__n .rt--es.r
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.13.0</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.13.1</span></span>
         <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>

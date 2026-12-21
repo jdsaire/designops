@@ -1,11 +1,11 @@
 /* shared/brief-audio.css — Two-Layer Deep Dive Audio Player & 2-Component Conversion Banner (#106, #134, #135).
    Flat #FFFFFF CTA-D headphone button inside the #A100FF SR-8 bar (6.74:1 AA resting/hover, 5.62:1 AA pressed
    #F1E6FF — zero pop-out elevation, weight 600->700 on hover with locked 900 width reservation, inset pressed feel
-   on :active and [aria-pressed="true"]), #A100FF scroll whisper pill with #FFFFFF border, persistent bottom
-   mini-player dock (1x/1.25x/1.5x, mute, scrub, dismiss, plain disclosure line), and end-of-brief 2-component
-   marketing conversion banner (embedded player + #A100FF hub). */
+   on :active and [aria-pressed="true"]), persistent bottom mini-player dock (1x/1.25x/1.5x, mute, scrub,
+   dismiss, short AI voice disclosure), and end-of-brief symmetric 50/50 conversion banner whose single Play
+   CTA activates the bottom dock alongside the #A100FF hub card. */
 
-/* ---- Layer 1a: Leading CTA-D Headphone Capsule inside #A100FF SR-8 Bar ---- */
+/* ---- Layer 1: Trailing CTA-D Headphone Capsule inside #A100FF SR-8 Bar ---- */
 .idx__audio-btn {
   position: relative;
   z-index: 2;
@@ -154,84 +154,7 @@
   }
 }
 
-/* ---- Layer 1b: Scroll-Triggered Whisper Pill (#A100FF + #FFFFFF border, idle post-hero only) ---- */
-.audio-whisper {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 78;
-  display: inline-flex;
-  align-items: stretch;
-  border: 1px solid #FFFFFF;
-  border-left: 3px solid #FFFFFF;
-  background: var(--color-brand-purple);
-  color: #FFFFFF;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  transition: opacity 220ms var(--ease-standard), transform 220ms var(--ease-standard);
-}
-.audio-whisper[hidden] {
-  display: none !important;
-}
-.audio-whisper__play,
-.audio-whisper__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #FFFFFF;
-  font-family: var(--font-primary);
-  font-size: 0.72rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: background-color var(--duration-ui) var(--ease-standard),
-              color var(--duration-ui) var(--ease-standard);
-}
-.audio-whisper__play svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-  fill: none;
-  stroke: #FFFFFF;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.audio-whisper__close {
-  padding: 0;
-  width: 44px;
-  border-left: 1px solid rgba(255, 255, 255, 0.45);
-  color: #FFFFFF;
-}
-.audio-whisper__close svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
-}
-.audio-whisper__play:hover,
-.audio-whisper__play:focus-visible,
-.audio-whisper__close:hover,
-.audio-whisper__close:focus-visible {
-  background: rgba(0, 0, 0, 0.18);
-  color: #FFFFFF;
-}
-.audio-whisper__play:focus-visible,
-.audio-whisper__close:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: -2px;
-}
-
-/* ---- Layer 2: Persistent Bottom Mini-Player Dock (no (i) popover) ---- */
+/* ---- Layer 2: Persistent Bottom Mini-Player Dock (single active player UI) ---- */
 body.has-audio-dock {
   padding-bottom: calc(var(--audio-dock-h, 80px) + env(safe-area-inset-bottom));
 }
@@ -246,25 +169,10 @@ body.has-audio-dock {
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border-hairline);
   box-shadow: 0 -10px 28px var(--shadow-3, rgba(0, 0, 0, 0.55));
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: calc(3px + env(safe-area-inset-bottom));
 }
 .audio-dock[hidden] {
   display: none !important;
-}
-.audio-dock__rail {
-  position: relative;
-  height: 3px;
-  width: 100%;
-  background: var(--border-hairline);
-  overflow: hidden;
-}
-.audio-dock__rail-fill {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--color-brand-purple);
-  transform-origin: left center;
-  transform: scaleX(0);
 }
 .audio-dock__in {
   max-width: var(--max-content-width);
@@ -514,7 +422,7 @@ body.has-audio-dock {
   outline-offset: 2px;
 }
 
-/* ---- 2-Component End-of-Brief Marketing Conversion Banner ---- */
+/* ---- 2-Component End-of-Brief Marketing Conversion Banner (Symmetric 50/50 >=768px) ---- */
 .brief-audio-wrap {
   margin-top: clamp(2rem, 4vw, 3rem);
 }
@@ -525,23 +433,24 @@ body.has-audio-dock {
   border-radius: 0;
   overflow: hidden;
 }
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .audio-banner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
 }
 .audio-banner__player {
   background: var(--surface-card);
   border-left: 3px solid var(--color-brand-purple);
-  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  padding: clamp(1.35rem, 2.6vw, 2rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.9rem;
+  align-items: flex-start;
+  gap: 0.72rem;
   min-width: 0;
 }
 .audio-banner__eyebrow {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: var(--fw-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -562,165 +471,86 @@ body.has-audio-dock {
 }
 .audio-banner__title {
   margin: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
   font-weight: var(--fw-bold);
   letter-spacing: -0.015em;
-  line-height: 1.25;
+  line-height: 1.28;
   color: var(--color-brand-white);
 }
-.audio-banner__ctrl {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    "play scrub mute"
-    "time time time";
+.audio-banner__cta {
+  margin-top: 0.2rem;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem 0.7rem;
-}
-@media (min-width: 560px) {
-  .audio-banner__ctrl {
-    grid-template-columns: auto minmax(8rem, 1fr) auto auto;
-    grid-template-areas: "play scrub time mute";
-    gap: 0.55rem 0.75rem;
-  }
-}
-.audio-banner__play {
-  grid-area: play;
-  width: 44px;
-  height: 44px;
-  border-radius: 0;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
   border: 1px solid var(--color-brand-purple);
   background: var(--color-brand-purple);
   color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color var(--duration-ui) var(--ease-standard),
-              border-color var(--duration-ui) var(--ease-standard);
-}
-.audio-banner__play:hover,
-.audio-banner__play:focus-visible {
-  background: var(--color-purple-hover, #8C00D9);
-  border-color: var(--color-brand-white);
-}
-.audio-banner__play svg {
-  width: 1rem;
-  height: 1rem;
-  fill: currentColor;
-}
-.audio-banner__play .ico-pause {
-  display: none;
-}
-.audio-banner__play[aria-pressed="true"] .ico-play {
-  display: none;
-}
-.audio-banner__play[aria-pressed="true"] .ico-pause {
-  display: block;
-}
-.audio-banner__scrub-wrap {
-  grid-area: scrub;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-.audio-banner__scrub {
-  width: 100%;
-  height: 4px;
-  appearance: none;
-  -webkit-appearance: none;
-  background: var(--border-hairline);
-  accent-color: var(--color-brand-purple);
-  cursor: pointer;
-  border-radius: 0;
-}
-.audio-banner__scrub::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
-  background: var(--color-brand-purple);
-  border: 2px solid var(--color-brand-white);
-  cursor: pointer;
-}
-.audio-banner__scrub::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
-  background: var(--color-brand-purple);
-  border: 2px solid var(--color-brand-white);
-  cursor: pointer;
-}
-.audio-banner__time {
-  grid-area: time;
-  font-size: 0.76rem;
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-.audio-banner__mute {
-  grid-area: mute;
-  width: 44px;
-  height: 44px;
-  border-radius: 0;
-  border: 1px solid var(--border-hairline);
-  background: var(--surface-raised);
-  color: var(--color-brand-white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color var(--duration-ui) var(--ease-standard),
               border-color var(--duration-ui) var(--ease-standard),
               color var(--duration-ui) var(--ease-standard);
 }
-.audio-banner__mute:hover,
-.audio-banner__mute:focus-visible,
-.audio-banner__mute[aria-pressed="true"] {
-  border-color: var(--color-brand-purple);
-  color: var(--color-purple-light);
+.audio-banner__cta:hover,
+.audio-banner__cta:focus-visible {
+  background: var(--color-purple-hover, #8C00D9);
+  border-color: var(--color-brand-white);
+  color: #FFFFFF;
 }
-.audio-banner__mute svg {
-  width: 0.98rem;
-  height: 0.98rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.audio-banner__cta[aria-pressed="true"] {
+  background: #F1E6FF;
+  border-color: var(--color-purple-hover, #8C00D9);
+  color: var(--color-purple-hover, #8C00D9);
+  box-shadow: inset 0 2px 5px rgba(18, 0, 36, 0.22);
 }
-.audio-banner__mute .ico-muted {
+.audio-banner__cta:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+.audio-banner__cta svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.audio-banner__cta .ico-pause {
   display: none;
 }
-.audio-banner__mute[aria-pressed="true"] .ico-vol {
+.audio-banner__cta[aria-pressed="true"] .ico-play {
   display: none;
 }
-.audio-banner__mute[aria-pressed="true"] .ico-muted {
+.audio-banner__cta[aria-pressed="true"] .ico-pause {
   display: block;
 }
 .audio-banner__disclosure {
   margin: 0;
   font-size: 0.76rem;
-  line-height: 1.48;
+  line-height: 1.45;
   color: var(--color-text-dim);
-  max-width: 62ch;
+  max-width: 50ch;
 }
 
 /* Component 2: Deep Dives Hub Conversion Panel (#A100FF, solid #FFFFFF 5.30:1 AA contrast) */
 .audio-banner__hub {
   background: var(--color-brand-purple);
   color: #FFFFFF;
-  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  padding: clamp(1.35rem, 2.6vw, 2rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 0.7rem;
+  gap: 0.72rem;
   border-top: 1px solid rgba(255, 255, 255, 0.28);
+  min-width: 0;
 }
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .audio-banner__hub {
     border-top: 0;
     border-left: 1px solid rgba(255, 255, 255, 0.28);
@@ -754,7 +584,7 @@ body.has-audio-dock {
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 1.05rem;
+  padding: 0 1.15rem;
   border-radius: 9999px;
   border: 1px solid #FFFFFF;
   background: rgba(0, 0, 0, 0.18);
@@ -780,13 +610,9 @@ body.has-audio-dock {
 @media (prefers-reduced-motion: reduce) {
   .idx__audio-btn,
   .idx__audio-ico--hp,
-  .audio-whisper,
-  .audio-whisper__play,
-  .audio-whisper__close,
   .audio-dock__play,
   .audio-dock__btn,
-  .audio-banner__play,
-  .audio-banner__mute {
+  .audio-banner__cta {
     transition: none !important;
     animation: none !important;
   }

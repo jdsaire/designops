@@ -282,9 +282,18 @@ html[data-theme="light"] .nav__contact:hover, html[data-theme="light"] .nav__con
 
 /* ============================================================ MOBILE ============================================================ */
 @media (max-width:767px) {
+  .nav { background:var(--color-brand-black); -webkit-backdrop-filter:none; backdrop-filter:none; }
   .nav__inner { display:flex; align-items:center; justify-content:space-between; gap:0; }
   .nav__brand { order:1; }
   .nav__hamburger { display:flex; order:2; }
+  html:not([data-nav-context="home"]) .nav__hamburger { background:transparent; border:0; }
+  html:not([data-nav-context="home"]) .nav__hamburger span { background:var(--color-brand-white); }
+  html:not([data-nav-context="home"]) .nav__hamburger:hover,
+  html:not([data-nav-context="home"]) .nav__hamburger:focus-visible { background:rgba(var(--ink),0.10); }
+  html:not([data-nav-context="home"]) .nav__hamburger:focus-visible { outline:2px solid var(--color-brand-purple); outline-offset:-2px; }
+  html:not([data-nav-context="home"]) .nav__hamburger--open,
+  html:not([data-nav-context="home"]) .nav__hamburger--open:hover { background:var(--color-brand-purple); }
+  html:not([data-nav-context="home"]) .nav__hamburger--open span { background:#FFFFFF; }
   .nav__center { display:none; }
   .nav__utility { display:none; }
 }

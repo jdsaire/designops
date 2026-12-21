@@ -28,6 +28,16 @@ function options() {
   return Array.prototype.slice.call(document.querySelectorAll('[data-theme-opt]'));
 }
 
+function syncThemeColor(light) {
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', light ? '#FFFFFF' : '#000000');
+}
+
 /* The switch shows state rather than implying it: the active half is
    pressed, and CSS fills it purple. */
 function reflect(light) {
@@ -35,6 +45,7 @@ function reflect(light) {
     const on = (btn.getAttribute('data-theme-opt') === 'light') === light;
     btn.setAttribute('aria-pressed', String(on));
   });
+  syncThemeColor(light);
 }
 
 function swapTheme(theme) {
