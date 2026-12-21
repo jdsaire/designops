@@ -1125,8 +1125,36 @@ async function main() {
             if (!formCheck.hasCapsule || formCheck.radius < 999 || !formCheck.font.includes('Archivo') || formCheck.weight !== 700 || formCheck.h < 43.5) {
               cellErrors.push(`${route} .submit-btn CTA-D focal invalid: ${JSON.stringify(formCheck)}`);
             }
-            if (route === '/contact/' && formCheck.opts.join(',') !== ',fde,educator,web-architect,other') {
-              cellErrors.push(`/contact/ #engagementType tracks mismatch: ${JSON.stringify(formCheck.opts)}`);
+            if (route === '/contact/') {
+              if (formCheck.opts.join(',') !== ',fde,educator,other') {
+                cellErrors.push(`/contact/ #engagementType tracks mismatch: ${JSON.stringify(formCheck.opts)}`);
+              }
+              const optCheck = await page.evaluate(() => {
+                const org = document.getElementById('contactOrg');
+                const tl = document.getElementById('contactTimeline');
+                return {
+                  hasOrg: Boolean(org),
+                  orgReq: Boolean(org?.required),
+                  orgAuto: org?.getAttribute('autocomplete') || '',
+                  hasTl: Boolean(tl),
+                  tlReq: Boolean(tl?.required),
+                  tlOpts: [...(tl?.options || [])].map((o) => o.value),
+                };
+              });
+              if (!optCheck.hasOrg || optCheck.orgReq || optCheck.orgAuto !== 'organization' || !optCheck.hasTl || optCheck.tlReq || optCheck.tlOpts.join(',') !== ',immediate,1-3-months,exploring') {
+                cellErrors.push(`/contact/ optional fields mismatch: ${JSON.stringify(optCheck)}`);
+              }
+            }
+            if (route === '/feedback/') {
+              const rpOpts = await page.evaluate(() => [...document.querySelectorAll('#reportPage option')].map((o) => o.value));
+              for (const reqRoute of ['forward-deployed-engineer', 'ai-educator', 'feedback']) {
+                if (!rpOpts.includes(reqRoute)) {
+                  cellErrors.push(`/feedback/ #reportPage missing live route "${reqRoute}": ${JSON.stringify(rpOpts)}`);
+                }
+              }
+              if (rpOpts.some((v) => /web-architect/.test(v))) {
+                cellErrors.push(`/feedback/ #reportPage must exclude ai-web-architect: ${JSON.stringify(rpOpts)}`);
+              }
             }
           }
 
@@ -2673,12 +2701,12 @@ async function main() {
         tasks.push(async () => {
           const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
           await Promise.all(
-            ['fde', 'educator', 'web-architect'].map(async (svc) => {
+            [['fde', 'fde'], ['educator', 'educator'], ['web-architect', 'other']].map(async ([svc, expected]) => {
               const p = await ctx.newPage();
               await p.goto(`${baseUrl}/contact/?service=${svc}`, { waitUntil: 'load' });
               const selected = await p.evaluate(() => document.getElementById('engagementType')?.value || '');
-              if (selected !== svc) {
-                failures.push(`/contact/?service=${svc} pre-select mismatch: got "${selected}"`);
+              if (selected !== expected) {
+                failures.push(`/contact/?service=${svc} pre-select mismatch: got "${selected}", expected "${expected}"`);
               }
               await p.close();
             }),
