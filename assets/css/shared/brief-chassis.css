@@ -13,7 +13,7 @@ section.hero {
   position: relative;
   min-height: auto;
   overflow-x: clip;
-  padding-top: calc(var(--nav-height) + 3px + clamp(1.1rem, 2.3vh, 1.8rem));
+  padding-top: calc(3px + clamp(1.1rem, 2.3vh, 1.8rem));
   padding-bottom: clamp(1.1rem, 2.4vh, 1.75rem);
   background:
     radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.09) 0%, transparent 65%),

@@ -38,7 +38,7 @@ html[data-theme="light"] {
   position: relative;
   overflow: hidden;
   min-height: auto;
-  padding-top: calc(var(--nav-height) + clamp(1.75rem, 3.6vw, 3.25rem));
+  padding-top: clamp(1.75rem, 3.6vw, 3.25rem);
   padding-bottom: clamp(1.15rem, 2vw, 1.65rem);
   background: radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.09) 0%, transparent 65%),
               var(--color-brand-black);
@@ -136,7 +136,7 @@ html[data-theme="light"] .pagehero--service {
 }
 @media (max-width: 767px) {
   .pagehero--service {
-    padding-top: calc(var(--nav-height) + 1.35rem);
+    padding-top: 1.35rem;
     padding-bottom: 1.5rem;
   }
   .pagehero--service .ah__line {

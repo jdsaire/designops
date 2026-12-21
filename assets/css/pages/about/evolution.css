@@ -295,14 +295,14 @@ html.has-idx .org { scroll-margin-top: 0; }
   align-items: center;
 }
 .arc-hero--lab {
-  min-height: clamp(32rem, 84svh, 52rem);
+  min-height: clamp(28rem, calc(84svh - var(--nav-height) - 54px), 46rem);
   background: var(--color-brand-black);
-  padding: calc(var(--nav-height) + clamp(1.5rem, 3vw, 2.75rem)) 0 clamp(4.25rem, 6.5vw, 5.25rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0 clamp(4.25rem, 6.5vw, 5.25rem);
 }
 @media (max-width: 767px) {
   .arc-hero--lab {
-    min-height: clamp(28rem, 76svh, 40rem);
-    padding: calc(var(--nav-height) + 1.5rem) 0 4.25rem;
+    min-height: clamp(24rem, calc(76svh - var(--nav-height) - 54px), 36rem);
+    padding: 1.5rem 0 4.25rem;
   }
   #lab-h .ah__line + .ah__line {
     margin-top: 0.08em;

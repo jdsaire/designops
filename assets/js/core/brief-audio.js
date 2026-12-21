@@ -413,6 +413,12 @@ export function initBriefAudio(root = document) {
 
   window.addEventListener('resize', syncDockHeight, { passive: true });
 
+  const reserveAudioLabelWidths = () => {
+    document.querySelectorAll('.idx__audio-lbl--full, .idx__audio-lbl--short').forEach(el => {
+      el.dataset.text = el.textContent.trim();
+    });
+  };
+
   // Sync language switches (MutationObserver + i18n:changed)
   const onLangChange = () => {
     tracks.forEach(t => {
@@ -420,6 +426,7 @@ export function initBriefAudio(root = document) {
       updateEntryProgress(t);
     });
     if (active && dockTitle) dockTitle.textContent = getTrackTitle(active);
+    reserveAudioLabelWidths();
     syncMuteUI();
     syncTriggers();
   };
@@ -442,6 +449,7 @@ export function initBriefAudio(root = document) {
     }
   } catch { /* ignore malformed URL */ }
 
+  reserveAudioLabelWidths();
   syncMuteUI();
   syncTriggers();
   updateWhisper();

@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   min-height: clamp(24rem, 62svh, 38rem);
-  padding-top: calc(var(--nav-height) + clamp(1.5rem, 3vw, 2.75rem));
+  padding-top: clamp(1.5rem, 3vw, 2.75rem);
   padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .pagehero--ds .ah__line {
@@ -23,7 +23,7 @@
 @media (max-width: 767px) {
   .pagehero--ds {
     min-height: clamp(18rem, 48svh, 26rem);
-    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-top: 1.5rem;
     padding-bottom: 2rem;
   }
   .pagehero--ds .ah__line {

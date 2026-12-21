@@ -789,6 +789,34 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 
 <main>
 
+<div class="idx-eb">
+  <div class="section__eyebrow">
+    <span class="section__eyebrow-bar"></span>
+    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">INDEX</span>
+  </div>
+</div>
+<nav class="idx idx--has-audio" data-idx aria-labelledby="idxL">
+  <div class="idx__in">
+    <button type="button" class="idx__audio-btn" data-audio-trigger="portfolio-evolution" aria-pressed="false" aria-label="Play 2-minute audio summary" data-i18n-aria="ui_audio_trigger_aria">
+      <svg class="idx__audio-ico idx__audio-ico--hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
+      <svg class="idx__audio-ico idx__audio-ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      <span class="idx__audio-lbl--full" data-i18n="ui_audio_trigger">Listen · 2 min</span>
+      <span class="idx__audio-lbl--short" data-i18n="ui_audio_trigger_short">2 min</span>
+    </button>
+    <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
+    <ol class="idx__list" id="idxList">
+      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Context</span></a></li>
+      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problem</span></a></li>
+      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="act2_idx">Evolution</span></a></li>
+      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solution</span></a></li>
+      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Architecture</span></a></li>
+      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Schedule</span></a></li>
+      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impact</span></a></li>
+      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflection</span></a></li>
+    </ol>
+  </div>
+</nav>
+
 <!-- ================= HERO — bridge from the designops work card ================= -->
 <section class="hero" data-brief-bg="portfolio" aria-labelledby="heroTitle">
   <div class="container hero__inner">
@@ -870,33 +898,6 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
 </section>
 
 <!-- ================= INDEX — the acts, one link each; only the line below the eyebrow is sticky (PR #43, PR43A-Q9…Q14) ================= -->
-<div class="idx-eb">
-  <div class="section__eyebrow">
-    <span class="section__eyebrow-bar"></span>
-    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">INDEX</span>
-  </div>
-</div>
-<nav class="idx idx--has-audio" data-idx aria-labelledby="idxL">
-  <div class="idx__in">
-    <button type="button" class="idx__audio-btn" data-audio-trigger="portfolio-evolution" aria-pressed="false" aria-label="Play 2-minute audio summary" data-i18n-aria="ui_audio_trigger_aria">
-      <svg class="idx__audio-ico idx__audio-ico--hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
-      <svg class="idx__audio-ico idx__audio-ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-      <span class="idx__audio-lbl--full" data-i18n="ui_audio_trigger">Listen · 2 min</span>
-      <span class="idx__audio-lbl--short" data-i18n="ui_audio_trigger_short">2 min</span>
-    </button>
-    <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
-    <ol class="idx__list" id="idxList">
-      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Context</span></a></li>
-      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problem</span></a></li>
-      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="act2_idx">Evolution</span></a></li>
-      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solution</span></a></li>
-      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Architecture</span></a></li>
-      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Schedule</span></a></li>
-      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impact</span></a></li>
-      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflection</span></a></li>
-    </ol>
-  </div>
-</nav>
 
 <!-- ================= ACT 00 · THE CONTEXT — three shifts on the Act 02 ladder ================= -->
 <section class="act" id="act0" aria-labelledby="v0">
