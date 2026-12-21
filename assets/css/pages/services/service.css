@@ -345,7 +345,7 @@ html[data-theme="light"] .pagehero--service {
   color: var(--color-text-muted);
 }
 
-/* .srv-idx-head stays .sr-only globally with solid full-bleed #42007A SR-8 bar. */
+/* .srv-idx-head stays .sr-only globally with solid full-bleed #A100FF SR-8 bar. */
 .srv-idx-head {
   position: absolute;
   width: 1px;

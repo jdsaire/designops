@@ -1,10 +1,10 @@
 /* shared/brief-audio.css — Two-Layer Deep Dive Audio Player & 2-Component Conversion Banner (#106, #134, #135).
-   Solid #FFFFFF CTA-D headphone button inside the #42007A SR-8 bar (13.88:1 AAA), scroll whisper pill,
-   persistent bottom mini-player dock (1x/1.25x/1.5x, mute, scrub, dismiss, plain disclosure line),
-   and end-of-brief 2-component marketing conversion banner (embedded player + #42007A Deep Dives hub panel).
-   Strict WCAG 2.2 AA/AAA contrast, >=44px touch targets, reduced-motion safe. */
+   Solid #FFFFFF CTA-D headphone button inside the #A100FF SR-8 bar (6.74:1 AA resting, #0A0A0A 19.80:1 AAA playing),
+   #A100FF scroll whisper pill with #FFFFFF border, persistent bottom mini-player dock (1x/1.25x/1.5x, mute, scrub,
+   dismiss, plain disclosure line), and end-of-brief 2-component marketing conversion banner (embedded player +
+   #A100FF Deep Dives hub panel). Strict WCAG 2.2 AA/AAA contrast, >=44px touch targets, reduced-motion safe. */
 
-/* ---- Layer 1a: Leading CTA-D Headphone Capsule inside #42007A SR-8 Bar ---- */
+/* ---- Layer 1a: Leading CTA-D Headphone Capsule inside #A100FF SR-8 Bar ---- */
 .idx__audio-btn {
   flex: 0 0 auto;
   display: inline-flex;
@@ -17,7 +17,7 @@
   border-radius: 9999px;
   border: 1px solid #FFFFFF;
   background: #FFFFFF;
-  color: var(--color-purple-deep, #42007A);
+  color: var(--color-purple-hover, #8C00D9);
   font-family: var(--font-primary);
   font-size: 0.74rem;
   font-weight: var(--fw-bold);
@@ -35,16 +35,16 @@
 .idx__audio-btn:focus-visible {
   background: #F1E6FF;
   border-color: #FFFFFF;
-  color: var(--color-purple-deep, #42007A);
+  color: var(--color-purple-hover, #8C00D9);
 }
 .idx__audio-btn[aria-pressed="true"] {
-  background: var(--color-brand-purple);
+  background: #0A0A0A;
   border-color: #FFFFFF;
   color: #FFFFFF;
 }
 .idx__audio-btn[aria-pressed="true"]:hover,
 .idx__audio-btn[aria-pressed="true"]:focus-visible {
-  background: var(--color-purple-hover, #8C00D9);
+  background: #000000;
   border-color: #FFFFFF;
   color: #FFFFFF;
 }
@@ -104,7 +104,7 @@
   }
 }
 
-/* ---- Layer 1b: Scroll-Triggered Whisper Pill (headphone icon, idle post-hero only) ---- */
+/* ---- Layer 1b: Scroll-Triggered Whisper Pill (#A100FF + #FFFFFF border, idle post-hero only) ---- */
 .audio-whisper {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
@@ -112,9 +112,9 @@
   z-index: 78;
   display: inline-flex;
   align-items: stretch;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: 3px solid var(--color-brand-purple);
-  background: var(--color-purple-deep, #42007A);
+  border: 1px solid #FFFFFF;
+  border-left: 3px solid #FFFFFF;
+  background: var(--color-brand-purple);
   color: #FFFFFF;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   transition: opacity 220ms var(--ease-standard), transform 220ms var(--ease-standard);
@@ -158,8 +158,8 @@
 .audio-whisper__close {
   padding: 0;
   width: 44px;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
 }
 .audio-whisper__close svg {
   width: 0.9rem;
@@ -172,7 +172,7 @@
 .audio-whisper__play:focus-visible,
 .audio-whisper__close:hover,
 .audio-whisper__close:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.18);
   color: #FFFFFF;
 }
 .audio-whisper__play:focus-visible,
@@ -658,9 +658,9 @@ body.has-audio-dock {
   max-width: 62ch;
 }
 
-/* Component 2: Deep Dives Hub Conversion Panel (#42007A, 13.88:1 AAA contrast) */
+/* Component 2: Deep Dives Hub Conversion Panel (#A100FF, solid #FFFFFF 5.30:1 AA contrast) */
 .audio-banner__hub {
-  background: var(--color-purple-deep, #42007A);
+  background: var(--color-brand-purple);
   color: #FFFFFF;
   padding: clamp(1.25rem, 2.5vw, 1.85rem);
   display: flex;
@@ -668,12 +668,12 @@ body.has-audio-dock {
   justify-content: center;
   align-items: flex-start;
   gap: 0.7rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
 }
 @media (min-width: 900px) {
   .audio-banner__hub {
     border-top: 0;
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
   }
 }
 .audio-banner__hub-eyebrow {
@@ -681,7 +681,7 @@ body.has-audio-dock {
   font-weight: var(--fw-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.80);
+  color: #FFFFFF;
 }
 .audio-banner__hub-title {
   margin: 0;
@@ -694,9 +694,9 @@ body.has-audio-dock {
 .audio-banner__hub-sub {
   margin: 0;
   font-size: 0.84rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-regular);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
+  color: #FFFFFF;
 }
 .audio-banner__hub-cta {
   margin-top: 0.2rem;
@@ -706,8 +706,8 @@ body.has-audio-dock {
   min-height: 44px;
   padding: 0 1.05rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid #FFFFFF;
+  background: rgba(0, 0, 0, 0.18);
   color: #FFFFFF;
   font-family: var(--font-primary);
   font-size: 0.78rem;

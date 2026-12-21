@@ -447,10 +447,7 @@ html[data-theme="light"] .brief-share__pop {
   white-space: nowrap;
 }
 
-/* .idx-eb stays .sr-only globally (brief-index.css) with solid full-bleed #42007A SR-8 bar. */
-.idx {
-  border-top-color: transparent;
-}
+/* .idx-eb stays .sr-only globally (brief-index.css) with solid full-bleed #A100FF SR-8 bar and 1px top hairline. */
 
 /* Quiet outline chips subordinated visually to CTA-D capsules (7.37:1 Dark / 5.74:1 Light) */
 section.hero .kwrow {

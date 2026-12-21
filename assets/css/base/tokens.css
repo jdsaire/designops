@@ -4,7 +4,6 @@ html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:
 :root {
   --color-brand-purple:  #A100FF;
   --color-purple-hover:  #8C00D9;
-  --color-purple-deep:   #42007A;
   --color-purple-light:  #C2A3FF;
   --color-brand-black:   #000000;
   --color-brand-white:   #FFFFFF;
