@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.13.1 · Issues #106, #134, #135 · Brief audio UX & mobile chrome polish: whisper pill retired, short AI voice disclaimer, symmetric 50/50 single-CTA banner, trailing SR-8 Listen capsule, single bottom `3px` scroll progress bar, opaque mobile nav + `theme-color`, and transparent secondary mobile hamburger | [`Plan-v1131-BriefAudioMobileUX.md`](Plan-v1131-BriefAudioMobileUX.md) |
 | v1.13.0 · Issues #134, #135 · Two-Layer Deep Dive Audio Player, 8 bilingual MP3s, transcripts, Brief 03 summary, `PodcastEpisode` / `AudioObject` JSON-LD & `media-src 'self'` CSP | [`Plan-v1130-BriefAudioPlayer.md`](Plan-v1130-BriefAudioPlayer.md) |
 | v1.12.1 · Issue #132 · Contact & Feedback forms alignment, hidden `web-architect` alias, optional qualifying fields, 3 `#reportPage` routes, `privacy_s2_x` sync & legacy CSS cleanup | [`Plan-v1121-ContactFeedbackForms.md`](Plan-v1121-ContactFeedbackForms.md) |
 | v1.12.0 · Issue #122 · Hero system standardization across 4 archetypes + `/resume/` Profile Split | [`Plan-v1120-HeroStandardization.md`](Plan-v1120-HeroStandardization.md) |

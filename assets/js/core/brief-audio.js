@@ -1,7 +1,7 @@
 /* core/brief-audio.js — Two-Layer Deep Dive Audio Player & Conversion Banner runtime (#106, #134, #135).
    Resolves locale-safe MP3 paths through rootPrefix from core/paths.js so depth 2 (/work/<slug>/),
    depth 1 (/deep-dives/), and depth 3 (/en/work/<slug>/) never hardcode relative climbs.
-   Syncs SR-8 headphone CTA, scroll whisper pill, embedded conversion-banner player, and bottom dock.
+   Syncs the trailing SR-8 headphone CTA, symmetric conversion-banner Play CTA, and single bottom dock.
    SR-1 safe: textContent and setAttribute only, zero innerHTML, zero cookies, zero autoplay on load. */
 import { rootPrefix } from './paths.js';
 
@@ -40,14 +40,12 @@ export function initBriefAudio(root = document) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const stringsRoot = root.querySelector('[data-audio-strings]');
   const dock = root.querySelector('[data-audio-dock]');
-  const whisper = root.querySelector('[data-audio-whisper]');
   const autoNextEl = root.querySelector('[data-audio-autoplay-next]');
 
   const dockPlay = dock ? dock.querySelector('[data-dock-play]') : null;
   const dockTitle = dock ? dock.querySelector('[data-dock-title]') : null;
   const dockTime = dock ? dock.querySelector('[data-dock-time]') : null;
   const dockTimeMob = dock ? dock.querySelector('[data-dock-time-mob]') : null;
-  const dockRailFill = dock ? dock.querySelector('[data-dock-rail-fill]') : null;
   const dockScrub = dock ? dock.querySelector('[data-dock-scrub]') : null;
   const dockSpeed = dock ? dock.querySelector('[data-dock-speed]') : null;
   const dockMute = dock ? dock.querySelector('[data-dock-mute]') : null;
@@ -68,18 +66,12 @@ export function initBriefAudio(root = document) {
     const titleEl = node.querySelector('[data-audio-track-title]');
     const transcriptEl = node.querySelector('details[data-audio-transcript]') ||
       document.querySelector(`details[data-audio-transcript="${slug}"]`);
-    const bannerScrub = node.querySelector('[data-banner-scrub]');
-    const bannerTime = node.querySelector('[data-banner-time]');
-    const bannerMute = node.querySelector('[data-banner-mute]');
     const entry = {
       slug,
       node,
       audio,
       titleEl,
       transcriptEl,
-      bannerScrub,
-      bannerTime,
-      bannerMute,
       finished: false,
     };
     tracks.push(entry);
@@ -91,8 +83,6 @@ export function initBriefAudio(root = document) {
   let active = null;
   let speedIdx = 0;
   let isMuted = false;
-  let dismissed = false;
-  let pastHero = false;
 
   const txtPlay = () => readLabel(stringsRoot, 'play', currentLang() === 'en' ? 'Play' : 'Reproducir');
   const txtPause = () => readLabel(stringsRoot, 'pause', currentLang() === 'en' ? 'Pause' : 'Pausar');
@@ -108,6 +98,7 @@ export function initBriefAudio(root = document) {
   const syncDockHeight = () => {
     if (!dock || dock.hidden) {
       document.body.classList.remove('has-audio-dock');
+      document.documentElement.style.removeProperty('--audio-dock-h');
       return;
     }
     document.body.classList.add('has-audio-dock');
@@ -122,10 +113,6 @@ export function initBriefAudio(root = document) {
     }
     tracks.forEach(t => {
       t.audio.muted = isMuted;
-      if (t.bannerMute) {
-        t.bannerMute.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
-        t.bannerMute.setAttribute('aria-label', label);
-      }
     });
   };
 
@@ -142,28 +129,14 @@ export function initBriefAudio(root = document) {
     }
   };
 
-  const updateWhisper = () => {
-    if (!whisper) return;
-    const dockOpen = Boolean(dock && !dock.hidden);
-    const allFinished = tracks.length === 1 && tracks[0].finished;
-    const shouldShow = pastHero && !dockOpen && !dismissed && !allFinished;
-    whisper.hidden = !shouldShow;
-  };
-
   const updateEntryProgress = entry => {
     const cur = entry.audio.currentTime || 0;
     const dur = Number.isFinite(entry.audio.duration) ? entry.audio.duration : 0;
     const stamp = `${formatTime(cur)} / ${formatTime(dur)}`;
     const pct = dur > 0 ? Math.min(1, Math.max(0, cur / dur)) : 0;
-    if (entry.bannerTime) entry.bannerTime.textContent = stamp;
-    if (entry.bannerScrub) {
-      entry.bannerScrub.value = String(pct * 100);
-      entry.bannerScrub.setAttribute('aria-valuetext', stamp);
-    }
     if (active === entry) {
       if (dockTime) dockTime.textContent = stamp;
       if (dockTimeMob) dockTimeMob.textContent = stamp;
-      if (dockRailFill) dockRailFill.style.transform = `scaleX(${pct})`;
       if (dockScrub) {
         dockScrub.value = String(pct * 100);
         dockScrub.setAttribute('aria-valuetext', stamp);
@@ -197,14 +170,12 @@ export function initBriefAudio(root = document) {
 
   const openDockFor = entry => {
     active = entry;
-    dismissed = false;
     entry.audio.playbackRate = SPEEDS[speedIdx];
     entry.audio.muted = isMuted;
     if (dockTitle) dockTitle.textContent = getTrackTitle(entry);
     if (dockTranscript) dockTranscript.hidden = !entry.transcriptEl;
     if (dockStatus) dockStatus.hidden = true;
     if (dock) dock.hidden = false;
-    updateWhisper();
     syncDockHeight();
     updateEntryProgress(entry);
     syncTriggers();
@@ -271,7 +242,7 @@ export function initBriefAudio(root = document) {
     });
   };
 
-  // Wire each track's audio events + embedded banner controls
+  // Wire each track's audio events (playback UI lives solely inside the bottom dock)
   tracks.forEach(entry => {
     syncSourceForEntry(entry, false);
     entry.audio.addEventListener('loadedmetadata', () => {
@@ -288,23 +259,15 @@ export function initBriefAudio(root = document) {
     entry.audio.addEventListener('ended', () => {
       entry.finished = true;
       syncTriggers();
-      updateWhisper();
       if (autoNextEl && autoNextEl.checked && tracks.length > 1) {
         const idx = tracks.indexOf(entry);
         const next = tracks[idx + 1];
         if (next) toggleTrack(next.slug);
       }
     });
-    wireScrub(entry.bannerScrub, () => entry);
-    if (entry.bannerMute) {
-      entry.bannerMute.addEventListener('click', () => {
-        isMuted = !isMuted;
-        syncMuteUI();
-      });
-    }
   });
 
-  // Wire all trigger buttons (SR-8 headphone button, whisper pill, banner play, hub cards)
+  // Wire all trigger buttons (SR-8 headphone capsule, banner Play CTA, hub cards)
   document.addEventListener('click', evt => {
     const trigger = evt.target.closest('[data-audio-trigger]');
     if (!trigger) return;
@@ -313,15 +276,6 @@ export function initBriefAudio(root = document) {
     evt.preventDefault();
     toggleTrack(slug);
   });
-
-  // Whisper close
-  const whisperClose = whisper ? whisper.querySelector('[data-audio-whisper-close]') : null;
-  if (whisperClose) {
-    whisperClose.addEventListener('click', () => {
-      dismissed = true;
-      updateWhisper();
-    });
-  }
 
   // Dock controls
   if (dockPlay) {
@@ -372,10 +326,8 @@ export function initBriefAudio(root = document) {
   const dismissDock = () => {
     if (active) active.audio.pause();
     if (dock) dock.hidden = true;
-    dismissed = true;
     syncDockHeight();
     syncTriggers();
-    updateWhisper();
   };
 
   if (dockDismiss) {
@@ -391,25 +343,6 @@ export function initBriefAudio(root = document) {
     evt.preventDefault();
     dismissDock();
   });
-
-  // Scroll threshold for whisper pill: show once user scrolls past hero
-  const heroProbe = document.querySelector('section.hero, .pagehero');
-  if (whisper && heroProbe && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        pastHero = !en.isIntersecting;
-        updateWhisper();
-      });
-    }, { threshold: 0.05 });
-    io.observe(heroProbe);
-  } else if (whisper) {
-    const onScroll = () => {
-      pastHero = window.scrollY > 360;
-      updateWhisper();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
 
   window.addEventListener('resize', syncDockHeight, { passive: true });
 
@@ -452,7 +385,6 @@ export function initBriefAudio(root = document) {
   reserveAudioLabelWidths();
   syncMuteUI();
   syncTriggers();
-  updateWhisper();
   return tracks.length;
 }
 

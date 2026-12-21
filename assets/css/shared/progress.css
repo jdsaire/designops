@@ -22,3 +22,8 @@
   transform: scaleX(0);
   transform-origin: left center;
 }
+.progress--bottom {
+  top: auto;
+  bottom: 0;
+  z-index: 84;
+}
