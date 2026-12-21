@@ -447,32 +447,7 @@ html[data-theme="light"] .brief-share__pop {
   white-space: nowrap;
 }
 
-/* Visible static ÍNDICE / INDEX eyebrow above SR-8 sticky index bar (scoped to Briefs only) */
-.idx-eb {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  clip: auto;
-  clip-path: none;
-  white-space: normal;
-  background: var(--color-brand-black);
-  border-top: 1px solid var(--color-border-faint);
-}
-.idx-eb .section__eyebrow {
-  max-width: var(--max-content-width);
-  margin: 0 auto;
-  padding: 0.62rem var(--gutter) 0.48rem;
-  gap: 0.45rem;
-}
-.idx-eb .section__eyebrow-bar.deco-pre {
-  transform: none;
-}
-.idx-eb .section__eyebrow-text {
-  margin: 0;
-}
+/* .idx-eb stays .sr-only globally (brief-index.css) with solid full-bleed #42007A SR-8 bar. */
 .idx {
   border-top-color: transparent;
 }

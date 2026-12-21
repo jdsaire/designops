@@ -182,6 +182,8 @@
   "conv_body": "I join corporate teams to take ambiguous workflows from written specification and UX architecture to tested software artifacts.",
   "conv_cta_fde": "Explore team fit",
   "conv_cta_resume": "View full résumé",
+  "audio_title": "AccreditaPass · Audio Deep Dive",
+  "audio_desc": "Two-minute executive dialogue covering the simulated AccreditaPass press accreditation prototype for the 2026 World Cup.",
   "disclosure1_lead": "Independent portfolio demonstration.",
   "disclosure1_body": "No affiliation, endorsement, or institutional link with any tournament governing body. Accreditation records, sign-in accounts, and API tokens run as local in-memory simulations with zero persistent storage. Only the 104-fixture match schedule reflects published dates and venues.",
   "disclosure2_body": "The research, ideation workshops, and usability audits documented here involved zero human recruitment. Every participant profile, dataset, and task attempt is a synthetic artifact created to demonstrate structured UX governance."

@@ -9,6 +9,7 @@
   "hero_role3": "<b>Scope</b> Planning → UX/UI design → prototyping → evaluation",
   "cta_live": "Open the live TUUA platform",
   "cta_jump_design": "Inspect the 4-screen design",
+  "hero_short": "When Lima Airport opened its new terminal in June 2025, international transfer passengers faced a newly chargeable fee (TUUA Transfer) with no web payment channel. Without a clear digital path before reaching the boarding gates, confusion and queues fall on terminal staff. Over six months, I worked with over a dozen stakeholders and delivered the UX/UI design, clickable four-screen prototype, technical scopes, and service blueprint to Lima Airport IT, which led development and deployment.",
   "hero_ps1_val": "17",
   "hero_ps1_lbl": "Aligned stakeholders",
   "hero_ps2_val": "5",
@@ -247,6 +248,8 @@
   "act6_conv_x": "I join corporate teams to turn stakeholder ambiguity into clear technical scopes, interactive prototypes, and tested execution.",
   "act6_conv_cta": "Explore FDE profile",
   "act6_conv_cta_res": "View résumé & track record",
+  "audio_title": "TUUA Transfer · Audio Deep Dive",
+  "audio_desc": "Two-minute executive dialogue covering the UX/UI design, technical scopes, and service blueprint handed over to Lima Airport IT.",
   "act6_note1": "<strong>My participation.</strong> I understand the platform's mechanism and contributed to its UX/UI design — not its development, deployment or operation. Work testimony available upon formal request.",
   "act6_note2": "<strong>What's next: a lower fee, inside the ticket.</strong> In July 2026, LAP proposed cutting the fee from $10.05 to $6.40 + IGV and moving it into the ticket. Airlines haven't agreed; collection in the terminal continues.",
   "act6_note3": "<strong>My stance on the fee.</strong> Designing its collection channel doesn't make me a party to the fee itself. Whether it continues is for Peru's Judiciary to decide: in June 2026, a Lima court allowed a constitutional challenge to proceed, while collection continues."

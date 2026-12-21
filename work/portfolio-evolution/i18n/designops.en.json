@@ -226,6 +226,8 @@
   "faq_t4": "Method",
   "faq_q4": "Why govern a portfolio with production-style discipline?",
   "faq_a4": "Because any hiring team or founder can inspect the public repository, completion reports, and automated tests directly. The site acts as concrete evidence of my technical and visual judgment before we start a conversation.",
+  "audio_title": "Portfolio Evolution · Audio Deep Dive",
+  "audio_desc": "Two-minute executive dialogue on evolving jdsaire.com into a native bilingual static platform verified by automated CI checks.",
   "prov_note": "<strong>Provenance &amp; honesty note.</strong> Metrics come directly from the public github.com/jdsaire/designops history and automated CI checks at v1.11.4 (18 Dec 2026). All static pages serve zero live AI models.",
   "conv_eyebrow": "Next step",
   "conv_title": "Need a clear, maintainable web platform?",

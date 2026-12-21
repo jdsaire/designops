@@ -9,6 +9,7 @@
   "hero_role3": "<b>Alcance</b> Planificación → diseño UX/UI → prototipado → evaluación",
   "cta_live": "Abrir la plataforma TUUA en vivo",
   "cta_jump_design": "Ver el diseño en 4 pantallas",
+  "hero_short": "Cuando el aeropuerto Jorge Chávez abrió su nuevo terminal en junio de 2025, los pasajeros en conexión internacional enfrentaron una tarifa nueva (TUUA Transfer) sin canal web de pago. Sin una ruta digital clara antes de las puertas de embarque, las dudas y las colas recaen sobre el personal. En seis meses trabajé con más de una docena de grupos de interés y entregué el diseño UX/UI, un prototipo navegable de cuatro pantallas, los alcances técnicos y el blueprint de servicio a TI de Lima Airport, que asumió el desarrollo y el despliegue.",
   "hero_ps1_val": "17",
   "hero_ps1_lbl": "Actores alineados",
   "hero_ps2_val": "5",
@@ -247,6 +248,8 @@
   "act6_conv_x": "Me integro a equipos corporativos para convertir ambigüedad entre áreas en alcances técnicos claros, prototipos interactivos y ejecución probada.",
   "act6_conv_cta": "Ver perfil Forward Deployed Engineer",
   "act6_conv_cta_res": "Ver CV y trayectoria",
+  "audio_title": "TUUA Transfer · Resumen en audio",
+  "audio_desc": "Diálogo ejecutivo de 2 minutos sobre el diseño UX/UI, los alcances técnicos y el blueprint de servicio entregados a TI de Lima Airport.",
   "act6_note1": "<strong>Mi participación.</strong> Conozco el mecanismo de la plataforma y contribuí a su diseño UX/UI, no a su desarrollo, despliegue ni operación. Testimonio de mi trabajo disponible ante solicitud formal.",
   "act6_note2": "<strong>A futuro: una tarifa menor, dentro del boleto.</strong> En julio de 2026, LAP propuso bajar la tarifa de $10.05 a $6.40 + IGV e incluirla en el boleto. Las aerolíneas no han aceptado; el cobro en terminal continúa.",
   "act6_note3": "<strong>Mi postura sobre la tarifa.</strong> Diseñar su canal de cobro no me hace parte de la tarifa en sí. Si continúa, lo decidirá el Poder Judicial del Perú: en junio de 2026, un tribunal de Lima permitió que siga adelante un proceso de amparo en su contra, mientras el cobro continúa."

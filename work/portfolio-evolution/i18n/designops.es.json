@@ -226,6 +226,8 @@
   "faq_t4": "Método",
   "faq_q4": "¿Por qué documentar un portafolio con la misma disciplina que un sistema de negocio?",
   "faq_a4": "Porque cualquier equipo o fundador puede inspeccionar directamente el repositorio público, los informes de entrega y las pruebas automáticas. El propio sitio funciona como evidencia concreta de mi criterio técnico y visual antes de iniciar una conversación.",
+  "audio_title": "Portfolio Evolution · Resumen en audio",
+  "audio_desc": "Diálogo ejecutivo de 2 minutos sobre la evolución de jdsaire.com hacia un sistema web bilingüe nativo y verificado en CI.",
   "prov_note": "<strong>Nota de origen y transparencia.</strong> Las cifras provienen del historial público de github.com/jdsaire/designops y los controles automáticos en v1.11.4 (18 dic 2026). El sitio estático no ejecuta modelos de IA en vivo.",
   "conv_eyebrow": "Siguiente paso",
   "conv_title": "¿Necesita una plataforma web clara y mantenible?",
