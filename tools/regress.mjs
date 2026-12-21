@@ -272,14 +272,14 @@ function loadDicts() {
         title: en.page_title,
         desc: en.page_description,
         ogDesc: en.og_description,
-        heroTitle: en.hero_title || '',
+        heroTitle: (en.hero_title || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"),
         heroDeck: en.hero_deck || en.hero_lede || '',
       },
       ES: {
         title: es.page_title,
         desc: es.page_description,
         ogDesc: es.og_description,
-        heroTitle: es.hero_title || '',
+        heroTitle: (es.hero_title || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"),
         heroDeck: es.hero_deck || es.hero_lede || '',
       },
     };
@@ -1189,12 +1189,10 @@ async function main() {
               ].every((img) => img && img.complete && img.naturalWidth > 0);
 
               const labHeroPause = document.getElementById('labHeroPause');
-              const portalPause = document.getElementById('portalPause');
-              const portalVideo = document.getElementById('portalVideo');
-              const portalSrc = portalVideo?.querySelector('source')?.getAttribute('src') || '';
-              const portalPoster = portalVideo?.getAttribute('poster') || '';
+              const hasPortalVideo = Boolean(document.getElementById('portalVideo'));
+              const hasPortalPause = Boolean(document.getElementById('portalPause'));
+              const labBgImg = getComputedStyle(document.querySelector('#lab .arc-hero__bg'), '::before').backgroundImage || '';
               const lpRect = labHeroPause ? labHeroPause.getBoundingClientRect() : null;
-              const ppRect = portalPause ? portalPause.getBoundingClientRect() : null;
 
               const labItems = [...document.querySelectorAll('#lab-timeline .jr-item:not([data-skip])')];
               const preItems = [...document.querySelectorAll('#pre-lab-timeline .jr-item:not([data-skip])')];
@@ -1254,9 +1252,9 @@ async function main() {
                 imageryNoteCount: document.querySelectorAll('.imagery-note[data-i18n="ui_ai_imagery_note"]').length,
                 hasHero1: Boolean(document.querySelector('#lab.arc-hero--lab .arc-hero__rail')),
                 hasPortalHero: Boolean(document.querySelector('#pre-lab.arc-hero--portal .arc-hero__rail')),
-                portalMediaOk: portalSrc.includes('sec-history.mp4') && portalPoster.includes('sec-history-800.webp'),
+                portalCleanOk: !hasPortalVideo && !hasPortalPause,
+                labBgOk: window.innerWidth >= 768 ? labBgImg.includes('sec-history-800.webp') : !labBgImg.includes('sec-history-800.webp'),
                 labPauseOk: Boolean(lpRect && lpRect.width >= 43.5 && lpRect.height >= 43.5),
-                portalPauseOk: Boolean(ppRect && ppRect.width >= 43.5 && ppRect.height >= 43.5),
                 labCount: labItems.length,
                 preCount: preItems.length,
                 labDesc: isDesc(labItems),
@@ -1296,9 +1294,9 @@ async function main() {
             if (
               !histCheck.hasHero1 ||
               !histCheck.hasPortalHero ||
-              !histCheck.portalMediaOk ||
+              !histCheck.portalCleanOk ||
+              !histCheck.labBgOk ||
               !histCheck.labPauseOk ||
-              !histCheck.portalPauseOk ||
               histCheck.labCount !== 15 ||
               histCheck.preCount !== 12 ||
               !histCheck.labDesc ||
@@ -1341,7 +1339,7 @@ async function main() {
                 .filter((sel) => Boolean(document.querySelector(sel))).length;
               const ctas = [...document.querySelectorAll('main a.capsule-cta, main button.capsule-cta')];
                 const focalHero = document.querySelector(`#${pfx}-hero a.capsule-cta--focal`);
-                const focalFunnel = document.querySelector('nav[data-idx].idx--has-cta a.capsule-cta--focal.idx__cta');
+                const noFunnelCta = !document.querySelector('nav[data-idx] a.idx__cta');
                 const focalMid = document.querySelector('.srv-mid-cta a.capsule-cta--focal');
                 const focalClose = document.querySelector(`#${pfx}-cta a.capsule-cta--focal`);
                 const radii = ctas.map((a) => parseFloat(getComputedStyle(a).borderRadius || '0'));
@@ -1437,9 +1435,9 @@ async function main() {
                 heroKpis: document.querySelectorAll(`#${pfx}-hero .srv-kpi`).length,
                 heroCard: Boolean(document.querySelector(`#${pfx}-hero .srv-hero__card`)),
                 noBridgeSolid: !document.querySelector(`#${pfx}-hero .bridge__heading`),
-                funnelBar: Boolean(document.querySelector('nav[data-idx].idx--has-cta')),
-                funnelSteps: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__list a').length,
-                funnelOpts: document.querySelectorAll('nav[data-idx].idx--has-cta .idx__select option').length,
+                funnelBar: Boolean(document.querySelector('nav[data-idx]')) && noFunnelCta,
+                funnelSteps: document.querySelectorAll('nav[data-idx] .idx__list a').length,
+                funnelOpts: document.querySelectorAll('nav[data-idx] .idx__select option').length,
                 storyTabs: document.querySelectorAll('[data-srv-story] [data-story-tab]').length,
                 storyVisuals: document.querySelectorAll('[data-srv-story] [data-story-visual]').length,
                 storyPanels: document.querySelectorAll('[data-srv-story] [data-story-panel]').length,
@@ -1460,7 +1458,7 @@ async function main() {
                 ctaCount: ctas.length,
                 radiiOk: radii.every((r) => r >= 999),
                 focalOk: focalHero?.getAttribute('href')?.endsWith(suffix) &&
-                  focalFunnel?.getAttribute('href')?.endsWith(suffix) &&
+                  noFunnelCta &&
                   focalMid?.getAttribute('href')?.endsWith(suffix) &&
                   focalClose?.getAttribute('href')?.endsWith(suffix),
                 smallVisible,
@@ -1495,7 +1493,7 @@ async function main() {
             if (!srvCheck.hasRelayChassis || srvCheck.relayTabs !== 4 || srvCheck.relayVisibleNodes !== 4 || srvCheck.relayPanels !== 4 || srvCheck.proofNums !== 4 || srvCheck.proofDots !== 4 || !srvCheck.proofSignalsOk || srvCheck.revealsCount !== 5 || !srvCheck.zeroRadiusOk || srvCheck.credPills !== 6 || srvCheck.trustChips !== 3) {
               cellErrors.push(`${srvTrack.tag} relay/proof/0px structure invalid: ${JSON.stringify(srvCheck)}`);
             }
-            if (srvCheck.ctaCount < 12 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
+            if (srvCheck.ctaCount < 11 || !srvCheck.radiiOk || !srvCheck.focalOk || srvCheck.smallVisible.length) {
               cellErrors.push(`${srvTrack.tag} CTA-D/touch-target check failed: ${JSON.stringify(srvCheck)}`);
             }
             if (srvCheck.cueBannerCount !== 0 || srvCheck.tallDesktopHeadlines.length) {
@@ -1771,7 +1769,7 @@ async function main() {
                 exp &&
                 h1Text === exp.heroTitle &&
                 deckText === exp.heroDeck &&
-                reqTokens.every((tok) => combinedHero.includes(tok)) &&
+                reqTokens.every((tok) => combinedHero.toLowerCase().includes(tok.toLowerCase())) &&
                 (selfSlug !== 'trust-verify-brief' || !combinedHero.includes('Yape Trust & Verify')),
               );
 
@@ -1980,7 +1978,7 @@ async function main() {
                 };
               }, mode.lang);
               if (
-                !b02Check.simVisible ||
+                b02Check.simVisible !== (mode.width >= 768) ||
                 b02Check.psCount !== 4 ||
                 b02Check.act3Count !== 3 ||
                 b02Check.act3Bad.length ||
@@ -2030,9 +2028,14 @@ async function main() {
               cellErrors.push(`${route} brief critical non-lazy img budget exceeded: ${criticalImgBytes} B > 163840 B`);
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
-            // Brief 02 fits its full Hero inside 1440x900 (786px ES / 765px EN), bringing untouched PR #117
-            // yape-receipt.jpg (114,265 B, loading="lazy") into Chromium's 1250px desktop prefetch margin.
-            const totalNetCap = route.endsWith('/work/trust-verify-brief/') ? 593920 : 573440;
+            // Desktop (>=768px) loads one subtle 480w static hero atmospheric WebP plus Batch 4 author byline
+            // (portrait-192.avif, 3 KB) and Share/AI disclosure assets; mobile (<768px) keeps the tighter cap.
+            const isDesk = mode.width >= 768;
+            const totalNetCap = route.endsWith('/work/trust-verify-brief/')
+              ? (isDesk ? 675840 : 593920)
+              : route.endsWith('/work/airport/') && isDesk
+                ? 614400
+                : 573440;
             if (totalNetBytes > totalNetCap) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);
             }

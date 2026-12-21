@@ -35,9 +35,11 @@ html[data-theme="light"] {
 
 /* ---- 1. Hero Conversion Stage (HERO-3 Rail + Role Card + 3 KPI Strip) ---- */
 .pagehero--service {
+  position: relative;
+  overflow: hidden;
   min-height: auto;
   padding-top: calc(var(--nav-height) + clamp(1.75rem, 3.6vw, 3.25rem));
-  padding-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
+  padding-bottom: clamp(1.15rem, 2vw, 1.65rem);
   background: radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.09) 0%, transparent 65%),
               var(--color-brand-black);
 }
@@ -45,16 +47,62 @@ html[data-theme="light"] .pagehero--service {
   background: radial-gradient(70% 60% at 86% 18%, rgba(161, 0, 255, 0.05) 0%, transparent 65%),
               var(--color-brand-black);
 }
+/* Desktop-only (>=768px) subtle static WebP atmospheric layer (~22–32% effective visibility) */
+@media (min-width: 768px) {
+  #fde-hero::before,
+  #edu-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  #fde-hero::before {
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.94) 0%, rgba(var(--ground), 0.80) 48%, rgba(var(--ground), 0.62) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.65) 0%, rgba(var(--ground), 0.30) 52%, rgba(var(--ground), 0.90) 100%),
+      url('../../../img/services/srv-01-fde-800.webp');
+  }
+  #edu-hero::before {
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.94) 0%, rgba(var(--ground), 0.80) 48%, rgba(var(--ground), 0.62) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.65) 0%, rgba(var(--ground), 0.30) 52%, rgba(var(--ground), 0.90) 100%),
+      url('../../../img/services/srv-02-educator-800.webp');
+  }
+  html[data-theme="light"] #fde-hero::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.86) 50%, rgba(255, 255, 255, 0.68) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 52%, rgba(255, 255, 255, 0.92) 100%),
+      url('../../../img/services/srv-01-fde-800.webp');
+  }
+  html[data-theme="light"] #edu-hero::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.86) 50%, rgba(255, 255, 255, 0.68) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 52%, rgba(255, 255, 255, 0.92) 100%),
+      url('../../../img/services/srv-02-educator-800.webp');
+  }
+}
+/* Unified sibling H1 scale across FDE & AI Educator (no slogan.js scrollWidth drift) */
+.pagehero--service .ah__line {
+  font-size: var(--hero-svc-h1);
+  line-height: 1.03;
+  white-space: normal;
+}
 .srv-hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.75rem, 3.2vw, 2.75rem);
+  gap: clamp(1.35rem, 2.8vw, 2.4rem);
   width: 100%;
 }
 .srv-hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.35rem, 3vw, 2.5rem);
+  gap: clamp(1.1rem, 2.6vw, 2.5rem);
   align-items: center;
 }
 .srv-hero__copy {
@@ -70,27 +118,43 @@ html[data-theme="light"] .pagehero--service {
 
 /* Clean HERO-3 3px purple rail subtitle */
 .srv-hero__sub {
-  margin-top: clamp(1.25rem, 2.4vw, 1.85rem);
+  margin-top: clamp(1rem, 2.2vw, 1.65rem);
   max-width: 56ch;
   padding: 0.25rem 0 0.25rem 1.05rem;
-  border-left: 3px solid var(--color-brand-purple);
-  font-size: clamp(1.06rem, 1.5vw, 1.32rem);
+  border-left: var(--hero-rail-w, 3px) solid var(--color-brand-purple);
+  font-size: clamp(1.02rem, 1.45vw, 1.28rem);
   font-weight: var(--fw-medium);
-  line-height: 1.5;
+  line-height: 1.48;
   letter-spacing: -0.012em;
   color: var(--color-brand-white);
 }
 .srv-hero__ctas {
-  margin-top: 1.6rem;
+  margin-top: clamp(1.1rem, 2vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+@media (max-width: 767px) {
+  .pagehero--service {
+    padding-top: calc(var(--nav-height) + 1.35rem);
+    padding-bottom: 1.5rem;
+  }
+  .pagehero--service .ah__line {
+    font-size: clamp(1.9rem, 8.2vw, 2.6rem);
+  }
+  .srv-hero__card {
+    padding: 0.75rem 0.95rem;
+  }
 }
 
 /* Architectural 0px Hero Role Card */
 .srv-hero__card {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-rows: auto;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
+  column-gap: 0.9rem;
+  padding: 0.85rem 0.95rem;
   border-radius: 0;
   background: var(--srv-card-bg);
   border: 1px solid var(--srv-card-border);
@@ -103,12 +167,20 @@ html[data-theme="light"] .pagehero--service {
   background: var(--srv-card-hover);
   border-color: var(--srv-card-border-hover);
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .srv-hero__card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 1.15rem;
+    padding: 1rem 1.2rem;
+  }
+}
 @media (min-width: 1024px) {
   .srv-hero__card {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.1rem;
-    padding: 1.5rem;
+    gap: 1rem;
+    padding: 1.35rem;
   }
 }
 .srv-hero__card-head {
@@ -119,7 +191,7 @@ html[data-theme="light"] .pagehero--service {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 0.65rem;
   }
 }
@@ -152,41 +224,40 @@ html[data-theme="light"] .pagehero--service {
 }
 .srv-hero__mark {
   flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem;
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   border-radius: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(161, 0, 255, 0.20) 0%, rgba(161, 0, 255, 0.04) 72%);
+  background: var(--srv-card-bg);
   border: 1px solid var(--srv-purple-line);
 }
-.srv-hero__ico {
+.srv-hero__mark picture {
   display: block;
-  width: 50px;
-  height: 50px;
+  width: 100%;
+  height: 100%;
+}
+.srv-hero__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .srv-hero__mark {
+    width: 88px;
+    height: 88px;
+  }
 }
 @media (min-width: 1024px) {
   .srv-hero__mark {
     width: 100%;
-    padding: 1.6rem 1rem;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
-  .srv-hero__ico {
-    width: 84px;
-    height: 84px;
-  }
-}
-.srv-hero__card:hover .ico-fde__cube,
-.srv-hero__card:hover .ico-edu__cap,
-.srv-hero__card:hover .ico-web__frame {
-  animation: jdCubeLift 1200ms ease-in-out infinite;
-}
-.srv-hero__card:hover .ico-fde__spark,
-.srv-hero__card:hover .ico-edu__spark,
-.srv-hero__card:hover .ico-web__spark {
-  animation: jdCorePulse 1150ms ease-in-out infinite;
-}
-.srv-hero__card:hover .p-rim {
-  opacity: 1;
 }
 .srv-hero__card-meta {
   min-width: 0;
@@ -221,13 +292,13 @@ html[data-theme="light"] .pagehero--service {
 }
 .srv-kpi {
   min-width: 0;
-  min-height: 56px;
+  min-height: 48px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.9rem 1.15rem;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
   border-radius: 0;
   background: var(--srv-card-bg);
   border: 1px solid var(--srv-card-border);
@@ -272,6 +343,22 @@ html[data-theme="light"] .pagehero--service {
   font-weight: var(--fw-medium);
   line-height: 1.35;
   color: var(--color-text-muted);
+}
+
+/* Static eyebrow directly above Services nav[data-idx] (inherits .section__eyebrow) */
+.srv-idx-head {
+  background: var(--color-brand-black);
+  padding: 0.65rem 0 0.55rem;
+}
+.srv-idx-head .section__eyebrow {
+  gap: 0.45rem;
+  margin-bottom: 0;
+}
+.srv-idx-head .section__eyebrow-bar.deco-pre {
+  transform: none;
+}
+.srv-idx-head .section__eyebrow-text {
+  margin: 0;
 }
 
 /* ---- Shared Section Frame, Typography & Work Brief 03 Minimal Reveals ---- */

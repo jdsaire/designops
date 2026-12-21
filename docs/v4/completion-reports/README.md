@@ -2,6 +2,7 @@ Completion reports from v1.5.0 onward, one per executed release.
 
 | Stage | Report |
 |---|---|
+| v1.12.0 · Issue #122 · Hero system standardization across 4 archetypes + `/resume/` Profile Split | [`v1120-hero-standardization-completion-report.md`](v1120-hero-standardization-completion-report.md) |
 | v1.11.0 · Briefs Foundation (PR 0): `brief-chassis.css` (`HERO-3` Editorial Brief Hero + AA fixes), dormant `brief-audio.{css,js}`, `dashboard-organism.spec.md`, `4` `3:2` `more-*` WebP pairs, `SR-5` `briefs/` + critical budgets, conditional `FAQPage` 1:1 check (`#77`–`#80` enabler) | [`v1110-briefs-foundation-completion-report.md`](v1110-briefs-foundation-completion-report.md) |
 | v1.10.1 · Spanish canonical root (`/`), English `/en/` mirrors, `/es/` `noindex` redirect stubs & `version.json` cache auto-sync (`release.py --verify-live`, `locales.py`) | [`v1101-es-root-cache-sync-completion-report.md`](v1101-es-root-cache-sync-completion-report.md) |
 | v1.10.0 · Multilingual locale URLs (`/es/`), reciprocal `hreflang`, zero-drift builder/CSP verifier (`locale_es.py`), crawlable `<a href>` switchers & `24`-URL `sitemap.xml` (`#68`) | [`v1100-es-locale-hreflang-completion-report.md`](v1100-es-locale-hreflang-completion-report.md) |

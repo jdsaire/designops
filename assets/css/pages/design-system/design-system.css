@@ -3,8 +3,80 @@
    shared/legal.css, shared/display.css, shared/brief-index.css), and every colour, weight and size here is a site
    token. Full-width layout under the unified horizontal sticky index bar (SR-8). Values never wrap (V120-Q17). */
 
-/* ---- The opening owns its screen; the docs sit full-width below the sticky index bar ---- */
-.pagehero--ds { padding-bottom: clamp(4rem, 10vw, 9rem); }
+/* ---- Poster-scale Reference hero (v1.12.0 · #122) with >=768px static WebP atmosphere ---- */
+.pagehero--ds {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(24rem, 62svh, 38rem);
+  padding-top: calc(var(--nav-height) + clamp(1.5rem, 3vw, 2.75rem));
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+.pagehero--ds .ah__line {
+  font-size: var(--ah-size, clamp(2.4rem, 7vw, 6.5rem));
+  line-height: 1.03;
+}
+.pagehero--ds .ah-sub {
+  max-width: 60ch;
+}
+@media (max-width: 767px) {
+  .pagehero--ds {
+    min-height: clamp(18rem, 48svh, 26rem);
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-bottom: 2rem;
+  }
+  .pagehero--ds .ah__line {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+  #ds-h .ah__noun,
+  #ds-h .ah__hook {
+    display: block;
+    width: fit-content;
+    line-height: 1.04;
+  }
+  #ds-h .ah__hook {
+    margin-top: 0.08em;
+    margin-left: 0;
+  }
+}
+@media (min-width: 768px) {
+  .pagehero--ds::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.90) 0%, rgba(var(--ground), 0.74) 48%, rgba(var(--ground), 0.54) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.58) 0%, rgba(var(--ground), 0.24) 52%, rgba(var(--ground), 0.86) 100%),
+      url('../../../img/secondary/sec-designsystem-800.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  html[data-theme="light"] .pagehero--ds::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0.62) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.30) 52%, rgba(255, 255, 255, 0.88) 100%),
+      url('../../../img/secondary/sec-designsystem-800.webp');
+  }
+}
+/* Static eyebrow directly above Design System nav[data-idx] (matches Services parity) */
+.ds-idx-head {
+  background: var(--color-brand-black);
+  padding: 0.9rem 0 0.55rem;
+}
+.ds-idx-head .section__eyebrow {
+  gap: 0.45rem;
+  margin-bottom: 0;
+}
+.ds-idx-head .section__eyebrow-bar.deco-pre {
+  transform: none;
+}
+.ds-idx-head .section__eyebrow-text {
+  margin: 0;
+}
 .ds-docs { max-width: var(--max-content-width); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0; }
 
 /* ---- Sections: eyebrow, hero title, lede, specimens ---- */

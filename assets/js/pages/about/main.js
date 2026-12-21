@@ -23,11 +23,6 @@ function initHeroAndPortalMotion() {
   const heroBtn = document.getElementById('labHeroPause');
   let heroPaused = reduced;
 
-  const portal = document.querySelector('.arc-hero--portal');
-  const portalVideo = document.getElementById('portalVideo');
-  const portalBtn = document.getElementById('portalPause');
-  let portalPaused = reduced;
-
   function labelFor(btn, paused, defPause, defPlay) {
     if (!btn) return;
     const pk = btn.getAttribute('data-i18n-pause');
@@ -44,54 +39,25 @@ function initHeroAndPortalMotion() {
     labelFor(heroBtn, heroPaused, 'Pause background motion', 'Play background motion');
   }
 
-  function syncPortal(inView) {
-    if (!portal) return;
-    portal.classList.toggle('is-motion-paused', portalPaused);
-    labelFor(portalBtn, portalPaused, 'Pause time portal video', 'Play time portal video');
-    if (portalVideo) {
-      if (portalPaused || inView === false) {
-        portalVideo.pause();
-      } else {
-        const p = portalVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      }
-    }
-  }
-
   if (heroBtn) {
     heroBtn.addEventListener('click', () => {
       heroPaused = !heroPaused;
       syncHero();
     });
   }
-  if (portalBtn) {
-    portalBtn.addEventListener('click', () => {
-      portalPaused = !portalPaused;
-      syncPortal(true);
-    });
-  }
 
-  if ('IntersectionObserver' in window) {
-    if (hero) {
-      new IntersectionObserver(entries => {
-        hero.classList.toggle('is-offscreen', !entries[0]?.isIntersecting);
-      }, { threshold: 0.05 }).observe(hero);
-    }
-    if (portal && portalVideo) {
-      new IntersectionObserver(entries => {
-        syncPortal(Boolean(entries[0]?.isIntersecting));
-      }, { threshold: 0.1 }).observe(portal);
-    }
+  if ('IntersectionObserver' in window && hero) {
+    new IntersectionObserver(entries => {
+      hero.classList.toggle('is-offscreen', !entries[0]?.isIntersecting);
+    }, { threshold: 0.05 }).observe(hero);
   }
 
   document.addEventListener('i18n:changed', e => {
     dict = e.detail && e.detail.dict;
     syncHero();
-    syncPortal();
   });
 
   syncHero();
-  syncPortal(!reduced);
 }
 
 function initDashboardJumps() {

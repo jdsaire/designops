@@ -72,3 +72,155 @@
 }
 
 /* ---- CTA atoms: shared/cta.css (PR #45, PR45-Q20), linked by every page. ---- */
+
+/* ---- Hero System v1.12.0 (#122 · Lab Editorial Soberbio) ----
+   Opt-in tokens and modifiers shared by Poster Stage (/history/), Conversion Split
+   (/services/), Profile Split (/resume/), Poster-scale Reference (/design-system/),
+   and Compact Utility (/contact/, /feedback/ heroes; forms remain in #132). */
+:root {
+  --hero-rail-w:         3px;
+  --hero-compact-pt:     clamp(2.5rem, 5vw, 4.5rem);
+  --hero-compact-pb:     clamp(1.75rem, 3.6vw, 3rem);
+  --hero-svc-h1:         clamp(2.15rem, 4.9vw, 4.65rem);
+  --hero-compact-h1:     clamp(2.15rem, 5vw, 4.5rem);
+  --hero-profile-h1:     clamp(2.25rem, 5.2vw, 4.8rem);
+}
+
+.u-nowrap {
+  white-space: nowrap;
+}
+
+/* Universal left-to-right entrance wipe on non-Main purple slabs (0.5s once).
+   Main Hero keeps its own looping ::after diagonal sheen and >768px noun underlines. */
+@keyframes jds-slab-wipe {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.hero-slab,
+.pagehero--compact .ah__hook,
+.pagehero--service .ah__hook,
+.pagehero--resume .ah__hook,
+.arc-hero .ah__hook {
+  display: inline-block;
+  font-style: italic;
+  color: #FFFFFF;
+  position: relative;
+  z-index: 0;
+  padding: 0 0.12em 0.02em 0.1em;
+  margin: 0 0.02em;
+  white-space: nowrap;
+}
+.hero-slab::before,
+.pagehero--compact .ah__hook::before,
+.pagehero--service .ah__hook::before,
+.pagehero--resume .ah__hook::before,
+.arc-hero .ah__hook::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 0.06em;
+  bottom: 0.02em;
+  background: var(--color-brand-purple);
+  transform-origin: left;
+  animation: jds-slab-wipe 0.5s cubic-bezier(0, 0, 0.2, 1) 1 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slab::before,
+  .pagehero--compact .ah__hook::before,
+  .pagehero--service .ah__hook::before,
+  .pagehero--resume .ah__hook::before,
+  .arc-hero .ah__hook::before {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* Sharp 0px HERO-3 3px purple rail subline (retires r:8px purple highlight pills). */
+.hero-rail-sub {
+  display: block;
+  margin: 0;
+  max-width: 58ch;
+  padding: 0.26rem 0 0.26rem 1rem;
+  border-left: var(--hero-rail-w) solid var(--color-brand-purple);
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-primary);
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+  color: var(--color-brand-white);
+}
+
+/* Archetype 4 · Compact Reference / Utility (DS now; Contact & Feedback in #132) */
+.pagehero--compact {
+  min-height: 0;
+  align-items: flex-start;
+  overflow-x: clip;
+  padding-top: calc(var(--nav-height) + var(--hero-compact-pt));
+  padding-bottom: var(--hero-compact-pb);
+  background:
+    radial-gradient(66% 58% at 88% 12%, rgba(161, 0, 255, 0.09) 0%, transparent 66%),
+    var(--color-brand-black);
+}
+html[data-theme="light"] .pagehero--compact {
+  background:
+    radial-gradient(66% 58% at 88% 12%, rgba(161, 0, 255, 0.05) 0%, transparent 66%),
+    var(--color-brand-black);
+}
+.pagehero--compact .pagehero__inner {
+  position: relative;
+  z-index: 1;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.pagehero--compact .ah__line {
+  font-size: var(--hero-compact-h1);
+  line-height: 1.03;
+  white-space: normal;
+}
+.pagehero--compact .ah-sub {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  max-width: 58ch;
+}
+@media (max-width: 767px) {
+  .pagehero--compact {
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 1.5rem;
+  }
+  .pagehero--compact .ah__line {
+    font-size: clamp(2rem, 8.8vw, 2.6rem);
+  }
+}
+
+/* Desktop-only (>=768px) subtle static WebP atmospheric layer (~22–32% effective visibility).
+   Declared strictly inside @media (min-width: 768px) so mobile (<768px) downloads 0 extra bytes. */
+.hero-media-bg {
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .hero-media-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(96deg, rgba(var(--ground), 0.96) 0%, rgba(var(--ground), 0.88) 46%, rgba(var(--ground), 0.68) 100%),
+      linear-gradient(180deg, rgba(var(--ground), 0.72) 0%, rgba(var(--ground), 0.35) 55%, rgba(var(--ground), 0.92) 100%),
+      var(--hero-bg-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+  }
+  html[data-theme="light"] .hero-media-bg::before {
+    background-image:
+      linear-gradient(96deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.90) 48%, rgba(255, 255, 255, 0.72) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.94) 100%),
+      var(--hero-bg-img);
+  }
+}
+
