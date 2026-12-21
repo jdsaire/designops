@@ -4,7 +4,7 @@
   "og_description": "Simulated merchant demo checking digital wallet operation numbers against forged screenshots before goods leave the counter.",
   "hero_title": "<em>Trust &amp; Verify</em>: anti-fraud digital payment verification",
   "hero_lede": "Trust & Verify is my simulated React 19 and TypeScript merchant app checking digital wallet operation numbers against fixture ledger records to spot forged screenshots.",
-  "hero_sim_notice": "<strong>Simulated demo · Non-production:</strong> runs on 5 static JSON fixtures with zero live bank connections. Author: Juan Diego Saire, AI Product &amp; Experience Engineer · Updated Dec 2026.",
+  "hero_sim_notice": "<strong>Simulated demo · Non-production:</strong> runs on 5 static JSON fixtures with zero live bank connections.",
   "hero_role1": "<b>Role</b> Product UX · Front-end architecture · QA verification",
   "hero_role2": "<b>Duration</b> Under a week (66 h planned) · Initial build Jul 2026 · v1.0.1 Dec 2026",
   "hero_role3": "<b>Scope</b> Research → UX flow → React 19 &amp; TypeScript app → Client controls → 52 Vitest checks",

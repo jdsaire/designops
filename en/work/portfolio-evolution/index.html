@@ -796,13 +796,14 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
         </figure>
         <div class="brief-author__copy">
           <p class="brief-author__name" data-i18n="ui_author_role">Juan Diego Saire · AI Product &amp; Experience Engineer</p>
-          <p class="brief-author__meta" data-i18n="ui_author_meta">Author · Lima (UTC-5)</p>
+          <p class="brief-author__meta" data-i18n="ui_author_meta">Author · Updated 20 Dec 2026</p>
         </div>
       </div>
       <div class="brief-share" data-brief-share>
-        <button type="button" class="brief-share__btn" aria-expanded="false" aria-haspopup="true" data-i18n-aria="ui_share_aria" aria-label="Share this brief">
+        <button type="button" class="brief-share__btn capsule-cta capsule-cta--focal" aria-expanded="false" aria-haspopup="true" data-i18n-aria="ui_share_aria" aria-label="Share this brief">
           <svg class="brief-share__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
-          <span data-i18n="ui_share_btn">Share</span>
+          <span class="capsule-cta__label" data-i18n="ui_share_btn">Share</span>
+          <span class="brief-share__caret" aria-hidden="true"></span>
         </button>
         <div class="brief-share__pop" role="menu" hidden>
           <a class="brief-share__item" role="menuitem" data-share-net="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fjdsaire.com%2Fwork%2Fportfolio-evolution%2F&amp;text=JD%C2%B7SAIRE%20AI%20Lab%3A%20plataforma%20web%20y%20Design%20System%20biling%C3%BCe" target="_blank" rel="noopener noreferrer">
@@ -826,13 +827,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
       </div>
     </div>
     <div class="reveal" data-act="hero">
-      <div class="brief-ai-bar">
-        <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="Resumen generado con IA" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Read AI summary</button>
-        <span class="brief-ai-tip" data-ai-info>
-          <button type="button" class="brief-ai-tip__btn" aria-expanded="false" aria-label="About this AI summary" data-i18n-aria="ui_ai_info_aria">i</button>
-          <span class="brief-ai-tip__pop" role="tooltip" hidden data-i18n="ui_ai_info_note">Summary drafted with AI; reviewed by the author.</span>
-        </span>
-      </div>
+      <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="Resumen generado con IA" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Read AI summary</button>
       <div class="reveal__body reveal__body--poster" id="rv-hero">
         <p data-i18n="hero_short">AI now drafts résumés and cover letters, so sounding capable has never been cheaper. A senior professional has to show verifiable work. Over four stages, I turned jdsaire.com into a 100% static HTML, CSS, and JS platform with zero live AI runtime on the site, Spanish canonical root routes with compiled English mirrors, and 56 automated checks governing every release.</p>
       </div>

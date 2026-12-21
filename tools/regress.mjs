@@ -1978,7 +1978,7 @@ async function main() {
                 };
               }, mode.lang);
               if (
-                !b02Check.simVisible ||
+                b02Check.simVisible !== (mode.width >= 768) ||
                 b02Check.psCount !== 4 ||
                 b02Check.act3Count !== 3 ||
                 b02Check.act3Bad.length ||

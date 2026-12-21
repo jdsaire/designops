@@ -1,9 +1,7 @@
 /* core/brief-hero.js — Editorial Brief hero interactive controls (v1.12.0):
-   1. Google-Blog-style Share popover ([data-brief-share]): X, LinkedIn, Email, Copy link
-      with zero cookies, zero external SDKs, keyboard Escape & outside-click close.
-   2. AI summary disclosure tooltip ([data-ai-info]): accessible (i) button supporting
-      hover (pointer: fine), keyboard focus, and tap toggle.
-   Early-returns cleanly on non-brief pages that import brief-index.js. */
+   Google-Blog-style Share popover ([data-brief-share]): X, LinkedIn, Email, Copy link
+   with zero cookies, zero external SDKs, keyboard Escape, viewport-aware flip, and
+   outside-click close. Early-returns cleanly on non-brief pages importing brief-index.js. */
 
 function getCanonicalUrl() {
   const link = document.querySelector('link[rel="canonical"]');
@@ -142,75 +140,6 @@ function wireShareWidgets() {
   });
 }
 
-function wireAiTooltips() {
-  const tips = document.querySelectorAll('[data-ai-info]');
-  if (!tips.length) return;
-  const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  tips.forEach(tip => {
-    const btn = tip.querySelector('.brief-ai-tip__btn');
-    const pop = tip.querySelector('.brief-ai-tip__pop');
-    if (!btn || !pop) return;
-
-    let pinned = false;
-    let hideTimer = null;
-
-    const show = () => {
-      clearTimeout(hideTimer);
-      btn.setAttribute('aria-expanded', 'true');
-      pop.hidden = false;
-    };
-
-    const hide = (force = false) => {
-      if (pinned && !force) return;
-      pinned = false;
-      btn.setAttribute('aria-expanded', 'false');
-      pop.hidden = true;
-    };
-
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      if (pinned) {
-        hide(true);
-      } else {
-        pinned = true;
-        show();
-      }
-    });
-
-    tip.addEventListener('mouseenter', () => {
-      if (fineHover.matches) show();
-    });
-
-    tip.addEventListener('mouseleave', () => {
-      if (fineHover.matches && !pinned) {
-        hideTimer = window.setTimeout(() => hide(false), 120);
-      }
-    });
-
-    btn.addEventListener('focus', () => {
-      show();
-    });
-
-    tip.addEventListener('focusout', e => {
-      if (!tip.contains(e.relatedTarget) && !pinned) hide(false);
-    });
-
-    tip.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !pop.hidden) {
-        e.preventDefault();
-        hide(true);
-        btn.focus();
-      }
-    });
-
-    document.addEventListener('pointerdown', e => {
-      if (!pop.hidden && !tip.contains(e.target)) hide(true);
-    });
-  });
-}
-
 export function init() {
   wireShareWidgets();
-  wireAiTooltips();
 }

@@ -332,53 +332,37 @@ section.hero .rolestrip b {
   position: relative;
   flex: 0 0 auto;
 }
-.brief-share__btn {
-  display: inline-flex;
-  align-items: center;
+html .brief-share__btn.capsule-cta.capsule-cta--focal {
   gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.82rem;
-  border-radius: 0;
-  border: 1px solid var(--border-hairline);
-  background: var(--surface-card);
-  color: var(--color-brand-white);
-  font-family: var(--font-primary);
-  font-size: 0.78rem;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.02em;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color var(--duration-ui) var(--ease-standard),
-              background-color var(--duration-ui) var(--ease-standard),
-              color var(--duration-ui) var(--ease-standard);
 }
-@media (min-width: 768px) {
-  .brief-share__btn {
-    min-height: 40px;
-    padding: 0 0.9rem;
-  }
-}
-.brief-share__btn:hover,
-.brief-share__btn:focus-visible,
-.brief-share__btn[aria-expanded="true"] {
+html .brief-share__btn.capsule-cta.capsule-cta--focal[aria-expanded="true"],
+html[data-theme="light"] .brief-share__btn.capsule-cta.capsule-cta--focal[aria-expanded="true"] {
+  background: var(--color-brand-purple);
   border-color: var(--color-brand-purple);
-  background: rgba(161, 0, 255, 0.14);
-  color: var(--color-brand-white);
-}
-.brief-share__btn:focus-visible {
-  outline: 2px solid var(--color-brand-purple);
-  outline-offset: 2px;
+  color: #FFFFFF;
 }
 .brief-share__icon {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 0.92rem;
+  height: 0.92rem;
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.brief-share__caret {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: 0.08rem;
+  flex-shrink: 0;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform var(--duration-ui) var(--ease-standard);
+}
+.brief-share__btn[aria-expanded="true"] .brief-share__caret {
+  transform: translateY(0.06rem) rotate(225deg);
 }
 .brief-share__pop {
   position: absolute;
@@ -460,82 +444,6 @@ html[data-theme="light"] .brief-share__pop {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* AI summary reveal bar + accessible (i) disclosure tooltip */
-.brief-ai-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-.brief-ai-tip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-.brief-ai-tip__btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--border-hairline);
-  background: var(--surface-card);
-  color: var(--color-purple-light);
-  font-family: var(--font-primary);
-  font-size: 0.72rem;
-  font-weight: var(--fw-bold);
-  font-style: normal;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color var(--duration-ui) var(--ease-standard),
-              background-color var(--duration-ui) var(--ease-standard),
-              color var(--duration-ui) var(--ease-standard);
-}
-.brief-ai-tip__btn::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-}
-.brief-ai-tip__btn:hover,
-.brief-ai-tip__btn:focus-visible,
-.brief-ai-tip__btn[aria-expanded="true"] {
-  border-color: var(--color-brand-purple);
-  background: var(--color-brand-purple);
-  color: #FFFFFF;
-}
-.brief-ai-tip__btn:focus-visible {
-  outline: 2px solid var(--color-brand-purple);
-  outline-offset: 2px;
-}
-.brief-ai-tip__pop {
-  position: absolute;
-  bottom: calc(100% + 0.5rem);
-  left: 0;
-  z-index: 70;
-  width: max-content;
-  max-width: min(17.5rem, calc(100vw - 2.5rem));
-  padding: 0.52rem 0.72rem;
-  border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--color-brand-purple);
-  background: var(--surface-card);
-  color: var(--color-brand-white);
-  font-size: 0.74rem;
-  font-weight: var(--fw-medium);
-  line-height: 1.42;
-  letter-spacing: 0;
-  text-transform: none;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
-}
-html[data-theme="light"] .brief-ai-tip__pop {
-  box-shadow: 0 8px 22px rgba(10, 10, 16, 0.14);
-}
-.brief-ai-tip__pop[hidden] {
-  display: none !important;
 }
 
 /* Visible static ÍNDICE / INDEX eyebrow above SR-8 sticky index bar (scoped to Briefs only) */
@@ -638,6 +546,18 @@ section.hero .kw {
 .sim-notice strong {
   color: var(--color-brand-white);
   font-weight: var(--fw-semibold);
+}
+/* Hero demo disclaimers: transparent ground, zero outer box stroke, 3px purple rail only; hidden <768px */
+body section.hero .sim-notice {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid var(--color-brand-purple);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+}
+@media (max-width: 767px) {
+  body section.hero .sim-notice {
+    display: none;
+  }
 }
 
 /* Compact verification proof KPI strip (0px architectural cells) */

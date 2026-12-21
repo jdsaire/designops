@@ -4,7 +4,7 @@
   "og_description": "Demo simulado para comercios que comprueba el número de operación frente a capturas alteradas antes de entregar la mercadería.",
   "hero_title": "<em>Trust &amp; Verify</em>: verificación antifraude de pagos digitales",
   "hero_lede": "Trust & Verify es mi app simulada en React 19 y TypeScript para comercios que contrasta números de operación frente a registros de prueba ante capturas alteradas.",
-  "hero_sim_notice": "<strong>Demo simulado · Fuera de producción:</strong> opera con 5 archivos JSON estáticos sin conexión bancaria real. Autor: Juan Diego Saire, AI Product &amp; Experience Engineer · Actualizado dic 2026.",
+  "hero_sim_notice": "<strong>Demo simulado · Fuera de producción:</strong> opera con 5 archivos JSON estáticos sin conexión bancaria real.",
   "hero_role1": "<b>Rol</b> Producto y UX · Arquitectura front-end · Verificación QA",
   "hero_role2": "<b>Duración</b> Menos de una semana (66 h planificadas) · Build inicial jul 2026 · v1.0.1 dic 2026",
   "hero_role3": "<b>Alcance</b> Investigación → Flujo UX → App React 19 y TypeScript → Controles en cliente → 52 pruebas Vitest",
