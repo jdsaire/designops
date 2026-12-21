@@ -187,7 +187,7 @@ html[lang="es"] .hero__l1 .hero__pair .hero__w--fn {
 }
 
 /* Architectural 3px #A100FF left rail + Smart Scale legibility pocket on hero_sub (HERO-3, v1.7.1) */
-.hero__sub { margin:clamp(1.6rem,2.8vw,2.35rem) 0 0; max-width:min(54rem, 58ch); }
+.hero__sub { margin:clamp(1.6rem,2.8vw,2.35rem) 0 0; max-width:48rem; }
 .hero__sub .hero__sub-hl.bridge__heading {
   display:inline-block;
   font-family:var(--font-primary);
