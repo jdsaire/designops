@@ -206,6 +206,7 @@ section.hero .rolestrip {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.48rem;
+  margin-bottom: 0;
   padding: 0.72rem 0.88rem;
   background: var(--surface-card);
   border: 1px solid var(--border-hairline);
