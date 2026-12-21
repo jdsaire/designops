@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.12.1 · Issue #132 · Contact & Feedback forms alignment, hidden `web-architect` alias, optional qualifying fields, 3 `#reportPage` routes, `privacy_s2_x` sync & legacy CSS cleanup | [`Plan-v1121-ContactFeedbackForms.md`](Plan-v1121-ContactFeedbackForms.md) |
 | v1.12.0 · Issue #122 · Hero system standardization across 4 archetypes + `/resume/` Profile Split | [`Plan-v1120-HeroStandardization.md`](Plan-v1120-HeroStandardization.md) |
 | v1.11.0 · Briefs Foundation (PR 0): `brief-chassis.css` (`HERO-3` Editorial Brief Hero + AA fixes), dormant `brief-audio.{css,js}`, `dashboard-organism.spec.md`, `4` `3:2` `more-*` WebP pairs, `SR-5` `briefs/` + critical budgets, conditional `FAQPage` 1:1 check (`#77`–`#80` enabler) | [`Plan-v1110-BriefsFoundation.md`](Plan-v1110-BriefsFoundation.md) |
 | v1.10.1 · Spanish canonical root (`/`), English `/en/` mirrors, `/es/` `noindex` redirect stubs & `version.json` cache auto-sync (`release.py --verify-live`, `locales.py`) | [`Plan-v1101-EsRootCacheSync.md`](Plan-v1101-EsRootCacheSync.md) |

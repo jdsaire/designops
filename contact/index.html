@@ -47,23 +47,23 @@
   <link rel="modulepreload" href="../assets/js/pages/contact/contact.js">
   <link rel="modulepreload" href="../assets/js/core/decoration.js">
   <link rel="modulepreload" href="../assets/js/pages/about/slogan.js">
-  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.12.0">
+  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.12.1">
 </head>
 <body>
 
@@ -221,7 +221,7 @@
 
   <main id="main">
 
-  <section class="pagehero pagehero--compact pagehero--contact" aria-labelledby="contact-h">
+  <section class="pagehero pagehero--compact" aria-labelledby="contact-h">
     <div class="section__inner pagehero__inner">
 
       <div class="contact-intro">
@@ -263,8 +263,7 @@
                 <option value="" disabled selected hidden data-i18n="contact_reason_placeholder">Seleccione</option>
                 <option value="fde" data-i18n="contact_reason_fde">01 · Forward Deployed Engineer – Integración a su equipo de IA</option>
                 <option value="educator" data-i18n="contact_reason_educator">02 · Docente en IA – Curso universitario o programa ejecutivo</option>
-                <option value="web-architect" data-i18n="contact_reason_web">03 · Arquitecto Web con IA – Plataforma web GEO para su negocio</option>
-                <option value="other" data-i18n="contact_reason_other">04 · Consulta general – Otro motivo</option>
+                <option value="other" data-i18n="contact_reason_other">03 · Consulta general – Otro motivo</option>
               </select>
             </div>
             <span class="error-hint" id="hint-engagement" role="status" aria-live="polite" data-i18n="contact_err_reason">Seleccione tema de interés.</span>
@@ -296,6 +295,28 @@
             </label>
             <textarea class="form-textarea" id="contactMessage" name="message" placeholder="Comparta alcance, frente de colaboración y plazos para evaluar el encaje." required aria-describedby="hint-message" maxlength="2000" data-i18n-placeholder="contact_msg_placeholder"></textarea>
             <span class="error-hint" id="hint-message" role="status" aria-live="polite" data-i18n="contact_err_msg">Ingrese su mensaje.</span>
+          </div>
+
+          <div class="form-row form-row--optional">
+            <div class="form-group" id="field-organization">
+              <label class="form-label" for="contactOrg">
+                <span data-i18n="contact_org_label">Organización / Institución (opcional)</span>
+              </label>
+              <input class="form-input" type="text" id="contactOrg" name="organization" placeholder="Empresa, universidad o equipo" maxlength="120" autocomplete="organization" data-i18n-placeholder="contact_org_placeholder">
+            </div>
+            <div class="form-group" id="field-timeline">
+              <label class="form-label" for="contactTimeline">
+                <span data-i18n="contact_timeline_label">Plazo estimado (opcional)</span>
+              </label>
+              <div class="select-wrapper">
+                <select class="form-select" id="contactTimeline" name="timeline">
+                  <option value="" selected data-i18n="contact_timeline_placeholder">Seleccione un plazo</option>
+                  <option value="immediate" data-i18n="contact_timeline_immediate">Inmediato / 0–30 días</option>
+                  <option value="1-3-months" data-i18n="contact_timeline_1_3m">1–3 meses</option>
+                  <option value="exploring" data-i18n="contact_timeline_exploring">Explorando / sin fecha definida</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <!-- Consent (PR #45, Ley 29733; shared with /feedback/): unticked; submit waits for it through contact.js's validation.
@@ -403,7 +424,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.0</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.1</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
@@ -438,7 +459,7 @@
       <h3 data-i18n="privacy_s1_h">Quién es responsable</h3>
       <p data-i18n="privacy_s1_x">Este sitio está a cargo de Juan Diego Saire, persona natural en Lima, Perú. Soy el responsable de los datos personales descritos aquí.</p>
       <h3 data-i18n="privacy_s2_h">Qué recopilan sus formularios</h3>
-      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo y Detalles) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
+      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo, Detalles, Organización / Institución y Plazo estimado) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
       <h3 data-i18n="privacy_s3_h">Para qué</h3>
       <p data-i18n="privacy_s3_x">Para leer lo que usted envía, responderle y corregir lo que reporte. No uso sus datos para publicidad, boletines ni perfiles, y nunca los vendo.</p>
       <h3 data-i18n="privacy_s4_h">Quién lo procesa</h3>
@@ -468,6 +489,6 @@
   </div>
 </div>
 
-  <script type="module" src="../assets/js/pages/contact/main.js?v=1.12.0"></script>
+  <script type="module" src="../assets/js/pages/contact/main.js?v=1.12.1"></script>
 </body>
 </html>

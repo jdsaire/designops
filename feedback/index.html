@@ -47,24 +47,24 @@
   <link rel="modulepreload" href="../assets/js/pages/contact/contact.js">
   <link rel="modulepreload" href="../assets/js/core/decoration.js">
   <link rel="modulepreload" href="../assets/js/pages/about/slogan.js">
-  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/pages/feedback/feedback.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.12.0">
-  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.12.0">
+  <link rel="stylesheet" href="../assets/css/base/fonts.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/base/tokens.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/progress.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/nav.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/dropdown.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/cta.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/page-hero.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/section-extras.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/editorial.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/display.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/pages/contact/contact.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/pages/feedback/feedback.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/channels.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/footer.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/legal.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/decoration.css?v=1.12.1">
+  <link rel="stylesheet" href="../assets/css/shared/designops-variant.css?v=1.12.1">
 </head>
 <body>
 
@@ -227,13 +227,13 @@
        Contact's ids, so contact.css and contact.js apply unchanged; its own layout is pages/feedback/feedback.css. Same
        form service with the subject "Site issue report". Not in the nav; linked from the footer row, Contact, the
        privacy policy and security.txt. Every string is COPY-PR45-REPORT-LOCK's, or a reused site key. -->
-  <section class="pagehero pagehero--compact pagehero--contact pagehero--report" aria-labelledby="report-h">
+  <section class="pagehero pagehero--compact" aria-labelledby="report-h">
     <div class="section__inner pagehero__inner">
 
       <div class="contact-intro">
         <p class="ah-label" data-i18n="report_arc_label">Zona de mejoras</p>
         <h1 class="ah" id="report-h"><span class="ah__line"><em class="ah__hook" data-i18n="report_arc_k">FEEDBACK.</em></span></h1>
-        <p class="ah-sub"><span class="hero-rail-sub" data-i18n="report_arc_sub">¿Vio un link roto, un error visual o una falla de accesibilidad en jdsaire.com? Repórtelo aquí y lo corrijo.</span></p>
+        <p class="ah-sub"><span class="hero-rail-sub" data-i18n="report_arc_sub">¿Vio un enlace roto, un error visual o una falla de accesibilidad en jdsaire.com? Repórtelo aquí y lo corrijo.</span></p>
       </div>
 
     </div>
@@ -243,7 +243,7 @@
     <div class="section__inner">
       <div class="section__eyebrow contact-form-eyebrow">
         <span class="section__eyebrow-bar" aria-hidden="true"></span>
-        <p class="section__eyebrow-text" id="report-form-h" data-i18n="report_form_head">ENVÍE REPORTE.</p>
+        <p class="section__eyebrow-text" id="report-form-h" data-i18n="report_form_head">ENVÍE UN REPORTE.</p>
       </div>
 
       <div class="contact-form-box">
@@ -293,16 +293,19 @@
               <div class="select-wrapper select-wrapper--pages">
                 <select class="form-select form-select--pages" id="reportPage" name="page" required aria-describedby="hint-page">
                   <button type="button" class="form-select__button"><selectedcontent></selectedcontent></button>
-                  <option value="" disabled selected hidden><span data-i18n="report_page_placeholder">Seleccione página</span></option>
+                  <option value="" disabled selected hidden><span data-i18n="report_page_placeholder">Seleccione una página</span></option>
                   <option value="home"><span class="page-opt__icon"><svg class="nav__ov-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg></span><span class="page-opt__name" data-i18n="nav_home">Inicio</span></option>
                   <option value="accreditapass" data-icon='[data-nav-work="accreditapass/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_card1_label">ACCREDITAPASS · DEPORTES</span></option>
                   <option value="trust-verify" data-icon='[data-nav-work="trust-verify-brief/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_card2_label">TRUST &amp; VERIFY · BANCA</span></option>
                   <option value="tuua-transfer" data-icon='[data-nav-work="airport/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_card3_label">TUUA TRANSFER · AEROPUERTO</span></option>
                   <option value="portfolio" data-icon='[data-nav-work="portfolio-evolution/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_card4_label">PORTAFOLIO · ARQUITECTURA WEB</span></option>
+                  <option value="forward-deployed-engineer" data-icon='[data-nav-page="services/forward-deployed-engineer/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_svc1_label">FORWARD DEPLOYED ENGINEER</span></option>
+                  <option value="ai-educator" data-icon='[data-nav-page="services/ai-educator/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_svc2_label">DOCENTE EN IA</span></option>
                   <option value="resume" data-icon='.nav__overlay-link[data-nav-page="resume/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_resume">CV</span></option>
                   <option value="history" data-icon='.nav__overlay-link[data-nav-page="history/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_evolution">Historia</span></option>
                   <option value="design-system" data-icon='.nav__overlay-link[data-nav-page="design-system/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_design_system">Design System</span></option>
                   <option value="contact" data-icon='.nav__overlay-link[data-nav-page="contact/"]'><span class="page-opt__icon"></span><span class="page-opt__name" data-i18n="nav_cta">Contacto</span></option>
+                  <option value="feedback"><span class="page-opt__icon"><svg class="nav__ov-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H8.5L4 20.5z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg></span><span class="page-opt__name" data-i18n="nav_feedback">Feedback</span></option>
                 </select>
               </div>
               <span class="error-hint" id="hint-page" role="status" aria-live="polite" data-i18n="report_err_page">Indique en qué página lo vio.</span>
@@ -467,7 +470,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.0</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.1</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Términos de uso</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">Licencia</span></button></li>
@@ -502,7 +505,7 @@
       <h3 data-i18n="privacy_s1_h">Quién es responsable</h3>
       <p data-i18n="privacy_s1_x">Este sitio está a cargo de Juan Diego Saire, persona natural en Lima, Perú. Soy el responsable de los datos personales descritos aquí.</p>
       <h3 data-i18n="privacy_s2_h">Qué recopilan sus formularios</h3>
-      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo y Detalles) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
+      <p data-i18n="privacy_s2_x">Solo lo que usted envía mediante sus dos formularios: el de contacto (Motivo, Nombre completo, Correo corporativo, Detalles, Organización / Institución y Plazo estimado) y el de reporte de problemas (Motivo del reporte, Página donde ocurrió, Navegador, Dispositivo, Detalle de lo ocurrido, Nombre completo y Correo electrónico). No recopilo datos personales mientras navega.</p>
       <h3 data-i18n="privacy_s3_h">Para qué</h3>
       <p data-i18n="privacy_s3_x">Para leer lo que usted envía, responderle y corregir lo que reporte. No uso sus datos para publicidad, boletines ni perfiles, y nunca los vendo.</p>
       <h3 data-i18n="privacy_s4_h">Quién lo procesa</h3>
@@ -532,6 +535,6 @@
   </div>
 </div>
 
-  <script type="module" src="../assets/js/pages/feedback/main.js?v=1.12.0"></script>
+  <script type="module" src="../assets/js/pages/feedback/main.js?v=1.12.1"></script>
 </body>
 </html>

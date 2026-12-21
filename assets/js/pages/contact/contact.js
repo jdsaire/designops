@@ -4,9 +4,11 @@ function init() {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
+  const SERVICE_ALIASES = { 'web-architect': 'other' };
   const engagementSelect = document.getElementById('engagementType');
   if (engagementSelect) {
-    const serviceParam = new URLSearchParams(window.location.search).get('service');
+    const rawService = new URLSearchParams(window.location.search).get('service');
+    const serviceParam = SERVICE_ALIASES[rawService] || rawService;
     if (serviceParam && Array.from(engagementSelect.options).some((opt) => !opt.disabled && opt.value === serviceParam)) {
       engagementSelect.value = serviceParam;
     }

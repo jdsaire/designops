@@ -363,16 +363,6 @@ html[data-theme="light"] #successModal .modal-mark .mark__spark--2 {
    The page stacks identically at 390, 768 and 1440: eyebrow, headline,
    LinkedIn, GitHub, the eyebrow that opens the form, then the form. Only
    the form's own fields pair up once there is room for them. */
-/* PR43-Q30: the space from the nav to the opening's label is Main's, as JD reviews it (60 px at 390, 171 px at 1440 =
-   Main's hero on a short phone and on a 1440×900 desktop): a fluid gap, top-aligned, so the form stays near. Main's
-   hero centres a taller stack in the full screen; centring Contact's shorter one sat 90–125 px lower (measured). */
-.pagehero--contact {
-  min-height: 0;
-  align-items: flex-start;
-}
-.pagehero--contact .pagehero__inner {
-  gap: var(--contact-stack-gap);
-}
 @media (max-width: 767px) {
   #contact-h.is-fit .ah__line {
     white-space: normal;
@@ -427,6 +417,13 @@ html[data-theme="light"] #successModal .modal-mark .mark__spark--2 {
     grid-template-columns: 1fr;
   }
   #contact #field-message { grid-column: 2; grid-row: 1 / span 2; }
+  #contact .form-row--optional {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  #contact #field-consent { grid-column: 1 / -1; }
   #contact #footerActions { grid-column: 1 / -1; }
   #contact .form-textarea { flex: 1; }
 }
