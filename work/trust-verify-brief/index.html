@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-uFJ5sgEke7Jxg5mx8pGl+fceF4lW3H8glWnYnYupnVE=' 'sha256-x2GaaGSEDa1X52a75EfihSL6X/AU4K9R0WlJY80viLo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-rzS4H+Gmw27Q4Xkif9IGNszDfoKcN41RVdf32vt+aAw='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-uFJ5sgEke7Jxg5mx8pGl+fceF4lW3H8glWnYnYupnVE=' 'sha256-EGayj9vhBIII1zi05A5DNamOZGpb2/3BBoBU42kcBmo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-rzS4H+Gmw27Q4Xkif9IGNszDfoKcN41RVdf32vt+aAw='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Trust &amp; Verify: Verificar pagos falsos · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Caso Trust &amp; Verify: app simulada en React y TypeScript que comprueba pagos móviles frente a registros de operación con 52 aserciones Vitest.">
 <link rel="canonical" href="https://jdsaire.com/work/trust-verify-brief/">
@@ -121,6 +121,13 @@
           "@type": "Thing",
           "name": "Vitest"
         }
+      ],
+      "keywords": [
+        "Fintech",
+        "Fraudes",
+        "Front-end",
+        "Seguridad de apps",
+        "Mobile"
       ]
     },
     {
@@ -826,20 +833,13 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
       <span class="section__eyebrow-bar"></span>
       <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Brief de proyecto</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">12</span><span class="rt rt--en rt--m">10</span><span class="rt rt--es rt--d">13</span><span class="rt rt--es rt--m">11</span></span> <span data-i18n="ui_read_min">min de lectura</span></span></span>
     </div>
-    <h1 class="hero__h1" id="heroTitle" data-i18n-html="hero_title">COMBATE DE PAGOS <em>FRAUDULENTOS</em></h1>
+    <h1 class="hero__h1" id="heroTitle" data-i18n-html="hero_title"><em>Trust &amp; Verify</em>: verificación antifraude de pagos digitales</h1>
     <p class="hero__deck" data-i18n="hero_lede">Trust &amp; Verify es mi app simulada en React 19 y TypeScript para comercios que contrasta números de operación frente a registros de prueba ante capturas alteradas.</p>
     <p class="sim-notice" data-i18n-html="hero_sim_notice"><strong>Demo simulado · Fuera de producción:</strong> opera con 5 archivos JSON estáticos sin conexión bancaria real. Autor: Juan Diego Saire, AI Product &amp; Experience Engineer · Actualizado dic 2026.</p>
-    <div class="kwrow" role="list" aria-label="Case keywords">
-      <span class="kw" role="listitem" data-i18n="tag_fintech">Fintech</span>
-      <span class="kw" role="listitem" data-i18n="tag_fraud_prevention">Fraudes</span>
-      <span class="kw" role="listitem" data-i18n="tag_front_end">Front-end</span>
-      <span class="kw" role="listitem" data-i18n="tag_app_security">Seguridad de apps</span>
-      <span class="kw" role="listitem" data-i18n="tag_mobile">Mobile</span>
-    </div>
     <div class="rolestrip" aria-label="Role and scope">
-      <span data-i18n-html="hero_role1"><b>Roles:</b> Producto y UX · Arquitectura front-end · Verificación QA</span>
-      <span data-i18n-html="hero_role2"><b>Cadencia:</b> Menos de una semana (66 h planificadas) · Build inicial jul 2026 · v1.0.1 dic 2026</span>
-      <span data-i18n-html="hero_role3"><b>Alcance:</b> Investigación → Flujo UX → App React 19 y TypeScript → Controles en cliente → 52 pruebas Vitest</span>
+      <span data-i18n-html="hero_role1"><b>Rol</b> Producto y UX · Arquitectura front-end · Verificación QA</span>
+      <span data-i18n-html="hero_role2"><b>Duración</b> Menos de una semana (66 h planificadas) · Build inicial jul 2026 · v1.0.1 dic 2026</span>
+      <span data-i18n-html="hero_role3"><b>Alcance</b> Investigación → Flujo UX → App React 19 y TypeScript → Controles en cliente → 52 pruebas Vitest</span>
     </div>
     <div class="ctaset">
       <a class="capsule-cta capsule-cta--focal" href="https://jdsaire.github.io/trust-verify/" target="_blank" rel="noopener noreferrer">
@@ -851,8 +851,53 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
         <span class="capsule-cta__icon" aria-hidden="true"><svg class="chev__a" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg><svg class="chev__b" viewBox="0 0 24 24"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></span>
       </a>
     </div>
+    <div class="brief-byline">
+      <div class="brief-author">
+        <figure class="brief-author__mark">
+          <picture>
+            <source type="image/avif" srcset="../../assets/img/bridge-positioning/portrait-192.avif 192w, ../../assets/img/bridge-positioning/portrait-600.avif 600w" sizes="(min-width: 1024px) 64px, (min-width: 768px) 56px, 48px">
+            <img class="brief-author__portrait" src="../../assets/img/bridge-positioning/portrait-192.webp" srcset="../../assets/img/bridge-positioning/portrait-192.webp 192w, ../../assets/img/bridge-positioning/portrait-600.webp 600w" sizes="(min-width: 1024px) 64px, (min-width: 768px) 56px, 48px" alt="Retrato de Juan Diego Saire en camisa blanca." data-i18n-alt="ui_author_portrait_alt" loading="eager" decoding="async" width="900" height="675">
+          </picture>
+        </figure>
+        <div class="brief-author__copy">
+          <p class="brief-author__name" data-i18n="ui_author_role">Juan Diego Saire · AI Product &amp; Experience Engineer</p>
+          <p class="brief-author__meta" data-i18n="ui_author_meta">Autor · Lima (UTC-5)</p>
+        </div>
+      </div>
+      <div class="brief-share" data-brief-share>
+        <button type="button" class="brief-share__btn" aria-expanded="false" aria-haspopup="true" data-i18n-aria="ui_share_aria" aria-label="Compartir este brief">
+          <svg class="brief-share__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
+          <span data-i18n="ui_share_btn">Compartir</span>
+        </button>
+        <div class="brief-share__pop" role="menu" hidden>
+          <a class="brief-share__item" role="menuitem" data-share-net="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fjdsaire.com%2Fwork%2Ftrust-verify-brief%2F&amp;text=Trust%20%26%20Verify%3A%20verificaci%C3%B3n%20antifraude%20de%20pagos%20digitales" target="_blank" rel="noopener noreferrer">
+            <svg class="is-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span data-i18n="ui_share_x">Compartir en X</span>
+          </a>
+          <a class="brief-share__item" role="menuitem" data-share-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjdsaire.com%2Fwork%2Ftrust-verify-brief%2F" target="_blank" rel="noopener noreferrer">
+            <svg class="is-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11.5H3V9.5zm6.5 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.56 4.78 5.89V21h-4v-5.3c0-1.26-.02-2.88-1.82-2.88-1.82 0-2.1 1.38-2.1 2.79V21h-4V9.5z"/></svg>
+            <span data-i18n="ui_share_linkedin">Compartir en LinkedIn</span>
+          </a>
+          <a class="brief-share__item" role="menuitem" data-share-net="mail" href="mailto:?subject=Trust%20%26%20Verify%3A%20verificaci%C3%B3n%20antifraude%20de%20pagos%20digitales&amp;body=Trust%20%26%20Verify%3A%20verificaci%C3%B3n%20antifraude%20de%20pagos%20digitales%0Ahttps%3A%2F%2Fjdsaire.com%2Fwork%2Ftrust-verify-brief%2F">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+            <span data-i18n="ui_share_mail">Enviar por correo</span>
+          </a>
+          <button type="button" class="brief-share__item" role="menuitem" data-share-copy>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.2 4.73"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.62-1.62"/></svg>
+            <span class="brief-share__copy-lbl" data-i18n="ui_share_copy">Copiar enlace</span><span class="brief-share__copied-lbl" data-i18n="ui_share_copied" hidden>Enlace copiado</span>
+          </button>
+        </div>
+        <span class="brief-share__status" aria-live="polite"></span>
+      </div>
+    </div>
     <div class="reveal" data-act="hero">
-      <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="The 10 sec version" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Versión de 10 segundos</button>
+      <div class="brief-ai-bar">
+        <button class="reveal__btn" aria-expanded="false" aria-controls="rv-hero" data-panel-title="Resumen generado con IA" data-i18n="ui_ten_sec_version" data-panel-title-key="ui_ten_sec_version">Resumen generado con IA</button>
+        <span class="brief-ai-tip" data-ai-info>
+          <button type="button" class="brief-ai-tip__btn" aria-expanded="false" aria-label="Información sobre este resumen generado con IA" data-i18n-aria="ui_ai_info_aria">i</button>
+          <span class="brief-ai-tip__pop" role="tooltip" hidden data-i18n="ui_ai_info_note">Resumen generado con IA; revisado por el autor.</span>
+        </span>
+      </div>
       <div class="reveal__body reveal__body--poster" id="rv-hero">
         <p data-i18n="hero_short">Fila en un puesto de mercado: un cliente muestra una captura de pago y el comerciante tiene segundos para decidir. Cada dato visible puede falsificarse salvo el número de operación. Trust &amp; Verify lo contrasta aquí contra registros simulados, nunca contra un banco en vivo, antes de entregar la mercadería. Un teclado numérico aleatorio, bloqueo contra doble toque y enmascarado de datos protegen la interfaz. Investigada, diseñada y construida en menos de una semana en un stack que no había usado antes.</p>
       </div>
@@ -870,7 +915,7 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 <div class="idx-eb">
   <div class="section__eyebrow">
     <span class="section__eyebrow-bar"></span>
-    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">CONTENIDO</span>
+    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">ÍNDICE</span>
   </div>
 </div>
 <nav class="idx" data-idx aria-labelledby="idxL">
@@ -1987,7 +2032,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   import { init as initTheme }    from "../../assets/js/core/theme.js";
   import { init as initCarousel, sessionStore } from "../../assets/js/core/carousel.js";
   import { init as initIndex }    from "../../assets/js/core/brief-index.js";
-  setPage(["assets/i18n/briefs/briefs-ui", "assets/i18n/briefs/tags", "work/trust-verify-brief/i18n/yape-trust-verify"]);
+  setPage(["assets/i18n/briefs/briefs-ui", "work/trust-verify-brief/i18n/yape-trust-verify"]);
   initI18n();
   initTheme();
   initProgress();

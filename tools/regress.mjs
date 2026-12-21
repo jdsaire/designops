@@ -272,14 +272,14 @@ function loadDicts() {
         title: en.page_title,
         desc: en.page_description,
         ogDesc: en.og_description,
-        heroTitle: (en.hero_title || '').replace(/<[^>]+>/g, ''),
+        heroTitle: (en.hero_title || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"),
         heroDeck: en.hero_deck || en.hero_lede || '',
       },
       ES: {
         title: es.page_title,
         desc: es.page_description,
         ogDesc: es.og_description,
-        heroTitle: (es.hero_title || '').replace(/<[^>]+>/g, ''),
+        heroTitle: (es.hero_title || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"),
         heroDeck: es.hero_deck || es.hero_lede || '',
       },
     };
@@ -2028,13 +2028,13 @@ async function main() {
               cellErrors.push(`${route} brief critical non-lazy img budget exceeded: ${criticalImgBytes} B > 163840 B`);
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
-            // Desktop (>=768px) loads one subtle 480w static hero atmospheric WebP (+45 KB B02, +33 KB B03);
-            // mobile (<768px) downloads 0 extra bytes and stays on the original tight 560 KiB cap.
+            // Desktop (>=768px) loads one subtle 480w static hero atmospheric WebP plus Batch 4 author byline
+            // (portrait-192.avif, 3 KB) and Share/AI disclosure assets; mobile (<768px) keeps the tighter cap.
             const isDesk = mode.width >= 768;
             const totalNetCap = route.endsWith('/work/trust-verify-brief/')
-              ? (isDesk ? 655360 : 593920)
+              ? (isDesk ? 675840 : 593920)
               : route.endsWith('/work/airport/') && isDesk
-                ? 593920
+                ? 614400
                 : 573440;
             if (totalNetBytes > totalNetCap) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);

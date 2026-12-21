@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 G = ["assets/i18n/{lc}.json"]
-R = ["assets/i18n/briefs/briefs-ui.{lc}.json", "assets/i18n/briefs/tags.{lc}.json"]
+R = ["assets/i18n/briefs/briefs-ui.{lc}.json"]
 
 PAGES = [
     {"id": "main", "root": "index.html", "en": "en/index.html", "es_stub": "es/index.html", "route": "", "depth": 0, "dicts": G + ["i18n/main.{lc}.json"]},

@@ -6,7 +6,10 @@
    - normalizes <select> option labels to UPPERCASE "NN · LABEL" matching Design System index typography;
    - tracks horizontal rail overflow (has-overflow / at-scroll-end) and centers active tablet item if needed;
    - syncs navbar hide/show (html.idx-nav-off), dynamic --idx-h scroll-padding-top, and [data-idx-end] auto-fold. */
+import { init as initBriefHero } from './brief-hero.js';
+
 export function init() {
+  initBriefHero();
   const nav = document.getElementById('navbar') || document.querySelector('.nav');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('nav[data-idx]').forEach(root => {

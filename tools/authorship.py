@@ -141,8 +141,6 @@ def _canonical_route_base_phrases(
         dict_paths.extend([
             "assets/i18n/briefs/briefs-ui.en.json",
             "assets/i18n/briefs/briefs-ui.es.json",
-            "assets/i18n/briefs/tags.en.json",
-            "assets/i18n/briefs/tags.es.json",
             "assets/i18n/briefs/net.en.json",
             "assets/i18n/briefs/net.es.json",
         ])
