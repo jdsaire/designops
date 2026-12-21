@@ -144,6 +144,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.woff2': 'font/woff2',
   '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg',
   '.pdf': 'application/pdf',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -406,7 +407,7 @@ function attachPageListeners(page, cellErrors, getIsClosing) {
     const err = req.failure()?.errorText || 'unknown';
     if (u.startsWith('chrome-extension://')) return;
     if (u.includes('cloudflareinsights.com')) return;
-    if (err === 'net::ERR_ABORTED' && /\.(?:mp4|pdf)(?:$|\?)/i.test(u)) return;
+    if (err === 'net::ERR_ABORTED' && /\.(?:mp4|mp3|pdf)(?:$|\?)/i.test(u)) return;
     cellErrors.push(`requestfailed: ${u} (${err})`);
   });
 }
@@ -2057,13 +2058,13 @@ async function main() {
             }
             const totalNetBytes = [...briefNetBytes.values()].reduce((acc, n) => acc + n, 0);
             // Desktop (>=768px) loads one subtle 480w static hero atmospheric WebP plus Batch 4 author byline
-            // (portrait-192.avif, 3 KB) and Share/AI disclosure assets; mobile (<768px) keeps the tighter cap.
+            // (portrait-192.avif, 3 KB) and Phase 2 Two-Layer Audio Player assets + MP3 metadata probe (+64 KiB).
             const isDesk = mode.width >= 768;
             const totalNetCap = route.endsWith('/work/trust-verify-brief/')
-              ? (isDesk ? 675840 : 593920)
+              ? (isDesk ? 741376 : 659456)
               : route.endsWith('/work/airport/') && isDesk
-                ? 614400
-                : 573440;
+                ? 679936
+                : 638976;
             if (totalNetBytes > totalNetCap) {
               cellErrors.push(`${route} brief total same-origin transfer exceeded: ${totalNetBytes} B > ${totalNetCap} B`);
             }
@@ -2150,8 +2151,8 @@ async function main() {
                 !b03Check.cmpResponsiveOk ||
                 !b03Check.convFocalOk ||
                 !b03Check.convSecOk ||
-                b03Check.audioCount !== 0 ||
-                b03Check.hasMediaSrc
+                b03Check.audioCount !== 1 ||
+                !b03Check.hasMediaSrc
               ) {
                 cellErrors.push(`${route} Brief 03 airport checks failed: ${JSON.stringify(b03Check)}`);
               }

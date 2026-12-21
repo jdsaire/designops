@@ -210,23 +210,23 @@
   <link rel="modulepreload" href="../../../assets/js/core/brief-index.js">
   <link rel="modulepreload" href="../../../assets/js/pages/about/slogan.js">
   <link rel="modulepreload" href="../../../assets/js/pages/services/funnel.js">
-  <link rel="stylesheet" href="../../../assets/css/base/fonts.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/base/tokens.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/base/reset.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/progress.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/nav.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/dropdown.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/cta.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/page-hero.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/section-extras.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/editorial.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/display.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/relay.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/brief-index.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/pages/services/service.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/footer.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/legal.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/decoration.css?v=1.12.1">
+  <link rel="stylesheet" href="../../../assets/css/base/fonts.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/base/tokens.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/base/reset.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/progress.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/nav.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/dropdown.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/cta.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/page-hero.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/section-extras.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/editorial.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/display.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/relay.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/brief-index.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/pages/services/service.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/footer.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/legal.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/decoration.css?v=1.13.0">
 </head>
 <body>
 
@@ -384,7 +384,31 @@
 
   <main id="main">
 
-  <!-- 1. HERO CONVERSION STAGE (HERO-3 Rail + Role Card + Clickable 3-KPI Proof Strip) -->
+  <div class="srv-idx-head">
+    <div class="section__inner">
+      <div class="section__eyebrow">
+        <span class="section__eyebrow-bar" aria-hidden="true"></span>
+        <p class="section__eyebrow-text" id="fde-idx-label" data-i18n="fde_funnel_eb">Index</p>
+      </div>
+    </div>
+  </div>
+  <nav class="idx" data-idx aria-labelledby="fde-idx-label">
+    <div class="idx__in">
+      <ol class="idx__list">
+        <li><a href="#fde-pain"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="fde_funnel_s1">The Gap</span></a></li>
+        <li><a href="#fde-model"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="fde_funnel_s2">Method</span></a></li>
+        <li><a href="#fde-proof"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="fde_funnel_s3">Proof</span></a></li>
+        <li><a href="#fde-faq"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="fde_funnel_s4">FAQ</span></a></li>
+      </ol>
+      <div class="idx__pick">
+        <div class="idx__field">
+          <select class="idx__select" aria-label="Jump to section" data-i18n-aria="fde_funnel_pick_aria"></select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<!-- 1. HERO CONVERSION STAGE (HERO-3 Rail + Role Card + Clickable 3-KPI Proof Strip) -->
   <section class="pagehero pagehero--service" id="fde-hero" aria-labelledby="fde-hero-h">
     <div class="section__inner srv-hero__inner">
       <div class="srv-hero__grid">
@@ -442,29 +466,6 @@
   </section>
 
   <!-- UNIFIED INDEX CHASSIS -->
-  <div class="srv-idx-head">
-    <div class="section__inner">
-      <div class="section__eyebrow">
-        <span class="section__eyebrow-bar" aria-hidden="true"></span>
-        <p class="section__eyebrow-text" id="fde-idx-label" data-i18n="fde_funnel_eb">Index</p>
-      </div>
-    </div>
-  </div>
-  <nav class="idx" data-idx aria-labelledby="fde-idx-label">
-    <div class="idx__in">
-      <ol class="idx__list">
-        <li><a href="#fde-pain"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="fde_funnel_s1">The Gap</span></a></li>
-        <li><a href="#fde-model"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="fde_funnel_s2">Method</span></a></li>
-        <li><a href="#fde-proof"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="fde_funnel_s3">Proof</span></a></li>
-        <li><a href="#fde-faq"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="fde_funnel_s4">FAQ</span></a></li>
-      </ol>
-      <div class="idx__pick">
-        <div class="idx__field">
-          <select class="idx__select" aria-label="Jump to section" data-i18n-aria="fde_funnel_pick_aria"></select>
-        </div>
-      </div>
-    </div>
-  </nav>
 
   <!-- 2. INTERACTIVE 3-SCENE STORYBOARD + COLLAPSIBLE GEO EXECUTIVE DEFINITION -->
   <section class="section section--alt srv-section" id="fde-pain" aria-labelledby="fde-pain-h">
@@ -1042,7 +1043,7 @@
 
       <div class="footer__strip">
         <div class="footer__meta legal">
-          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.1</span></span>
+          <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.13.0</span></span>
           <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -1107,6 +1108,6 @@
   </div>
 </div>
 
-  <script type="module" src="../../../assets/js/pages/services/main.js?v=1.12.1"></script>
+  <script type="module" src="../../../assets/js/pages/services/main.js?v=1.13.0"></script>
 </body>
 </html>

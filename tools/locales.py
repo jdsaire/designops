@@ -68,6 +68,29 @@ BRIEF_CASE_NAMES = {
     },
 }
 
+BRIEF_AUDIO_META = {
+    "b01": {
+        "slug": "accreditapass",
+        "es": {"duration": "PT1M51S", "bytes": "1772589"},
+        "en": {"duration": "PT1M50S", "bytes": "1759149"},
+    },
+    "b02": {
+        "slug": "trust-verify-brief",
+        "es": {"duration": "PT1M48S", "bytes": "1725741"},
+        "en": {"duration": "PT1M42S", "bytes": "1630893"},
+    },
+    "b03": {
+        "slug": "airport",
+        "es": {"duration": "PT1M33S", "bytes": "1491501"},
+        "en": {"duration": "PT1M40S", "bytes": "1600557"},
+    },
+    "b04": {
+        "slug": "portfolio-evolution",
+        "es": {"duration": "PT1M38S", "bytes": "1571373"},
+        "en": {"duration": "PT1M34S", "bytes": "1506477"},
+    },
+}
+
 
 def load_merged_dict(dict_patterns: list[str], lc: str) -> dict:
     merged: dict = {}
@@ -224,6 +247,40 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 })
                 idx += 1
             node["mainEntity"] = faq_entities
+        elif ntype == "PodcastEpisode":
+            meta = BRIEF_AUDIO_META.get(pid)
+            node["@id"] = f"{page_url}#audio"
+            node["url"] = f"{page_url}#deep-dive-audio"
+            node["inLanguage"] = lc
+            if "audio_title" in lang_dict:
+                node["name"] = lang_dict["audio_title"]
+            if "audio_desc" in lang_dict:
+                node["description"] = lang_dict["audio_desc"]
+            if meta:
+                am = meta[lc]
+                node["duration"] = am["duration"]
+                media = node.get("associatedMedia")
+                if isinstance(media, dict):
+                    media["contentUrl"] = f"https://jdsaire.com/assets/audio/briefs/{meta['slug']}-{lc}.mp3"
+                    media["duration"] = am["duration"]
+                    media["contentSize"] = am["bytes"]
+                    media["inLanguage"] = lc
+                    if "audio_title" in lang_dict:
+                        media["name"] = lang_dict["audio_title"]
+                    if "audio_desc" in lang_dict:
+                        media["description"] = lang_dict["audio_desc"]
+        elif ntype == "AudioObject":
+            meta = BRIEF_AUDIO_META.get(pid)
+            node["inLanguage"] = lc
+            if "audio_title" in lang_dict:
+                node["name"] = lang_dict["audio_title"]
+            if "audio_desc" in lang_dict:
+                node["description"] = lang_dict["audio_desc"]
+            if meta:
+                am = meta[lc]
+                node["contentUrl"] = f"https://jdsaire.com/assets/audio/briefs/{meta['slug']}-{lc}.mp3"
+                node["duration"] = am["duration"]
+                node["contentSize"] = am["bytes"]
 
     dumped = json.dumps(data, ensure_ascii=False, indent=2)
     if base_indent:
@@ -453,6 +510,8 @@ class PassB(HTMLParser):
                         rebased = rebase_asset_url(val, self.route)
                         if is_locale_media and "-es.webp" in rebased:
                             rebased = rebased.replace("-es.webp", "-en.webp")
+                        if is_locale_media and "-es.mp3" in rebased:
+                            rebased = rebased.replace("-es.mp3", "-en.mp3")
                         if rebased != val:
                             set_attr(attr_name, rebased)
                 for attr_name in ("srcset", "data-srcset"):

@@ -33,6 +33,7 @@ export function init() {
     }
 
     root.style.setProperty('--idx-n', links.length);
+    root.dataset.idxTier = links.length <= 4 ? 'sm' : links.length <= 6 ? 'md' : 'lg';
     document.documentElement.classList.add('has-idx');
     heads.forEach(h => { if (h && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); });
 

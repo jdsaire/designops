@@ -6,7 +6,7 @@
 <!-- Content policy (PR #45, PR45-Q7; SR-2): everything loads from this origin. Inline scripts and <style> blocks are
      allowed by hash, so a changed byte needs a new hash; style attributes stay allowed (the briefs' computed chart
      positions). A meta tag can't carry frame-ancestors, report-to or sandbox: those wait for the response header. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-uFJ5sgEke7Jxg5mx8pGl+fceF4lW3H8glWnYnYupnVE=' 'sha256-etNqzLuhc7MV5PoGZYdbTgsRmrv/I6K0bo79y/iF3/Y=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-15rTxsafTQYqxvd6Af0nywGO+BUXk0j7cLIzDDfwfFA='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aUmyA8+i5gZ/Y86fQxX5aHAuJDdkyMmPwLpWoy1xwRs=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-uFJ5sgEke7Jxg5mx8pGl+fceF4lW3H8glWnYnYupnVE=' 'sha256-M+RDspmBVrmReBo67FPN/F6ENOqvSdfkq5kLmZQmxGc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-15rTxsafTQYqxvd6Af0nywGO+BUXk0j7cLIzDDfwfFA='; style-src-attr 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'">
 <title data-i18n="page_title">Trust &amp; Verify: Payment Proof App · Juan Diego Saire</title>
 <meta name="description" data-i18n-content="page_description" content="Trust &amp; Verify case study: simulated React and TypeScript demo checking digital wallet payment proofs against operation records across 52 Vitest assertions.">
 <link rel="canonical" href="https://jdsaire.com/en/work/trust-verify-brief/">
@@ -159,6 +159,31 @@
           }
         }
       ]
+    },
+    {
+      "@type": "PodcastEpisode",
+      "@id": "https://jdsaire.com/en/work/trust-verify-brief/#audio",
+      "name": "Trust & Verify · Audio Deep Dive",
+      "description": "Two-minute executive dialogue on how Trust & Verify shields merchants from forged mobile payment screenshots using simulated data.",
+      "url": "https://jdsaire.com/en/work/trust-verify-brief/#deep-dive-audio",
+      "inLanguage": "en",
+      "duration": "PT1M42S",
+      "author": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "publisher": {
+        "@id": "https://jdsaire.com/#person"
+      },
+      "associatedMedia": {
+        "@type": "AudioObject",
+        "contentUrl": "https://jdsaire.com/assets/audio/briefs/trust-verify-brief-en.mp3",
+        "encodingFormat": "audio/mpeg",
+        "contentSize": "1630893",
+        "duration": "PT1M42S",
+        "inLanguage": "en",
+        "name": "Trust & Verify · Audio Deep Dive",
+        "description": "Two-minute executive dialogue on how Trust & Verify shields merchants from forged mobile payment screenshots using simulated data."
+      }
     }
   ]
 }
@@ -182,22 +207,23 @@
   <link rel="modulepreload" href="../../../assets/js/core/theme.js">
   <link rel="modulepreload" href="../../../assets/js/core/carousel.js">
   <link rel="modulepreload" href="../../../assets/js/core/brief-index.js">
-<link rel="stylesheet" href="../../../assets/css/base/fonts.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/nav.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/dropdown.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/cta.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/progress.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/footer.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/legal.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/decoration.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/brief-index.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/brief-ending.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/editorial.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/relay.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/brief-charts.css?v=1.12.1">
-  <link rel="stylesheet" href="../../../assets/css/shared/dashboard.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/carousel.css?v=1.12.1">
-<link rel="stylesheet" href="../../../assets/css/shared/carousel-phone.css?v=1.12.1">
+  <link rel="modulepreload" href="../../../assets/js/core/brief-audio.js">
+<link rel="stylesheet" href="../../../assets/css/base/fonts.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/nav.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/dropdown.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/cta.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/progress.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/footer.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/legal.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/decoration.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/brief-index.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/brief-ending.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/editorial.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/relay.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/brief-charts.css?v=1.13.0">
+  <link rel="stylesheet" href="../../../assets/css/shared/dashboard.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/carousel.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/carousel-phone.css?v=1.13.0">
 <style>
 /* ================= CHASSIS TOKENS — live designops :root, verbatim ================= */
 html { font-size: clamp(15px, 0.35vw + 0.75rem, 17px); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
@@ -656,7 +682,8 @@ body .brief-faq,body .brief-conv{max-width:100%;}
 body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 
 </style>
-<link rel="stylesheet" href="../../../assets/css/shared/brief-chassis.css?v=1.12.1">
+<link rel="stylesheet" href="../../../assets/css/shared/brief-chassis.css?v=1.13.0">
+<link rel="stylesheet" href="../../../assets/css/shared/brief-audio.css?v=1.13.0">
 </head>
 <body id="top">
 
@@ -815,12 +842,40 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 
 <main>
 
+<div class="idx-eb">
+  <div class="section__eyebrow">
+    <span class="section__eyebrow-bar"></span>
+    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">INDEX</span>
+  </div>
+</div>
+<nav class="idx idx--has-audio" data-idx aria-labelledby="idxL">
+  <div class="idx__in">
+    <button type="button" class="idx__audio-btn" data-audio-trigger="trust-verify-brief" aria-pressed="false" aria-label="Play 2-minute audio summary" data-i18n-aria="ui_audio_trigger_aria">
+      <svg class="idx__audio-ico idx__audio-ico--hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
+      <svg class="idx__audio-ico idx__audio-ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      <span class="idx__audio-lbl--full" data-i18n="ui_audio_trigger">Listen · 2 min</span>
+      <span class="idx__audio-lbl--short" data-i18n="ui_audio_trigger_short">2 min</span>
+    </button>
+    <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
+    <ol class="idx__list" id="idxList">
+      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Context</span></a></li>
+      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problem</span></a></li>
+      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="ui_idx_scope">Scope</span></a></li>
+      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solution</span></a></li>
+      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Architecture</span></a></li>
+      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Schedule</span></a></li>
+      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impact</span></a></li>
+      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflection</span></a></li>
+    </ol>
+  </div>
+</nav>
+
 <!-- ================= HERO — continues Main's work card 02 ================= -->
 <section class="hero" data-brief-bg="trust-verify" aria-labelledby="heroTitle">
   <div class="container hero__inner">
     <div class="section__eyebrow" style="margin-bottom:0;">
       <span class="section__eyebrow-bar"></span>
-      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Work brief</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">12</span><span class="rt rt--en rt--m">10</span><span class="rt rt--es rt--d">13</span><span class="rt rt--es rt--m">11</span></span> <span data-i18n="ui_read_min">min read</span></span></span>
+      <span class="section__eyebrow-text"><span data-i18n="ui_brief_eyebrow">Work brief</span> <span class="dim">·</span> <span class="dim"><span class="read__n"><span class="rt rt--en rt--d">11</span><span class="rt rt--en rt--m">9</span><span class="rt rt--es rt--d">12</span><span class="rt rt--es rt--m">9</span></span> <span data-i18n="ui_read_min">min read</span></span></span>
     </div>
     <h1 class="hero__h1" id="heroTitle" data-i18n-html="hero_title"><em>Trust &amp; Verify</em>: anti-fraud digital payment verification</h1>
     <p class="hero__deck" data-i18n="hero_lede">Trust &amp; Verify is my simulated React 19 and TypeScript merchant app checking digital wallet operation numbers against fixture ledger records to spot forged screenshots.</p>
@@ -896,27 +951,6 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 </section>
 
 <!-- ================= INDEX — the acts, one link each; only the line below the eyebrow is sticky (PR #43, PR43A-Q9…Q14) ================= -->
-<div class="idx-eb">
-  <div class="section__eyebrow">
-    <span class="section__eyebrow-bar"></span>
-    <span class="section__eyebrow-text" id="idxL" data-i18n="ui_idx_eb">INDEX</span>
-  </div>
-</div>
-<nav class="idx" data-idx aria-labelledby="idxL">
-  <div class="idx__in">
-    <div class="idx__pick"><div class="idx__field"><select class="idx__select" id="idxSel" aria-labelledby="idxL"></select></div></div>
-    <ol class="idx__list" id="idxList">
-      <li><a href="#act0"><span class="idx__n">00 · </span><span class="idx__t" data-i18n="ui_idx_context">Context</span></a></li>
-      <li><a href="#act1"><span class="idx__n">01 · </span><span class="idx__t" data-i18n="ui_idx_problem">Problem</span></a></li>
-      <li><a href="#act2"><span class="idx__n">02 · </span><span class="idx__t" data-i18n="ui_idx_scope">Scope</span></a></li>
-      <li><a href="#act3"><span class="idx__n">03 · </span><span class="idx__t" data-i18n="ui_idx_solution">Solution</span></a></li>
-      <li><a href="#act4"><span class="idx__n">04 · </span><span class="idx__t" data-i18n="ui_idx_architecture">Architecture</span></a></li>
-      <li><a href="#act5"><span class="idx__n">05 · </span><span class="idx__t" data-i18n="ui_idx_schedule">Schedule</span></a></li>
-      <li><a href="#act6"><span class="idx__n">06 · </span><span class="idx__t" data-i18n="ui_idx_dashboard">Impact</span></a></li>
-      <li><a href="#act7"><span class="idx__n">07 · </span><span class="idx__t" data-i18n="ui_idx_reflection">Reflection</span></a></li>
-    </ol>
-  </div>
-</nav>
 
 <!-- ================= ACT 00 · THE CONTEXT ================= -->
 <section class="act" id="act0" aria-labelledby="v0">
@@ -1529,6 +1563,38 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
       </div>
     </aside>
 
+    <div class="brief-audio-wrap" id="deep-dive-audio" data-brief-audio data-audio-slug="trust-verify-brief" data-audio-title="Trust &amp; Verify · Resumen en audio">
+      <audio preload="metadata" data-locale-media src="../../../assets/audio/briefs/trust-verify-brief-en.mp3"></audio>
+      <span data-audio-track-title data-i18n="audio_title" hidden>Trust &amp; Verify · Audio Deep Dive</span>
+      <div class="audio-banner">
+        <div class="audio-banner__player">
+          <span class="audio-banner__eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg><span data-i18n="ui_audio_banner_eyebrow">Audio Deep Dive · 2 min</span></span>
+          <h3 class="audio-banner__title" data-i18n="audio_title">Trust &amp; Verify · Audio Deep Dive</h3>
+          <div class="audio-banner__ctrl">
+            <button type="button" class="audio-banner__play" data-audio-trigger="trust-verify-brief" aria-pressed="false" aria-label="Play 2-minute audio summary" data-i18n-aria="ui_audio_trigger_aria">
+              <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <div class="audio-banner__scrub-wrap">
+              <input type="range" class="audio-banner__scrub" data-banner-scrub min="0" max="100" step="0.1" value="0" aria-label="Seek audio position" data-i18n-aria="ui_audio_scrub_aria">
+            </div>
+            <span class="audio-banner__time" data-banner-time>0:00 / 1:48</span>
+            <button type="button" class="audio-banner__mute" data-banner-mute aria-pressed="false" aria-label="Mute" data-i18n-aria="ui_audio_mute">
+              <svg class="ico-vol" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            </button>
+          </div>
+          <p class="audio-banner__disclosure" data-i18n="ui_audio_ai_tip">Audio summary created with AI voices from verified case details. Full transcript coming with Deep Dives (7 min hub).</p>
+        </div>
+        <aside class="audio-banner__hub" aria-label="Deep Dives">
+          <span class="audio-banner__hub-eyebrow" data-i18n="ui_audio_hub_eyebrow">Coming next · 7 min total</span>
+          <h3 class="audio-banner__hub-title" data-i18n="ui_audio_hub_title">Short on time? Hear all 4 cases in 7 minutes.</h3>
+          <p class="audio-banner__hub-sub" data-i18n="ui_audio_hub_sub">One minimalist audio playlist with full verbatim EN/ES transcripts.</p>
+          <span class="audio-banner__hub-cta" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg><span data-i18n="ui_audio_hub_cta">Deep Dives · 7 min (Coming next)</span></span>
+        </aside>
+      </div>
+    </div>
+
     <!-- Disclosure notes — footnotes before the close (W2A-G3-Q2). -->
     <div class="notes" id="disclosure">
       <p class="notes__label" data-i18n="ui_disclosure_label">Disclosure notes</p>
@@ -1580,6 +1646,52 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 
 </div>
 
+
+<div data-audio-strings hidden>
+  <span data-k="play" data-i18n="ui_audio_play">Play</span>
+  <span data-k="pause" data-i18n="ui_audio_pause">Pause</span>
+  <span data-k="mute" data-i18n="ui_audio_mute">Mute</span>
+  <span data-k="unmute" data-i18n="ui_audio_unmute">Unmute</span>
+  <span data-k="unavailable" data-i18n="ui_audio_unavailable">Audio unavailable right now.</span>
+</div>
+<div class="audio-whisper" data-audio-whisper hidden>
+  <button type="button" class="audio-whisper__play" data-audio-trigger="trust-verify-brief" aria-pressed="false" aria-label="Play 2-minute audio summary" data-i18n-aria="ui_audio_trigger_aria">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
+    <span data-i18n="ui_audio_whisper">Audio summary · 2 min</span>
+  </button>
+  <button type="button" class="audio-whisper__close" data-audio-whisper-close aria-label="Dismiss audio prompt" data-i18n-aria="ui_audio_whisper_close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+  </button>
+</div>
+<aside class="audio-dock" data-audio-dock role="region" aria-label="Audio player" data-i18n-aria="ui_audio_dock_aria" hidden>
+  <div class="audio-dock__rail" aria-hidden="true"><span class="audio-dock__rail-fill" data-dock-rail-fill></span></div>
+  <div class="audio-dock__in">
+    <button type="button" class="audio-dock__play" data-dock-play aria-pressed="false" aria-label="Play" data-i18n-aria="ui_audio_play">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    </button>
+    <div class="audio-dock__meta">
+      <div class="audio-dock__meta-top"><span class="audio-dock__eyebrow" data-i18n="ui_audio_dock_eyebrow">Deep Dive · Audio</span><span class="audio-dock__time--mob" data-dock-time-mob>0:00</span></div>
+      <span class="audio-dock__title" data-dock-title>Trust &amp; Verify · Resumen en audio</span>
+    </div>
+    <div class="audio-dock__scrub-wrap">
+      <input type="range" class="audio-dock__scrub" data-dock-scrub min="0" max="100" step="0.1" value="0" aria-label="Seek audio position" data-i18n-aria="ui_audio_scrub_aria">
+    </div>
+    <span class="audio-dock__time" data-dock-time>0:00 / 1:48</span>
+    <div class="audio-dock__actions">
+      <button type="button" class="audio-dock__btn" data-dock-speed aria-label="Playback speed 1x" data-i18n-aria="ui_audio_speed_aria">1x</button>
+      <button type="button" class="audio-dock__btn" data-dock-mute aria-pressed="false" aria-label="Mute" data-i18n-aria="ui_audio_mute">
+        <svg class="ico-vol" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+      </button>
+    </div>
+    <button type="button" class="audio-dock__btn audio-dock__dismiss" data-dock-dismiss aria-label="Close player" data-i18n-aria="ui_audio_dismiss">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <p class="audio-dock__note" data-i18n="ui_audio_ai_tip">Audio summary created with AI voices from verified case details. Full transcript coming with Deep Dives (7 min hub).</p>
+  <p class="audio-dock__status" data-dock-status aria-live="polite" hidden></p>
+</aside>
 </main>
 
 <!-- ================= FOOTER — live organism strings, verbatim ================= -->
@@ -1639,7 +1751,7 @@ body .brief-faq__a,body .brief-conv__body{max-width:74ch;}
 
     <div class="footer__strip">
       <div class="footer__meta legal">
-        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.12.1</span></span>
+        <span class="legal__copy"><span data-i18n="legal_copyright">© 2026 Juan Diego Saire</span><span class="footer__version">v1.13.0</span></span>
         <ul class="legal__links">
             <li><button type="button" class="legal__link" data-legal-open="legalTerms" aria-haspopup="dialog"><span data-i18n="legal_terms">Terms of use</span></button></li>
             <li><button type="button" class="legal__link" data-legal-open="legalLicense" aria-haspopup="dialog"><span data-i18n="legal_license">License</span></button></li>
@@ -2016,6 +2128,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   import { init as initTheme }    from "../../../assets/js/core/theme.js";
   import { init as initCarousel, sessionStore } from "../../../assets/js/core/carousel.js";
   import { init as initIndex }    from "../../../assets/js/core/brief-index.js";
+  import { initBriefAudio }       from "../../../assets/js/core/brief-audio.js";
   setPage(["assets/i18n/briefs/briefs-ui", "work/trust-verify-brief/i18n/yape-trust-verify"]);
   initI18n();
   initTheme();
@@ -2025,6 +2138,7 @@ mqDesktop.addEventListener("change", ()=>{ closePanel(); document.querySelectorA
   initLegal({ swapLang });   // the footer's legal row and overlays (PR #45)
   initCarousel({ store: sessionStore("b02:ui") });   // Act 03 · The Solution keeps its slide across a reload
   initIndex();   // the act index between the hero and Act 00 (PR #43)
+  initBriefAudio();   // Two-Layer Deep Dive Audio Player (#106, #134, #135)
 </script>
 </body>
 </html>
