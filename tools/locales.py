@@ -178,6 +178,9 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                     elif raw_item.endswith("/history/"):
                         item["name"] = lang_dict.get("nav_evolution", "Historia" if is_es else "History")
                         item["item"] = page_url
+                    elif raw_item.endswith("/design-system/"):
+                        item["name"] = lang_dict.get("nav_design_system", "Design System")
+                        item["item"] = page_url
                 elif pos == 3:
                     item["item"] = page_url
                     if pid in BRIEF_CASE_NAMES[lc]:
@@ -194,6 +197,12 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
             node["inLanguage"] = lc
             if isinstance(node.get("breadcrumb"), dict):
                 node["breadcrumb"]["@id"] = f"{page_url}#breadcrumb"
+        elif ntype == "CreativeWork":
+            node["@id"] = f"{page_url}#system"
+            node["url"] = page_url
+            node["name"] = lang_dict["page_title"].split(" · ")[0]
+            node["description"] = lang_dict["page_description"]
+            node["inLanguage"] = lc
         elif ntype == "Article":
             node["@id"] = f"{page_url}#article"
             node["headline"] = lang_dict["page_title"]
@@ -219,7 +228,7 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
             node["description"] = lang_dict["page_description"]
             node["inLanguage"] = lc
             if isinstance(node.get("about"), dict):
-                node["about"]["@id"] = f"{page_url}#service"
+                node["about"]["@id"] = f"{page_url}#system" if pid == "design-system" else f"{page_url}#service"
             if isinstance(node.get("breadcrumb"), dict):
                 node["breadcrumb"]["@id"] = f"{page_url}#breadcrumb"
             if isinstance(node.get("mainEntity"), dict):
@@ -230,6 +239,8 @@ def localize_jsonld(raw_json: str, pid: str, route: str, lang_dict: dict, lc: st
                 q_pfx, a_pfx = "fde_faq_q", "fde_faq_a"
             elif pid == "svc-edu":
                 q_pfx, a_pfx = "edu_faq_q", "edu_faq_a"
+            elif pid == "design-system":
+                q_pfx, a_pfx = "ds_faq_q", "ds_faq_a"
             elif "act6_faq_q1" in lang_dict and "act6_faq_a1" in lang_dict:
                 q_pfx, a_pfx = "act6_faq_q", "act6_faq_a"
             else:

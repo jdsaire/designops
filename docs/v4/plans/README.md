@@ -2,6 +2,7 @@ Approved release plans from v1.5.0 onward.
 
 | Stage | Plan |
 |---|---|
+| v1.14.0 · Issue #89 · Design System v2 (`01–08`), rebuilt `#ds-idx-chassis`, Hero/Form/Static-Audio/Editorial patterns, formal FAQ Ledger spec (`faq.css`/`faq.js`), evolved `SR-6` Variant A headings & rail ledes, 6-node JSON-LD `FAQPage` parity (`2,245` keys) | [`Plan-v1140-DesignSystemV2.md`](Plan-v1140-DesignSystemV2.md) |
 | v1.13.1 · Issues #106, #134, #135 · Brief audio UX & mobile chrome polish: whisper pill retired, short AI voice disclaimer, symmetric 50/50 single-CTA banner, trailing SR-8 Listen capsule, single bottom `3px` scroll progress bar, opaque mobile nav + `theme-color`, and transparent secondary mobile hamburger | [`Plan-v1131-BriefAudioMobileUX.md`](Plan-v1131-BriefAudioMobileUX.md) |
 | v1.13.0 · Issues #134, #135 · Two-Layer Deep Dive Audio Player, 8 bilingual MP3s, transcripts, Brief 03 summary, `PodcastEpisode` / `AudioObject` JSON-LD & `media-src 'self'` CSP | [`Plan-v1130-BriefAudioPlayer.md`](Plan-v1130-BriefAudioPlayer.md) |
 | v1.12.1 · Issue #132 · Contact & Feedback forms alignment, hidden `web-architect` alias, optional qualifying fields, 3 `#reportPage` routes, `privacy_s2_x` sync & legacy CSS cleanup | [`Plan-v1121-ContactFeedbackForms.md`](Plan-v1121-ContactFeedbackForms.md) |

@@ -1046,14 +1046,43 @@ async function main() {
               const darkEl = document.querySelector('.ds-icons--ui .nav__util-icon--dark');
               const lightEl = document.querySelector('.ds-icons--ui .nav__util-icon--light');
               const heroes = [...document.querySelectorAll('.ds-sec .ds-hero')].map((h) => {
-                const txt = h.textContent.trim();
-                const emTxt = h.querySelector('em')?.textContent?.trim() || '';
-                return { id: h.id, txt, singleWord: !/\s/.test(txt), fullEm: txt === emTxt };
+                const cs = getComputedStyle(h);
+                const em = h.querySelector('em');
+                const emCs = em ? getComputedStyle(em) : null;
+                return {
+                  id: h.id,
+                  transform: cs.textTransform,
+                  emCount: h.querySelectorAll('em').length,
+                  emText: em ? em.textContent.trim() : '',
+                  emBg: emCs ? emCs.backgroundColor : '',
+                };
               });
               const typeSubs = [...document.querySelectorAll('#ds-type .ds-sub')].map((el) => el.getAttribute('data-i18n'));
               const icoChev = document.querySelector('.ds-icons--ui .ds-ico-chev');
+              const ld = document.querySelector('script[type="application/ld+json"]');
+              let ldTypes = [];
+              let faqMatch = false;
+              if (ld) {
+                try {
+                  const graph = JSON.parse(ld.textContent)['@graph'] || [];
+                  ldTypes = graph.map((n) => n['@type']);
+                  const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+                  const visQs = [...document.querySelectorAll('#ds-faq .faq-ledger__q-text')].map((e) => e.textContent.trim());
+                  const visAs = [...document.querySelectorAll('#ds-faq .faq-ledger__a')].map((e) => e.textContent.trim());
+                  faqMatch = Boolean(
+                    faqNode &&
+                    Array.isArray(faqNode.mainEntity) &&
+                    faqNode.mainEntity.length === 4 &&
+                    faqNode.mainEntity.length === visQs.length &&
+                    faqNode.mainEntity.every((q, i) => q.name === visQs[i] && q.acceptedAnswer && q.acceptedAnswer.text === visAs[i])
+                  );
+                } catch {}
+              }
               return {
                 hasBrand: Boolean(document.getElementById('ds-brand')),
+                hasPatterns: Boolean(document.getElementById('ds-patterns')),
+                hasEditorial: Boolean(document.getElementById('ds-editorial')),
+                hasFaq: Boolean(document.getElementById('ds-faq')),
                 idxCount: document.querySelectorAll('#idxList a').length,
                 heroes,
                 typeSubs,
@@ -1070,13 +1099,22 @@ async function main() {
                 dsExtDemoCount: document.querySelectorAll('.ds-cta-grid .ds-ext-demo').length,
                 dsIdxCards: document.querySelectorAll('.ds-idx-grid .ds-idx-card').length,
                 dsIdxSpecs: document.querySelectorAll('.ds-idx-specs li').length,
+                audioTags: document.querySelectorAll('audio').length,
+                formActions: document.querySelectorAll('form[action]').length,
+                faqItems: document.querySelectorAll('#ds-faq .faq-ledger__item').length,
+                ldTypes,
+                faqMatch,
               };
             });
-            if (!dsCheck.hasBrand) cellErrors.push('design-system missing #ds-brand');
-            if (dsCheck.idxCount !== 6) cellErrors.push(`design-system #idxList count ${dsCheck.idxCount} !== 6`);
-            if (dsCheck.heroes.length !== 6) cellErrors.push(`design-system hero count ${dsCheck.heroes.length} !== 6`);
+            if (!dsCheck.hasBrand || !dsCheck.hasPatterns || !dsCheck.hasEditorial || !dsCheck.hasFaq) {
+              cellErrors.push(`design-system missing required section(s): ${JSON.stringify({ hasBrand: dsCheck.hasBrand, hasPatterns: dsCheck.hasPatterns, hasEditorial: dsCheck.hasEditorial, hasFaq: dsCheck.hasFaq })}`);
+            }
+            if (dsCheck.idxCount !== 8) cellErrors.push(`design-system #idxList count ${dsCheck.idxCount} !== 8`);
+            if (dsCheck.heroes.length !== 8) cellErrors.push(`design-system hero count ${dsCheck.heroes.length} !== 8`);
             for (const h of dsCheck.heroes) {
-              if (!h.singleWord || !h.fullEm) cellErrors.push(`design-system SR-6 hero invalid (${h.id}): ${JSON.stringify(h)}`);
+              if (h.transform !== 'none' || h.emCount !== 1 || !h.emText || h.emBg !== 'rgba(0, 0, 0, 0)') {
+                cellErrors.push(`design-system SR-6 hero invalid (${h.id}): ${JSON.stringify(h)}`);
+              }
             }
             if (dsCheck.typeSubs.join(',') !== 'ds_typeface_sub,ds_weights_sub,ds_type_scale_sub') {
               cellErrors.push(`design-system Typography order mismatch: ${dsCheck.typeSubs.join(',')}`);
@@ -1090,6 +1128,16 @@ async function main() {
             }
             if (dsCheck.dsIdxCards !== 2 || dsCheck.dsIdxSpecs !== 5) {
               cellErrors.push(`design-system #ds-idx-chassis specimen mismatch: ${JSON.stringify(dsCheck)}`);
+            }
+            if (dsCheck.audioTags !== 0 || dsCheck.formActions !== 0) {
+              cellErrors.push(`design-system static pattern violation: audio=${dsCheck.audioTags} formActions=${dsCheck.formActions}`);
+            }
+            if (dsCheck.faqItems !== 4 || !dsCheck.faqMatch) {
+              cellErrors.push(`design-system FAQ parity mismatch: items=${dsCheck.faqItems} faqMatch=${dsCheck.faqMatch}`);
+            }
+            const reqLd = ['Person', 'WebSite', 'BreadcrumbList', 'CreativeWork', 'WebPage', 'FAQPage'];
+            for (const t of reqLd) {
+              if (!dsCheck.ldTypes.includes(t)) cellErrors.push(`design-system JSON-LD missing ${t}: ${dsCheck.ldTypes.join(',')}`);
             }
             if ((screenshots === 'modals' || screenshots === 'all') && mode.width >= 1024) {
               await page.locator('#ds-brand').screenshot({ path: path.join(outDir, `v171-ds-brand-${mode.width}-${mode.theme}.png`) });
