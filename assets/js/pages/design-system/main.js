@@ -13,6 +13,7 @@ import { init as initNavChrome } from '../../core/navchrome.js';
 import { init as initLegal }   from '../../core/legal.js';
 import { init as initDecoration } from '../../core/decoration.js';
 import { init as initIndex }   from '../../core/brief-index.js';
+import { init as initFaq }     from '../../core/faq.js';
 import { init as initNet }     from '../../core/net.js';
 import { sessionStore }        from '../../core/carousel.js';
 import { init as initSlogan } from '../about/slogan.js';
@@ -64,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlogan();
   initDecoration();
   initIndex();
+  initFaq();
   initNet({ store: sessionStore('ds:ui') });   // the organism: Brief 03's stakeholder network (core/net.js)
   paintTokens();
   paintThemes();

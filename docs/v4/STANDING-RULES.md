@@ -106,15 +106,15 @@ A raster image under `assets/img/` is listed in `imagery-manifest.json` with its
 
 ---
 
-## SR-6 · Design System section headings are a single highlighted word
+## SR-6 · Design System section headings follow the editorial concept-accent grammar
 
-**In force from:** v1.6.0 (PR #90, visual polish pass), 8 Dec 2026.
+**In force from:** v1.6.0 (PR #90, 8 Dec 2026); evolved in v1.14.0 (`#89`, 22 Dec 2026).
 
-Every `.ds-sec .ds-hero` display heading on [`design-system/index.html`](../../design-system/index.html) must be a **single word** in both English and Spanish, wrapped completely in `<em>...</em>` (including its trailing period) so the full heading carries the solid `--color-brand-purple` block matching `MEMORABILITY.`. Any section added in the future must follow this one-word purple-block rule (`Identity.` / `Legibility.` / `Contrast.` / `Memorability.` / `Scalability.` / `Universality.`): descriptive specifics removed from the heading (such as the `Archivo (Sans Serif)` typeface family) belong in an explicit `.ds-kv` specification subsection inside that section (e.g., `Typeface -> Weights -> Scale` in `02 · Typography`).
+Every `.ds-sec .ds-hero` display heading on [`design-system/index.html`](../../design-system/index.html) uses the Organism `.section__headline` scale (`clamp(1.85rem, 3.6vw, 3.35rem)`, Bold `700`, sentence case, `max-width: 28ch`, `1–2` lines desktop, `2–3` lines mobile) with **Variant A** emphasis: one full concept wrapped in `<em>...</em>` in italic `#A100FF` (`var(--color-brand-purple)`), `white-space: normal`, `box-decoration-break: clone`, and trailing punctuation kept outside `<em>`. Each heading pairs with a short non-redundant `.ds-head-lede` carrying a `3px solid var(--color-brand-purple)` left rail, solid `var(--color-brand-white)` ink, weight `400`, and `max-width: 48rem` (`1` line desktop).
 
-**Why.** Mixed two-word phrases where only one word receives the purple highlight box create inconsistent visual weight across sections, especially when translated between English and Spanish word orders. Locking every section display title to a single purple-blocked word keeps every section head symmetric across languages and breakpoints.
+**Why.** Moving from single-word purple slabs to declarative sentence-case headings aligns `/design-system/` with the rest of the site's editorial cadence, eliminates eyebrow/heading/lede redundancy in both EN and ES, and keeps contrast calm beneath the solid `#A100FF` sticky index bar.
 
-**How to apply.** Verify in `tools/regress.mjs` that every `.ds-sec .ds-hero` text in both ES and EN contains no whitespace and equals its inner `em` text.
+**How to apply.** Verify in `tools/regress.mjs` that every `.ds-sec .ds-hero` has `textTransform === 'none'`, contains a single non-empty `em` concept span with transparent background, and keeps `overflow === 0` across ES and EN viewports.
 
 ---
 
